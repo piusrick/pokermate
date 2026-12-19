@@ -3,8 +3,9 @@
     "name": "PokerMate"
   },
   "shell": {
-    "tagline": "No-Limit Hold'em practice",
-    "playMoneyNotice": "Play-money practice only. No real money, ever."
+    "welcome": "Welcome to PokerMate",
+    "subtitle": "Your friendly No-Limit Hold'em practice partner. Play, drill and review at your own pace.",
+    "badge": "Play money only"
   },
   "language": {
     "label": "Language",
@@ -12,6 +13,8 @@
       "en": "English",
       "zh-Hans": "简体中文",
       "zh-Hant": "繁體中文"
-    }
+    },
+    "choose": "Choose your language",
+    "hint": "You can change this any time in Settings."
   }
 }

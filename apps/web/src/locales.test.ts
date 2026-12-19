@@ -33,9 +33,9 @@ describe('locale files', () => {
     expect(empty).toEqual([]);
   });
 
-  it('Chinese files are actually translated (tagline differs from English)', () => {
-    expect(flat['zh-Hans']?.['shell.tagline']).not.toBe(flat.en?.['shell.tagline']);
-    expect(flat['zh-Hant']?.['shell.tagline']).not.toBe(flat.en?.['shell.tagline']);
-    expect(flat['zh-Hans']?.['shell.tagline']).not.toBe(flat['zh-Hant']?.['shell.tagline']);
+  it('Chinese files are actually translated (subtitle differs from English)', () => {
+    expect(flat['zh-Hans']?.['shell.subtitle']).not.toBe(flat.en?.['shell.subtitle']);
+    expect(flat['zh-Hant']?.['shell.subtitle']).not.toBe(flat.en?.['shell.subtitle']);
+    expect(flat['zh-Hans']?.['shell.subtitle']).not.toBe(flat['zh-Hant']?.['shell.subtitle']);
   });
 });

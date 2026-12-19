@@ -20,15 +20,15 @@ describe('app shell', () => {
 
   it('shows the shell in English by default', () => {
     renderApp();
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('PokerMate');
-    expect(screen.getByText("No-Limit Hold'em practice")).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Welcome to PokerMate');
+    expect(screen.getByText('Play money only')).toBeTruthy();
   });
 
   it('switches to Simplified Chinese, then Traditional Chinese, then back to English', () => {
     renderApp();
 
     fireEvent.click(screen.getByRole('button', { name: '简体中文' }));
-    expect(screen.getByText('无限注德州扑克练习')).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: '欢迎来到 PokerMate' })).toBeTruthy();
     expect(document.documentElement.lang).toBe('zh-Hans');
     expect(localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe('zh-Hans');
     expect(screen.getByRole('button', { name: '简体中文' }).getAttribute('aria-pressed')).toBe(
@@ -36,11 +36,11 @@ describe('app shell', () => {
     );
 
     fireEvent.click(screen.getByRole('button', { name: '繁體中文' }));
-    expect(screen.getByText('無限注德州撲克練習')).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: '歡迎來到 PokerMate' })).toBeTruthy();
     expect(document.documentElement.lang).toBe('zh-Hant');
 
     fireEvent.click(screen.getByRole('button', { name: 'English' }));
-    expect(screen.getByText("No-Limit Hold'em practice")).toBeTruthy();
+    expect(screen.getByText('Play money only')).toBeTruthy();
     expect(localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe('en');
   });
 });
