@@ -11,6 +11,10 @@ export default tseslint.config(
   ...tseslint.configs.strict,
   {
     languageOptions: { globals: { ...globals.node } },
+    rules: {
+      // noUncheckedIndexedAccess is on, so `!` after an index we have checked is expected.
+      '@typescript-eslint/no-non-null-assertion': 'off',
+    },
   },
   {
     files: ['apps/web/**/*.{ts,tsx}'],

@@ -7,6 +7,10 @@ export default defineConfig({
       provider: 'v8',
       include: ['apps/*/src/**', 'packages/*/src/**'],
       exclude: ['**/*.test.*'],
+      thresholds: {
+        // Engine coverage gate (docs/SPEC.md, M1 done-when).
+        'packages/engine/src/**': { lines: 90, branches: 90 },
+      },
     },
   },
 });
