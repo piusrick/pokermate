@@ -29,7 +29,12 @@ describe('heads-up (Blinds and order of action, rule 2)', () => {
     let table = createTable({
       tableSize: 3,
       firstButton: 0,
-      players: [0, 1, 2].map((seat) => ({ seat, name: `P${seat}`, stack: 10000, botProfileId: 'tag' })),
+      players: [0, 1, 2].map((seat) => ({
+        seat,
+        name: `P${seat}`,
+        stack: 10000,
+        botProfileId: 'tag',
+      })),
       bustRule: 'remove',
     });
     const h1 = nextHand(table)!;

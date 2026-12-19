@@ -10,14 +10,20 @@ const threeAllIns = () =>
       holes: { 0: '8s8h', 1: 'AsAh', 2: 'QsQh', 3: 'JsTh' },
       board: 'Kd 8c 4h 2s 7d',
     }),
-    'c', 'a', 'a', 'a', 'c',
+    'c',
+    'a',
+    'a',
+    'a',
+    'c',
   );
 
 describe('side pots (Pots and showdown, rule 1)', () => {
   it('three-way all-in with three stack sizes: main pot plus two side pots with correct eligibility', () => {
     const s = threeAllIns();
     expect(s.status).toBe('complete');
-    expect(s.result!.pots.map((p) => ({ amount: p.amount, eligibleSeats: p.eligibleSeats }))).toEqual([
+    expect(
+      s.result!.pots.map((p) => ({ amount: p.amount, eligibleSeats: p.eligibleSeats })),
+    ).toEqual([
       { amount: 4000, eligibleSeats: [0, 1, 2, 3] },
       { amount: 6000, eligibleSeats: [1, 2, 3] },
       { amount: 6000, eligibleSeats: [2, 3] },
@@ -37,7 +43,15 @@ describe('side pots (Pots and showdown, rule 1)', () => {
   it("folded players' chips stay in the pots but they are not eligible", () => {
     const s = play(
       setup({ stacks: [10000, 10000, 10000] }),
-      'r300', 'c', 'f', 'x', 'x', 'x', 'x', 'x', 'x',
+      'r300',
+      'c',
+      'f',
+      'x',
+      'x',
+      'x',
+      'x',
+      'x',
+      'x',
     );
     expect(s.result!.pots).toHaveLength(1);
     expect(s.result!.pots[0]!.amount).toBe(700);

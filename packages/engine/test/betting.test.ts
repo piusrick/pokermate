@@ -99,8 +99,14 @@ describe('short all-in (Betting, rule 4)', () => {
     // Four-handed. Flop stacks: seat 2 has 160, seat 3 has 220.
     const s = play(
       setup({ stacks: [10000, 10000, 260, 320], button: 0 }),
-      'c', 'c', 'c', 'x', // preflop: 3, 0, 1 call; 2 checks
-      'b100', 'a', 'a', 'c', // flop: 1 bets 100; 2 all-in 160; 3 all-in 220; 0 calls
+      'c',
+      'c',
+      'c',
+      'x', // preflop: 3, 0, 1 call; 2 checks
+      'b100',
+      'a',
+      'a',
+      'c', // flop: 1 bets 100; 2 all-in 160; 3 all-in 220; 0 calls
     );
     const legal = legalActions(s)!;
     expect(legal.seat).toBe(1);

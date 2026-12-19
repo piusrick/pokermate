@@ -5,7 +5,8 @@ import { expectError, makeConfig, play, setup, totalChips } from './helpers';
 function allNumbers(value: unknown, out: number[] = []): number[] {
   if (typeof value === 'number') out.push(value);
   else if (Array.isArray(value)) value.forEach((v) => allNumbers(v, out));
-  else if (value && typeof value === 'object') Object.values(value).forEach((v) => allNumbers(v, out));
+  else if (value && typeof value === 'object')
+    Object.values(value).forEach((v) => allNumbers(v, out));
   return out;
 }
 
@@ -16,7 +17,9 @@ const sidePotSplit = () =>
       holes: { 0: 'AsAh', 1: 'KsQd', 2: 'KhQc' },
       board: 'Ad 7c 4h 2s 9d',
     }),
-    'a', 'a', 'c',
+    'a',
+    'a',
+    'c',
   );
 
 describe('amounts (Amounts, rules 1 and 3)', () => {
@@ -38,8 +41,12 @@ describe('amounts (Amounts, rules 1 and 3)', () => {
     expectError(s, { type: 'raise', to: 250.5 }, 'INVALID_AMOUNT');
     expectError(s, { type: 'raise', to: -5 }, 'INVALID_AMOUNT');
     expectError(s, { type: 'call', amount: Number.NaN }, 'INVALID_AMOUNT');
-    expect(() => createHand(makeConfig({ stacks: [10000.5, 10000] }), { seed: 'ab'.repeat(16) })).toThrow();
-    expect(() => createHand(makeConfig({ stacks: [10000, 0] }), { seed: 'ab'.repeat(16) })).toThrow();
+    expect(() =>
+      createHand(makeConfig({ stacks: [10000.5, 10000] }), { seed: 'ab'.repeat(16) }),
+    ).toThrow();
+    expect(() =>
+      createHand(makeConfig({ stacks: [10000, 0] }), { seed: 'ab'.repeat(16) }),
+    ).toThrow();
     expect(() =>
       createHand(makeConfig({ stacks: [10000, 10000], bigBlind: 99.5 }), { seed: 'ab'.repeat(16) }),
     ).toThrow();
@@ -63,7 +70,12 @@ describe('hand history', () => {
   it('records seats, posts, every action, board, pots, winners and the seed', () => {
     const config = {
       ...makeConfig({ stacks: [10000, 10000, 10000] }),
-      meta: { id: 'hand-1', sessionId: 'sess-1', mode: 'bots' as const, startedAt: '2026-12-19T10:00:00.000Z' },
+      meta: {
+        id: 'hand-1',
+        sessionId: 'sess-1',
+        mode: 'bots' as const,
+        startedAt: '2026-12-19T10:00:00.000Z',
+      },
     };
     const seed = '00112233445566778899aabbccddeeff';
     const s = play(createHand(config, { seed }), 'r300', 'c', 'f', 'b400', 'f');

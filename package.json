@@ -16,8 +16,7 @@
     "coverage": "vitest run --coverage",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test:slow": "vitest run --config packages/engine/vitest.slow.config.ts",
-    "bench": "pnpm --filter @pokermate/engine bench"
+    "test:slow": "vitest run --config packages/engine/vitest.slow.config.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

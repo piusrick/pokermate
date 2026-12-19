@@ -53,7 +53,11 @@ export function dealOrder(config: HandConfig): number[] {
 }
 
 /** Build a deck that deals the requested hole cards and board; other cards fill the gaps. */
-export function stackDeck(config: HandConfig, holes: Record<number, string> = {}, board = ''): Card[] {
+export function stackDeck(
+  config: HandConfig,
+  holes: Record<number, string> = {},
+  board = '',
+): Card[] {
   const order = dealOrder(config);
   const wanted = new Set<Card>();
   const holeCards = new Map<number, Card[]>();

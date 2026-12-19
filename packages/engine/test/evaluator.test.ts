@@ -57,7 +57,7 @@ describe('hand ranking (Hand ranking, rule 1)', () => {
 
   it('best five of seven is chosen when several categories are present (flush beats straight)', () => {
     expect(cat('Ah9h8h7h 6c 5h 2d')).toBe('flush'); // 9-8-7-6-5 straight and a heart flush
-    expect(cat('Ah9h8h7h6h 5c 2d')).toBe('straightFlush');
+    expect(cat('9h8h7h6h5h 2c Ad')).toBe('straightFlush'); // straight flush beats the ace-high flush
     expect(cat('KsKhKdKc 2s 2h 2d')).toBe('fourOfAKind');
   });
 
@@ -70,7 +70,11 @@ describe('hand ranking (Hand ranking, rule 1)', () => {
     expect(score('KsKh QdQc 3s3h 2d')).toBeLessThan(score('KsKh QdQc 3s3h 9d'));
     // Third pair rank can be the kicker when it is the best remaining card.
     expect(describeHand(parseCards('KsKh QdQc JsJh 2d')).cards.map((c) => c[0])).toEqual([
-      'K', 'K', 'Q', 'Q', 'J',
+      'K',
+      'K',
+      'Q',
+      'Q',
+      'J',
     ]);
   });
 

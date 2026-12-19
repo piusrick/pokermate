@@ -42,12 +42,18 @@ describe('empty seats and busted bots (Blinds and order of action, rule 5)', () 
 
   it('busted bot seat is removed or refilled according to session settings', () => {
     const net = { 0: 10000, 1: -10000 };
-    const removed = recordHand(table({ seats: [0, 1, 2], bustRule: 'remove' }), { buttonSeat: 0, netResult: net });
-    expect(removed.players.map((p) => p.seat)).toEqual([0, 2]);
-    const refilled = recordHand(table({ seats: [0, 1, 2], bustRule: 'refill', refillStack: 8000 }), {
+    const removed = recordHand(table({ seats: [0, 1, 2], bustRule: 'remove' }), {
       buttonSeat: 0,
       netResult: net,
     });
+    expect(removed.players.map((p) => p.seat)).toEqual([0, 2]);
+    const refilled = recordHand(
+      table({ seats: [0, 1, 2], bustRule: 'refill', refillStack: 8000 }),
+      {
+        buttonSeat: 0,
+        netResult: net,
+      },
+    );
     expect(refilled.players.map((p) => [p.seat, p.stack])).toEqual([
       [0, 20000],
       [1, 8000],
@@ -62,7 +68,10 @@ describe('empty seats and busted bots (Blinds and order of action, rule 5)', () 
       refillStack: 8000,
     });
     const after = recordHand(human, { buttonSeat: 0, netResult: { 0: -10000, 1: 10000 } });
-    expect(after.players.find((p) => p.seat === 0)).toMatchObject({ stack: 0, status: 'sittingOut' });
+    expect(after.players.find((p) => p.seat === 0)).toMatchObject({
+      stack: 0,
+      status: 'sittingOut',
+    });
   });
 });
 
@@ -86,10 +95,20 @@ describe('table sizes (Private room table rules, rule 1)', () => {
     expect(() => createTable({ tableSize: 1, players: [] })).toThrow();
     expect(() => createTable({ tableSize: 11, players: [] })).toThrow();
     expect(() =>
-      createHand({ tableSize: 11, buttonSeat: 0, seats: players([0, 1]).map((p) => ({ ...p, isHero: false })) }, { seed: SEED }),
+      createHand(
+        {
+          tableSize: 11,
+          buttonSeat: 0,
+          seats: players([0, 1]).map((p) => ({ ...p, isHero: false })),
+        },
+        { seed: SEED },
+      ),
     ).toThrow();
     expect(() =>
-      createHand({ tableSize: 2, buttonSeat: 0, seats: players([0]).map((p) => ({ ...p, isHero: false })) }, { seed: SEED }),
+      createHand(
+        { tableSize: 2, buttonSeat: 0, seats: players([0]).map((p) => ({ ...p, isHero: false })) },
+        { seed: SEED },
+      ),
     ).toThrow();
   });
 });
@@ -118,7 +137,9 @@ describe('joining mid-game (Private room table rules, rule 2)', () => {
     // Seat 3 sits left of the big blind, so acts first, already has 100 in, and may check if everyone limps.
     expect(s.toAct).toBe(3);
     expect(legalActions(s)!.canCheck).toBe(true);
-    expect(nextHand(recordHand(h.table, { buttonSeat: 0, netResult: {} }))!.config.posts).toEqual([]);
+    expect(nextHand(recordHand(h.table, { buttonSeat: 0, netResult: {} }))!.config.posts).toEqual(
+      [],
+    );
   });
 
   it('seating a player in an occupied seat is rejected', () => {

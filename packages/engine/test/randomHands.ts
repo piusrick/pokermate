@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { expect } from 'vitest';
 import type { Action } from '@pokermate/shared';
 import {
@@ -19,24 +19,24 @@ export interface RandomHand {
 }
 
 /** Random table size (2 to 10), button, stacks (some below one big blind) and action choices. */
-export const randomHandArb: fc.Arbitrary<RandomHand> = fc
-  .integer({ min: 2, max: 10 })
-  .chain((n) =>
-    fc.record({
-      config: fc.record({
-        tableSize: fc.constant(n),
-        buttonSeat: fc.integer({ min: 0, max: n - 1 }),
-        seats: fc
-          .array(fc.oneof(fc.integer({ min: 1, max: 150 }), fc.integer({ min: 150, max: 40000 })), {
-            minLength: n,
-            maxLength: n,
-          })
-          .map((stacks) => stacks.map((stack, seat) => ({ seat, name: `P${seat}`, isHero: seat === 0, stack }))),
-      }),
-      seed: fc.stringMatching(/^[0-9a-f]{32}$/).filter((s) => !/^0+$/.test(s)),
-      choices: fc.array(fc.nat(), { minLength: 50, maxLength: 50 }),
+export const randomHandArb: fc.Arbitrary<RandomHand> = fc.integer({ min: 2, max: 10 }).chain((n) =>
+  fc.record({
+    config: fc.record({
+      tableSize: fc.constant(n),
+      buttonSeat: fc.integer({ min: 0, max: n - 1 }),
+      seats: fc
+        .array(fc.oneof(fc.integer({ min: 1, max: 150 }), fc.integer({ min: 150, max: 40000 })), {
+          minLength: n,
+          maxLength: n,
+        })
+        .map((stacks) =>
+          stacks.map((stack, seat) => ({ seat, name: `P${seat}`, isHero: seat === 0, stack })),
+        ),
     }),
-  );
+    seed: fc.stringMatching(/^[0-9a-f]{32}$/).filter((s) => !/^0+$/.test(s)),
+    choices: fc.array(fc.nat(), { minLength: 50, maxLength: 50 }),
+  }),
+);
 
 /** Pick a legal action from the choice numbers. */
 export function chooseAction(state: HandState, pick: number, size: number): Action {
@@ -96,7 +96,8 @@ export function checkRandomHand({ config, seed, choices }: RandomHand): void {
 
     const action = chooseAction(state, pick, size);
     const result = applyAction(state, action);
-    if (!result.ok) throw new Error(`legal action rejected: ${JSON.stringify(action)} ${result.error.message}`);
+    if (!result.ok)
+      throw new Error(`legal action rejected: ${JSON.stringify(action)} ${result.error.message}`);
     state = result.state;
     taken.push(action);
 

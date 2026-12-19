@@ -65,7 +65,22 @@ describe('random sources (Cards and dealing, rule 2)', () => {
 
   it('replaying a stored seed reproduces the same hole cards and board', () => {
     const config = makeConfig({ stacks: [10000, 10000, 10000] });
-    const run = () => play(createHand(config, { seed: SEED }), 'c', 'c', 'x', 'x', 'x', 'x', 'x', 'x', 'x', 'x', 'x', 'x');
+    const run = () =>
+      play(
+        createHand(config, { seed: SEED }),
+        'c',
+        'c',
+        'x',
+        'x',
+        'x',
+        'x',
+        'x',
+        'x',
+        'x',
+        'x',
+        'x',
+        'x',
+      );
     const a = handHistory(run());
     const b = handHistory(run());
     expect(a.holeCards).toEqual(b.holeCards);

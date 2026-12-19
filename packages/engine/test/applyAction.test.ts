@@ -87,7 +87,18 @@ describe('support for room rules (Private room table rules, rules 4 and 6)', () 
         holes: { 0: '2c7d', 1: 'AsAh', 2: 'KsKh' },
         board: 'Qd 9c 4h 3s 8d',
       }),
-      'c', 'c', 'x', 'x', 'x', 'x', 'x', 'x', 'x', 'x', 'x', 'x',
+      'c',
+      'c',
+      'x',
+      'x',
+      'x',
+      'x',
+      'x',
+      'x',
+      'x',
+      'x',
+      'x',
+      'x',
     );
     // River checks through: seat 1 shows first and wins; seats 2 and 0 muck.
     const view = playerView(s, 2);

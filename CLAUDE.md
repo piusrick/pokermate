@@ -27,7 +27,8 @@ Needs Node.js 22.12 or later (CI uses Node 26, see `.nvmrc`) and pnpm 12 (`npm i
 - Build: `pnpm build`
 - Lint: `pnpm lint`
 - Type-check: `pnpm typecheck`
-- Test: `pnpm test` (watch mode: `pnpm test:watch`; coverage: `pnpm coverage`)
+- Test: `pnpm test` (watch mode: `pnpm test:watch`; coverage: `pnpm coverage`, which enforces 90% engine lines and branches)
+- Slow engine tests: `pnpm test:slow` (full Hold'em enumeration, 100,000 random hands, shuffle uniformity, evaluator speed report; about 2 minutes)
 - Format: `pnpm format` (check only: `pnpm format:check`)
 - Dependency audit: `pnpm audit --audit-level high`
 
@@ -36,7 +37,8 @@ Before saying a task is finished, run `pnpm format:check && pnpm lint && pnpm ty
 ## Layout
 
 - `apps/web`: React + Vite app. Translations come from `locales/<lng>/common.json` (`en`, `zh-Hans`, `zh-Hant`).
-- `packages/shared`: types and utilities used by more than one package.
+- `packages/shared`: types and utilities used by more than one package (poker types, `chipsToBb`).
+- `packages/engine`: pure TypeScript rules engine. `createHand(config, source)` and `applyAction(state, action, seat?)` return new states (never mutate); `legalActions`, `playerView`, `handHistory`, `timeoutAction`; 7-card evaluator; table rules in `table.ts`. Tests in `packages/engine/test`, slow ones named `*.slow.test.ts`.
 - Other packages and apps from the spec's tree are created in the milestone that first needs them.
 
 ## Conventions
