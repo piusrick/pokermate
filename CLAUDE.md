@@ -20,15 +20,24 @@ Working rules for Claude Code on PokerMate, a play-money No-Limit Hold'em practi
 
 ## Commands
 
-To be filled in during M0, once the toolchain is approved and installed:
+Needs Node.js 22.12 or later (CI uses Node 26, see `.nvmrc`) and pnpm 12 (`npm install -g pnpm@12`).
 
-- Install: _TBD_
-- Dev server: _TBD_
-- Build: _TBD_
-- Lint: _TBD_
-- Type-check: _TBD_
-- Test: _TBD_
-- Format: _TBD_
+- Install: `pnpm install`
+- Dev server: `pnpm dev` (web app at http://localhost:5173)
+- Build: `pnpm build`
+- Lint: `pnpm lint`
+- Type-check: `pnpm typecheck`
+- Test: `pnpm test` (watch mode: `pnpm test:watch`; coverage: `pnpm coverage`)
+- Format: `pnpm format` (check only: `pnpm format:check`)
+- Dependency audit: `pnpm audit --audit-level high`
+
+Before saying a task is finished, run `pnpm format:check && pnpm lint && pnpm typecheck && pnpm test` and report the results.
+
+## Layout
+
+- `apps/web`: React + Vite app. Translations come from `locales/<lng>/common.json` (`en`, `zh-Hans`, `zh-Hant`).
+- `packages/shared`: types and utilities used by more than one package.
+- Other packages and apps from the spec's tree are created in the milestone that first needs them.
 
 ## Conventions
 
@@ -36,3 +45,5 @@ To be filled in during M0, once the toolchain is approved and installed:
 - Engine amounts are integer chips; big blind = 100 chips. No floating-point money in the engine.
 - Licences: prefer MIT, BSD or Apache-2.0; no GPL code in anything shipped.
 - Dates in docs: DD/MM/YYYY.
+- Traditional Chinese uses Taiwan wording.
+- Every new interface string goes into all three locale files; `apps/web/src/locales.test.ts` fails if keys differ.
