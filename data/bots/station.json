@@ -1,0 +1,43 @@
+{
+  "description": "Starting values to tune, not verified strategy (docs/SPEC.md, Bot opponents).",
+  "id": "station",
+  "nameKey": "bots.profiles.station",
+  "targets": {
+    "vpip": [40, 55],
+    "pfr": [5, 10]
+  },
+  "preflop": {
+    "open": {
+      "early": 0.15,
+      "middle": 0.18,
+      "late": 0.24,
+      "smallBlind": 0.21,
+      "headsUp": 0.45
+    },
+    "limp": 0.4,
+    "openSize": 2.5,
+    "isoRaise": 0.12,
+    "overLimp": 0.45,
+    "vsRaise": {
+      "threeBet": 0.039,
+      "call": 0.436,
+      "bigBlindCall": 0.582
+    },
+    "vsThreeBet": {
+      "fourBet": 0.019,
+      "call": 0.339
+    },
+    "jitter": 0.02
+  },
+  "postflop": {
+    "samples": 300,
+    "valueBet": 0.75,
+    "cbet": 0.3,
+    "bluff": 0.03,
+    "callFactor": 0.6,
+    "stickyPairs": true,
+    "raiseEquity": 0.9,
+    "bluffRaise": 0.0,
+    "betSizes": [0.4, 0.6]
+  }
+}

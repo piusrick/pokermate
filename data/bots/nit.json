@@ -1,0 +1,43 @@
+{
+  "description": "Starting values to tune, not verified strategy (docs/SPEC.md, Bot opponents).",
+  "id": "nit",
+  "nameKey": "bots.profiles.nit",
+  "targets": {
+    "vpip": [10, 14],
+    "pfr": [8, 12]
+  },
+  "preflop": {
+    "open": {
+      "early": 0.158,
+      "middle": 0.202,
+      "late": 0.315,
+      "smallBlind": 0.247,
+      "headsUp": 0.787
+    },
+    "limp": 0.0,
+    "openSize": 2.5,
+    "isoRaise": 0.158,
+    "overLimp": 0.02,
+    "vsRaise": {
+      "threeBet": 0.064,
+      "call": 0.022,
+      "bigBlindCall": 0.089
+    },
+    "vsThreeBet": {
+      "fourBet": 0.031,
+      "call": 0.015
+    },
+    "jitter": 0.01
+  },
+  "postflop": {
+    "samples": 400,
+    "valueBet": 0.7,
+    "cbet": 0.55,
+    "bluff": 0.03,
+    "callFactor": 1.4,
+    "stickyPairs": false,
+    "raiseEquity": 0.85,
+    "bluffRaise": 0.0,
+    "betSizes": [0.5, 0.75]
+  }
+}

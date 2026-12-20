@@ -1,0 +1,190 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { Action } from '@pokermate/shared';
+import { legalActions } from '@pokermate/engine';
+import type { PokerMateDB } from '../db/database';
+import { freshGame } from '../test-utils';
+import { defaultSetup, HERO_SEAT, type PlaySetup } from './setup';
+import { setGameDeps, useGame } from './store';
+import { summarise } from './summary';
+
+const g = () => useGame.getState();
+const setup = (patch: Partial<PlaySetup> = {}): PlaySetup => ({
+  ...defaultSetup(6),
+  botDelayMs: 0,
+  ...patch,
+});
+
+/** Hero's simple strategy for tests: check when free, otherwise call (or fold every third decision). */
+function heroAction(n: number): Action {
+  const legal = legalActions(g().hand!)!;
+  if (legal.canCheck) return { type: 'check' };
+  if (n % 3 === 2) return { type: 'fold' };
+  if (legal.call) return { type: 'call', amount: legal.call.amount };
+  return { type: 'allIn', to: legal.allIn!.to };
+}
+
+async function playOut(onEach?: () => Promise<void>): Promise<void> {
+  let n = 0;
+  while (g().hand?.status === 'betting' && g().hand?.toAct === HERO_SEAT) {
+    await g().act(heroAction(n++));
+    await onEach?.();
+  }
+  expect(g().hand?.status).toBe('complete');
+}
+
+let database: PokerMateDB;
+
+describe('game store', () => {
+  beforeEach(() => {
+    database = freshGame();
+  });
+
+  it('the current hand is saved after every action and restored after a reload', async () => {
+    await g().startSession(setup());
+    const check = async () => {
+      const saved = await database.current.get('current');
+      expect(saved?.hand).toEqual(g().hand);
+      expect(saved?.table).toEqual(g().table);
+    };
+    await check();
+    // Act once (if the hand is still going), then "reload": wipe memory and resume from storage.
+    if (g().hand!.status === 'betting') await g().act(heroAction(0));
+    await check();
+    const before = g().hand;
+    g().reset();
+    expect(g().hand).toBeNull();
+    expect(await g().resume()).toBe(true);
+    expect(g().hand).toEqual(before);
+    await playOut(check);
+  });
+
+  it('finished hands are stored with their full history', async () => {
+    await g().startSession(setup());
+    await playOut();
+    const hand = g().hand!;
+    const stored = await database.hands.get(hand.config.meta.id);
+    expect(stored).toBeDefined();
+    expect(stored!.actions).toEqual(hand.actions);
+    expect(stored!.board).toEqual(hand.board);
+    expect(Object.keys(stored!.holeCards)).toHaveLength(6);
+    expect(stored!.seed).toBe(hand.seed);
+    expect(Object.values(stored!.netResult).reduce((a, b) => a + b, 0)).toBe(0);
+    expect(stored!.sessionId).toBe(g().session!.id);
+  });
+
+  it('session summary: hands, net bb, bb/100, VPIP and PFR match the stored hands', async () => {
+    await g().startSession(setup());
+    let heroNet = 0;
+    let voluntary = 0;
+    for (let i = 0; i < 8; i++) {
+      await playOut();
+      const hand = g().hand!;
+      heroNet += hand.result!.netResult[HERO_SEAT]!;
+      const putMoneyIn = hand.actions.some(
+        (a) =>
+          a.seat === HERO_SEAT &&
+          a.street === 'preflop' &&
+          (a.action.type === 'call' || a.action.type === 'allIn'),
+      );
+      if (putMoneyIn) voluntary++;
+      await g().nextHand();
+    }
+    const heroNetFromPanel = g().sessionStats.net;
+    expect(g().sessionStats.hands).toBe(8);
+    const id = (await g().endSession())!;
+    // The ninth hand was dealt but never finished, so it is not stored.
+    const s = summarise(await database.hands.where('sessionId').equals(id).toArray());
+    const round1 = (x: number) => Math.round(x * 10) / 10;
+    expect(s.hands).toBe(8);
+    expect(s.netBb).toBe(round1(heroNet / 300));
+    expect(s.bbPer100).toBe(round1((heroNet / 300 / 8) * 100));
+    expect(s.vpip).toBe(round1((voluntary / 8) * 100));
+    expect(s.pfr).toBe(0); // the test hero never raises
+    expect(heroNet).toBe(heroNetFromPanel);
+    expect((await database.sessions.get(id))!.endedAt).not.toBeNull();
+    expect(await database.current.get('current')).toBeUndefined();
+  });
+
+  it("fast-forward skips bot delays until hero's next decision", async () => {
+    const waits: number[] = [];
+    setGameDeps({
+      wait: (ms) => {
+        waits.push(ms);
+        // The player presses fast-forward while the first bot is thinking.
+        g().setFastForward(true);
+        return Promise.resolve();
+      },
+    });
+    // Hero is the small blind: seats 2 to 5 act first preflop, then seat 0.
+    await g().startSession(setup({ botDelayMs: 800 }));
+    expect(waits).toEqual([800]);
+    expect(g().fastForward).toBe(false); // switched off again at hero's decision
+    expect(g().hand!.toAct).toBe(HERO_SEAT);
+  });
+
+  it('flag for review marks the hand as flagged in storage', async () => {
+    await g().startSession(setup());
+    await g().toggleFlag();
+    expect(g().handMeta!.flagged).toBe(true);
+    await playOut();
+    const id = g().hand!.config.meta.id;
+    expect((await database.hands.get(id))!.flagged).toBe(true);
+    expect(await database.hands.where('flaggedKey').equals(1).count()).toBe(1);
+    await g().toggleFlag(); // unflag after the hand
+    expect((await database.hands.get(id))!.flaggedKey).toBe(0);
+  });
+
+  it('replay this deal reruns the same seed', async () => {
+    await g().startSession(setup());
+    await playOut();
+    const original = g().hand!;
+    const tableAfter = g().table;
+    await g().replayDeal();
+    const replay = g().hand!;
+    expect(g().handMeta!.isReplay).toBe(true);
+    expect(replay.seed).toBe(original.seed);
+    expect(replay.players.map((p) => p.hole)).toEqual(original.players.map((p) => p.hole));
+    expect(replay.players.map((p) => p.startStack)).toEqual(
+      original.players.map((p) => p.startStack),
+    );
+    await playOut();
+    // Replays leave the table's stacks alone and are left out of the totals.
+    expect(g().table).toEqual(tableAfter);
+    const all = await database.hands.toArray();
+    expect(all).toHaveLength(2);
+    expect(summarise(all).hands).toBe(1);
+  });
+
+  it('ends the session when the hero busts with auto top-up off', async () => {
+    await g().startSession(setup({ autoTopUp: false }));
+    await playOut();
+    useGame.setState({
+      table: {
+        ...g().table!,
+        players: g().table!.players.map((p) => (p.seat === HERO_SEAT ? { ...p, stack: 0 } : p)),
+      },
+    });
+    await g().nextHand();
+    expect(g().status).toBe('ended');
+  });
+
+  it('tops the hero up before the next hand when auto top-up is on', async () => {
+    await g().startSession(setup({ autoTopUp: true }));
+    await playOut();
+    useGame.setState({
+      table: {
+        ...g().table!,
+        players: g().table!.players.map((p) => (p.seat === HERO_SEAT ? { ...p, stack: 1234 } : p)),
+      },
+    });
+    await g().nextHand();
+    const hero = g().hand!.players.find((p) => p.seat === HERO_SEAT)!;
+    expect(hero.startStack).toBe(30_000);
+  });
+
+  it('reports a bot failure instead of freezing', async () => {
+    setGameDeps({ runner: { decide: vi.fn().mockRejectedValue(new Error('boom')) } });
+    await g().startSession(setup());
+    expect(g().error).toBe('boom');
+  });
+});

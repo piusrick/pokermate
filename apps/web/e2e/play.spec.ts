@@ -1,0 +1,70 @@
+import { expect, test } from './fixtures';
+import { heroCards, startFastGame, storedHands, waitForHero } from './helpers';
+
+test('play 20 hands of 6-max at fastest bot speed with no errors; session summary totals match the stored hands', async ({
+  page,
+  pageErrors,
+}) => {
+  await startFastGame(page);
+  let finished = 0;
+  let decisions = 0;
+  while (finished < 20) {
+    const state = await waitForHero(page);
+    if (state === 'turn') {
+      // Mostly check or call; fold now and then.
+      await page.keyboard.press(decisions++ % 4 === 3 ? 'f' : 'c');
+      await page.waitForTimeout(20);
+      continue;
+    }
+    finished++;
+    if (finished < 20) await page.getByRole('button', { name: 'Next hand' }).click();
+  }
+  await page.getByRole('button', { name: 'End session' }).click();
+  await page.waitForURL('**/play/summary/*');
+
+  await expect(page.getByTestId('summary-hands')).toHaveText('20');
+  const hands = (await storedHands(page)).filter((h) => !h.isReplay);
+  expect(hands).toHaveLength(20);
+  const netBb = Math.round(hands.reduce((a, h) => a + h.netHero / h.bigBlind, 0) * 10) / 10;
+  const shown = (await page.getByTestId('summary-net').textContent())!
+    .replace('bb', '')
+    .replace('+', '');
+  expect(Number(shown)).toBe(netBb);
+  expect(pageErrors).toEqual([]);
+});
+
+test('refresh mid-hand resumes the same hand', async ({ page, pageErrors }) => {
+  await startFastGame(page);
+  // Find a hand where it's the hero's turn.
+  while ((await waitForHero(page)) === 'done') {
+    await page.getByRole('button', { name: 'Next hand' }).click();
+  }
+  const cards = await heroCards(page);
+  const log = await page.locator('#hand-log-title + ol').textContent();
+  expect(cards).toHaveLength(2);
+  await page.reload();
+  expect(await waitForHero(page)).toBe('turn');
+  expect(await heroCards(page)).toEqual(cards);
+  await expect(page.locator('#hand-log-title + ol')).toHaveText(log!);
+  expect(pageErrors).toEqual([]);
+});
+
+test('keyboard-only: play a full hand using shortcuts', async ({ page, pageErrors }) => {
+  await startFastGame(page);
+  while ((await waitForHero(page)) === 'done') await page.keyboard.press('Enter');
+  // Raise with a preset and Enter, then check or call to the end.
+  await page.keyboard.press('r');
+  await page.keyboard.press('2');
+  await page.keyboard.press('Enter');
+  while ((await waitForHero(page)) === 'turn') {
+    await page.keyboard.press('c');
+    await page.waitForTimeout(20);
+  }
+  await expect(page.getByTestId('hand-result')).toBeVisible();
+  const log = await page.locator('#hand-log-title + ol').textContent();
+  expect(log).toMatch(/You (raise to|bet|are all-in)/);
+  // Enter deals the next hand.
+  await page.keyboard.press('Enter');
+  await expect(page.getByTestId('hand-result')).toBeHidden();
+  expect(pageErrors).toEqual([]);
+});

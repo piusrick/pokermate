@@ -1,0 +1,44 @@
+{
+  "description": "Starting values to tune, not verified strategy (docs/SPEC.md, Bot opponents).",
+  "id": "regular",
+  "nameKey": "bots.profiles.regular",
+  "targets": {
+    "vpip": [18, 24],
+    "pfr": [15, 20]
+  },
+  "preflop": {
+    "open": {
+      "early": 0.262,
+      "middle": 0.351,
+      "late": 0.591,
+      "smallBlind": 0.482,
+      "headsUp": 0.95
+    },
+    "limp": 0.0,
+    "openSize": 2.5,
+    "isoRaise": 0.262,
+    "overLimp": 0.03,
+    "vsRaise": {
+      "threeBet": 0.113,
+      "call": 0.043,
+      "bigBlindCall": 0.153
+    },
+    "vsThreeBet": {
+      "fourBet": 0.056,
+      "call": 0.019
+    },
+    "jitter": 0.015
+  },
+  "postflop": {
+    "samples": 400,
+    "valueBet": 0.62,
+    "cbet": 0.65,
+    "bluff": 0.12,
+    "callFactor": 1.0,
+    "stickyPairs": false,
+    "raiseEquity": 0.78,
+    "bluffRaise": 0.04,
+    "betSizes": [0.5, 0.75]
+  },
+  "usesRangePacks": "Plays like TAG until the M4 starter range pack exists (docs/DECISIONS.md)."
+}

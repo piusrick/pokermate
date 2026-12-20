@@ -1,0 +1,66 @@
+import { chipsToBb, type Card } from '@pokermate/shared';
+import type { TFunction } from 'i18next';
+import { useTranslation } from 'react-i18next';
+import type { AmountDisplay } from '../game/setup';
+import { useGame } from '../game/store';
+import { HERO_SEAT } from '../game/setup';
+
+/** Amounts on screen are always in big blinds: 250 chips with a 100-chip big blind is "2.5". */
+export function bb(chips: number, bigBlind = 100): string {
+  return chipsToBb(chips, bigBlind);
+}
+
+/** Big blinds typed by the player, converted to whole chips. */
+export function bbToChips(value: number, bigBlind = 100): number {
+  return Math.round(value * bigBlind);
+}
+
+export function seatName(t: TFunction, seat: number, names?: Record<number, string>): string {
+  if (seat === HERO_SEAT) return t('table.you');
+  return names?.[seat] ?? t('bots.name', { n: seat });
+}
+
+/** Seat names for the current game: "You" for the hero, the bot's name otherwise. */
+export function useSeatName(): (seat: number) => string {
+  const { t } = useTranslation();
+  const names = useGame((s) => s.session?.botNames);
+  return (seat) => seatName(t, seat, names);
+}
+
+export const SUIT_SYMBOL = { s: '♠', h: '♥', d: '♦', c: '♣' } as const;
+
+export function cardText(card: Card): string {
+  const rank = card[0] === 'T' ? '10' : card[0]!;
+  return `${rank}${SUIT_SYMBOL[card[1] as keyof typeof SUIT_SYMBOL]}`;
+}
+
+/** Where seat `i` sits around the oval, as percentages; the hero is always at the bottom. */
+export function seatPosition(seat: number, tableSize: number, radius = { x: 44, y: 40 }) {
+  const angle = Math.PI / 2 + (2 * Math.PI * (seat - HERO_SEAT)) / tableSize;
+  return { left: 50 + radius.x * Math.cos(angle), top: 50 + radius.y * Math.sin(angle) };
+}
+
+/** Format chips for the screen: "30,000" in chips mode, "100bb" in big-blind mode. */
+export function formatAmount(
+  chips: number,
+  bigBlind: number,
+  mode: AmountDisplay,
+  lang: string,
+): string {
+  if (mode === 'bb') return `${chipsToBb(chips, bigBlind)}bb`;
+  const sign = chips < 0 ? '-' : '';
+  return sign + new Intl.NumberFormat(lang).format(Math.abs(chips));
+}
+
+/** The current game's display mode (chips unless the player chose big blinds). */
+export function useAmountDisplay(): AmountDisplay {
+  return useGame((s) => s.session?.setup.amountDisplay ?? 'chips');
+}
+
+/** A formatter for amounts at this table, following the player's display choice. */
+export function useFormatAmount(bigBlind: number): (chips: number) => string {
+  const mode = useAmountDisplay();
+  const { i18n } = useTranslation();
+  const lang = i18n.resolvedLanguage ?? 'en';
+  return (chips) => formatAmount(chips, bigBlind, mode, lang);
+}

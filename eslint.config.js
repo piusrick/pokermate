@@ -27,7 +27,7 @@ export default tseslint.config(
   },
   {
     // Rule 4 in CLAUDE.md: logic packages stay free of UI, browser, server and storage code.
-    files: ['packages/**/*.ts'],
+    files: ['packages/*/src/**/*.ts'],
     rules: {
       'no-restricted-imports': [
         'error',
