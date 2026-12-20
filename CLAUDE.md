@@ -38,14 +38,16 @@ Before saying a task is finished, run `pnpm format:check && pnpm lint && pnpm ty
 ## Layout
 
 - `apps/web`: React + Vite app. Translations come from `locales/<lng>/common.json` (`en`, `zh-Hans`, `zh-Hant`).
-  - `src/app` layout and sidebar; `src/screens` Home, PlaySetup, TableScreen, SessionSummary, ComingSoon; `src/table` table components and keyboard shortcuts.
+  - `src/app` layout and sidebar; `src/screens` Home, PlaySetup, TableScreen, SessionSummary, History, Replayer, Stats, ComingSoon; `src/table` table components and keyboard shortcuts.
+  - `src/history` filters and export; `src/replayer` replay steps and views; `src/stats` winnings chart and stats helpers.
   - `src/game/store.ts` Zustand game store (runs the engine and bots, saves after every action); `src/game` also has setup, bet presets and summary maths.
   - `src/db` Dexie database (sessions, hands, settings, current); `src/workers/bot.worker.ts` runs bot decisions.
-  - Unit tests use fake-indexeddb (`src/test-setup.ts`) and `freshGame()` from `src/test-utils.tsx`; Playwright tests in `e2e/`.
+  - Unit tests use fake-indexeddb (`src/test-setup.ts`) and `freshGame()` / `playHands(n)` from `src/test-utils.tsx`; Playwright tests in `e2e/`.
+- `packages/stats`: per-hand stat counts (VPIP, PFR, 3-bet, c-bet, steal, check-raise, showdown, aggression), totals by position, the running winnings line. Test `manual20.test.ts` checks 20 hand-counted hands.
 - `packages/shared`: types and utilities used by more than one package (poker types, `chipsToBb`).
 - `packages/equity`: exact and Monte Carlo equity, hand vs hand and hand vs range.
 - `packages/bots`: bot profiles (from `data/bots/*.json`), preflop and postflop decisions, difficulty. Bots only ever see a `PlayerView`.
-- `packages/engine`: pure TypeScript rules engine. `createHand(config, source)` and `applyAction(state, action, seat?)` return new states (never mutate); `legalActions`, `playerView`, `handHistory`, `timeoutAction`; 7-card evaluator; table rules in `table.ts`. Tests in `packages/engine/test`, slow ones named `*.slow.test.ts`.
+- `packages/engine`: pure TypeScript rules engine. `createHand(config, source)` and `applyAction(state, action, seat?)` return new states (never mutate); `legalActions`, `playerView`, `handHistory`, `timeoutAction`; `replaySteps`/`replaySource` rebuild stored hands; `toPokerStarsText` export; 7-card evaluator; table rules in `table.ts`. Tests in `packages/engine/test`, slow ones named `*.slow.test.ts`.
 - Other packages and apps from the spec's tree are created in the milestone that first needs them.
 
 ## Conventions

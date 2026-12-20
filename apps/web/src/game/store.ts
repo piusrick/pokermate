@@ -3,6 +3,7 @@ import type { Action } from '@pokermate/shared';
 import {
   applyAction,
   createHand,
+  replaySource,
   createTable,
   generateSeed,
   handHistory,
@@ -29,12 +30,13 @@ import {
   HERO_SEAT,
   normalizeSetup,
   pickBotNames,
+  defaultSetup,
   SMALL_BLIND,
   resolveBots,
   type PlaySetup,
 } from './setup';
 import type { StoredHand } from './summary';
-import { addCounts, EMPTY_COUNTS, handCounts, type StatCounts } from './heroStats';
+import { addCounts, EMPTY_COUNTS, handCounts, positionOf, type StatCounts } from '@pokermate/stats';
 
 export { HERO_SEAT };
 
@@ -80,6 +82,8 @@ export interface GameState {
   sessionStats: { hands: number; net: number; counts: StatCounts };
 
   startSession: (setup: PlaySetup) => Promise<void>;
+  /** Practise a stored hand from the hero's decision after `step` actions, with the same cards. */
+  playFromHere: (hand: StoredHand, step: number) => Promise<boolean>;
   resume: () => Promise<boolean>;
   act: (action: Action) => Promise<void>;
   nextHand: () => Promise<void>;
@@ -129,9 +133,11 @@ export const useGame = create<GameState>()((set, get) => {
       ...history,
       flagged: meta.flagged,
       flaggedKey: meta.flagged ? 1 : 0,
-      tags: meta.isReplay ? ['replay'] : [],
+      tags: meta.isReplay ? [meta.practiceKind === 'playFromHere' ? 'practice' : 'replay'] : [],
       heroSeat: HERO_SEAT,
       isReplay: meta.isReplay,
+      heroPosition: positionOf(history, HERO_SEAT),
+      ...(meta.isReplay ? { practiceKind: meta.practiceKind ?? 'replay' } : {}),
     };
   }
 
@@ -184,7 +190,9 @@ export const useGame = create<GameState>()((set, get) => {
       let action: Action;
       try {
         action = await d.runner.decide({
-          profileId: session.botProfiles[seat]!,
+          profileId:
+            hand.config.seats.find((x) => x.seat === seat)?.botProfileId ??
+            session.botProfiles[seat]!,
           difficulty: session.setup.difficulty,
           view: playerView(hand, seat),
           legal,
@@ -221,42 +229,90 @@ export const useGame = create<GameState>()((set, get) => {
     await runBots();
   }
 
+  /** Start a new session record and table. Reuses bot styles and names when reopening an old session's table. */
+  async function openSession(setup: PlaySetup, from?: SessionRecord): Promise<void> {
+    const d = getDeps();
+    const rng = seededRng(d.seed());
+    const profiles = from
+      ? Array.from({ length: setup.tableSize - 1 }, (_, i) => from.botProfiles[i + 1] ?? 'regular')
+      : resolveBots(setup, rng);
+    const fresh = pickBotNames(profiles.length, rng);
+    const names = profiles.map((_, i) => from?.botNames?.[i + 1] ?? fresh[i]!);
+    const stack = setup.stackBb * BIG_BLIND;
+    const session: SessionRecord = {
+      schemaVersion: SCHEMA_VERSION,
+      id: d.uuid(),
+      startedAt: d.now(),
+      endedAt: null,
+      setup,
+      heroSeat: HERO_SEAT,
+      botProfiles: Object.fromEntries(profiles.map((p, i) => [i + 1, p])),
+      botNames: Object.fromEntries(names.map((n, i) => [i + 1, n])),
+    };
+    const table = createTable({
+      tableSize: setup.tableSize,
+      firstButton: setup.tableSize - 1,
+      smallBlind: SMALL_BLIND,
+      bigBlind: BIG_BLIND,
+      bustRule: 'refill',
+      refillStack: stack,
+      players: [
+        { seat: HERO_SEAT, name: 'hero', stack, isHero: true },
+        ...profiles.map((p, i) => ({ seat: i + 1, name: names[i]!, stack, botProfileId: p })),
+      ],
+    });
+    loopToken++;
+    set({ ...initial, status: 'playing', session, table });
+    await db().sessions.put(session);
+  }
+
   return {
     ...initial,
 
     async startSession(raw) {
-      const d = getDeps();
-      const setup = normalizeSetup(raw);
-      const rng = seededRng(d.seed());
-      const profiles = resolveBots(setup, rng);
-      const names = pickBotNames(profiles.length, rng);
-      const stack = setup.stackBb * BIG_BLIND;
-      const session: SessionRecord = {
-        schemaVersion: SCHEMA_VERSION,
-        id: d.uuid(),
-        startedAt: d.now(),
-        endedAt: null,
-        setup,
-        heroSeat: HERO_SEAT,
-        botProfiles: Object.fromEntries(profiles.map((p, i) => [i + 1, p])),
-        botNames: Object.fromEntries(names.map((n, i) => [i + 1, n])),
-      };
-      const table = createTable({
-        tableSize: setup.tableSize,
-        firstButton: setup.tableSize - 1,
-        smallBlind: SMALL_BLIND,
-        bigBlind: BIG_BLIND,
-        bustRule: 'refill',
-        refillStack: stack,
-        players: [
-          { seat: HERO_SEAT, name: 'hero', stack, isHero: true },
-          ...profiles.map((p, i) => ({ seat: i + 1, name: names[i]!, stack, botProfileId: p })),
-        ],
-      });
-      loopToken++;
-      set({ ...initial, status: 'playing', session, table });
-      await db().sessions.put(session);
+      await openSession(normalizeSetup(raw));
       await get().nextHand();
+    },
+
+    async playFromHere(source, step) {
+      const d = getDeps();
+      const { hand, session } = get();
+      if (hand && hand.status !== 'complete') return false;
+      // Practise inside the hand's own session when it is the one in play; otherwise reopen its table.
+      if (!session || session.id !== source.sessionId || get().status !== 'playing') {
+        if (session && get().status === 'playing') await get().endSession();
+        const original = await db().sessions.get(source.sessionId);
+        await openSession(
+          original ? normalizeSetup(original.setup) : normalizeSetup(defaultSetup()),
+          original,
+        );
+      }
+      const { config, source: deck } = replaySource(source);
+      const meta: HandMeta = {
+        id: d.uuid(),
+        botSeed: d.seed(),
+        flagged: false,
+        isReplay: true,
+        practiceKind: 'playFromHere',
+      };
+      let state = createHand(
+        {
+          ...config,
+          meta: { id: meta.id, sessionId: get().session!.id, mode: 'bots', startedAt: d.now() },
+        },
+        deck,
+      );
+      for (const a of source.actions.slice(0, step)) {
+        const r = applyAction(state, a.action, a.seat);
+        if (!r.ok) return false;
+        state = r.state;
+      }
+      if (state.status !== 'betting' || state.toAct !== HERO_SEAT) return false;
+      loopToken++;
+      set({ hand: state, handMeta: meta, error: null, status: 'playing' });
+      await save();
+      await runBots();
+      return true;
     },
 
     async resume() {

@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { chipsToBb } from '@pokermate/shared';
 import { useGame } from '../game/store';
 import { useFormatAmount } from './format';
-import { pct } from '../game/heroStats';
+import { pct } from '@pokermate/stats';
 
 /** Running result for this session, beside the table. Replays are not counted. */
 export function SessionPanel({ bigBlind }: { bigBlind: number }) {

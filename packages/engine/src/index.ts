@@ -13,6 +13,8 @@ export {
 export { applyAction, createHand, legalActions, timeoutAction } from './hand';
 export { handHistory } from './history';
 export { positions } from './positions';
+export { replaySource, replaySteps, replayTo } from './replay';
+export { toPokerStarsText, type TextExportOptions } from './export';
 export { playerView, type PlayerView, type PlayerViewSeat } from './view';
 export {
   addPlayer,

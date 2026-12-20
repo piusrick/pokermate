@@ -1,4 +1,4 @@
-import type { HandHistory } from '@pokermate/shared';
+import type { HandHistory, Position } from '@pokermate/shared';
 
 export interface StoredHand extends HandHistory {
   heroSeat: number;
@@ -6,6 +6,10 @@ export interface StoredHand extends HandHistory {
   isReplay: boolean;
   /** 1 when flagged, for the IndexedDB index (booleans cannot be indexed). */
   flaggedKey: 0 | 1;
+  /** The hero's position in this hand (indexed for History filters; added in database version 2). */
+  heroPosition: Position | null;
+  /** How a practice hand was made: "Replay this deal" or "Play from here". */
+  practiceKind?: 'replay' | 'playFromHere';
 }
 
 export interface SessionSummary {
