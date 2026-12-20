@@ -1,0 +1,43 @@
+{
+  "description": "Starting values to tune, not verified strategy (docs/SPEC.md, Bot opponents).",
+  "id": "lag",
+  "nameKey": "bots.profiles.lag",
+  "targets": {
+    "vpip": [26, 34],
+    "pfr": [22, 28]
+  },
+  "preflop": {
+    "open": {
+      "early": 0.35,
+      "middle": 0.466,
+      "late": 0.777,
+      "smallBlind": 0.64,
+      "headsUp": 0.95
+    },
+    "limp": 0.0,
+    "openSize": 2.5,
+    "isoRaise": 0.35,
+    "overLimp": 0.04,
+    "vsRaise": {
+      "threeBet": 0.179,
+      "call": 0.065,
+      "bigBlindCall": 0.242
+    },
+    "vsThreeBet": {
+      "fourBet": 0.1,
+      "call": 0.032
+    },
+    "jitter": 0.02
+  },
+  "postflop": {
+    "samples": 400,
+    "valueBet": 0.58,
+    "cbet": 0.8,
+    "bluff": 0.25,
+    "callFactor": 0.9,
+    "stickyPairs": false,
+    "raiseEquity": 0.72,
+    "bluffRaise": 0.1,
+    "betSizes": [0.6, 1.0]
+  }
+}

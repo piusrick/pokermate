@@ -1,0 +1,43 @@
+{
+  "description": "Starting values to tune, not verified strategy (docs/SPEC.md, Bot opponents).",
+  "id": "maniac",
+  "nameKey": "bots.profiles.maniac",
+  "targets": {
+    "vpip": [55, 70],
+    "pfr": [35, 50]
+  },
+  "preflop": {
+    "open": {
+      "early": 0.538,
+      "middle": 0.598,
+      "late": 0.718,
+      "smallBlind": 0.657,
+      "headsUp": 0.95
+    },
+    "limp": 0.2,
+    "openSize": 3.5,
+    "isoRaise": 0.538,
+    "overLimp": 0.15,
+    "vsRaise": {
+      "threeBet": 0.362,
+      "call": 0.24,
+      "bigBlindCall": 0.48
+    },
+    "vsThreeBet": {
+      "fourBet": 0.242,
+      "call": 0.16
+    },
+    "jitter": 0.03
+  },
+  "postflop": {
+    "samples": 300,
+    "valueBet": 0.5,
+    "cbet": 0.9,
+    "bluff": 0.45,
+    "callFactor": 0.75,
+    "stickyPairs": false,
+    "raiseEquity": 0.6,
+    "bluffRaise": 0.25,
+    "betSizes": [0.9, 1.5]
+  }
+}
