@@ -7,9 +7,13 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "e2e": "playwright test --trace off"
   },
   "dependencies": {
+    "@pokermate/bots": "workspace:*",
+    "@pokermate/engine": "workspace:*",
+    "@pokermate/equity": "workspace:*",
     "@pokermate/shared": "workspace:*",
     "dexie": "4.4.7",
     "i18next": "27.2.15",

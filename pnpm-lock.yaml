@@ -224,6 +224,15 @@ importers:
 
   apps/web:
     dependencies:
+      '@pokermate/bots':
+        specifier: workspace:*
+        version: link:../../packages/bots
+      '@pokermate/engine':
+        specifier: workspace:*
+        version: link:../../packages/engine
+      '@pokermate/equity':
+        specifier: workspace:*
+        version: link:../../packages/equity
       '@pokermate/shared':
         specifier: workspace:*
         version: link:../../packages/shared
