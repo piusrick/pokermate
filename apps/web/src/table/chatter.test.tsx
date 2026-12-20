@@ -52,6 +52,8 @@ describe('table talk', () => {
     expect(screen.getByTestId('dealer-line').textContent).toBe(
       'Your turn. Call 150, raise or fold?',
     );
+    // Dealer Lin's portrait is decorative (empty alt text), so screen readers skip it.
+    expect(screen.getByTestId('dealer-portrait').getAttribute('alt')).toBe('');
     cleanup();
     // Small blind completes, big blind checks: on the flop the hero (small blind) acts first.
     h = step(step(h, { type: 'call', amount: 150 }), { type: 'check' });
