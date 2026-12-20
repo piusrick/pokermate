@@ -593,7 +593,10 @@
       "ranges": "Range editor",
       "rangesBody": "Paint ranges, import and export packs.",
       "openOdds": "Open odds drills",
-      "openRanges": "Open range editor"
+      "openRanges": "Open range editor",
+      "equity": "Equity calculator",
+      "equityBody": "Hand against hand, hand against range or range against range, with a board and dead cards.",
+      "openEquity": "Open calculator"
     }
   },
   "odds": {
@@ -747,5 +750,37 @@
     "welcomeTitle": "Welcome to PokerMate",
     "confirmAdult": "I am 18 or over",
     "nicknameTitle": "Pick a nickname"
+  },
+  "equity": {
+    "title": "Equity calculator",
+    "intro": "How often each hand or range wins by the river. Ties are split.",
+    "player": "Player {{n}}",
+    "playerPlaceholder": "AsKs or QQ+,AKs",
+    "playerHint": "Enter two cards (AsKs) or a range (QQ+,AKs,KQo:0.5). Ranks A K Q J T 9 to 2; suits s h d c.",
+    "addPlayer": "Add a player",
+    "removePlayer": "Remove player {{n}}",
+    "board": "Board (0, 3, 4 or 5 cards)",
+    "dead": "Dead cards",
+    "trials": "Trials if not exact",
+    "trialsHint": "Small problems are worked out exactly; bigger ones use random trials.",
+    "run": "Calculate",
+    "cancel": "Cancel",
+    "result": "Result",
+    "working": "Working…",
+    "cancelled": "Cancelled.",
+    "exact": "Exact: {{n}} deals checked.",
+    "monteCarlo": "Monte Carlo: {{n}} trials.",
+    "monteCarloRunning": "Monte Carlo: {{n}} of {{total}} trials…",
+    "errors": {
+      "badCards": "{{where}}: those cards could not be read. Use two characters per card, like As or Td.",
+      "badRange": "{{where}}: that range could not be read.",
+      "empty": "{{where}}: enter two cards or a range.",
+      "tooFewPlayers": "Enter at least two players.",
+      "tooManyPlayers": "At most six players.",
+      "boardSize": "The board needs 0, 3, 4 or 5 cards.",
+      "duplicateCard": "The same card is used twice.",
+      "emptyRange": "A range has no hands left once the board and dead cards are removed.",
+      "noDeal": "The ranges clash so much that no deal is possible."
+    }
   }
 }

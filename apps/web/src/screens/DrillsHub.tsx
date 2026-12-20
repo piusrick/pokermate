@@ -120,6 +120,19 @@ export function DrillsHub() {
             {t('drills.hub.openRanges')}
           </Link>
         </div>
+        <div
+          className="rounded-2xl bg-panel/90 p-5 ring-1 ring-line"
+          data-testid="drill-card-equity"
+        >
+          <h2 className="text-lg font-semibold text-ink">{t('drills.hub.equity')}</h2>
+          <p className="mt-1 text-sm text-muted">{t('drills.hub.equityBody')}</p>
+          <Link
+            to="/drills/equity"
+            className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-accent px-5 font-semibold text-white hover:bg-accent-deep"
+          >
+            {t('drills.hub.openEquity')}
+          </Link>
+        </div>
       </div>
     </div>
   );

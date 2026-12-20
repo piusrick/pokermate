@@ -593,7 +593,10 @@
       "ranges": "範圍編輯器",
       "rangesBody": "繪製範圍，匯入和匯出範圍包。",
       "openOdds": "開啟賠率訓練",
-      "openRanges": "開啟範圍編輯器"
+      "openRanges": "開啟範圍編輯器",
+      "equity": "勝率計算機",
+      "equityBody": "手牌對手牌、手牌對範圍或範圍對範圍，可加入公牌和死牌。",
+      "openEquity": "開啟計算機"
     }
   },
   "odds": {
@@ -747,5 +750,37 @@
     "welcomeTitle": "歡迎使用 PokerMate",
     "confirmAdult": "我已年滿 18 歲",
     "nicknameTitle": "選一個暱稱"
+  },
+  "equity": {
+    "title": "勝率計算機",
+    "intro": "每手牌或每個範圍到河牌時獲勝的頻率。平分按比例計算。",
+    "player": "玩家 {{n}}",
+    "playerPlaceholder": "AsKs 或 QQ+,AKs",
+    "playerHint": "輸入兩張牌（AsKs）或一個範圍（QQ+,AKs,KQo:0.5）。點數 A K Q J T 9 到 2；花色 s h d c。",
+    "addPlayer": "新增玩家",
+    "removePlayer": "移除玩家 {{n}}",
+    "board": "公牌（0、3、4 或 5 張）",
+    "dead": "死牌",
+    "trials": "非精確時的模擬次數",
+    "trialsHint": "小問題會精確計算；大問題使用隨機模擬。",
+    "run": "計算",
+    "cancel": "取消",
+    "result": "結果",
+    "working": "計算中…",
+    "cancelled": "已取消。",
+    "exact": "精確：檢查了 {{n}} 種發牌。",
+    "monteCarlo": "蒙地卡羅：{{n}} 次模擬。",
+    "monteCarloRunning": "蒙地卡羅：{{n}} / {{total}} 次模擬…",
+    "errors": {
+      "badCards": "{{where}}：無法讀取這些牌。每張牌用兩個字元，例如 As 或 Td。",
+      "badRange": "{{where}}：無法讀取這個範圍。",
+      "empty": "{{where}}：請輸入兩張牌或一個範圍。",
+      "tooFewPlayers": "請至少輸入兩名玩家。",
+      "tooManyPlayers": "最多六名玩家。",
+      "boardSize": "公牌需要 0、3、4 或 5 張。",
+      "duplicateCard": "同一張牌被使用了兩次。",
+      "emptyRange": "去掉公牌和死牌後，某個範圍已沒有可用手牌。",
+      "noDeal": "範圍衝突太多，無法發牌。"
+    }
   }
 }
