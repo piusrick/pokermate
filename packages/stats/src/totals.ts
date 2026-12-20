@@ -48,7 +48,11 @@ export function pct(did: number, chances: number): number | null {
   return chances === 0 ? null : Math.round((did / chances) * 1000) / 10;
 }
 
-const round1 = (x: number) => Math.round(x * 10) / 10;
+/** One decimal place, half away from zero (-26.75 is -26.8), with a nudge against float error. */
+export const round1 = (x: number) => {
+  const r = Math.round(Math.abs(x) * 10 + 1e-7) / 10;
+  return x < 0 ? -r : r;
+};
 
 export interface StatLine {
   hands: number;

@@ -1,4 +1,5 @@
 import type { HandHistory, Position } from '@pokermate/shared';
+import { round1 } from '@pokermate/stats';
 
 export interface StoredHand extends HandHistory {
   heroSeat: number;
@@ -39,15 +40,6 @@ export function preflopFlags(hand: HandHistory, seat: number): { vpip: boolean; 
   }
   return { vpip, pfr };
 }
-
-/**
- * One decimal place, half away from zero, as History and Stats show big blinds (-80.35 is -80.4).
- * The tiny nudge stops a sum like -80.34999999 (float error) from rounding the other way.
- */
-const round1 = (x: number) => {
-  const r = Math.round(Math.abs(x) * 10 + 1e-7) / 10;
-  return x < 0 ? -r : r;
-};
 
 /** Totals for the session summary, from the stored hands (replays excluded). */
 export function summarise(hands: readonly StoredHand[]): SessionSummary {

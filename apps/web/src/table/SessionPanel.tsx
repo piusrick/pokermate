@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { chipsToBb } from '@pokermate/shared';
 import { useGame } from '../game/store';
 import { useFormatAmount } from './format';
-import { pct } from '@pokermate/stats';
+import { pct, round1 } from '@pokermate/stats';
 
 /** Running result for this session, beside the table. Replays are not counted. */
 export function SessionPanel({ bigBlind }: { bigBlind: number }) {
@@ -11,7 +11,7 @@ export function SessionPanel({ bigBlind }: { bigBlind: number }) {
   const { hands, net, counts } = useGame((s) => s.sessionStats);
   const sign = net > 0 ? '+' : '';
   const tone = net > 0 ? 'text-emerald-700' : net < 0 ? 'text-red-700' : 'text-ink';
-  const bbPer100 = hands === 0 ? 0 : Math.round((net / bigBlind / hands) * 1000) / 10;
+  const bbPer100 = hands === 0 ? 0 : round1((net / bigBlind / hands) * 100);
   // [label key, percentage, chances shown in brackets (null for per-hand stats)]
   const stats: [string, number | null, number | null][] = [
     ['vpip', pct(counts.vpip, counts.hands), null],

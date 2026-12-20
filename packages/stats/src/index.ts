@@ -5,6 +5,7 @@ export {
   handTotals,
   pct,
   report,
+  round1,
   statLine,
   type PlayerHand,
   type StatLine,
