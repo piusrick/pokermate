@@ -1,0 +1,6032 @@
+{
+  "schemaVersion": 1,
+  "id": "starter-6max-100bb",
+  "name": "6-max 100bb starter (not GTO)",
+  "note": "Starter ranges for practice, not solver output. Edit or replace them in the range editor; the coach and the preflop trainer use whatever is loaded. Raise means open, 3-bet or 4-bet depending on the spot.",
+  "source": "starter",
+  "charts": [
+    {
+      "id": "rfi-UTG",
+      "name": "UTG open",
+      "spot": {
+        "tableSize": 6,
+        "heroPos": "UTG",
+        "stackBb": 100,
+        "actionBefore": ""
+      },
+      "cells": [
+        {
+          "hand": "AA",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AJs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "ATs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A5s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A4s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KK",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KJs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KTs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QQ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QJs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QTs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AJo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "JJ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "JTs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "TT",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "T9s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "99",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "98s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "88",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "77",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "66",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "55",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "44",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "33",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "22",
+          "freqs": {
+            "raise": 1
+          }
+        }
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "rfi-HJ",
+      "name": "HJ open",
+      "spot": {
+        "tableSize": 6,
+        "heroPos": "HJ",
+        "stackBb": 100,
+        "actionBefore": ""
+      },
+      "cells": [
+        {
+          "hand": "AA",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AJs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "ATs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A9s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A8s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A5s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A4s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A3s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KK",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KJs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KTs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "K9s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QQ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QJs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QTs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "Q9s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AJo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KJo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QJo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "JJ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "JTs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "J9s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "ATo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "TT",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "T9s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "99",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "98s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "88",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "87s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "77",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "66",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "55",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "44",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "33",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "22",
+          "freqs": {
+            "raise": 1
+          }
+        }
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "rfi-CO",
+      "name": "CO open",
+      "spot": {
+        "tableSize": 6,
+        "heroPos": "CO",
+        "stackBb": 100,
+        "actionBefore": ""
+      },
+      "cells": [
+        {
+          "hand": "AA",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AJs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "ATs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A9s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A8s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A7s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A6s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A5s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A4s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A3s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A2s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KK",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KJs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KTs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "K9s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "K8s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "K7s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QQ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QJs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QTs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "Q9s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "Q8s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AJo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KJo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QJo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "JJ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "JTs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "J9s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "J8s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "ATo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KTo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QTo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "JTo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "TT",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "T9s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "T8s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A9o",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "99",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "98s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "97s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "88",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "87s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "77",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "76s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "66",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "65s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "55",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "44",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "33",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "22",
+          "freqs": {
+            "raise": 1
+          }
+        }
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "rfi-BTN",
+      "name": "Button open",
+      "spot": {
+        "tableSize": 6,
+        "heroPos": "BTN",
+        "stackBb": 100,
+        "actionBefore": ""
+      },
+      "cells": [
+        {
+          "hand": "AA",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AJs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "ATs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A9s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A8s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A7s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A6s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A5s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A4s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A3s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A2s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KK",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KJs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KTs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "K9s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "K8s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "K7s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "K6s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "K5s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "K4s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "K3s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "K2s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QQ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QJs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QTs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "Q9s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "Q8s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "Q7s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "Q6s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "Q5s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AJo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KJo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QJo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "JJ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "JTs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "J9s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "J8s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "J7s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "J6s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "ATo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KTo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QTo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "JTo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "TT",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "T9s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "T8s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "T7s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "T6s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A9o",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "K9o",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "Q9o",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "J9o",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "T9o",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "99",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "98s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "97s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "96s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A8o",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "K8o",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "T8o",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "98o",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "88",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "87s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "86s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "85s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A7o",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "77",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "76s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "75s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A6o",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "66",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "65s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "64s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A5o",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "55",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "54s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A4o",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "44",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A3o",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "33",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A2o",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "22",
+          "freqs": {
+            "raise": 1
+          }
+        }
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "rfi-SB",
+      "name": "Small blind open",
+      "spot": {
+        "tableSize": 6,
+        "heroPos": "SB",
+        "stackBb": 100,
+        "actionBefore": ""
+      },
+      "cells": [
+        {
+          "hand": "AA",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AJs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "ATs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A9s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A8s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A7s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A6s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A5s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A4s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A3s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A2s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KK",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KJs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KTs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "K9s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "K8s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "K7s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "K6s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "K5s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "K4s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QQ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QJs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QTs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "Q9s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "Q8s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "Q7s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "Q6s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AJo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KJo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QJo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "JJ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "JTs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "J9s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "J8s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "J7s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "ATo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KTo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QTo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "JTo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "TT",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "T9s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "T8s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "T7s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A9o",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "K9o",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "Q9o",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "J9o",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "T9o",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "99",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "98s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "97s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A8o",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "88",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "87s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "86s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A7o",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "77",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "76s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "75s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A6o",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "66",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "65s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A5o",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "55",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "54s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A4o",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "44",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A3o",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "33",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A2o",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "22",
+          "freqs": {
+            "raise": 1
+          }
+        }
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "vs-UTG-HJ",
+      "name": "HJ against a UTG open",
+      "spot": {
+        "tableSize": 6,
+        "heroPos": "HJ",
+        "stackBb": 100,
+        "actionBefore": "open:UTG"
+      },
+      "cells": [
+        {
+          "hand": "AA",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "ATs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A5s",
+          "freqs": {
+            "raise": 0.5,
+            "fold": 0.5
+          }
+        },
+        {
+          "hand": "AKo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KK",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "KJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AQo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QQ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JJ",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "TT",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "T9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "99",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "88",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "77",
+          "freqs": {
+            "call": 1
+          }
+        }
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "vs-UTG-CO",
+      "name": "CO against a UTG open",
+      "spot": {
+        "tableSize": 6,
+        "heroPos": "CO",
+        "stackBb": 100,
+        "actionBefore": "open:UTG"
+      },
+      "cells": [
+        {
+          "hand": "AA",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "ATs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A5s",
+          "freqs": {
+            "raise": 0.5,
+            "fold": 0.5
+          }
+        },
+        {
+          "hand": "AKo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KK",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "KJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AQo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QQ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JJ",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "TT",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "T9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "99",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "88",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "77",
+          "freqs": {
+            "call": 1
+          }
+        }
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "vs-UTG-BTN",
+      "name": "BTN against a UTG open",
+      "spot": {
+        "tableSize": 6,
+        "heroPos": "BTN",
+        "stackBb": 100,
+        "actionBefore": "open:UTG"
+      },
+      "cells": [
+        {
+          "hand": "AA",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "ATs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A5s",
+          "freqs": {
+            "raise": 0.5,
+            "fold": 0.5
+          }
+        },
+        {
+          "hand": "AKo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KK",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "KJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AQo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QQ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JJ",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "TT",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "T9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "99",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "88",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "77",
+          "freqs": {
+            "call": 1
+          }
+        }
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "vs-UTG-SB",
+      "name": "Small blind against a UTG open",
+      "spot": {
+        "tableSize": 6,
+        "heroPos": "SB",
+        "stackBb": 100,
+        "actionBefore": "open:UTG"
+      },
+      "cells": [
+        {
+          "hand": "AA",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A5s",
+          "freqs": {
+            "raise": 0.5,
+            "fold": 0.5
+          }
+        },
+        {
+          "hand": "AKo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KK",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QQ",
+          "freqs": {
+            "raise": 1
+          }
+        }
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "vs-UTG-BB",
+      "name": "Big blind against a UTG open",
+      "spot": {
+        "tableSize": 6,
+        "heroPos": "BB",
+        "stackBb": 100,
+        "actionBefore": "open:UTG"
+      },
+      "cells": [
+        {
+          "hand": "AA",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "ATs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A8s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A7s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A6s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A5s",
+          "freqs": {
+            "raise": 0.5,
+            "call": 0.5
+          }
+        },
+        {
+          "hand": "A4s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A3s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A2s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AKo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KK",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "KJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "KTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AQo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "KQo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QQ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AJo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JJ",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "J9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "TT",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "T9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "99",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "98s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "88",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "87s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "77",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "76s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "66",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "55",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "44",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "33",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "22",
+          "freqs": {
+            "call": 1
+          }
+        }
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "vs-HJ-CO",
+      "name": "CO against an HJ open",
+      "spot": {
+        "tableSize": 6,
+        "heroPos": "CO",
+        "stackBb": 100,
+        "actionBefore": "open:HJ"
+      },
+      "cells": [
+        {
+          "hand": "AA",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "ATs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A5s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A4s",
+          "freqs": {
+            "raise": 0.5,
+            "fold": 0.5
+          }
+        },
+        {
+          "hand": "AKo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KK",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQs",
+          "freqs": {
+            "raise": 0.5,
+            "call": 0.5
+          }
+        },
+        {
+          "hand": "KJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AQo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QQ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JJ",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "TT",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "T9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "99",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "98s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "88",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "77",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "66",
+          "freqs": {
+            "call": 1
+          }
+        }
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "vs-HJ-BTN",
+      "name": "BTN against an HJ open",
+      "spot": {
+        "tableSize": 6,
+        "heroPos": "BTN",
+        "stackBb": 100,
+        "actionBefore": "open:HJ"
+      },
+      "cells": [
+        {
+          "hand": "AA",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "ATs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A5s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A4s",
+          "freqs": {
+            "raise": 0.5,
+            "fold": 0.5
+          }
+        },
+        {
+          "hand": "AKo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KK",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQs",
+          "freqs": {
+            "raise": 0.5,
+            "call": 0.5
+          }
+        },
+        {
+          "hand": "KJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AQo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QQ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JJ",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "TT",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "T9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "99",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "98s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "88",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "77",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "66",
+          "freqs": {
+            "call": 1
+          }
+        }
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "vs-HJ-SB",
+      "name": "Small blind against an HJ open",
+      "spot": {
+        "tableSize": 6,
+        "heroPos": "SB",
+        "stackBb": 100,
+        "actionBefore": "open:HJ"
+      },
+      "cells": [
+        {
+          "hand": "AA",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A5s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A4s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KK",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QQ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "JJ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "TT",
+          "freqs": {
+            "raise": 1
+          }
+        }
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "vs-HJ-BB",
+      "name": "Big blind against an HJ open",
+      "spot": {
+        "tableSize": 6,
+        "heroPos": "BB",
+        "stackBb": 100,
+        "actionBefore": "open:HJ"
+      },
+      "cells": [
+        {
+          "hand": "AA",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "ATs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A8s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A7s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A6s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A5s",
+          "freqs": {
+            "raise": 0.5,
+            "call": 0.5
+          }
+        },
+        {
+          "hand": "A4s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A3s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A2s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AKo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KK",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "KJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "KTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AQo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "KQo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QQ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "Q9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AJo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "KJo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QJo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JJ",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "J9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "ATo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "TT",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "T9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "T8s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "99",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "98s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "97s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "88",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "87s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "77",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "76s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "66",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "65s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "55",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "44",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "33",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "22",
+          "freqs": {
+            "call": 1
+          }
+        }
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "vs-CO-BTN",
+      "name": "Button against a CO open",
+      "spot": {
+        "tableSize": 6,
+        "heroPos": "BTN",
+        "stackBb": 100,
+        "actionBefore": "open:CO"
+      },
+      "cells": [
+        {
+          "hand": "AA",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "ATs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A8s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A5s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A4s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A3s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KK",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQs",
+          "freqs": {
+            "raise": 0.5,
+            "call": 0.5
+          }
+        },
+        {
+          "hand": "KJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "KTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AQo",
+          "freqs": {
+            "raise": 0.5,
+            "call": 0.5
+          }
+        },
+        {
+          "hand": "KQo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QQ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AJo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JJ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "JTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "J9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "TT",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "T9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "99",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "98s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "88",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "87s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "77",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "66",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "55",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "44",
+          "freqs": {
+            "call": 1
+          }
+        }
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "vs-CO-SB",
+      "name": "Small blind against a CO open",
+      "spot": {
+        "tableSize": 6,
+        "heroPos": "SB",
+        "stackBb": 100,
+        "actionBefore": "open:CO"
+      },
+      "cells": [
+        {
+          "hand": "AA",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AJs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A5s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A4s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A3s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A2s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KK",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KJs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QQ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QJs",
+          "freqs": {
+            "raise": 0.5,
+            "fold": 0.5
+          }
+        },
+        {
+          "hand": "JJ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "JTs",
+          "freqs": {
+            "raise": 0.5,
+            "fold": 0.5
+          }
+        },
+        {
+          "hand": "TT",
+          "freqs": {
+            "raise": 1
+          }
+        }
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "vs-CO-BB",
+      "name": "Big blind against a CO open",
+      "spot": {
+        "tableSize": 6,
+        "heroPos": "BB",
+        "stackBb": 100,
+        "actionBefore": "open:CO"
+      },
+      "cells": [
+        {
+          "hand": "AA",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "ATs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A8s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A7s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A6s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A5s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A4s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A3s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A2s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AKo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KK",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQs",
+          "freqs": {
+            "raise": 0.5,
+            "call": 0.5
+          }
+        },
+        {
+          "hand": "KJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "KTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K8s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K7s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K6s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AQo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "KQo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QQ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "Q9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "Q8s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AJo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "KJo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QJo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JJ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "JTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "J9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "J8s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "ATo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "KTo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QTo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JTo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "TT",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "T9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "T8s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A9o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "99",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "98s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "97s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A8o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "88",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "87s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "86s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "77",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "76s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "75s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "66",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "65s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "64s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "55",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "54s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "44",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "33",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "22",
+          "freqs": {
+            "call": 1
+          }
+        }
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "vs-BTN-SB",
+      "name": "Small blind against a button open",
+      "spot": {
+        "tableSize": 6,
+        "heroPos": "SB",
+        "stackBb": 100,
+        "actionBefore": "open:BTN"
+      },
+      "cells": [
+        {
+          "hand": "AA",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AJs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "ATs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A5s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A4s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A3s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A2s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KK",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KJs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KTs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QQ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QJs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AJo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "JJ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "TT",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "99",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "76s",
+          "freqs": {
+            "raise": 0.5,
+            "fold": 0.5
+          }
+        },
+        {
+          "hand": "65s",
+          "freqs": {
+            "raise": 0.5,
+            "fold": 0.5
+          }
+        }
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "vs-BTN-BB",
+      "name": "Big blind against a button open",
+      "spot": {
+        "tableSize": 6,
+        "heroPos": "BB",
+        "stackBb": 100,
+        "actionBefore": "open:BTN"
+      },
+      "cells": [
+        {
+          "hand": "AA",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AJs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "ATs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A8s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A7s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A6s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A5s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A4s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A3s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A2s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AKo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KK",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "KTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K8s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K7s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K6s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K5s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K4s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K3s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K2s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AQo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QQ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "Q9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "Q8s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "Q7s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "Q6s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "Q5s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AJo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "KJo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QJo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JJ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "JTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "J9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "J8s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "J7s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "ATo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "KTo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QTo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JTo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "TT",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "T9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "T8s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "T7s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A9o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K9o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "Q9o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "J9o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "T9o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "99",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "98s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "97s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "96s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A8o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K8o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "Q8o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "J8o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "T8o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "98o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "88",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "87s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "86s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "85s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A7o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K7o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "87o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "77",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "76s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "75s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "74s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A6o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "66",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "65s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "64s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "63s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A5o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "55",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "54s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "53s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A4o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "44",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "43s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A3o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "33",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A2o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "22",
+          "freqs": {
+            "call": 1
+          }
+        }
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "vs-SB-BB",
+      "name": "Big blind against a small blind open",
+      "spot": {
+        "tableSize": 6,
+        "heroPos": "BB",
+        "stackBb": 100,
+        "actionBefore": "open:SB"
+      },
+      "cells": [
+        {
+          "hand": "AA",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AJs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "ATs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A8s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A7s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A6s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A5s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A4s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A3s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "A2s",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KK",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KJs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K8s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K7s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K6s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K5s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K4s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K3s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K2s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AQo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QQ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "Q9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "Q8s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "Q7s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "Q6s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "Q5s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "Q4s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "Q3s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "Q2s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AJo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KJo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QJo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JJ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "JTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "J9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "J8s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "J7s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "J6s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "J5s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "ATo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "KTo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QTo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JTo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "TT",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "T9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "T8s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "T7s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "T6s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A9o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K9o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "Q9o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "J9o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "T9o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "99",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "98s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "97s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "96s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "95s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A8o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K8o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "Q8o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "J8o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "T8o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "98o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "88",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "87s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "86s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "85s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A7o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K7o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "Q7o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "J7o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "T7o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "97o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "87o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "77",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "76s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "75s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "74s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A6o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K6o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "66",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "65s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "64s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A5o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "K5o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "55",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "54s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "53s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A4o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "44",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "43s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A3o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "33",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A2o",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "22",
+          "freqs": {
+            "call": 1
+          }
+        }
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "vs3bet-UTG",
+      "name": "UTG open, facing a 3-bet",
+      "spot": {
+        "tableSize": 6,
+        "heroPos": "UTG",
+        "stackBb": 100,
+        "actionBefore": "3bet"
+      },
+      "cells": [
+        {
+          "hand": "AA",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A5s",
+          "freqs": {
+            "raise": 0.3,
+            "fold": 0.7
+          }
+        },
+        {
+          "hand": "AKo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "KK",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QQ",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JJ",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JTs",
+          "freqs": {
+            "call": 0.5,
+            "fold": 0.5
+          }
+        },
+        {
+          "hand": "TT",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "99",
+          "freqs": {
+            "call": 1
+          }
+        }
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "vs3bet-HJ",
+      "name": "HJ open, facing a 3-bet",
+      "spot": {
+        "tableSize": 6,
+        "heroPos": "HJ",
+        "stackBb": 100,
+        "actionBefore": "3bet"
+      },
+      "cells": [
+        {
+          "hand": "AA",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "ATs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A5s",
+          "freqs": {
+            "raise": 0.5,
+            "fold": 0.5
+          }
+        },
+        {
+          "hand": "AKo",
+          "freqs": {
+            "raise": 0.5,
+            "call": 0.5
+          }
+        },
+        {
+          "hand": "KK",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "KJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QQ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JJ",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "TT",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "99",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "88",
+          "freqs": {
+            "call": 1
+          }
+        }
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "vs3bet-CO",
+      "name": "CO open, facing a 3-bet",
+      "spot": {
+        "tableSize": 6,
+        "heroPos": "CO",
+        "stackBb": 100,
+        "actionBefore": "3bet"
+      },
+      "cells": [
+        {
+          "hand": "AA",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "ATs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A5s",
+          "freqs": {
+            "raise": 0.5,
+            "fold": 0.5
+          }
+        },
+        {
+          "hand": "A4s",
+          "freqs": {
+            "raise": 0.5,
+            "fold": 0.5
+          }
+        },
+        {
+          "hand": "AKo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KK",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "KJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AQo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QQ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JJ",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "TT",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "T9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "99",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "88",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "77",
+          "freqs": {
+            "call": 1
+          }
+        }
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "vs3bet-BTN",
+      "name": "BTN open, facing a 3-bet",
+      "spot": {
+        "tableSize": 6,
+        "heroPos": "BTN",
+        "stackBb": 100,
+        "actionBefore": "3bet"
+      },
+      "cells": [
+        {
+          "hand": "AA",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "ATs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A8s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A5s",
+          "freqs": {
+            "raise": 0.5,
+            "fold": 0.5
+          }
+        },
+        {
+          "hand": "A4s",
+          "freqs": {
+            "raise": 0.5,
+            "fold": 0.5
+          }
+        },
+        {
+          "hand": "A3s",
+          "freqs": {
+            "raise": 0.5,
+            "fold": 0.5
+          }
+        },
+        {
+          "hand": "AKo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KK",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "KJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "KTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AQo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "KQo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QQ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AJo",
+          "freqs": {
+            "call": 0.5,
+            "fold": 0.5
+          }
+        },
+        {
+          "hand": "JJ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "JTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "TT",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "T9s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "99",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "98s",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "88",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "77",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "66",
+          "freqs": {
+            "call": 1
+          }
+        }
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "vs3bet-SB",
+      "name": "SB open, facing a 3-bet",
+      "spot": {
+        "tableSize": 6,
+        "heroPos": "SB",
+        "stackBb": 100,
+        "actionBefore": "3bet"
+      },
+      "cells": [
+        {
+          "hand": "AA",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AKs",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "AQs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "ATs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "A5s",
+          "freqs": {
+            "raise": 0.5,
+            "fold": 0.5
+          }
+        },
+        {
+          "hand": "AKo",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KK",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "KQs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "KJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "AQo",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "QQ",
+          "freqs": {
+            "raise": 1
+          }
+        },
+        {
+          "hand": "QJs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JJ",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "JTs",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "TT",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "99",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "88",
+          "freqs": {
+            "call": 1
+          }
+        },
+        {
+          "hand": "77",
+          "freqs": {
+            "call": 1
+          }
+        }
+      ],
+      "source": "starter"
+    }
+  ]
+}
