@@ -1,0 +1,173 @@
+{
+  "note": "Illustrated avatar for each bot name (drawn as inline SVG; no image files). Skin and hair are hex colours; hair is one of short, long, bun, curly, side, buzz; extra is none, glasses, cap or earrings.",
+  "avatars": {
+    "Mei": {
+      "skin": "#f6d8bb",
+      "hairColour": "#1f1b24",
+      "hair": "short",
+      "extra": "none",
+      "shirt": "#3b82f6"
+    },
+    "Jack": {
+      "skin": "#d9a074",
+      "hairColour": "#a8743a",
+      "hair": "long",
+      "extra": "earrings",
+      "shirt": "#8b5cf6"
+    },
+    "Arjun": {
+      "skin": "#f1c9a5",
+      "hairColour": "#2a2a33",
+      "hair": "bun",
+      "extra": "none",
+      "shirt": "#ec4899"
+    },
+    "Sofia": {
+      "skin": "#8d5a3b",
+      "hairColour": "#6b4423",
+      "hair": "curly",
+      "extra": "glasses",
+      "shirt": "#ef4444"
+    },
+    "Kenji": {
+      "skin": "#c98e62",
+      "hairColour": "#7a7a7a",
+      "hair": "side",
+      "extra": "none",
+      "shirt": "#f59e0b"
+    },
+    "Olivia": {
+      "skin": "#e9b98f",
+      "hairColour": "#3b2a20",
+      "hair": "buzz",
+      "extra": "glasses",
+      "shirt": "#64748b"
+    },
+    "Wei": {
+      "skin": "#f6d8bb",
+      "hairColour": "#d9b26a",
+      "hair": "short",
+      "extra": "none",
+      "shirt": "#10b981"
+    },
+    "Liam": {
+      "skin": "#d9a074",
+      "hairColour": "#1f1b24",
+      "hair": "long",
+      "extra": "cap",
+      "shirt": "#0ea5e9"
+    },
+    "Priya": {
+      "skin": "#f1c9a5",
+      "hairColour": "#a8743a",
+      "hair": "bun",
+      "extra": "none",
+      "shirt": "#3b82f6"
+    },
+    "Noah": {
+      "skin": "#8d5a3b",
+      "hairColour": "#2a2a33",
+      "hair": "curly",
+      "extra": "earrings",
+      "shirt": "#8b5cf6"
+    },
+    "Hana": {
+      "skin": "#c98e62",
+      "hairColour": "#6b4423",
+      "hair": "side",
+      "extra": "none",
+      "shirt": "#ec4899"
+    },
+    "Lucas": {
+      "skin": "#e9b98f",
+      "hairColour": "#7a7a7a",
+      "hair": "buzz",
+      "extra": "glasses",
+      "shirt": "#ef4444"
+    },
+    "Ava": {
+      "skin": "#f6d8bb",
+      "hairColour": "#3b2a20",
+      "hair": "short",
+      "extra": "none",
+      "shirt": "#f59e0b"
+    },
+    "Ming": {
+      "skin": "#d9a074",
+      "hairColour": "#d9b26a",
+      "hair": "long",
+      "extra": "glasses",
+      "shirt": "#64748b"
+    },
+    "Ethan": {
+      "skin": "#f1c9a5",
+      "hairColour": "#1f1b24",
+      "hair": "bun",
+      "extra": "none",
+      "shirt": "#10b981"
+    },
+    "Zara": {
+      "skin": "#8d5a3b",
+      "hairColour": "#a8743a",
+      "hair": "curly",
+      "extra": "cap",
+      "shirt": "#0ea5e9"
+    },
+    "Daniel": {
+      "skin": "#c98e62",
+      "hairColour": "#2a2a33",
+      "hair": "side",
+      "extra": "none",
+      "shirt": "#3b82f6"
+    },
+    "Yuki": {
+      "skin": "#e9b98f",
+      "hairColour": "#6b4423",
+      "hair": "buzz",
+      "extra": "earrings",
+      "shirt": "#8b5cf6"
+    },
+    "Chloe": {
+      "skin": "#f6d8bb",
+      "hairColour": "#7a7a7a",
+      "hair": "short",
+      "extra": "none",
+      "shirt": "#ec4899"
+    },
+    "Ravi": {
+      "skin": "#d9a074",
+      "hairColour": "#3b2a20",
+      "hair": "long",
+      "extra": "glasses",
+      "shirt": "#ef4444"
+    },
+    "Isla": {
+      "skin": "#f1c9a5",
+      "hairColour": "#d9b26a",
+      "hair": "bun",
+      "extra": "none",
+      "shirt": "#f59e0b"
+    },
+    "Leo": {
+      "skin": "#8d5a3b",
+      "hairColour": "#1f1b24",
+      "hair": "curly",
+      "extra": "glasses",
+      "shirt": "#64748b"
+    },
+    "Ning": {
+      "skin": "#c98e62",
+      "hairColour": "#a8743a",
+      "hair": "side",
+      "extra": "none",
+      "shirt": "#10b981"
+    },
+    "Grace": {
+      "skin": "#e9b98f",
+      "hairColour": "#2a2a33",
+      "hair": "buzz",
+      "extra": "cap",
+      "shirt": "#0ea5e9"
+    }
+  }
+}

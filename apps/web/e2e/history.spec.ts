@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from './fixtures';
-import { playHands, storedHands } from './helpers';
+import { oneDecimal, playHands, storedHands } from './helpers';
 
 test('play 5 hands, open History, open a hand, step through it to the river and back', async ({
   page,
@@ -37,9 +37,10 @@ test('play 5 hands, open History, open a hand, step through it to the river and 
     expect(seen).toBe(5);
     await page.getByRole('button', { name: 'River' }).click();
     await expect(board).toHaveCount(5);
+    // River jumps to the start of the river; go back to the end (already there otherwise).
+    await page.getByRole('button', { name: 'Go to end' }).click();
   }
   // And back to the start: one step with the Back button, the rest with the arrow key.
-  await page.getByRole('button', { name: 'Go to end' }).click();
   await page.getByRole('button', { name: '← Back' }).click();
   await expect(stepText).toHaveText(`Step ${total - 1} of ${total}`);
   for (let i = 1; i < total; i++) await page.keyboard.press('ArrowLeft');
@@ -90,14 +91,14 @@ test('stats screen numbers match the stored hands after a 20-hand session', asyn
   const hands = (await storedHands(page)).filter((h) => !h.isReplay);
   expect(hands).toHaveLength(20);
   const net = hands.reduce((a, h) => a + h.netHero, 0);
-  const netBb = Math.round((net / 300) * 10) / 10;
+  const netBb = oneDecimal(net / 300);
   const fmt = new Intl.NumberFormat('en').format(Math.abs(net));
   const sign = net > 0 ? '+' : net < 0 ? '-' : '';
   await expect(page.getByTestId('stats-hands')).toHaveText('20');
   await expect(page.getByTestId('stats-net')).toHaveText(
     `${sign}${fmt} (${sign}${Math.abs(netBb)}bb)`,
   );
-  const per100 = Math.round((net / 300 / 20) * 100 * 10) / 10;
+  const per100 = oneDecimal((net / 300 / 20) * 100);
   await expect(page.getByTestId('stats-bbPer100')).toHaveText(`${per100 > 0 ? '+' : ''}${per100}`);
   // The chart ends at the same running total.
   const points = (await page.getByTestId('winnings-chart').getAttribute('data-points'))!.split(',');

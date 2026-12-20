@@ -36,5 +36,8 @@ describe('table view', () => {
     expect(screen.getByText('Tight-aggressive')).toBeTruthy();
     expect(screen.getByTestId('position-0').textContent).toBe('BTN');
     expect(screen.getByTestId('position-1').textContent).toBe('BB');
+    // Bots get an illustrated avatar; the hero's seat has none.
+    expect(screen.getByTestId('seat-1').querySelector('[data-testid="avatar"]')).not.toBeNull();
+    expect(screen.getByTestId('seat-0').querySelector('[data-testid="avatar"]')).toBeNull();
   });
 });
