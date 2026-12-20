@@ -62,13 +62,24 @@ export async function playHands(page: Page, count: number): Promise<void> {
   await startFastGame(page);
   let finished = 0;
   let decisions = 0;
+  let stuck = 0;
   while (finished < count) {
     if ((await waitForHero(page)) === 'turn') {
+      // A real hand has far fewer hero decisions; fail with the table's state instead of hanging.
+      if (++stuck > 60) {
+        const bar = await page.getByTestId('action-bar').innerText();
+        const log = await page
+          .getByRole('region', { name: 'Hand log' })
+          .innerText()
+          .catch(() => '(no log)');
+        throw new Error(`Hero key presses had no effect.\nAction bar: ${bar}\nHand log: ${log}`);
+      }
       await page.keyboard.press(decisions++ % 4 === 3 ? 'f' : 'c');
       await page.waitForTimeout(20);
       continue;
     }
     finished++;
+    stuck = 0;
     if (finished < count) await page.getByRole('button', { name: 'Next hand' }).click();
   }
 }

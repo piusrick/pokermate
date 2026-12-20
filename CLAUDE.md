@@ -38,11 +38,15 @@ Before saying a task is finished, run `pnpm format:check && pnpm lint && pnpm ty
 ## Layout
 
 - `apps/web`: React + Vite app. Translations come from `locales/<lng>/common.json` (`en`, `zh-Hans`, `zh-Hant`).
-  - `src/app` layout and sidebar; `src/screens` Home, PlaySetup, TableScreen, SessionSummary, History, Replayer, Stats, ComingSoon; `src/table` table components and keyboard shortcuts.
+  - `src/app` layout and sidebar; `src/screens` Home, PlaySetup, TableScreen, SessionSummary, History, Replayer, Stats, DrillsHub, PreflopDrill, ComingSoon; `src/table` table components and keyboard shortcuts.
+  - `src/coach` coach panel, advice recording and the coach mode setting; `src/drills` preflop trainer logic, the range grid and drill deps (`setDrillDeps` in tests).
   - `src/history` filters and export; `src/replayer` replay steps and views; `src/stats` winnings chart and stats helpers.
   - `src/game/store.ts` Zustand game store (runs the engine and bots, saves after every action); `src/game` also has setup, bet presets and summary maths.
-  - `src/db` Dexie database (sessions, hands, settings, current); `src/workers/bot.worker.ts` runs bot decisions.
+  - `src/db` Dexie database (sessions, hands, settings, current, ranges, drillAttempts, reviewQueue); `src/workers/bot.worker.ts` runs bot decisions.
   - Unit tests use fake-indexeddb (`src/test-setup.ts`) and `freshGame()` / `playHands(n)` from `src/test-utils.tsx`; Playwright tests in `e2e/`.
+- `packages/trainer`: 13 x 13 range grid, range text format (`AA,AKs,KQo:0.5,T9s-65s`), range packs (`validatePack`, JSON in and out), preflop deal weighting and grading (25% threshold), drill modes, spaced repetition.
+- `packages/coach`: the virtual coach. `advise({ view, styles, pack, rng })` gives reference advice from the hero's `PlayerView` only: preflop from the range pack, postflop from equity against style-based reads and the ordered rules in `data/coach/*.json`.
+- `data/ranges/starter-6max-100bb.json` is the editable starter pack; `data/coach/` holds the coach's reads, sizes and rules.
 - `packages/stats`: per-hand stat counts (VPIP, PFR, 3-bet, c-bet, steal, check-raise, showdown, aggression), totals by position, the running winnings line. Test `manual20.test.ts` checks 20 hand-counted hands.
 - `packages/shared`: types and utilities used by more than one package (poker types, `chipsToBb`).
 - `packages/equity`: exact and Monte Carlo equity, hand vs hand and hand vs range.

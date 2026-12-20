@@ -37,6 +37,7 @@ import {
 } from './setup';
 import type { StoredHand } from './summary';
 import { addCounts, EMPTY_COUNTS, handCounts, positionOf, type StatCounts } from '@pokermate/stats';
+import { encodeAdvice, heroAdvice } from '../coach/advice';
 
 export { HERO_SEAT };
 
@@ -138,6 +139,7 @@ export const useGame = create<GameState>()((set, get) => {
       isReplay: meta.isReplay,
       heroPosition: positionOf(history, HERO_SEAT),
       ...(meta.isReplay ? { practiceKind: meta.practiceKind ?? 'replay' } : {}),
+      ...(meta.coachAdvice ? { coachAdvice: meta.coachAdvice } : {}),
     };
   }
 
@@ -342,14 +344,21 @@ export const useGame = create<GameState>()((set, get) => {
     },
 
     async act(action) {
-      const { hand } = get();
+      const { hand, session, handMeta } = get();
       if (!hand || hand.toAct !== HERO_SEAT) return;
       const r = applyAction(hand, action, HERO_SEAT);
       if (!r.ok) {
         set({ error: r.error.message });
         return;
       }
-      set({ hand: r.state, error: null });
+      // Keep the coach's suggestion for this decision with the hand (for review and the summary).
+      const advice = session ? heroAdvice(hand, session.botProfiles) : null;
+      const seq = r.state.actions.at(-1)?.seq;
+      const meta =
+        advice && handMeta && seq !== undefined
+          ? { ...handMeta, coachAdvice: { ...handMeta.coachAdvice, [seq]: encodeAdvice(advice) } }
+          : handMeta;
+      set({ hand: r.state, handMeta: meta, error: null });
       if (r.state.status === 'complete') await finishHand();
       else await save();
       await runBots();

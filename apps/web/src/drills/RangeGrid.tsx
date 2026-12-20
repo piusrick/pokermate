@@ -1,0 +1,79 @@
+import { useTranslation } from 'react-i18next';
+import { freqsFor, gridClasses, type ChartAction, type RangeChart } from '@pokermate/trainer';
+
+/** Fill colour per action; a mixed hand is drawn as bands in this order. */
+const ACTION_COLOURS: Record<ChartAction, string> = {
+  raise: '#c2410c',
+  allIn: '#7c3aed',
+  call: '#15803d',
+  fold: '#e5e7eb',
+};
+const ORDER: ChartAction[] = ['raise', 'allIn', 'call', 'fold'];
+
+function fill(freqs: Partial<Record<ChartAction, number>>): string {
+  let at = 0;
+  const stops: string[] = [];
+  for (const a of ORDER) {
+    const f = freqs[a] ?? 0;
+    if (f <= 0) continue;
+    const end = at + f * 100;
+    stops.push(`${ACTION_COLOURS[a]} ${at}% ${end}%`);
+    at = end;
+  }
+  return stops.length ? `linear-gradient(to right, ${stops.join(', ')})` : ACTION_COLOURS.fold;
+}
+
+/** The 13 x 13 starting-hand grid of a chart, with one hand highlighted. */
+export function RangeGrid({ chart, highlight }: { chart: RangeChart; highlight?: string }) {
+  const { t } = useTranslation();
+  const describe = (hand: string) =>
+    Object.entries(freqsFor(chart, hand))
+      .filter(([, f]) => (f ?? 0) > 0)
+      .map(([a, f]) => `${t(`drills.action.${a}`)} ${Math.round((f ?? 0) * 100)}%`)
+      .join(', ');
+  return (
+    <figure data-testid="range-grid">
+      <table className="w-full table-fixed border-separate border-spacing-px text-[10px] leading-none sm:text-xs">
+        <caption className="sr-only">{chart.name}</caption>
+        <tbody>
+          {gridClasses().map((row) => (
+            <tr key={row[0]}>
+              {row.map((hand) => {
+                const freqs = freqsFor(chart, hand);
+                const light = (freqs.fold ?? 0) > 0.5;
+                const mine = hand === highlight;
+                return (
+                  <td
+                    key={hand}
+                    title={`${hand}: ${describe(hand)}`}
+                    aria-label={`${hand}: ${describe(hand)}`}
+                    data-hand={hand}
+                    data-highlight={mine || undefined}
+                    className={`h-6 rounded-sm text-center font-medium sm:h-7 ${
+                      light ? 'text-ink' : 'text-white'
+                    } ${mine ? 'outline-3 outline-offset-1 outline-sky-500' : ''}`}
+                    style={{ background: fill(freqs) }}
+                  >
+                    {hand}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <figcaption className="mt-2 flex flex-wrap gap-3 text-xs text-muted">
+        {ORDER.map((a) => (
+          <span key={a} className="inline-flex items-center gap-1">
+            <span
+              aria-hidden="true"
+              className="inline-block size-3 rounded-sm ring-1 ring-line"
+              style={{ background: ACTION_COLOURS[a] }}
+            />
+            {t(`drills.action.${a}`)}
+          </span>
+        ))}
+      </figcaption>
+    </figure>
+  );
+}

@@ -52,4 +52,41 @@ describe('database', () => {
     ).toBeGreaterThan(0);
     v2.close();
   });
+  it('database upgrade from version 2 to 3 keeps every hand and session', async () => {
+    const source = freshGame();
+    const g = () => useGame.getState();
+    await g().startSession({ ...defaultSetup(6), botDelayMs: 0 });
+    for (let i = 0; i < 3; i++) {
+      while (g().hand!.status === 'betting' && g().hand!.toAct === HERO_SEAT) {
+        await g().act(legalActions(g().hand!)!.canCheck ? { type: 'check' } : { type: 'fold' });
+      }
+      await g().nextHand();
+    }
+    const hands = await source.hands.toArray();
+    const sessions = await source.sessions.toArray();
+    const settings = { id: 'settings', schemaVersion: 2, language: 'zh-Hant' };
+
+    const name = `upgrade3-${Math.random()}`;
+    const v2 = new Dexie(name);
+    v2.version(2).stores({
+      sessions: 'id, startedAt',
+      hands: 'id, sessionId, startedAt, flaggedKey, *tags, heroPosition',
+      settings: 'id',
+      current: 'id',
+    });
+    await v2.table('hands').bulkPut(hands);
+    await v2.table('sessions').bulkPut(sessions);
+    await v2.table('settings').put(settings);
+    v2.close();
+
+    const v3 = new PokerMateDB(name);
+    expect(await v3.hands.toArray()).toEqual(hands);
+    expect(await v3.sessions.toArray()).toEqual(sessions);
+    expect(await v3.settings.get('settings')).toEqual(settings);
+    expect(await v3.drillAttempts.count()).toBe(0);
+    expect(await v3.reviewQueue.count()).toBe(0);
+    expect(await v3.ranges.count()).toBe(0);
+    expect(v3.verno).toBe(3);
+    v3.close();
+  });
 });

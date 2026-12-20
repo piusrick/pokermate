@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router';
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import { Logo } from '../components/Logo';
 import { db } from '../db/database';
+import { dueMistakes } from '../drills/preflop';
 import { defaultSetup } from '../game/setup';
 import { useGame } from '../game/store';
 
@@ -11,12 +12,16 @@ export function Home() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [canResume, setCanResume] = useState(false);
+  const [mistakes, setMistakes] = useState(0);
 
   useEffect(() => {
     let live = true;
     db()
       .current.get('current')
       .then((c) => live && setCanResume(Boolean(c)))
+      .catch(() => undefined);
+    dueMistakes()
+      .then((d) => live && setMistakes(d.length))
       .catch(() => undefined);
     return () => {
       live = false;
@@ -71,6 +76,21 @@ export function Home() {
           <Link to="/play" className="text-sm font-medium text-accent-strong underline">
             {t('home.choose')}
           </Link>
+          <Link
+            to="/drills/preflop?mode=quick20"
+            className="mt-2 flex min-h-12 w-full items-center justify-center rounded-2xl bg-white text-lg font-semibold text-ink ring-1 ring-line hover:bg-accent-soft"
+          >
+            {t('home.quick20')}
+          </Link>
+          {mistakes > 0 && (
+            <Link
+              to="/drills/preflop?mode=mistakes"
+              data-testid="home-mistakes"
+              className="text-sm font-medium text-accent-strong underline"
+            >
+              {t('home.mistakes', { count: mistakes })}
+            </Link>
+          )}
         </div>
 
         <section className="mt-8 text-left">

@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { StoredHand } from '../game/summary';
+import { SCHEMA_VERSION } from '../db/database';
 import { freshGame, playHands } from '../test-utils';
 import {
   exportJson,
@@ -121,7 +122,7 @@ describe('history filters and export', () => {
       hands: StoredHand[];
     };
     expect(parsed.app).toBe('PokerMate');
-    expect(parsed.schemaVersion).toBe(2);
+    expect(parsed.schemaVersion).toBe(SCHEMA_VERSION);
     expect(parsed.hands).toEqual(chosen);
     // The text export has one PokerStars-style block per hand, with the player named Hero.
     const text = exportText(chosen);

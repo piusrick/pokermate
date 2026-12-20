@@ -31,7 +31,10 @@
     "play6": "开始 6 人桌",
     "playHint": "六个座位，每人 30,000 筹码（100bb），随机搭配机器人。",
     "choose": "选择牌桌设置",
-    "resume": "继续你的牌局"
+    "resume": "继续你的牌局",
+    "quick20": "翻前快速 20 题",
+    "mistakes_one": "有 {{count}} 道错题待复习",
+    "mistakes_other": "有 {{count}} 道错题待复习"
   },
   "comingSoon": {
     "title": "即将推出",
@@ -187,7 +190,11 @@
     "notFound": "找不到这次对局。",
     "bbValue": "{{bb}}bb",
     "pct": "{{v}}%",
-    "handN": "第 {{n}} 手"
+    "handN": "第 {{n}} 手",
+    "coachTitle": "你与教练差异最大的手牌",
+    "coachNone": "本局没有差异。",
+    "coachDecisions_one": "{{count}} 个决定不同",
+    "coachDecisions_other": "{{count}} 个决定不同"
   },
   "dealer": {
     "title": "荷官",
@@ -366,5 +373,212 @@
     "chartLabel": "{{n}} 手牌的累计结果",
     "chartReadout": "第 {{n}} 手后：{{amount}}（{{bb}}bb）",
     "handsAxis": "{{n}} 手"
+  },
+  "coach": {
+    "title": "教练",
+    "referenceOnly": "仅供参考",
+    "mode": "教练模式",
+    "modeHint": "教练会在轮到你时给出参考建议。你的选择会被记住。",
+    "modes": {
+      "off": "关闭",
+      "onRequest": "按需提示",
+      "always": "始终显示",
+      "review": "行动后点评"
+    },
+    "showHint": "显示提示 (H)",
+    "waiting": "轮到你时教练会给出建议。",
+    "offNote": "教练已关闭。选择一个模式即可开启。",
+    "reviewAfter": "请做出选择，教练会在之后点评。",
+    "reviewWaiting": "你这手牌的决定会在这里点评。",
+    "reviewMatched": "✓ 与教练一致",
+    "reviewDiffered": "与教练不同",
+    "reviewSuggested": "教练建议：{{suggestion}}",
+    "why": "为什么？",
+    "suggest": {
+      "fold": "弃牌",
+      "check": "过牌",
+      "call": "跟注 {{amount}}",
+      "bet": "下注 {{amount}}",
+      "raise": "加注到 {{amount}}",
+      "allIn": "全下（{{amount}}）"
+    },
+    "actionWord": {
+      "fold": "弃牌",
+      "check": "过牌",
+      "call": "跟注",
+      "bet": "下注",
+      "raise": "加注",
+      "allIn": "全下"
+    },
+    "reason": {
+      "chart": "“{{chart}}”范围表中，这手牌有 {{pct}}% 的时间选择{{actionWord}}。",
+      "chartVsRaise": "{{name}}（{{style}}）加注，大约用 {{widthPct}}% 的手牌。“{{chart}}”范围表在这里有 {{pct}}% 的时间选择{{actionWord}}。",
+      "looseOpener": "{{name}}（{{style}}）大约用 {{widthPct}}% 的手牌开池，所以虽然范围表弃掉这手牌，它也足够跟注。",
+      "tightOpener": "{{name}}（{{style}}）只用大约 {{widthPct}}% 的手牌开池。这手牌宜跟注，不宜 3-bet。",
+      "limpedPot": "没有适用于溜入底池的范围表。你的手牌位于起手牌前 {{handTop}}%，所以选择{{actionWord}}。",
+      "bigPot": "面对 4-bet，只有最强的手牌才继续。你的手牌位于前 {{handTop}}%，所以选择{{actionWord}}。",
+      "valueRaise": "面对 {{name}} 可能的手牌，你约有 {{equity}}% 的胜率：加注拿价值。",
+      "shortStackShove": "筹码相对底池较浅，你约有 {{equity}}% 的胜率：全下。",
+      "callOdds": "跟注需要 {{potOdds}}% 的胜率，你面对 {{name}}（{{style}}）约有 {{equity}}%。",
+      "impliedOdds": "你需要 {{potOdds}}%，现有 {{equity}}%，但有 {{outs}} 张补牌且筹码够深，跟注之后可能有回报。",
+      "foldNoOdds": "跟注需要 {{potOdds}}%，但你面对 {{name}}（{{style}}）只有约 {{equity}}%。",
+      "valueBet": "你的{{handName}}领先对手大部分手牌（约 {{equity}}%）：下注拿价值。",
+      "semiBluff": "你有 {{outs}} 张补牌的听牌：下注可以现在赢下底池，或之后成牌。",
+      "cbet": "你翻牌前加注过：小额持续下注保持主动。",
+      "checkBehind": "牌力不足以下注（约 {{equity}}%）：过牌。"
+    },
+    "ruleName": {
+      "chart": "范围表",
+      "looseOpener": "对松凶开池者放宽防守",
+      "tightOpener": "对紧手开池者收紧 3-bet",
+      "limpedPot": "按牌力处理溜入底池",
+      "bigPot": "按牌力处理大底池",
+      "valueRaise": "加注拿价值",
+      "shortStackShove": "浅筹码：全下",
+      "callOdds": "胜率高于底池赔率：跟注",
+      "impliedOdds": "有隐含赔率的听牌：跟注",
+      "foldNoOdds": "胜率不足：弃牌",
+      "valueBet": "下注拿价值",
+      "semiBluff": "听牌半诈唬",
+      "cbet": "持续下注",
+      "checkBehind": "过牌"
+    },
+    "facts": {
+      "chart": "范围表",
+      "frequencies": "频率",
+      "handTop": "牌力",
+      "topPct": "起手牌前 {{pct}}%",
+      "hand": "你的牌",
+      "draws": "听牌",
+      "none": "无",
+      "flushDraw": "同花听牌",
+      "openEnded": "两头顺子听牌",
+      "gutshot": "卡顺听牌",
+      "outsN": "{{n}} 张补牌",
+      "potOdds": "所需底池赔率",
+      "equity": "你的胜率（估算）",
+      "trials": "{{n}} 次模拟",
+      "spr": "筹码底池比",
+      "rule": "规则",
+      "reads": "教练如何解读其他玩家",
+      "read": "{{name}}（{{style}}）：{{what}}，约 {{pct}}% 的手牌"
+    },
+    "preflop": {
+      "open": "开池加注",
+      "threeBet": "3-bet",
+      "fourBet": "4-bet",
+      "call": "跟注了加注",
+      "bigBlindCall": "大盲防守",
+      "limp": "溜入",
+      "blind": "在盲注位未加注"
+    }
+  },
+  "drills": {
+    "title": "训练",
+    "preflop": {
+      "title": "翻前训练",
+      "body": "系统按场景给你发一手牌，选择弃牌、跟注或加注，然后查看范围图。"
+    },
+    "pack": "范围包",
+    "starterNote": "入门练习范围，不是求解器结果。之后可在范围编辑器中修改（即将推出）。",
+    "spots": "场景",
+    "groups": {
+      "all": "全部场景",
+      "open": "率先入池（开局加注）",
+      "vsOpen": "面对开局加注",
+      "vs3bet": "面对 3-bet"
+    },
+    "mode": "模式",
+    "modes": {
+      "quick20": "快速 20 题",
+      "timed": "限时",
+      "endless": "无尽",
+      "mistakes": "只练错题"
+    },
+    "modeHints": {
+      "quick20": "20 道题，然后显示得分。",
+      "timed": "20 道题，每题倒计时。超时算答错。",
+      "endless": "一直练，直到你点“结束”。",
+      "mistakes": "答错的牌会再次出现，直到连续答对三次。现在有 {{n}} 题到期。"
+    },
+    "seconds": "每题秒数",
+    "borderline": "边缘牌",
+    "borderlineHint": "{{pct}}% 偏向难以决定的牌。0% 表示所有牌平均发出。",
+    "start": "开始",
+    "mixedNote": "这手牌是混合策略：频率至少 25% 的动作都算正确。",
+    "hint": "提示：范围图在这里的主要打法是{{action}}。",
+    "coachAfter": "先作答，教练会在这里解释每一题。",
+    "noQuestions": "这些设置下没有题目。",
+    "done": "训练完成",
+    "stat": {
+      "asked": "题数",
+      "correct": "正确",
+      "inaccurate": "不够准确",
+      "bestStreak": "最佳连胜",
+      "accuracy": "正确率"
+    },
+    "again": "再来一次",
+    "changeSettings": "更改设置",
+    "questionN": "第 {{n}} 题",
+    "questionOf": "第 {{n}} 题，共 {{total}} 题",
+    "streak": "连对 {{n}}",
+    "secondsLeft": "剩余 {{n}} 秒",
+    "yourAction": "你的动作",
+    "answer": {
+      "open": {
+        "fold": "弃牌",
+        "call": "平跛",
+        "raise": "开局加注",
+        "allIn": "全下"
+      },
+      "vsOpen": {
+        "fold": "弃牌",
+        "call": "跟注",
+        "raise": "3-bet",
+        "allIn": "全下"
+      },
+      "vs3bet": {
+        "fold": "弃牌",
+        "call": "跟注",
+        "raise": "4-bet",
+        "allIn": "全下"
+      }
+    },
+    "grade": {
+      "right": "✓ 正确",
+      "wrong": "✗ 错误",
+      "inaccurate": "≈ 不够准确：范围图很少这样打",
+      "timeout": "⏱ 时间到（算答错）"
+    },
+    "best": "主要打法：{{action}}",
+    "action": {
+      "fold": "弃牌",
+      "call": "跟注",
+      "raise": "加注",
+      "allIn": "全下"
+    },
+    "next": "下一题（Enter）",
+    "finish": "查看结果（Enter）",
+    "spot": {
+      "open": "前面都弃牌，你在 {{pos}}，筹码 {{stack}}bb。开局加注还是弃牌？",
+      "vsOpen": "{{opener}} 加注到 {{size}}bb，你在 {{pos}}，筹码 {{stack}}bb。",
+      "vs3bet": "你在 {{pos}} 开局加注，遭遇 3-bet，筹码 {{stack}}bb。"
+    },
+    "hub": {
+      "never": "尚未练习",
+      "answered": "已答",
+      "lastPlayed": "上次练习",
+      "open": "打开翻前训练",
+      "mistakesBody": "各项训练中答错的牌，按间隔重复再次出现。",
+      "dueNow_one": "题现在到期",
+      "dueNow_other": "题现在到期",
+      "queued_one": "队列中有 {{count}} 题",
+      "queued_other": "队列中有 {{count}} 题",
+      "reviewMistakes": "复习错题",
+      "odds": "赔率与胜率训练",
+      "oddsBody": "补牌数、底池赔率、胜率和组合数。",
+      "ranges": "范围编辑器",
+      "rangesBody": "绘制范围，导入和导出范围包。"
+    }
   }
 }

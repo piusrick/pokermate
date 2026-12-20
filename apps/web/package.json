@@ -12,10 +12,12 @@
   },
   "dependencies": {
     "@pokermate/bots": "workspace:*",
+    "@pokermate/coach": "workspace:*",
     "@pokermate/engine": "workspace:*",
     "@pokermate/equity": "workspace:*",
     "@pokermate/shared": "workspace:*",
     "@pokermate/stats": "workspace:*",
+    "@pokermate/trainer": "workspace:*",
     "dexie": "4.4.7",
     "i18next": "27.2.15",
     "react": "19.3.1",

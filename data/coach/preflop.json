@@ -1,0 +1,18 @@
+{
+  "note": "Preflop sizes and the rules used when no chart matches the spot. Hand strength is the share of hands at least as strong (data/bots/preflop-order.json): 0.05 means top 5%. Starter values to tune.",
+  "sizes": {
+    "openBb": 2.5,
+    "smallBlindOpenBb": 3,
+    "isoBbPerLimper": 1,
+    "isoBaseBb": 4,
+    "threeBetInPosition": 3,
+    "threeBetOutOfPosition": 4,
+    "fourBet": 2.2
+  },
+  "looseOpenerWidth": 0.5,
+  "looseOpenerCallTop": 0.15,
+  "tightOpenerWidth": 0.2,
+  "tightOpenerThreeBetTop": 0.05,
+  "limped": { "raiseTop": 0.12, "callTop": 0.3 },
+  "bigPot": { "allInTop": 0.03, "callTop": 0.06 }
+}

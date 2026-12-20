@@ -31,7 +31,10 @@
     "play6": "Play 6-max",
     "playHint": "Six seats, 30,000 chips each (100bb), a random mix of bots.",
     "choose": "Choose table settings",
-    "resume": "Resume your game"
+    "resume": "Resume your game",
+    "quick20": "Preflop Quick 20",
+    "mistakes_one": "{{count}} drill mistake to review",
+    "mistakes_other": "{{count}} drill mistakes to review"
   },
   "comingSoon": {
     "title": "Coming soon",
@@ -187,7 +190,11 @@
     "notFound": "Session not found.",
     "bbValue": "{{bb}}bb",
     "pct": "{{v}}%",
-    "handN": "Hand {{n}}"
+    "handN": "Hand {{n}}",
+    "coachTitle": "Where you and the coach differed most",
+    "coachNone": "No differences this session.",
+    "coachDecisions_one": "{{count}} decision differed",
+    "coachDecisions_other": "{{count}} decisions differed"
   },
   "dealer": {
     "title": "Dealer",
@@ -366,5 +373,212 @@
     "chartLabel": "Running total of your results over {{n}} hands",
     "chartReadout": "After hand {{n}}: {{amount}} ({{bb}}bb)",
     "handsAxis": "{{n}} hands"
+  },
+  "coach": {
+    "title": "Coach",
+    "referenceOnly": "Reference only",
+    "mode": "Coach mode",
+    "modeHint": "The coach gives reference advice on your turn. Your choice is remembered.",
+    "modes": {
+      "off": "Off",
+      "onRequest": "Hint on request",
+      "always": "Always show",
+      "review": "Review after my action"
+    },
+    "showHint": "Show hint (H)",
+    "waiting": "The coach speaks on your turn.",
+    "offNote": "The coach is off. Choose a mode to turn it on.",
+    "reviewAfter": "Make your choice. The coach will review it afterwards.",
+    "reviewWaiting": "Your decisions this hand will be reviewed here.",
+    "reviewMatched": "✓ Same as the coach",
+    "reviewDiffered": "Different from the coach",
+    "reviewSuggested": "The coach suggested: {{suggestion}}",
+    "why": "Why?",
+    "suggest": {
+      "fold": "Fold",
+      "check": "Check",
+      "call": "Call {{amount}}",
+      "bet": "Bet {{amount}}",
+      "raise": "Raise to {{amount}}",
+      "allIn": "All-in ({{amount}})"
+    },
+    "actionWord": {
+      "fold": "fold",
+      "check": "check",
+      "call": "call",
+      "bet": "bet",
+      "raise": "raise",
+      "allIn": "all-in"
+    },
+    "reason": {
+      "chart": "The {{chart}} chart plays this hand as {{actionWord}} {{pct}}% of the time.",
+      "chartVsRaise": "{{name}} ({{style}}) raised, likely with about {{widthPct}}% of hands. The {{chart}} chart says {{actionWord}} here {{pct}}% of the time.",
+      "looseOpener": "{{name}} ({{style}}) opens about {{widthPct}}% of hands, so this hand is good enough to call even though the chart folds it.",
+      "tightOpener": "{{name}} ({{style}}) only opens about {{widthPct}}% of hands. Call rather than 3-bet with this hand.",
+      "limpedPot": "No chart covers limped pots. Your hand is in the top {{handTop}}% of starting hands, so {{actionWord}}.",
+      "bigPot": "After a 4-bet only the strongest hands continue. Your hand is in the top {{handTop}}%, so {{actionWord}}.",
+      "valueRaise": "You have about {{equity}}% against {{name}}'s likely hands: raise for value.",
+      "shortStackShove": "Stacks are short compared with the pot and you have about {{equity}}%: go all-in.",
+      "callOdds": "You need {{potOdds}}% to call and have about {{equity}}% against {{name}} ({{style}}).",
+      "impliedOdds": "You need {{potOdds}}% and have {{equity}}%, but with {{outs}} outs and deep stacks a call can pay off later.",
+      "foldNoOdds": "You need {{potOdds}}% to call but have only about {{equity}}% against {{name}} ({{style}}).",
+      "valueBet": "Your {{handName}} is ahead of most of what they hold (about {{equity}}%): bet for value.",
+      "semiBluff": "You have a draw with {{outs}} outs: a bet can win the pot now or improve later.",
+      "cbet": "You raised before the flop: a small continuation bet keeps the lead.",
+      "checkBehind": "Not strong enough to bet (about {{equity}}%): check."
+    },
+    "ruleName": {
+      "chart": "Range chart",
+      "looseOpener": "Wider defence against a loose opener",
+      "tightOpener": "Tighter 3-bets against a tight opener",
+      "limpedPot": "Limped pot by hand strength",
+      "bigPot": "Big preflop pot by hand strength",
+      "valueRaise": "Raise for value",
+      "shortStackShove": "Short stacks: all-in",
+      "callOdds": "Equity beats pot odds: call",
+      "impliedOdds": "Draw with implied odds: call",
+      "foldNoOdds": "Not enough equity: fold",
+      "valueBet": "Bet for value",
+      "semiBluff": "Semi-bluff with a draw",
+      "cbet": "Continuation bet",
+      "checkBehind": "Check"
+    },
+    "facts": {
+      "chart": "Chart",
+      "frequencies": "Frequencies",
+      "handTop": "Hand strength",
+      "topPct": "Top {{pct}}% of starting hands",
+      "hand": "Your hand",
+      "draws": "Draws",
+      "none": "None",
+      "flushDraw": "Flush draw",
+      "openEnded": "Open-ended straight draw",
+      "gutshot": "Gutshot",
+      "outsN": "{{n}} outs",
+      "potOdds": "Pot odds needed",
+      "equity": "Your equity (estimate)",
+      "trials": "{{n}} samples",
+      "spr": "Stack-to-pot ratio",
+      "rule": "Rule",
+      "reads": "How the coach reads the other players",
+      "read": "{{name}} ({{style}}): {{what}}, about {{pct}}% of hands"
+    },
+    "preflop": {
+      "open": "opened",
+      "threeBet": "3-bet",
+      "fourBet": "4-bet",
+      "call": "called a raise",
+      "bigBlindCall": "defended the big blind",
+      "limp": "limped",
+      "blind": "in the blinds without raising"
+    }
+  },
+  "drills": {
+    "title": "Drills",
+    "preflop": {
+      "title": "Preflop trainer",
+      "body": "You're dealt a hand for a spot. Pick fold, call or raise and see the range chart."
+    },
+    "pack": "Range pack",
+    "starterNote": "Starter ranges for practice, not solver output. You can edit them in the range editor (coming next).",
+    "spots": "Spots",
+    "groups": {
+      "all": "All spots",
+      "open": "First in (open)",
+      "vsOpen": "Facing an open",
+      "vs3bet": "Facing a 3-bet"
+    },
+    "mode": "Mode",
+    "modes": {
+      "quick20": "Quick 20",
+      "timed": "Timed",
+      "endless": "Endless",
+      "mistakes": "Mistakes Only"
+    },
+    "modeHints": {
+      "quick20": "20 questions, then your score.",
+      "timed": "20 questions with a countdown. Running out of time counts as wrong.",
+      "endless": "Keep going until you press Finish.",
+      "mistakes": "Hands you got wrong come back until you answer them right three times. {{n}} due now."
+    },
+    "seconds": "Seconds per question",
+    "borderline": "Borderline hands",
+    "borderlineHint": "{{pct}}% weighting towards close decisions. 0% deals every hand evenly.",
+    "start": "Start",
+    "mixedNote": "This hand is mixed: any action played at least 25% of the time counts as correct.",
+    "hint": "Hint: the chart's main play here is {{action}}.",
+    "coachAfter": "Answer first. The coach explains each answer here.",
+    "noQuestions": "No questions for these settings.",
+    "done": "Drill complete",
+    "stat": {
+      "asked": "Questions",
+      "correct": "Correct",
+      "inaccurate": "Inaccurate",
+      "bestStreak": "Best streak",
+      "accuracy": "Accuracy"
+    },
+    "again": "Go again",
+    "changeSettings": "Change settings",
+    "questionN": "Question {{n}}",
+    "questionOf": "Question {{n}} of {{total}}",
+    "streak": "Streak {{n}}",
+    "secondsLeft": "{{n}}s left",
+    "yourAction": "Your action",
+    "answer": {
+      "open": {
+        "fold": "Fold",
+        "call": "Limp",
+        "raise": "Open",
+        "allIn": "All-in"
+      },
+      "vsOpen": {
+        "fold": "Fold",
+        "call": "Call",
+        "raise": "3-bet",
+        "allIn": "All-in"
+      },
+      "vs3bet": {
+        "fold": "Fold",
+        "call": "Call",
+        "raise": "4-bet",
+        "allIn": "All-in"
+      }
+    },
+    "grade": {
+      "right": "✓ Correct",
+      "wrong": "✗ Wrong",
+      "inaccurate": "≈ Inaccurate: the chart rarely plays it that way",
+      "timeout": "⏱ Time's up (counts as wrong)"
+    },
+    "best": "Main play: {{action}}",
+    "action": {
+      "fold": "Fold",
+      "call": "Call",
+      "raise": "Raise",
+      "allIn": "All-in"
+    },
+    "next": "Next (Enter)",
+    "finish": "See results (Enter)",
+    "spot": {
+      "open": "Folded to you in the {{pos}}, {{stack}}bb deep. Open or fold?",
+      "vsOpen": "{{opener}} opens to {{size}}bb, you're in the {{pos}}, {{stack}}bb deep.",
+      "vs3bet": "You opened from the {{pos}} and face a 3-bet, {{stack}}bb deep."
+    },
+    "hub": {
+      "never": "Not yet",
+      "answered": "Answered",
+      "lastPlayed": "Last played",
+      "open": "Open preflop trainer",
+      "mistakesBody": "Hands you got wrong in any drill, brought back by spaced repetition.",
+      "dueNow_one": "hand due now",
+      "dueNow_other": "hands due now",
+      "queued_one": "{{count}} hand in the queue",
+      "queued_other": "{{count}} hands in the queue",
+      "reviewMistakes": "Review mistakes",
+      "odds": "Odds and equity drills",
+      "oddsBody": "Outs, pot odds, equity and combinations.",
+      "ranges": "Range editor",
+      "rangesBody": "Paint ranges, import and export packs."
+    }
   }
 }
