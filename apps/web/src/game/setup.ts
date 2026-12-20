@@ -1,5 +1,6 @@
 import { PROFILE_IDS, type Difficulty } from '@pokermate/bots';
-import { randomInt, type Rng } from '@pokermate/engine';
+import { randomInt, shuffle, type Rng } from '@pokermate/engine';
+import botNames from '../../../../data/table/bot-names.json';
 
 /** The player always sits in seat 0; bots fill seats 1 and up. */
 export const HERO_SEAT = 0;
@@ -26,6 +27,8 @@ export interface PlaySetup {
   botDelayMs: number;
   /** Show amounts as chips (default) or big blinds. */
   amountDisplay: AmountDisplay;
+  /** Dealer prompts and bot remarks at the table. */
+  chatter: boolean;
 }
 
 export const MIN_STACK_BB = 20;
@@ -41,6 +44,7 @@ export function defaultSetup(tableSize: TableSize = 6): PlaySetup {
     difficulty: 'medium',
     botDelayMs: 800,
     amountDisplay: 'chips',
+    chatter: true,
   };
 }
 
@@ -56,10 +60,16 @@ export function normalizeSetup(s: PlaySetup): PlaySetup {
     difficulty: s.difficulty,
     botDelayMs: Math.round(Math.min(MAX_BOT_DELAY_MS, Math.max(0, s.botDelayMs))),
     amountDisplay: s.amountDisplay === 'bb' ? 'bb' : 'chips',
+    chatter: s.chatter !== false,
   };
 }
 
 /** Turn "random" seats into concrete profiles. */
 export function resolveBots(s: PlaySetup, rng: Rng): string[] {
   return s.bots.map((b) => (b === 'random' ? PROFILE_IDS[randomInt(rng, PROFILE_IDS.length)]! : b));
+}
+
+/** A different name for each bot seat, from data/table/bot-names.json. */
+export function pickBotNames(count: number, rng: Rng): string[] {
+  return shuffle(botNames.names, rng).slice(0, count);
 }

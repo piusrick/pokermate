@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import type { HandState } from '@pokermate/engine';
 import { HERO_SEAT } from '../game/setup';
-import { cardText, seatName, useFormatAmount } from './format';
+import { cardText, useFormatAmount, useSeatName } from './format';
 
 /** "flush Ah 9h 7h 4h 2h" -> "flush" (the engine's language-neutral hand text). */
 export function handCategoryKey(winningHand: string | undefined): string | null {
@@ -11,7 +11,7 @@ export function handCategoryKey(winningHand: string | undefined): string | null 
 export function useHandLines(hand: HandState): string[] {
   const { t } = useTranslation();
   const fmt = useFormatAmount(hand.bigBlind);
-  const name = (seat: number) => seatName(t, seat);
+  const name = useSeatName();
   // The hero gets their own wording ("You fold", not "You folds").
   const say = (seat: number, key: string, values: Record<string, string> = {}) =>
     seat === HERO_SEAT

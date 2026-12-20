@@ -69,7 +69,9 @@
     "displayChips": "筹码（例如 30,000）",
     "displayBb": "大盲注（例如 100bb）",
     "stackChips": "{{chips}} 筹码（{{bb}}bb）",
-    "blinds": "盲注 {{sb}}/{{bb}}"
+    "blinds": "盲注 {{sb}}/{{bb}}",
+    "chatter": "荷官与牌桌聊天",
+    "chatterHint": "轮到你时荷官会提示你，机器人也会偶尔聊几句。"
   },
   "bots": {
     "profiles": {
@@ -186,5 +188,76 @@
     "bbValue": "{{bb}}bb",
     "pct": "{{v}}%",
     "handN": "第 {{n}} 手"
+  },
+  "dealer": {
+    "title": "荷官",
+    "label": "荷官小琳",
+    "yourTurnCheck": "轮到你了。过牌还是下注？",
+    "yourTurnCheckRaise": "轮到你了。过牌还是加注？",
+    "yourTurnCall": "轮到你了。跟注 {{amount}}、加注还是弃牌？",
+    "yourTurnCallOnly": "轮到你了。跟注 {{amount}} 还是弃牌？",
+    "newHand": "洗牌发牌，祝你好运！",
+    "flop": "翻牌来了。",
+    "turn": "转牌。",
+    "river": "河牌。",
+    "toAct": "轮到 {{name}} 行动。"
+  },
+  "chat": {
+    "raise": {
+      "a": "我喜欢我的牌。",
+      "b": "来点刺激的。",
+      "c": "加注！"
+    },
+    "call": {
+      "a": "我跟。",
+      "b": "跟注。",
+      "c": "这手不能放。"
+    },
+    "fold": {
+      "a": "太贵了，我不跟。",
+      "b": "这次算了。",
+      "c": "我弃牌。"
+    },
+    "allIn": {
+      "a": "全下！",
+      "b": "赌一把。",
+      "c": "来吧。"
+    },
+    "win": {
+      "a": "好底池。",
+      "b": "谢谢大家。",
+      "c": "运气不错。"
+    }
+  },
+  "session": {
+    "title": "本次对局",
+    "hands": "手数",
+    "bb": "大盲注",
+    "bbPer100": "bb/100",
+    "vpip": "VPIP",
+    "pfr": "PFR",
+    "threeBet": "3-Bet",
+    "steal": "偷盲",
+    "checkRaise": "过牌加注",
+    "help": {
+      "vpip": "翻牌前主动投入筹码的手牌比例",
+      "pfr": "翻牌前加注的手牌比例",
+      "threeBet": "翻牌前面对一次加注时再加注的比例（括号内为机会次数）",
+      "steal": "在 CO、按钮位或小盲位率先加注的比例（括号内为机会次数）",
+      "checkRaise": "过牌后面对下注时加注的比例（括号内为机会次数）"
+    }
+  },
+  "positions": {
+    "UTG": "UTG",
+    "UTG+1": "UTG+1",
+    "UTG+2": "UTG+2",
+    "MP": "MP",
+    "LJ": "LJ",
+    "HJ": "HJ",
+    "CO": "CO",
+    "BTN": "BTN",
+    "SB": "SB",
+    "BB": "BB",
+    "help": "位置"
   }
 }

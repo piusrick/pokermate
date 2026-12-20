@@ -187,6 +187,19 @@ export function PlaySetup() {
           </div>
         </fieldset>
 
+        <div>
+          <label className="flex min-h-11 items-center gap-3 font-semibold text-ink">
+            <input
+              type="checkbox"
+              checked={setup.chatter}
+              onChange={(e) => update({ chatter: e.target.checked })}
+              className="size-5 accent-[var(--color-accent)]"
+            />
+            {t('setup.chatter')}
+          </label>
+          <p className="text-sm text-muted">{t('setup.chatterHint')}</p>
+        </div>
+
         <button
           type="submit"
           disabled={starting}

@@ -69,7 +69,9 @@
     "displayChips": "Chips (e.g. 30,000)",
     "displayBb": "Big blinds (e.g. 100bb)",
     "stackChips": "{{chips}} chips ({{bb}}bb)",
-    "blinds": "Blinds {{sb}}/{{bb}}"
+    "blinds": "Blinds {{sb}}/{{bb}}",
+    "chatter": "Dealer and table talk",
+    "chatterHint": "A dealer prompts you on your turn and the bots chat now and then."
   },
   "bots": {
     "profiles": {
@@ -186,5 +188,76 @@
     "bbValue": "{{bb}}bb",
     "pct": "{{v}}%",
     "handN": "Hand {{n}}"
+  },
+  "dealer": {
+    "title": "Dealer",
+    "label": "Dealer Lin",
+    "yourTurnCheck": "Your turn. Check or bet?",
+    "yourTurnCheckRaise": "Your turn. Check or raise?",
+    "yourTurnCall": "Your turn. Call {{amount}}, raise or fold?",
+    "yourTurnCallOnly": "Your turn. Call {{amount}} or fold?",
+    "newHand": "Shuffle up and deal. Good luck!",
+    "flop": "Here comes the flop.",
+    "turn": "Here's the turn.",
+    "river": "And the river.",
+    "toAct": "{{name}} to act."
+  },
+  "chat": {
+    "raise": {
+      "a": "I like my cards.",
+      "b": "Let's make it interesting.",
+      "c": "Raise!"
+    },
+    "call": {
+      "a": "I'll see that.",
+      "b": "Call.",
+      "c": "Can't let this one go."
+    },
+    "fold": {
+      "a": "Too rich for me.",
+      "b": "Not this time.",
+      "c": "I'm out."
+    },
+    "allIn": {
+      "a": "All in!",
+      "b": "Let's gamble.",
+      "c": "Here we go."
+    },
+    "win": {
+      "a": "Nice pot.",
+      "b": "Thanks, everyone.",
+      "c": "Lucky me."
+    }
+  },
+  "session": {
+    "title": "This session",
+    "hands": "Hands",
+    "bb": "Big blinds",
+    "bbPer100": "bb/100",
+    "vpip": "VPIP",
+    "pfr": "PFR",
+    "threeBet": "3-Bet",
+    "steal": "Steal",
+    "checkRaise": "Check-raise",
+    "help": {
+      "vpip": "Hands where you put chips in voluntarily before the flop",
+      "pfr": "Hands where you raised before the flop",
+      "threeBet": "How often you re-raised when facing one raise before the flop (chances in brackets)",
+      "steal": "How often you raised first in from the cutoff, button or small blind (chances in brackets)",
+      "checkRaise": "How often you raised after checking and facing a bet (chances in brackets)"
+    }
+  },
+  "positions": {
+    "UTG": "UTG",
+    "UTG+1": "UTG+1",
+    "UTG+2": "UTG+2",
+    "MP": "MP",
+    "LJ": "LJ",
+    "HJ": "HJ",
+    "CO": "CO",
+    "BTN": "BTN",
+    "SB": "SB",
+    "BB": "BB",
+    "help": "Position"
   }
 }

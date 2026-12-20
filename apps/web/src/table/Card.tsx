@@ -19,10 +19,21 @@ interface Props {
   size?: 'md' | 'lg';
   fourColour?: boolean;
   dim?: boolean;
+  /** Flip in when first shown (new board cards, a new hand). */
+  deal?: boolean;
+  /** Delay before the flip, so the flop's three cards come out one after another. */
+  delayMs?: number;
 }
 
 /** A large, readable playing card. `null` draws the card back. */
-export function Card({ card, size = 'md', fourColour = false, dim = false }: Props) {
+export function Card({
+  card,
+  size = 'md',
+  fourColour = false,
+  dim = false,
+  deal = false,
+  delayMs = 0,
+}: Props) {
   const box =
     size === 'lg'
       ? 'h-20 w-14 text-2xl sm:h-24 sm:w-16 sm:text-3xl'
@@ -43,7 +54,8 @@ export function Card({ card, size = 'md', fourColour = false, dim = false }: Pro
       role="img"
       aria-label={text}
       data-card={card}
-      className={`${box} ${colour} ${dim ? 'opacity-50' : ''} flex flex-col items-center justify-center rounded-lg border border-slate-300 bg-white font-bold leading-none shadow-md`}
+      style={delayMs ? { animationDelay: `${delayMs}ms` } : undefined}
+      className={`${box} ${colour} ${dim ? 'opacity-50' : ''} ${deal ? 'animate-deal' : ''} flex flex-col items-center justify-center rounded-lg border border-slate-300 bg-white font-bold leading-none shadow-md`}
     >
       <span>{text.slice(0, -1)}</span>
       <span aria-hidden="true">{SUIT_SYMBOL[suit]}</span>

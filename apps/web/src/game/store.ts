@@ -28,11 +28,13 @@ import {
   BIG_BLIND,
   HERO_SEAT,
   normalizeSetup,
+  pickBotNames,
   SMALL_BLIND,
   resolveBots,
   type PlaySetup,
 } from './setup';
 import type { StoredHand } from './summary';
+import { addCounts, EMPTY_COUNTS, handCounts, type StatCounts } from './heroStats';
 
 export { HERO_SEAT };
 
@@ -74,6 +76,8 @@ export interface GameState {
   fastForward: boolean;
   botThinking: boolean;
   error: string | null;
+  /** Hero's running result this session (replays excluded). */
+  sessionStats: { hands: number; net: number; counts: StatCounts };
 
   startSession: (setup: PlaySetup) => Promise<void>;
   resume: () => Promise<boolean>;
@@ -96,6 +100,7 @@ const initial = {
   fastForward: false,
   botThinking: false,
   error: null,
+  sessionStats: { hands: 0, net: 0, counts: EMPTY_COUNTS },
 };
 
 /** Guards against two bot loops running at once. */
@@ -140,6 +145,14 @@ export const useGame = create<GameState>()((set, get) => {
     if (!handMeta.isReplay) {
       nextTable = recordHand(table, { buttonSeat: hand.buttonSeat, netResult: stored.netResult });
       lastHandId = stored.id;
+      const { hands, net, counts } = get().sessionStats;
+      set({
+        sessionStats: {
+          hands: hands + 1,
+          net: net + (stored.netResult[HERO_SEAT] ?? 0),
+          counts: addCounts(counts, handCounts(stored, HERO_SEAT)),
+        },
+      });
     }
     set({ table: nextTable, lastHandId });
     await db().transaction('rw', db().hands, db().current, async () => {
@@ -214,7 +227,9 @@ export const useGame = create<GameState>()((set, get) => {
     async startSession(raw) {
       const d = getDeps();
       const setup = normalizeSetup(raw);
-      const profiles = resolveBots(setup, seededRng(d.seed()));
+      const rng = seededRng(d.seed());
+      const profiles = resolveBots(setup, rng);
+      const names = pickBotNames(profiles.length, rng);
       const stack = setup.stackBb * BIG_BLIND;
       const session: SessionRecord = {
         schemaVersion: SCHEMA_VERSION,
@@ -224,6 +239,7 @@ export const useGame = create<GameState>()((set, get) => {
         setup,
         heroSeat: HERO_SEAT,
         botProfiles: Object.fromEntries(profiles.map((p, i) => [i + 1, p])),
+        botNames: Object.fromEntries(names.map((n, i) => [i + 1, n])),
       };
       const table = createTable({
         tableSize: setup.tableSize,
@@ -234,7 +250,7 @@ export const useGame = create<GameState>()((set, get) => {
         refillStack: stack,
         players: [
           { seat: HERO_SEAT, name: 'hero', stack, isHero: true },
-          ...profiles.map((p, i) => ({ seat: i + 1, name: `bot${i + 1}`, stack, botProfileId: p })),
+          ...profiles.map((p, i) => ({ seat: i + 1, name: names[i]!, stack, botProfileId: p })),
         ],
       });
       loopToken++;
@@ -248,8 +264,16 @@ export const useGame = create<GameState>()((set, get) => {
       if (!current) return false;
       const session = await db().sessions.get(current.sessionId);
       if (!session || session.endedAt) return false;
+      const played = (await db().hands.where('sessionId').equals(session.id).toArray()).filter(
+        (h) => !h.isReplay,
+      );
       set({
         ...initial,
+        sessionStats: {
+          hands: played.length,
+          net: played.reduce((a, h) => a + (h.netResult[h.heroSeat] ?? 0), 0),
+          counts: played.reduce((a, h) => addCounts(a, handCounts(h, h.heroSeat)), EMPTY_COUNTS),
+        },
         status: 'playing',
         session,
         table: current.table,

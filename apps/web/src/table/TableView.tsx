@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import type { PlayerView } from '@pokermate/engine';
+import { positions, type PlayerView } from '@pokermate/engine';
 import { getProfile } from '@pokermate/bots';
 import { HERO_SEAT } from '../game/setup';
 import { Card } from './Card';
@@ -11,11 +11,14 @@ interface Props {
   tableSize: number;
   botProfiles: Record<number, string>;
   thinking: boolean;
+  /** A bot's remark to show in a speech bubble. */
+  remark?: { seat: number; text: string } | null;
 }
 
-export function TableView({ view, tableSize, botProfiles, thinking }: Props) {
+export function TableView({ view, tableSize, botProfiles, thinking, remark = null }: Props) {
   const { t } = useTranslation();
   const fmt = useFormatAmount(view.bigBlind);
+  const posOf = positions(view);
   const streetBets = view.players.reduce((a, p) => a + p.committed, 0);
   // After the hand, show what was actually won (uncalled chips go back, so they are not in the pot).
   const middlePot = view.result
@@ -26,8 +29,8 @@ export function TableView({ view, tableSize, botProfiles, thinking }: Props) {
       <div className="absolute inset-[9%] rounded-[50%] border-[10px] border-amber-900/70 bg-[radial-gradient(ellipse_at_center,oklch(0.62_0.11_160),oklch(0.48_0.1_165))] shadow-inner" />
       <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2">
         <div className="flex gap-1" data-testid="board">
-          {view.board.map((c) => (
-            <Card key={c} card={c} size="lg" />
+          {view.board.map((c, i) => (
+            <Card key={c} card={c} size="lg" deal delayMs={i < 3 ? i * 50 : 0} />
           ))}
         </div>
         {middlePot > 0 && (
@@ -64,12 +67,14 @@ export function TableView({ view, tableSize, botProfiles, thinking }: Props) {
                 player={p}
                 bigBlind={view.bigBlind}
                 isButton={view.buttonSeat === p.seat}
+                position={posOf[p.seat]}
                 isTurn={view.status === 'betting' && view.toAct === p.seat}
                 isHero={p.seat === HERO_SEAT}
                 profileKey={profileId ? getProfile(profileId).nameKey : undefined}
                 inHand={view.status === 'betting'}
                 thinking={thinking && view.toAct === p.seat}
                 won={won}
+                remark={remark?.seat === p.seat ? remark.text : undefined}
               />
             </div>
             {p.committed > 0 && view.status === 'betting' && (

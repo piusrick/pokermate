@@ -14,6 +14,8 @@ export interface SessionRecord {
   heroSeat: number;
   /** Profile id for each bot seat, after "random mix" was resolved. */
   botProfiles: Record<number, string>;
+  /** Display name for each bot seat (sessions from before names were added have none). */
+  botNames?: Record<number, string>;
 }
 
 export interface HandMeta {

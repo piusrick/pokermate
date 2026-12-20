@@ -1,0 +1,11 @@
+{
+  "note": "How often bots talk. Lines live in locales/*/common.json under chat.<event>.",
+  "chance": 0.3,
+  "events": {
+    "raise": ["a", "b", "c"],
+    "call": ["a", "b", "c"],
+    "fold": ["a", "b", "c"],
+    "allIn": ["a", "b", "c"],
+    "win": ["a", "b", "c"]
+  }
+}

@@ -1,11 +1,16 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
-import { legalActions, playerView } from '@pokermate/engine';
+import { legalActions, playerView, type HandState } from '@pokermate/engine';
+import type { HandMeta, SessionRecord } from '../db/database';
+import { SessionPanel } from '../table/SessionPanel';
 import { useGame } from '../game/store';
 import { HERO_SEAT } from '../game/setup';
 import { ActionBar } from '../table/ActionBar';
 import { HandLog } from '../table/HandLog';
+import { Dealer } from '../table/Dealer';
+import { useBotRemark, useDealerLine } from '../table/chatter';
+import { useHandLines } from '../table/handLines';
 import { TableView } from '../table/TableView';
 import { useKeyboardShortcuts } from '../table/useKeyboardShortcuts';
 import { useFormatAmount } from '../table/format';
@@ -18,7 +23,6 @@ export function TableScreen() {
   const navigate = useNavigate();
   const game = useGame();
   const [missing, setMissing] = useState(false);
-  const fmt = useFormatAmount(game.hand?.bigBlind ?? 300);
 
   useEffect(() => {
     if (useGame.getState().status === 'idle') {
@@ -56,6 +60,27 @@ export function TableScreen() {
     return <p className="p-8 text-center text-muted">{t('table.loading')}</p>;
   }
 
+  return <PlayingTable hand={hand} session={session} handMeta={handMeta} />;
+}
+
+function PlayingTable({
+  hand,
+  session,
+  handMeta,
+}: {
+  hand: HandState;
+  session: SessionRecord;
+  handMeta: HandMeta;
+}) {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const game = useGame();
+  const fmt = useFormatAmount(hand.bigBlind);
+  const complete = hand.status === 'complete';
+  const lines = useHandLines(hand);
+  const dealerLine = useDealerLine(hand, lines[lines.length - 1]);
+  const remark = useBotRemark(hand);
+
   const view = playerView(hand, HERO_SEAT);
   const heroTurn = hand.status === 'betting' && hand.toAct === HERO_SEAT;
   const legal = heroTurn ? legalActions(hand) : null;
@@ -74,6 +99,7 @@ export function TableScreen() {
           tableSize={session.setup.tableSize}
           botProfiles={session.botProfiles}
           thinking={game.botThinking}
+          remark={session.setup.chatter === false ? null : remark}
         />
         {game.error && (
           <p role="alert" className="text-red-700">
@@ -150,7 +176,9 @@ export function TableScreen() {
           </div>
         </div>
       </div>
-      <aside className="w-full lg:w-72">
+      <aside className="flex w-full flex-col gap-3 lg:w-72">
+        <SessionPanel bigBlind={hand.bigBlind} />
+        {session.setup.chatter !== false && <Dealer line={dealerLine} />}
         <HandLog hand={hand} />
       </aside>
     </div>

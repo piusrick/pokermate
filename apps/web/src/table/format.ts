@@ -15,8 +15,16 @@ export function bbToChips(value: number, bigBlind = 100): number {
   return Math.round(value * bigBlind);
 }
 
-export function seatName(t: TFunction, seat: number): string {
-  return seat === HERO_SEAT ? t('table.you') : t('bots.name', { n: seat });
+export function seatName(t: TFunction, seat: number, names?: Record<number, string>): string {
+  if (seat === HERO_SEAT) return t('table.you');
+  return names?.[seat] ?? t('bots.name', { n: seat });
+}
+
+/** Seat names for the current game: "You" for the hero, the bot's name otherwise. */
+export function useSeatName(): (seat: number) => string {
+  const { t } = useTranslation();
+  const names = useGame((s) => s.session?.botNames);
+  return (seat) => seatName(t, seat, names);
 }
 
 export const SUIT_SYMBOL = { s: '♠', h: '♥', d: '♦', c: '♣' } as const;

@@ -89,6 +89,8 @@ describe('game store', () => {
       if (putMoneyIn) voluntary++;
       await g().nextHand();
     }
+    const heroNetFromPanel = g().sessionStats.net;
+    expect(g().sessionStats.hands).toBe(8);
     const id = (await g().endSession())!;
     // The ninth hand was dealt but never finished, so it is not stored.
     const s = summarise(await database.hands.where('sessionId').equals(id).toArray());
@@ -98,6 +100,7 @@ describe('game store', () => {
     expect(s.bbPer100).toBe(round1((heroNet / 300 / 8) * 100));
     expect(s.vpip).toBe(round1((voluntary / 8) * 100));
     expect(s.pfr).toBe(0); // the test hero never raises
+    expect(heroNet).toBe(heroNetFromPanel);
     expect((await database.sessions.get(id))!.endedAt).not.toBeNull();
     expect(await database.current.get('current')).toBeUndefined();
   });
