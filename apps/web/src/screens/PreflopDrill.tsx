@@ -48,7 +48,7 @@ interface Settings {
 
 const chip = (on: boolean) =>
   `min-h-11 rounded-xl px-4 font-medium ring-1 ${
-    on ? 'bg-accent text-white ring-accent' : 'bg-white text-ink ring-line hover:bg-accent-soft'
+    on ? 'bg-accent text-white ring-accent' : 'bg-panel text-ink ring-line hover:bg-accent-soft'
   }`;
 
 function useSpotText() {
@@ -85,11 +85,11 @@ function Setup({
   const set = (patch: Partial<Settings>) => setS((x) => ({ ...x, ...patch }));
   const blocked = s.mode === 'mistakes' && due === 0;
   return (
-    <div className="space-y-5 rounded-2xl bg-white/90 p-5 ring-1 ring-line">
+    <div className="space-y-5 rounded-2xl bg-panel/90 p-5 ring-1 ring-line">
       <label className="block">
         <span className="font-semibold text-ink">{t('drills.pack')}</span>
         <select
-          className="mt-1 block min-h-11 w-full rounded-xl border border-line bg-white px-3 text-ink"
+          className="mt-1 block min-h-11 w-full rounded-xl border border-line bg-panel px-3 text-ink"
           value={s.packId}
           onChange={(e) => set({ packId: e.target.value })}
         >
@@ -145,7 +145,7 @@ function Setup({
             onChange={(e) =>
               set({ seconds: Math.min(60, Math.max(3, Number(e.target.value) || 10)) })
             }
-            className="mt-1 block min-h-11 w-28 rounded-xl border border-line bg-white px-3 text-ink"
+            className="mt-1 block min-h-11 w-28 rounded-xl border border-line bg-panel px-3 text-ink"
           />
         </label>
       )}
@@ -170,7 +170,7 @@ function Setup({
         type="button"
         disabled={blocked}
         onClick={() => onStart(s)}
-        className="min-h-12 rounded-xl bg-accent px-6 text-lg font-semibold text-white hover:bg-accent-strong disabled:opacity-50"
+        className="min-h-12 rounded-xl bg-accent px-6 text-lg font-semibold text-white hover:bg-accent-deep disabled:opacity-50"
       >
         {t('drills.start')}
       </button>
@@ -400,7 +400,7 @@ export function PreflopDrill() {
     return (
       <div className="mx-auto max-w-3xl space-y-4 p-4 sm:p-6">
         {header}
-        <div className="rounded-2xl bg-white/90 p-6 ring-1 ring-line" data-testid="drill-result">
+        <div className="rounded-2xl bg-panel/90 p-6 ring-1 ring-line" data-testid="drill-result">
           <h2 className="text-xl font-bold text-ink">{t('drills.done')}</h2>
           <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {(
@@ -477,7 +477,7 @@ export function PreflopDrill() {
       </div>
       <div className="grid gap-4 lg:grid-cols-[1fr_20rem]">
         <div className="space-y-4">
-          <div className="rounded-2xl bg-white/90 p-5 ring-1 ring-line">
+          <div className="rounded-2xl bg-panel/90 p-5 ring-1 ring-line">
             <p className="text-lg font-semibold text-ink" data-testid="drill-spot">
               {spot(question)}
             </p>
@@ -503,8 +503,8 @@ export function PreflopDrill() {
                   onClick={() => void answer(a)}
                   className={`min-h-12 min-w-28 rounded-xl px-4 font-semibold ring-1 disabled:opacity-60 ${
                     fb?.answer === a
-                      ? 'bg-ink text-white ring-ink'
-                      : 'bg-white text-ink ring-line hover:bg-accent-soft'
+                      ? 'bg-ink text-panel ring-ink'
+                      : 'bg-panel text-ink ring-line hover:bg-accent-soft'
                   }`}
                 >
                   {t(
@@ -517,7 +517,7 @@ export function PreflopDrill() {
           </div>
           {fb && (
             <div
-              className="rounded-2xl bg-white/90 p-5 ring-1 ring-line"
+              className="rounded-2xl bg-panel/90 p-5 ring-1 ring-line"
               data-testid="drill-feedback"
             >
               <p
@@ -555,7 +555,7 @@ export function PreflopDrill() {
                 type="button"
                 autoFocus
                 onClick={next}
-                className="mt-4 min-h-12 rounded-xl bg-accent px-6 font-semibold text-white hover:bg-accent-strong"
+                className="mt-4 min-h-12 rounded-xl bg-accent px-6 font-semibold text-white hover:bg-accent-deep"
               >
                 {lastAnswered ? t('drills.finish') : t('drills.next')}
               </button>

@@ -674,5 +674,78 @@
     "asText": "{{action}} range as text",
     "textHint": "For example AA,AKs,KQo:0.5,T9s-65s. Hands not listed lose this action.",
     "applyText": "Apply text"
+  },
+  "settings": {
+    "title": "Settings",
+    "look": "Look and sound",
+    "theme": "Theme",
+    "themes": {
+      "system": "Match my device",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "fourColour": "Four-colour deck (blue diamonds, green clubs)",
+    "motion": "Animation speed",
+    "motions": {
+      "normal": "Normal",
+      "fast": "Fast",
+      "off": "Off"
+    },
+    "sound": "Sounds",
+    "soundHint": "Short tones when cards are dealt, when it is your turn and when you win a pot.",
+    "playDefaults": "New game defaults",
+    "you": "You",
+    "nickname": "Nickname for private rooms",
+    "nicknameHint": "1 to {{max}} characters. Friends see this name in rooms.",
+    "nicknameInvalid": "Enter at least one letter or number.",
+    "save": "Save",
+    "saved": "Saved.",
+    "data": {
+      "title": "Your data",
+      "hint": "Everything is kept on this device only. Back it up to move it to another browser or keep a copy.",
+      "export": "Back up to a file",
+      "import": "Restore from a file",
+      "importHint": "Restoring replaces everything on this device with the backup. The file is checked first; nothing changes if it is refused.",
+      "exported": "Backup saved.",
+      "imported": "Backup restored.",
+      "resetTitle": "Reset all data",
+      "resetHint": "Deletes every hand, session, drill answer, range pack and setting on this device. Type {{word}} to confirm.",
+      "resetLabel": "Type {{word}} to confirm",
+      "reset": "Reset all data",
+      "resetDone": "All data deleted.",
+      "errors": {
+        "notJson": "That file is not a PokerMate backup (it could not be read).",
+        "wrongFormat": "That file is not a PokerMate backup.",
+        "newerVersion": "That backup is from a newer version of PokerMate (database version {{detail}}). Update the app first.",
+        "olderVersion": "That backup is from an older database version ({{detail}}) that cannot be restored.",
+        "badTable": "The backup is damaged: the {{detail}} list is missing.",
+        "badRow": "The backup is damaged: entry {{detail}} is incomplete."
+      }
+    }
+  },
+  "about": {
+    "title": "About PokerMate",
+    "back": "Back to Settings",
+    "linkHint": "Play money only, 18+, help and open-source licences.",
+    "practiceTitle": "Practice only",
+    "playMoney": "PokerMate is a play-money practice app. Chips have no value: they cannot be bought, sold, won as prizes or exchanged for anything.",
+    "adults": "PokerMate is for adults aged 18 or over.",
+    "noLiveHelp": "The coach only works inside PokerMate. Do not use it during real-money games.",
+    "privacy": "Your hands, drills and settings stay on this device.",
+    "helpTitle": "Need to talk to someone?",
+    "helpBody": "If gambling is causing problems for you or someone close to you, free and confidential help is available any time.",
+    "helpLink": "Gambling Help Online (gamblinghelponline.org.au)",
+    "licencesTitle": "Open-source licences",
+    "licencesBody": "PokerMate is built with these open-source packages."
+  },
+  "firstRun": {
+    "step": "Step {{n}} of {{total}}",
+    "next": "Next",
+    "back": "Back",
+    "skip": "Skip for now",
+    "finish": "Save and start",
+    "welcomeTitle": "Welcome to PokerMate",
+    "confirmAdult": "I am 18 or over",
+    "nicknameTitle": "Pick a nickname"
   }
 }

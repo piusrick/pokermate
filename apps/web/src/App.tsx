@@ -12,9 +12,17 @@ import { Replayer } from './screens/Replayer';
 import { SessionSummary } from './screens/SessionSummary';
 import { Stats } from './screens/Stats';
 import { TableScreen } from './screens/TableScreen';
+import { Settings } from './screens/Settings';
+import { About } from './screens/About';
+import { FirstRun } from './screens/FirstRun';
+import { useSettings } from './settings/store';
 
 /** The app's routes. main.tsx wraps this in a BrowserRouter; tests use a MemoryRouter. */
 export function App() {
+  const loaded = useSettings((s) => s.loaded);
+  const confirmed = useSettings((s) => s.ageConfirmedAt);
+  // First run: nothing else is reachable until the player confirms they are 18 or over.
+  if (loaded && !confirmed) return <FirstRun />;
   return (
     <Routes>
       <Route element={<Layout />}>
@@ -30,7 +38,8 @@ export function App() {
         <Route path="history" element={<History />} />
         <Route path="history/:id" element={<Replayer />} />
         <Route path="stats" element={<Stats />} />
-        <Route path="settings" element={<ComingSoon screenKey="nav.settings" />} />
+        <Route path="settings" element={<Settings />} />
+        <Route path="settings/about" element={<About />} />
         <Route path="*" element={<Home />} />
       </Route>
     </Routes>

@@ -119,7 +119,7 @@ export function Stats() {
       </div>
 
       {inScope.length === 0 ? (
-        <div className="mt-6 rounded-2xl bg-white/90 p-8 text-center ring-1 ring-line">
+        <div className="mt-6 rounded-2xl bg-panel/90 p-8 text-center ring-1 ring-line">
           <p className="text-ink">{t('stats.empty')}</p>
           <Link
             to="/play"
@@ -174,7 +174,7 @@ export function Stats() {
             ))}
           </dl>
 
-          <section className="mt-6 rounded-2xl bg-white/90 p-4 ring-1 ring-line">
+          <section className="mt-6 rounded-2xl bg-panel/90 p-4 ring-1 ring-line">
             <h2 className="font-semibold text-ink">{t('stats.chartTitle')}</h2>
             <WinningsChart points={chart} />
           </section>
@@ -200,7 +200,7 @@ function Tile({
   help?: string;
 }) {
   return (
-    <div className="rounded-2xl bg-white p-4 ring-1 ring-line" title={help}>
+    <div className="rounded-2xl bg-panel p-4 ring-1 ring-line" title={help}>
       <dt className="text-sm text-muted">{label}</dt>
       <dd className="text-xl font-bold text-ink" data-testid={`stats-${id}`}>
         {value}

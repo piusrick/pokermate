@@ -17,6 +17,7 @@ import {
   type TableSize,
 } from '../game/setup';
 import { useGame } from '../game/store';
+import { useSettings } from '../settings/store';
 
 const DIFFICULTIES: Difficulty[] = ['easy', 'medium', 'hard'];
 
@@ -24,13 +25,20 @@ const chip = (on: boolean) =>
   'min-h-11 rounded-xl border-2 px-4 font-medium transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent ' +
   (on
     ? 'border-accent bg-accent-soft text-accent-strong'
-    : 'border-line bg-white text-ink hover:border-accent/60');
+    : 'border-line bg-panel text-ink hover:border-accent/60');
 
 export function PlaySetup() {
   const { t, i18n } = useTranslation();
   const num = (n: number) => new Intl.NumberFormat(i18n.resolvedLanguage ?? 'en').format(n);
   const navigate = useNavigate();
-  const [setup, setSetup] = useState<Setup>(() => defaultSetup());
+  const [setup, setSetup] = useState<Setup>(() => {
+    const prefs = useSettings.getState();
+    return normalizeSetup({
+      ...defaultSetup(),
+      stackBb: prefs.defaultStackBb,
+      botDelayMs: prefs.defaultBotDelayMs,
+    });
+  });
   const [starting, setStarting] = useState(false);
   const coachMode = useCoachSettings((s) => s.mode);
   const setCoachMode = useCoachSettings((s) => s.setMode);
@@ -111,7 +119,7 @@ export function PlaySetup() {
             {setup.bots.map((choice, i) => (
               <label
                 key={i}
-                className="flex items-center justify-between gap-3 rounded-xl bg-white p-2 ring-1 ring-line"
+                className="flex items-center justify-between gap-3 rounded-xl bg-panel p-2 ring-1 ring-line"
               >
                 <span className="text-ink">{t('setup.seat', { n: i + 1 })}</span>
                 <select
@@ -121,7 +129,7 @@ export function PlaySetup() {
                     bots[i] = e.target.value as SeatChoice;
                     update({ bots });
                   }}
-                  className="min-h-11 rounded-lg border border-line bg-white px-2"
+                  className="min-h-11 rounded-lg border border-line bg-panel px-2"
                 >
                   <option value="random">{t('setup.random')}</option>
                   {PROFILE_IDS.map((id) => (
@@ -227,7 +235,7 @@ export function PlaySetup() {
         <button
           type="submit"
           disabled={starting}
-          className="min-h-14 w-full rounded-2xl bg-accent text-lg font-semibold text-white hover:bg-accent-strong disabled:opacity-50"
+          className="min-h-14 w-full rounded-2xl bg-accent text-lg font-semibold text-white hover:bg-accent-deep disabled:opacity-50"
         >
           {t('setup.start')}
         </button>

@@ -5,6 +5,8 @@ import { freshGame } from '../test-utils';
 import { useGame } from '../game/store';
 import { defaultSetup, HERO_SEAT } from '../game/setup';
 import { legalActions } from '@pokermate/engine';
+import { STARTER_PACK } from '../drills/packs';
+import { DEFAULT_PREFERENCES, fromRecord } from '../settings/store';
 
 describe('database', () => {
   it('database upgrade from version 1 to 2 keeps every hand and session', async () => {
@@ -86,7 +88,78 @@ describe('database', () => {
     expect(await v3.drillAttempts.count()).toBe(0);
     expect(await v3.reviewQueue.count()).toBe(0);
     expect(await v3.ranges.count()).toBe(0);
-    expect(v3.verno).toBe(3);
+    expect(v3.verno).toBeGreaterThanOrEqual(3);
     v3.close();
+  });
+  it('database upgrade from version 3 to 4 keeps every hand, drill answer and pack', async () => {
+    const source = freshGame();
+    const g = () => useGame.getState();
+    await g().startSession({ ...defaultSetup(6), botDelayMs: 0 });
+    for (let i = 0; i < 3; i++) {
+      while (g().hand!.status === 'betting' && g().hand!.toAct === HERO_SEAT) {
+        await g().act(legalActions(g().hand!)!.canCheck ? { type: 'check' } : { type: 'fold' });
+      }
+      await g().nextHand();
+    }
+    const hands = await source.hands.toArray();
+    const sessions = await source.sessions.toArray();
+    const settings = {
+      id: 'settings',
+      schemaVersion: 3,
+      language: 'zh-Hans',
+      coachMode: 'review',
+      coachPackId: 'mine',
+    };
+    const attempt = {
+      id: 'a1',
+      drill: 'outs',
+      promptRef: 'outs|x',
+      answer: 9,
+      correct: true,
+      result: 'right',
+      msTaken: 1200,
+      at: '2026-12-10T01:00:00.000Z',
+      runId: 'r1',
+      mode: 'practice',
+    };
+    const review = {
+      id: 'rfi-UTG|A5o',
+      drill: 'preflop',
+      promptRef: 'rfi-UTG|A5o',
+      dueAt: 5,
+      streak: 0,
+    };
+    const pack = { ...STARTER_PACK, id: 'mine', name: 'Mine', source: 'owner', updatedAt: 'x' };
+
+    const name = `upgrade4-${Math.random()}`;
+    const v3 = new Dexie(name);
+    v3.version(3).stores({
+      sessions: 'id, startedAt',
+      hands: 'id, sessionId, startedAt, flaggedKey, *tags, heroPosition',
+      settings: 'id',
+      current: 'id',
+      ranges: 'id',
+      drillAttempts: 'id, drill, at, result, runId',
+      reviewQueue: 'id, dueAt, drill',
+    });
+    await v3.table('hands').bulkPut(hands);
+    await v3.table('sessions').bulkPut(sessions);
+    await v3.table('settings').put(settings);
+    await v3.table('drillAttempts').put(attempt);
+    await v3.table('reviewQueue').put(review);
+    await v3.table('ranges').put(pack);
+    v3.close();
+
+    const v4 = new PokerMateDB(name);
+    expect(await v4.hands.toArray()).toEqual(hands);
+    expect(await v4.sessions.toArray()).toEqual(sessions);
+    expect(await v4.settings.get('settings')).toEqual(settings);
+    expect(await v4.drillAttempts.toArray()).toEqual([attempt]);
+    expect(await v4.reviewQueue.toArray()).toEqual([review]);
+    expect(await v4.ranges.toArray()).toEqual([pack]);
+    expect(v4.verno).toBe(4);
+    // Settings saved before version 4 read as the defaults.
+    expect(fromRecord(await v4.settings.get('settings'))).toEqual(DEFAULT_PREFERENCES);
+    v4.close();
   });
 });

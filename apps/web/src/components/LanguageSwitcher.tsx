@@ -29,7 +29,7 @@ export function LanguageSwitcher() {
               'flex min-h-14 items-center justify-center gap-2 rounded-2xl border-2 px-4 py-3 text-lg font-medium transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent ' +
               (active
                 ? 'border-accent bg-accent-soft text-accent-strong'
-                : 'border-line bg-white text-ink hover:border-accent/60 hover:bg-accent-soft/50')
+                : 'border-line bg-panel text-ink hover:border-accent/60 hover:bg-accent-soft/50')
             }
           >
             <span

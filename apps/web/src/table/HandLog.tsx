@@ -15,7 +15,7 @@ export function HandLog({ hand }: { hand: HandState }) {
   return (
     <section
       aria-labelledby="hand-log-title"
-      className="rounded-2xl bg-white/90 p-4 ring-1 ring-line"
+      className="rounded-2xl bg-panel/90 p-4 ring-1 ring-line"
     >
       <h2 id="hand-log-title" className="mb-2 text-sm font-semibold text-ink">
         {t('table.handLog')}

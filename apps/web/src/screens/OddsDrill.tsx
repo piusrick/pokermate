@@ -27,7 +27,7 @@ const RUN_MODES: RunMode[] = ['quick20', 'endless'];
 
 const chip = (on: boolean) =>
   `min-h-11 rounded-xl px-4 font-medium ring-1 ${
-    on ? 'bg-accent text-white ring-accent' : 'bg-white text-ink ring-line hover:bg-accent-soft'
+    on ? 'bg-accent text-white ring-accent' : 'bg-panel text-ink ring-line hover:bg-accent-soft'
   }`;
 
 const one = (x: number) => Math.round(x * 10) / 10;
@@ -255,7 +255,7 @@ export function OddsDrill() {
     return (
       <div className="mx-auto max-w-3xl space-y-4 p-4 sm:p-6">
         {header}
-        <div className="space-y-5 rounded-2xl bg-white/90 p-5 ring-1 ring-line">
+        <div className="space-y-5 rounded-2xl bg-panel/90 p-5 ring-1 ring-line">
           <fieldset>
             <legend className="font-semibold text-ink">{t('odds.pick')}</legend>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -292,7 +292,7 @@ export function OddsDrill() {
           <button
             type="button"
             onClick={start}
-            className="min-h-12 rounded-xl bg-accent px-6 text-lg font-semibold text-white hover:bg-accent-strong"
+            className="min-h-12 rounded-xl bg-accent px-6 text-lg font-semibold text-white hover:bg-accent-deep"
           >
             {t('drills.start')}
           </button>
@@ -306,7 +306,7 @@ export function OddsDrill() {
     return (
       <div className="mx-auto max-w-3xl space-y-4 p-4 sm:p-6">
         {header}
-        <div className="rounded-2xl bg-white/90 p-6 ring-1 ring-line" data-testid="drill-result">
+        <div className="rounded-2xl bg-panel/90 p-6 ring-1 ring-line" data-testid="drill-result">
           <h2 className="text-xl font-bold text-ink">{t('drills.done')}</h2>
           <dl className="mt-4 grid grid-cols-3 gap-3">
             {(
@@ -385,7 +385,7 @@ export function OddsDrill() {
       </div>
       <div className="grid gap-4 lg:grid-cols-[1fr_20rem]">
         <div className="space-y-4">
-          <div className="rounded-2xl bg-white/90 p-5 ring-1 ring-line" data-testid="odds-question">
+          <div className="rounded-2xl bg-panel/90 p-5 ring-1 ring-line" data-testid="odds-question">
             <Prompt q={question} rangeName={rangeName} />
             <form
               className="mt-4 flex flex-wrap items-end gap-2"
@@ -407,13 +407,13 @@ export function OddsDrill() {
                   value={value}
                   disabled={grade !== null}
                   onChange={(e) => setValue(e.target.value)}
-                  className="mt-1 block min-h-12 w-32 rounded-xl border border-line bg-white px-3 text-lg text-ink"
+                  className="mt-1 block min-h-12 w-32 rounded-xl border border-line bg-panel px-3 text-lg text-ink"
                 />
               </label>
               {!grade ? (
                 <button
                   type="submit"
-                  className="min-h-12 rounded-xl bg-accent px-6 font-semibold text-white hover:bg-accent-strong"
+                  className="min-h-12 rounded-xl bg-accent px-6 font-semibold text-white hover:bg-accent-deep"
                 >
                   {t('odds.check')}
                 </button>
@@ -421,7 +421,7 @@ export function OddsDrill() {
                 <button
                   type="submit"
                   autoFocus
-                  className="min-h-12 rounded-xl bg-accent px-6 font-semibold text-white hover:bg-accent-strong"
+                  className="min-h-12 rounded-xl bg-accent px-6 font-semibold text-white hover:bg-accent-deep"
                 >
                   {last ? t('drills.finish') : t('drills.next')}
                 </button>
@@ -430,7 +430,7 @@ export function OddsDrill() {
           </div>
           {grade && (
             <div
-              className="rounded-2xl bg-white/90 p-5 ring-1 ring-line"
+              className="rounded-2xl bg-panel/90 p-5 ring-1 ring-line"
               data-testid="drill-feedback"
             >
               <p

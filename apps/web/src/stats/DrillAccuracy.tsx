@@ -161,7 +161,7 @@ export function DrillAccuracy() {
   if (attempts === null) return null;
   return (
     <section
-      className="mt-6 rounded-2xl bg-white/90 p-4 ring-1 ring-line"
+      className="mt-6 rounded-2xl bg-panel/90 p-4 ring-1 ring-line"
       data-testid="drill-accuracy"
     >
       <h2 className="font-semibold text-ink">{t('stats.drills.title')}</h2>

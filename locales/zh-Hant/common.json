@@ -674,5 +674,78 @@
     "asText": "{{action}}範圍（文字）",
     "textHint": "例如 AA,AKs,KQo:0.5,T9s-65s。未列出的牌會移除此動作。",
     "applyText": "套用文字"
+  },
+  "settings": {
+    "title": "設定",
+    "look": "外觀與音效",
+    "theme": "主題",
+    "themes": {
+      "system": "跟隨裝置",
+      "light": "淺色",
+      "dark": "深色"
+    },
+    "fourColour": "四色牌（藍色方塊、綠色梅花）",
+    "motion": "動畫速度",
+    "motions": {
+      "normal": "正常",
+      "fast": "快",
+      "off": "關閉"
+    },
+    "sound": "音效",
+    "soundHint": "發牌、輪到你行動和贏得底池時播放短提示音。",
+    "playDefaults": "新牌局預設值",
+    "you": "你",
+    "nickname": "私人房間暱稱",
+    "nicknameHint": "1 到 {{max}} 個字元。朋友在房間裡會看到這個名字。",
+    "nicknameInvalid": "請至少輸入一個字母、數字或中文字。",
+    "save": "儲存",
+    "saved": "已儲存。",
+    "data": {
+      "title": "你的資料",
+      "hint": "所有資料只儲存在這台裝置上。備份後可以移到其他瀏覽器，或留作副本。",
+      "export": "備份到檔案",
+      "import": "從檔案還原",
+      "importHint": "還原會用備份取代這台裝置上的全部資料。檔案會先經過檢查；如果被拒絕，什麼都不會改變。",
+      "exported": "備份已儲存。",
+      "imported": "備份已還原。",
+      "resetTitle": "重設全部資料",
+      "resetHint": "刪除這台裝置上的所有手牌、牌局、練習答案、範圍包和設定。輸入 {{word}} 以確認。",
+      "resetLabel": "輸入 {{word}} 以確認",
+      "reset": "重設全部資料",
+      "resetDone": "全部資料已刪除。",
+      "errors": {
+        "notJson": "這個檔案不是 PokerMate 備份（無法讀取）。",
+        "wrongFormat": "這個檔案不是 PokerMate 備份。",
+        "newerVersion": "這個備份來自較新版本的 PokerMate（資料庫版本 {{detail}}）。請先更新 App。",
+        "olderVersion": "這個備份來自無法還原的舊資料庫版本（{{detail}}）。",
+        "badTable": "備份已損毀：缺少 {{detail}} 清單。",
+        "badRow": "備份已損毀：第 {{detail}} 項不完整。"
+      }
+    }
+  },
+  "about": {
+    "title": "關於 PokerMate",
+    "back": "返回設定",
+    "linkHint": "僅限遊戲幣、18 歲以上、求助與開放原始碼授權。",
+    "practiceTitle": "僅供練習",
+    "playMoney": "PokerMate 是使用遊戲幣的練習 App。籌碼沒有任何價值：不能購買、出售、作為獎品贏取或兌換任何東西。",
+    "adults": "PokerMate 僅供 18 歲以上的成年人使用。",
+    "noLiveHelp": "教練只在 PokerMate 內部運作。請勿在真錢牌局中使用。",
+    "privacy": "你的手牌、練習和設定都儲存在這台裝置上。",
+    "helpTitle": "需要找人聊聊嗎？",
+    "helpBody": "如果賭博為你或身邊的人帶來困擾，隨時可以獲得免費且保密的協助。",
+    "helpLink": "Gambling Help Online（gamblinghelponline.org.au）",
+    "licencesTitle": "開放原始碼授權",
+    "licencesBody": "PokerMate 使用了以下開放原始碼套件。"
+  },
+  "firstRun": {
+    "step": "第 {{n}} 步，共 {{total}} 步",
+    "next": "下一步",
+    "back": "返回",
+    "skip": "暫時略過",
+    "finish": "儲存並開始",
+    "welcomeTitle": "歡迎使用 PokerMate",
+    "confirmAdult": "我已年滿 18 歲",
+    "nicknameTitle": "選一個暱稱"
   }
 }

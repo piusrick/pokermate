@@ -23,7 +23,7 @@ export function Dealer({ line }: { line: string }) {
   return (
     <section
       aria-label={t('dealer.title')}
-      className="flex items-start gap-3 rounded-2xl bg-white/90 p-3 ring-1 ring-line"
+      className="flex items-start gap-3 rounded-2xl bg-panel/90 p-3 ring-1 ring-line"
     >
       <DealerPortrait />
       <div className="min-w-0 flex-1">

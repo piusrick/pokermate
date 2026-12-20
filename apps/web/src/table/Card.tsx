@@ -1,6 +1,7 @@
 import type { Card as CardCode } from '@pokermate/shared';
-
+import { useSettings } from '../settings/store';
 import { cardText, SUIT_SYMBOL } from './format';
+
 const TWO_COLOUR = {
   s: 'text-slate-900',
   h: 'text-red-600',
@@ -17,6 +18,7 @@ const FOUR_COLOUR = {
 interface Props {
   card: CardCode | null;
   size?: 'md' | 'lg';
+  /** Defaults to the Settings choice. */
   fourColour?: boolean;
   dim?: boolean;
   /** Flip in when first shown (new board cards, a new hand). */
@@ -29,11 +31,16 @@ interface Props {
 export function Card({
   card,
   size = 'md',
-  fourColour = false,
+  fourColour,
   dim = false,
   deal = false,
   delayMs = 0,
 }: Props) {
+  const fourSetting = useSettings((s) => s.fourColour);
+  const motion = useSettings((s) => s.motion);
+  const four = fourColour ?? fourSetting;
+  const flip = deal && motion !== 'off';
+  const delay = flip && motion === 'normal' ? delayMs : 0;
   const box =
     size === 'lg'
       ? 'h-20 w-14 text-2xl sm:h-24 sm:w-16 sm:text-3xl'
@@ -47,15 +54,15 @@ export function Card({
     );
   }
   const suit = card[1] as keyof typeof SUIT_SYMBOL;
-  const colour = (fourColour ? FOUR_COLOUR : TWO_COLOUR)[suit];
+  const colour = (four ? FOUR_COLOUR : TWO_COLOUR)[suit];
   const text = cardText(card);
   return (
     <div
       role="img"
       aria-label={text}
       data-card={card}
-      style={delayMs ? { animationDelay: `${delayMs}ms` } : undefined}
-      className={`${box} ${colour} ${dim ? 'opacity-50' : ''} ${deal ? 'animate-deal' : ''} flex flex-col items-center justify-center rounded-lg border border-slate-300 bg-white font-bold leading-none shadow-md`}
+      style={delay ? { animationDelay: `${delay}ms` } : undefined}
+      className={`${box} ${colour} ${dim ? 'opacity-50' : ''} ${flip ? 'animate-deal' : ''} flex flex-col items-center justify-center rounded-lg border border-slate-300 bg-white font-bold leading-none shadow-md`}
     >
       <span>{text.slice(0, -1)}</span>
       <span aria-hidden="true">{SUIT_SYMBOL[suit]}</span>

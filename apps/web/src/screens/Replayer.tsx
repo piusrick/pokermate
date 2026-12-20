@@ -234,7 +234,7 @@ export function Replayer() {
 
           <aside className="flex w-full flex-col gap-4 lg:w-80">
             <HandLog hand={state} />
-            <section className="rounded-2xl bg-white/90 p-4 ring-1 ring-line">
+            <section className="rounded-2xl bg-panel/90 p-4 ring-1 ring-line">
               <h2 className="text-sm font-semibold text-ink">{t('replayer.tags')}</h2>
               <ul className="mt-2 flex flex-wrap gap-2" data-testid="replay-tags">
                 {hand.tags.map((tag) => (

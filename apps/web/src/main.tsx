@@ -6,6 +6,8 @@ import { isLanguage } from '@pokermate/shared';
 import { App } from './App';
 import { loadStoredLanguage } from './db/settings';
 import { applyLanguage, createI18n } from './i18n';
+import { useSettings } from './settings/store';
+import { watchSystemTheme } from './settings/theme';
 import './styles.css';
 
 const i18n = createI18n();
@@ -26,12 +28,32 @@ if (import.meta.env.MODE === 'e2e') {
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing #root element');
 
-createRoot(root).render(
-  <StrictMode>
-    <I18nextProvider i18n={i18n}>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
-    </I18nextProvider>
-  </StrictMode>,
-);
+// Settings decide the theme and whether the first-run screens show, so read them before drawing.
+async function start(): Promise<void> {
+  const settings = useSettings.getState();
+  await settings.load();
+  if (
+    import.meta.env.MODE === 'e2e' &&
+    localStorage.getItem('pokermate.e2e.adult') === '1' &&
+    !useSettings.getState().ageConfirmedAt
+  ) {
+    // e2e builds only: browser tests start past the first-run screens (see e2e/fixtures.ts).
+    await useSettings.getState().set({ ageConfirmedAt: new Date().toISOString() });
+  }
+  watchSystemTheme();
+  render();
+}
+
+function render(): void {
+  createRoot(root!).render(
+    <StrictMode>
+      <I18nextProvider i18n={i18n}>
+        <BrowserRouter>
+          <App />
+        </BrowserRouter>
+      </I18nextProvider>
+    </StrictMode>,
+  );
+}
+
+void start();

@@ -35,7 +35,7 @@ export function Home() {
 
   return (
     <div className="flex min-h-full items-center justify-center p-6">
-      <div className="animate-rise w-full max-w-xl rounded-3xl bg-white/90 p-8 text-center shadow-[0_20px_60px_-20px_rgba(15,80,75,0.25)] sm:p-10">
+      <div className="animate-rise w-full max-w-xl rounded-3xl bg-panel/90 p-8 text-center shadow-[0_20px_60px_-20px_rgba(15,80,75,0.25)] sm:p-10">
         <div className="mb-5 flex justify-center">
           <Logo />
         </div>
@@ -55,7 +55,7 @@ export function Home() {
           {canResume && (
             <Link
               to="/play/table"
-              className="flex min-h-14 w-full items-center justify-center rounded-2xl bg-accent text-lg font-semibold text-white hover:bg-accent-strong"
+              className="flex min-h-14 w-full items-center justify-center rounded-2xl bg-accent text-lg font-semibold text-white hover:bg-accent-deep"
             >
               {t('home.resume')}
             </Link>
@@ -66,8 +66,8 @@ export function Home() {
             className={
               'min-h-14 w-full rounded-2xl text-lg font-semibold ' +
               (canResume
-                ? 'bg-white text-ink ring-1 ring-line hover:bg-accent-soft'
-                : 'bg-accent text-white hover:bg-accent-strong')
+                ? 'bg-panel text-ink ring-1 ring-line hover:bg-accent-soft'
+                : 'bg-accent text-white hover:bg-accent-deep')
             }
           >
             {t('home.play6')}
@@ -78,7 +78,7 @@ export function Home() {
           </Link>
           <Link
             to="/drills/preflop?mode=quick20"
-            className="mt-2 flex min-h-12 w-full items-center justify-center rounded-2xl bg-white text-lg font-semibold text-ink ring-1 ring-line hover:bg-accent-soft"
+            className="mt-2 flex min-h-12 w-full items-center justify-center rounded-2xl bg-panel text-lg font-semibold text-ink ring-1 ring-line hover:bg-accent-soft"
           >
             {t('home.quick20')}
           </Link>
