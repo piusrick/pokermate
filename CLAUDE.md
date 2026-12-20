@@ -51,7 +51,7 @@ Before saying a task is finished, run `pnpm format:check && pnpm lint && pnpm ty
 ## Conventions
 
 - TypeScript `strict` everywhere.
-- Engine amounts are integer chips; big blind = 100 chips. No floating-point money in the engine.
+- Engine amounts are integer chips; no floating-point money in the engine. Bot games use 150/300 blinds (30,000 chips = 100bb) and show chips by default, with a big-blind display option.
 - Licences: prefer MIT, BSD or Apache-2.0; no GPL code in anything shipped.
 - Dates in docs: DD/MM/YYYY.
 - Traditional Chinese uses Taiwan wording.

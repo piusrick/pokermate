@@ -8,7 +8,7 @@ import { ActionBar } from '../table/ActionBar';
 import { HandLog } from '../table/HandLog';
 import { TableView } from '../table/TableView';
 import { useKeyboardShortcuts } from '../table/useKeyboardShortcuts';
-import { bb } from '../table/format';
+import { useFormatAmount } from '../table/format';
 
 const quiet =
   'min-h-11 rounded-xl px-4 font-medium text-ink ring-1 ring-line hover:bg-white disabled:opacity-40 focus-visible:outline-3 focus-visible:outline-accent';
@@ -18,6 +18,7 @@ export function TableScreen() {
   const navigate = useNavigate();
   const game = useGame();
   const [missing, setMissing] = useState(false);
+  const fmt = useFormatAmount(game.hand?.bigBlind ?? 300);
 
   useEffect(() => {
     if (useGame.getState().status === 'idle') {
@@ -121,7 +122,7 @@ export function TableScreen() {
                 {heroNet !== undefined && (
                   <p className="text-lg font-semibold text-ink" data-testid="hand-result">
                     {t('table.yourResult', {
-                      bb: (heroNet > 0 ? '+' : '') + bb(heroNet, hand.bigBlind),
+                      amount: (heroNet > 0 ? '+' : '') + fmt(heroNet),
                     })}
                   </p>
                 )}

@@ -28,10 +28,11 @@ describe('table view', () => {
         thinking={false}
       />,
     );
-    expect(screen.getByTestId('stack-0').textContent).toBe('99.5bb');
-    expect(screen.getByTestId('stack-1').textContent).toBe('100.5bb');
-    // The big blind's unmatched 0.5bb is returned, so the pot won is 1bb.
-    expect(screen.getByText('Wins 1bb')).toBeTruthy();
+    expect(screen.getByTestId('stack-0').textContent).toBe('9,950');
+    expect(screen.getByTestId('stack-1').textContent).toBe('10,050');
+    // The big blind's unmatched 50 is returned, so the pot won is 100.
+    expect(screen.getByText('Wins 100')).toBeTruthy();
+    expect(screen.getByTestId('pot').textContent).toBe('Pot 100');
     expect(screen.getByText('Tight-aggressive')).toBeTruthy();
   });
 });

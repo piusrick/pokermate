@@ -24,11 +24,17 @@ import {
 } from '../db/database';
 import { defaultRunner, type BotRunner } from './botRunner';
 import { decisionSeed } from './seeds';
-import { HERO_SEAT, normalizeSetup, resolveBots, type PlaySetup } from './setup';
+import {
+  BIG_BLIND,
+  HERO_SEAT,
+  normalizeSetup,
+  SMALL_BLIND,
+  resolveBots,
+  type PlaySetup,
+} from './setup';
 import type { StoredHand } from './summary';
 
 export { HERO_SEAT };
-const BIG_BLIND = 100;
 
 export interface GameDeps {
   runner: BotRunner;
@@ -222,6 +228,8 @@ export const useGame = create<GameState>()((set, get) => {
       const table = createTable({
         tableSize: setup.tableSize,
         firstButton: setup.tableSize - 1,
+        smallBlind: SMALL_BLIND,
+        bigBlind: BIG_BLIND,
         bustRule: 'refill',
         refillStack: stack,
         players: [

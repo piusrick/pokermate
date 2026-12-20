@@ -4,7 +4,7 @@ import { getProfile } from '@pokermate/bots';
 import { HERO_SEAT } from '../game/setup';
 import { Card } from './Card';
 import { Seat } from './Seat';
-import { bb, seatPosition } from './format';
+import { seatPosition, useFormatAmount } from './format';
 
 interface Props {
   view: PlayerView;
@@ -15,8 +15,12 @@ interface Props {
 
 export function TableView({ view, tableSize, botProfiles, thinking }: Props) {
   const { t } = useTranslation();
+  const fmt = useFormatAmount(view.bigBlind);
   const streetBets = view.players.reduce((a, p) => a + p.committed, 0);
-  const middlePot = view.status === 'complete' ? view.pot : view.pot - streetBets;
+  // After the hand, show what was actually won (uncalled chips go back, so they are not in the pot).
+  const middlePot = view.result
+    ? view.result.pots.reduce((a, p) => a + p.amount, 0)
+    : view.pot - streetBets;
   return (
     <div className="relative mx-auto my-12 aspect-[16/10] w-full max-w-4xl">
       <div className="absolute inset-[9%] rounded-[50%] border-[10px] border-amber-900/70 bg-[radial-gradient(ellipse_at_center,oklch(0.62_0.11_160),oklch(0.48_0.1_165))] shadow-inner" />
@@ -31,7 +35,7 @@ export function TableView({ view, tableSize, botProfiles, thinking }: Props) {
             className="rounded-full bg-black/30 px-3 py-1 text-sm font-semibold text-white"
             data-testid="pot"
           >
-            {t('table.pot', { bb: bb(middlePot, view.bigBlind) })}
+            {t('table.pot', { amount: fmt(middlePot) })}
           </div>
         )}
       </div>
@@ -73,7 +77,7 @@ export function TableView({ view, tableSize, botProfiles, thinking }: Props) {
                 className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/90 px-2 py-0.5 text-xs font-semibold text-ink shadow"
                 style={{ left: `${betPos.left}%`, top: `${betPos.top}%` }}
               >
-                {t('table.bb', { bb: bb(p.committed, view.bigBlind) })}
+                {t('table.bb', { amount: fmt(p.committed) })}
               </div>
             )}
           </div>

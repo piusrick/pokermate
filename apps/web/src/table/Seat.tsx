@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import type { PlayerViewSeat } from '@pokermate/engine';
 import { Card } from './Card';
-import { bb, seatName } from './format';
+import { seatName, useFormatAmount } from './format';
 
 interface Props {
   player: PlayerViewSeat;
@@ -29,6 +29,7 @@ export function Seat({
   won = 0,
 }: Props) {
   const { t } = useTranslation();
+  const fmt = useFormatAmount(bigBlind);
   const cards = player.holeCards;
   return (
     <div
@@ -65,7 +66,7 @@ export function Seat({
           className="text-base font-bold text-accent-strong"
           data-testid={`stack-${player.seat}`}
         >
-          {t('table.bb', { bb: bb(player.stack, bigBlind) })}
+          {t('table.bb', { amount: fmt(player.stack) })}
         </div>
         {player.folded && <div className="text-xs text-muted">{t('table.folded')}</div>}
         {player.allIn && (
@@ -74,7 +75,7 @@ export function Seat({
         {thinking && <div className="text-xs text-muted">{t('table.thinking')}</div>}
         {won > 0 && (
           <div className="text-xs font-semibold text-amber-700">
-            {t('table.wins', { bb: bb(won, bigBlind) })}
+            {t('table.wins', { amount: fmt(won) })}
           </div>
         )}
       </div>

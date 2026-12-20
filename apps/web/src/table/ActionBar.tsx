@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { Action } from '@pokermate/shared';
 import type { LegalActions, PlayerView } from '@pokermate/engine';
 import { clampTo, presets, sizedAction, sizingRange } from '../game/presets';
-import { bb, bbToChips } from './format';
+import { bb, bbToChips, useAmountDisplay, useFormatAmount } from './format';
 import { useKeyboardShortcuts } from './useKeyboardShortcuts';
 
 interface Props {
@@ -24,6 +24,12 @@ export function ActionBar({ view, legal, onAct }: Props) {
   const [to, setTo] = useState(() => (options[0] ? options[0].to : (range?.min ?? 0)));
   const [typed, setTyped] = useState<string | null>(null);
   const bigBlind = view.bigBlind;
+  const fmt = useFormatAmount(bigBlind);
+  const inChips = useAmountDisplay() === 'chips';
+  // The amount box takes chips, or big blinds in big-blind mode.
+  const toChips = (typedValue: string) =>
+    inChips ? Math.round(Number(typedValue) || 0) : bbToChips(Number(typedValue) || 0, bigBlind);
+  const boxValue = (chips: number) => (inChips ? String(chips) : bb(chips, bigBlind));
 
   const canFold = legal.toCall > 0;
   const shortCall = !legal.canCheck && !legal.call && legal.allIn !== null;
@@ -43,7 +49,7 @@ export function ActionBar({ view, legal, onAct }: Props) {
   };
   const confirm = () => {
     if (!range) return;
-    const amount = typed !== null ? clampTo(legal, bbToChips(Number(typed), bigBlind)) : to;
+    const amount = typed !== null ? clampTo(legal, toChips(typed)) : to;
     onAct(sizedAction(legal, amount));
   };
   const openOrConfirm = () => {
@@ -64,13 +70,13 @@ export function ActionBar({ view, legal, onAct }: Props) {
   });
   useKeyboardShortcuts(shortcuts);
 
-  const shownTo = typed !== null ? clampTo(legal, bbToChips(Number(typed) || 0, bigBlind)) : to;
+  const shownTo = typed !== null ? clampTo(legal, toChips(typed)) : to;
   const confirmLabel =
     legal.allIn && shownTo >= legal.allIn.to
-      ? t('table.allInTo', { bb: bb(shownTo, bigBlind) })
+      ? t('table.allInTo', { amount: fmt(shownTo) })
       : isBet
-        ? t('table.betTo', { bb: bb(shownTo, bigBlind) })
-        : t('table.raiseTo', { bb: bb(shownTo, bigBlind) });
+        ? t('table.betTo', { amount: fmt(shownTo) })
+        : t('table.raiseTo', { amount: fmt(shownTo) });
 
   return (
     <div className="relative flex flex-col items-end gap-3" data-testid="action-bar">
@@ -105,12 +111,12 @@ export function ActionBar({ view, legal, onAct }: Props) {
             <input
               type="number"
               aria-label={t('table.amount')}
-              min={Number(bb(range.min, bigBlind))}
-              max={Number(bb(range.max, bigBlind))}
-              step={0.5}
-              value={typed ?? bb(to, bigBlind)}
+              min={Number(boxValue(range.min))}
+              max={Number(boxValue(range.max))}
+              step={inChips ? bigBlind / 2 : 0.5}
+              value={typed ?? boxValue(to)}
               onChange={(e) => setTyped(e.target.value)}
-              onBlur={() => typed !== null && choose(bbToChips(Number(typed) || 0, bigBlind))}
+              onBlur={() => typed !== null && choose(toChips(typed))}
               className="h-11 w-24 rounded-xl border border-line px-2 text-right text-lg"
             />
           </div>
@@ -135,8 +141,8 @@ export function ActionBar({ view, legal, onAct }: Props) {
           {legal.canCheck
             ? t('table.check')
             : legal.call
-              ? t('table.call', { bb: bb(legal.call.amount, bigBlind) })
-              : t('table.allInTo', { bb: bb(legal.allIn?.to ?? 0, bigBlind) })}
+              ? t('table.call', { amount: fmt(legal.call.amount) })
+              : t('table.allInTo', { amount: fmt(legal.allIn?.to ?? 0) })}
         </button>
         <button
           type="button"

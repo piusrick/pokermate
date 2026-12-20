@@ -94,8 +94,8 @@ describe('game store', () => {
     const s = summarise(await database.hands.where('sessionId').equals(id).toArray());
     const round1 = (x: number) => Math.round(x * 10) / 10;
     expect(s.hands).toBe(8);
-    expect(s.netBb).toBe(round1(heroNet / 100));
-    expect(s.bbPer100).toBe(round1((heroNet / 100 / 8) * 100));
+    expect(s.netBb).toBe(round1(heroNet / 300));
+    expect(s.bbPer100).toBe(round1((heroNet / 300 / 8) * 100));
     expect(s.vpip).toBe(round1((voluntary / 8) * 100));
     expect(s.pfr).toBe(0); // the test hero never raises
     expect((await database.sessions.get(id))!.endedAt).not.toBeNull();
@@ -176,7 +176,7 @@ describe('game store', () => {
     });
     await g().nextHand();
     const hero = g().hand!.players.find((p) => p.seat === HERO_SEAT)!;
-    expect(hero.startStack).toBe(10_000);
+    expect(hero.startStack).toBe(30_000);
   });
 
   it('reports a bot failure instead of freezing', async () => {

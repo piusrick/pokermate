@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import type { HandState } from '@pokermate/engine';
 import { HERO_SEAT } from '../game/setup';
-import { bb, cardText, seatName } from './format';
+import { cardText, seatName, useFormatAmount } from './format';
 
 /** "flush Ah 9h 7h 4h 2h" -> "flush" (the engine's language-neutral hand text). */
 export function handCategoryKey(winningHand: string | undefined): string | null {
@@ -10,7 +10,7 @@ export function handCategoryKey(winningHand: string | undefined): string | null 
 
 export function useHandLines(hand: HandState): string[] {
   const { t } = useTranslation();
-  const big = hand.bigBlind;
+  const fmt = useFormatAmount(hand.bigBlind);
   const name = (seat: number) => seatName(t, seat);
   // The hero gets their own wording ("You fold", not "You folds").
   const say = (seat: number, key: string, values: Record<string, string> = {}) =>
@@ -19,7 +19,7 @@ export function useHandLines(hand: HandState): string[] {
       : t(`log.${key}`, { name: name(seat), ...values });
   const lines: string[] = [];
   for (const p of hand.posts) {
-    lines.push(say(p.seat, p.kind, { bb: bb(p.amount, big) }));
+    lines.push(say(p.seat, p.kind, { amount: fmt(p.amount) }));
   }
   let street = 'preflop';
   const boardAt = { flop: 3, turn: 4, river: 5 } as const;
@@ -33,7 +33,7 @@ export function useHandLines(hand: HandState): string[] {
     const act = a.action;
     const amount =
       act.type === 'call' ? act.amount : act.type === 'bet' ? act.amount : 'to' in act ? act.to : 0;
-    lines.push(say(a.seat, act.type, { bb: bb(amount, big) }));
+    lines.push(say(a.seat, act.type, { amount: fmt(amount) }));
   }
   // Board cards dealt after the last action (e.g. run-outs when players are all-in).
   for (const s of ['flop', 'turn', 'river'] as const) {
@@ -46,7 +46,7 @@ export function useHandLines(hand: HandState): string[] {
   const r = hand.result;
   if (r) {
     if (r.returned) {
-      lines.push(say(r.returned.seat, 'returned', { bb: bb(r.returned.amount, big) }));
+      lines.push(say(r.returned.seat, 'returned', { amount: fmt(r.returned.amount) }));
     }
     for (const seat of r.showdown?.shown ?? []) {
       const p = hand.players.find((x) => x.seat === seat);
@@ -58,8 +58,8 @@ export function useHandLines(hand: HandState): string[] {
       for (const w of pot.winners) {
         lines.push(
           key
-            ? say(w, 'wonWith', { bb: bb(share, big), hand: t(`hands.${key}`) })
-            : say(w, 'won', { bb: bb(share, big) }),
+            ? say(w, 'wonWith', { amount: fmt(share), hand: t(`hands.${key}`) })
+            : say(w, 'won', { amount: fmt(share) }),
         );
       }
     }

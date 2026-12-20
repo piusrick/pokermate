@@ -3,11 +3,13 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { getProfile, PROFILE_IDS, type Difficulty } from '@pokermate/bots';
 import {
+  BIG_BLIND,
   defaultSetup,
   MAX_BOT_DELAY_MS,
   MAX_STACK_BB,
   MIN_STACK_BB,
   normalizeSetup,
+  SMALL_BLIND,
   TABLE_SIZES,
   type PlaySetup as Setup,
   type SeatChoice,
@@ -24,7 +26,8 @@ const chip = (on: boolean) =>
     : 'border-line bg-white text-ink hover:border-accent/60');
 
 export function PlaySetup() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const num = (n: number) => new Intl.NumberFormat(i18n.resolvedLanguage ?? 'en').format(n);
   const navigate = useNavigate();
   const [setup, setSetup] = useState<Setup>(() => defaultSetup());
   const [starting, setStarting] = useState(false);
@@ -65,7 +68,10 @@ export function PlaySetup() {
 
         <div>
           <label htmlFor="stack" className="font-semibold text-ink">
-            {t('setup.stack')}: {t('setup.stackValue', { bb: setup.stackBb })}
+            {t('setup.stack')}:{' '}
+            {setup.amountDisplay === 'chips'
+              ? t('setup.stackChips', { chips: num(setup.stackBb * BIG_BLIND), bb: setup.stackBb })
+              : t('setup.stackValue', { bb: setup.stackBb })}
           </label>
           <input
             id="stack"
@@ -77,7 +83,10 @@ export function PlaySetup() {
             onChange={(e) => update({ stackBb: Number(e.target.value) })}
             className="mt-2 h-11 w-full accent-[var(--color-accent)]"
           />
-          <p className="text-sm text-muted">{t('setup.stackHint')}</p>
+          <p className="text-sm text-muted">
+            {t('setup.stackHint')} ·{' '}
+            {t('setup.blinds', { sb: num(SMALL_BLIND), bb: num(BIG_BLIND) })}
+          </p>
           <label className="mt-3 flex min-h-11 items-center gap-3 text-ink">
             <input
               type="checkbox"
@@ -160,6 +169,23 @@ export function PlaySetup() {
           />
           <p className="text-sm text-muted">{t('setup.speedHint')}</p>
         </div>
+
+        <fieldset>
+          <legend className="mb-2 font-semibold text-ink">{t('setup.display')}</legend>
+          <div className="flex flex-wrap gap-2">
+            {(['chips', 'bb'] as const).map((mode) => (
+              <button
+                key={mode}
+                type="button"
+                aria-pressed={setup.amountDisplay === mode}
+                className={chip(setup.amountDisplay === mode)}
+                onClick={() => update({ amountDisplay: mode })}
+              >
+                {t(mode === 'chips' ? 'setup.displayChips' : 'setup.displayBb')}
+              </button>
+            ))}
+          </div>
+        </fieldset>
 
         <button
           type="submit"

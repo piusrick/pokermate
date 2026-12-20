@@ -9,7 +9,10 @@ import {
 } from '@pokermate/engine';
 import type { Action } from '@pokermate/shared';
 import { ActionBar } from './ActionBar';
-import { bb } from './format';
+import type { SessionRecord } from '../db/database';
+import { defaultSetup } from '../game/setup';
+import { useGame } from '../game/store';
+import { formatAmount } from './format';
 import { renderWithApp } from '../test-utils';
 
 const seats = (n: number, stack = 10_000) =>
@@ -54,7 +57,7 @@ describe('action bar', () => {
     let s = hand();
     show(s);
     expect(screen.getByRole('button', { name: 'Fold' })).toHaveProperty('disabled', false);
-    expect(screen.getByRole('button', { name: 'Call 1bb' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Call 100' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Raise' })).toBeTruthy();
     cleanup();
 
@@ -85,25 +88,25 @@ describe('action bar', () => {
     show(s);
     fireEvent.click(screen.getByRole('button', { name: 'Bet' }));
     expect(presetLabels()).toEqual(['1/3', '1/2', '2/3', 'Pot', 'All-in']);
-    // Pot is 3bb, so a half-pot bet is 1.5bb.
+    // Pot is 300, so a half-pot bet is 150.
     fireEvent.click(screen.getByRole('button', { name: /1\/2/ }));
-    expect(screen.getByRole('button', { name: 'Bet 1.5bb' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Bet 150' })).toBeTruthy();
   });
 
   it('preset and slider amounts are clamped to the legal minimum and maximum', () => {
-    // 3bb stacks: 4x (4bb) is more than the stack, so it becomes all-in for 3bb.
+    // 300-chip stacks: 4x (400) is more than the stack, so it becomes all-in for 300.
     const s = hand(300);
     const onAct = show(s);
     fireEvent.click(screen.getByRole('button', { name: 'Raise' }));
     fireEvent.click(screen.getByRole('button', { name: /4x/ }));
-    expect(screen.getByRole('button', { name: 'All-in 3bb' })).toBeTruthy();
-    // The slider cannot go below the minimum raise (2bb).
+    expect(screen.getByRole('button', { name: 'All-in 300' })).toBeTruthy();
+    // The slider cannot go below the minimum raise (200).
     fireEvent.change(screen.getByRole('slider'), { target: { value: '50' } });
-    expect(screen.getByRole('button', { name: 'Raise to 2bb' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Raise to 200' })).toBeTruthy();
     // Typing too much is capped at the stack.
-    const box = screen.getByRole('spinbutton', { name: 'Amount in big blinds' });
-    fireEvent.change(box, { target: { value: '99' } });
-    fireEvent.click(screen.getByRole('button', { name: 'All-in 3bb' }));
+    const box = screen.getByRole('spinbutton', { name: 'Amount' });
+    fireEvent.change(box, { target: { value: '9900' } });
+    fireEvent.click(screen.getByRole('button', { name: 'All-in 300' }));
     expect(onAct).toHaveBeenCalledWith({ type: 'allIn', to: 300 });
   });
 
@@ -124,12 +127,21 @@ describe('action bar', () => {
     expect(onAct).toHaveBeenLastCalledWith({ type: 'raise', to: 300 });
   });
 
-  it('amounts display in big blinds (250 chips = 2.5bb)', () => {
-    expect(bb(250)).toBe('2.5');
-    expect(bb(10_000)).toBe('100');
+  it('amounts display as chips by default, or in big blinds (250 chips = 2.5bb) when chosen', () => {
+    expect(formatAmount(30_000, 300, 'chips', 'en')).toBe('30,000');
+    expect(formatAmount(-1_250, 300, 'chips', 'en')).toBe('-1,250');
+    expect(formatAmount(250, 100, 'bb', 'en')).toBe('2.5bb');
     let s = hand();
     s = step(s, { type: 'raise', to: 250 });
     show(s);
-    expect(screen.getByRole('button', { name: 'Call 2bb' })).toBeTruthy(); // SB has 0.5bb in already
+    expect(screen.getByRole('button', { name: 'Call 200' })).toBeTruthy(); // SB has 50 in already
+    cleanup();
+
+    useGame.setState({
+      session: { setup: { ...defaultSetup(), amountDisplay: 'bb' } } as SessionRecord,
+    });
+    show(s);
+    expect(screen.getByRole('button', { name: 'Call 2bb' })).toBeTruthy();
+    useGame.getState().reset();
   });
 });

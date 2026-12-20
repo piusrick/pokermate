@@ -4,6 +4,12 @@ import { randomInt, type Rng } from '@pokermate/engine';
 /** The player always sits in seat 0; bots fill seats 1 and up. */
 export const HERO_SEAT = 0;
 
+/** Bot games use 150/300 blinds, so 30,000 chips is 100 big blinds (docs/DECISIONS.md). */
+export const SMALL_BLIND = 150;
+export const BIG_BLIND = 300;
+
+export type AmountDisplay = 'chips' | 'bb';
+
 export const TABLE_SIZES = [2, 6, 9, 10] as const;
 export type TableSize = (typeof TABLE_SIZES)[number];
 export type SeatChoice = (typeof PROFILE_IDS)[number] | 'random';
@@ -18,6 +24,8 @@ export interface PlaySetup {
   difficulty: Difficulty;
   /** Bot thinking delay, 0 to 2,000 ms. */
   botDelayMs: number;
+  /** Show amounts as chips (default) or big blinds. */
+  amountDisplay: AmountDisplay;
 }
 
 export const MIN_STACK_BB = 20;
@@ -32,6 +40,7 @@ export function defaultSetup(tableSize: TableSize = 6): PlaySetup {
     bots: Array.from({ length: tableSize - 1 }, () => 'random' as const),
     difficulty: 'medium',
     botDelayMs: 800,
+    amountDisplay: 'chips',
   };
 }
 
@@ -46,6 +55,7 @@ export function normalizeSetup(s: PlaySetup): PlaySetup {
     bots,
     difficulty: s.difficulty,
     botDelayMs: Math.round(Math.min(MAX_BOT_DELAY_MS, Math.max(0, s.botDelayMs))),
+    amountDisplay: s.amountDisplay === 'bb' ? 'bb' : 'chips',
   };
 }
 
