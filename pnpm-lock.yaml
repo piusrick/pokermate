@@ -363,6 +363,12 @@ importers:
 
   packages/trainer:
     dependencies:
+      '@pokermate/engine':
+        specifier: workspace:*
+        version: link:../engine
+      '@pokermate/equity':
+        specifier: workspace:*
+        version: link:../equity
       '@pokermate/shared':
         specifier: workspace:*
         version: link:../shared

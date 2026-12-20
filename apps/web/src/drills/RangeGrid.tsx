@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { freqsFor, gridClasses, type ChartAction, type RangeChart } from '@pokermate/trainer';
 
@@ -24,8 +25,23 @@ function fill(freqs: Partial<Record<ChartAction, number>>): string {
 }
 
 /** The 13 x 13 starting-hand grid of a chart, with one hand highlighted. */
-export function RangeGrid({ chart, highlight }: { chart: RangeChart; highlight?: string }) {
+export function RangeGrid({
+  chart,
+  highlight,
+  onPaint,
+}: {
+  chart: RangeChart;
+  highlight?: string;
+  /** Editing: called for each cell clicked or dragged over. */
+  onPaint?: (hand: string) => void;
+}) {
   const { t } = useTranslation();
+  const painting = useRef(false);
+  useEffect(() => {
+    const stop = () => (painting.current = false);
+    window.addEventListener('pointerup', stop);
+    return () => window.removeEventListener('pointerup', stop);
+  }, []);
   const describe = (hand: string) =>
     Object.entries(freqsFor(chart, hand))
       .filter(([, f]) => (f ?? 0) > 0)
@@ -46,7 +62,7 @@ export function RangeGrid({ chart, highlight }: { chart: RangeChart; highlight?:
                   <td
                     key={hand}
                     title={`${hand}: ${describe(hand)}`}
-                    aria-label={`${hand}: ${describe(hand)}`}
+                    aria-label={onPaint ? undefined : `${hand}: ${describe(hand)}`}
                     data-hand={hand}
                     data-highlight={mine || undefined}
                     className={`h-6 rounded-sm text-center font-medium sm:h-7 ${
@@ -54,7 +70,29 @@ export function RangeGrid({ chart, highlight }: { chart: RangeChart; highlight?:
                     } ${mine ? 'outline-3 outline-offset-1 outline-sky-500' : ''}`}
                     style={{ background: fill(freqs) }}
                   >
-                    {hand}
+                    {onPaint ? (
+                      <button
+                        type="button"
+                        className="block size-full cursor-crosshair touch-none select-none"
+                        aria-label={`${hand}: ${describe(hand)}`}
+                        onPointerDown={(e) => {
+                          e.preventDefault();
+                          painting.current = true;
+                          onPaint(hand);
+                        }}
+                        onPointerEnter={() => painting.current && onPaint(hand)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            onPaint(hand);
+                          }
+                        }}
+                      >
+                        {hand}
+                      </button>
+                    ) : (
+                      hand
+                    )}
                   </td>
                 );
               })}

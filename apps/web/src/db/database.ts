@@ -49,16 +49,18 @@ export interface SettingsRecord {
   language: string;
   /** Virtual coach mode (M4); "always" when not set. */
   coachMode?: 'off' | 'onRequest' | 'always' | 'review';
+  /** Range pack the coach and the equity drill use (M4); the starter pack when not set. */
+  coachPackId?: string;
 }
 
 /** One drill answer (docs/SPEC.md DrillAttempt, plus the fields the hub and Stats filter on). */
 export interface DrillAttempt {
   id: string;
-  drill: 'preflop' | 'outs' | 'potOdds' | 'equity' | 'combos' | 'postflop';
+  drill: 'preflop' | 'outs' | 'potOdds' | 'equity' | 'rule24' | 'combos' | 'postflop';
   /** Which question: for the preflop trainer, "chartId|handClass". */
   promptRef: string;
-  /** The action chosen, or null when the timer ran out. */
-  answer: ChartAction | null;
+  /** The action chosen (preflop) or the number entered (odds drills); null when time ran out. */
+  answer: ChartAction | number | null;
   correct: boolean | 'inaccurate';
   /** The same as `correct` as text, because IndexedDB cannot index true/false. */
   result: 'right' | 'wrong' | 'inaccurate';

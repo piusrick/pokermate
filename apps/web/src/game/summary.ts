@@ -1,4 +1,5 @@
 import type { HandHistory, Position } from '@pokermate/shared';
+import { round1 } from '@pokermate/stats';
 
 export interface StoredHand extends HandHistory {
   heroSeat: number;
@@ -39,8 +40,6 @@ export function preflopFlags(hand: HandHistory, seat: number): { vpip: boolean; 
   }
   return { vpip, pfr };
 }
-
-const round1 = (x: number) => Math.round(x * 10) / 10;
 
 /** Totals for the session summary, from the stored hands (replays excluded). */
 export function summarise(hands: readonly StoredHand[]): SessionSummary {

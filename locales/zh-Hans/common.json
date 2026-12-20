@@ -372,7 +372,20 @@
     "chartEmpty": "还没有可绘图的手牌。",
     "chartLabel": "{{n}} 手牌的累计结果",
     "chartReadout": "第 {{n}} 手后：{{amount}}（{{bb}}bb）",
-    "handsAxis": "{{n}} 手"
+    "handsAxis": "{{n}} 手",
+    "drills": {
+      "title": "训练正确率",
+      "empty": "还没有训练记录。去“训练”页面试一个吧。",
+      "what": "项目",
+      "byDrill": "按训练项目",
+      "byPosition": "翻前（按位置）",
+      "bySpot": "翻前（按场景）",
+      "otherSpot": "其他场景",
+      "overTime": "正确率走势",
+      "chartLabel": "{{n}} 天内每日训练正确率",
+      "readout_one": "{{day}}：{{count}} 题中正确率 {{pct}}%",
+      "readout_other": "{{day}}：{{count}} 题中正确率 {{pct}}%"
+    }
   },
   "coach": {
     "title": "教练",
@@ -480,7 +493,7 @@
       "body": "系统按场景给你发一手牌，选择弃牌、跟注或加注，然后查看范围图。"
     },
     "pack": "范围包",
-    "starterNote": "入门练习范围，不是求解器结果。之后可在范围编辑器中修改（即将推出）。",
+    "starterNote": "入门练习范围，不是求解器结果。可在范围编辑器中修改。",
     "spots": "场景",
     "groups": {
       "all": "全部场景",
@@ -569,7 +582,7 @@
       "answered": "已答",
       "lastPlayed": "上次练习",
       "open": "打开翻前训练",
-      "mistakesBody": "各项训练中答错的牌，按间隔重复再次出现。",
+      "mistakesBody": "翻前训练中答错的牌，按间隔重复再次出现。",
       "dueNow_one": "题现在到期",
       "dueNow_other": "题现在到期",
       "queued_one": "队列中有 {{count}} 题",
@@ -578,7 +591,88 @@
       "odds": "赔率与胜率训练",
       "oddsBody": "补牌数、底池赔率、胜率和组合数。",
       "ranges": "范围编辑器",
-      "rangesBody": "绘制范围，导入和导出范围包。"
+      "rangesBody": "绘制范围，导入和导出范围包。",
+      "openOdds": "打开赔率训练",
+      "openRanges": "打开范围编辑器"
     }
+  },
+  "odds": {
+    "title": "赔率与胜率训练",
+    "pick": "训练项目",
+    "drills": {
+      "outs": "补牌数",
+      "potOdds": "底池赔率",
+      "equity": "胜率",
+      "rule24": "2 与 4 法则",
+      "combos": "组合数"
+    },
+    "hints": {
+      "outs": "数出你在翻牌或转牌的干净补牌。",
+      "potOdds": "算出跟注所需的胜率。",
+      "equity": "估算你对一手牌或一个范围的胜率，相差 5 个百分点以内算对。",
+      "rule24": "用 2 与 4 法则估算中牌机会，同时显示精确数值。",
+      "combos": "数出公共牌移除后某手牌还剩多少组合。"
+    },
+    "yourHand": "你的手牌",
+    "board": "公共牌",
+    "theirHand": "对手手牌",
+    "theirRange": "对手范围",
+    "ask": {
+      "outs": "你有多少张干净补牌？",
+      "potOdds": "对手下注 {{bet}} 后底池为 {{pot}}。你需要多少胜率才能跟注？",
+      "equity": "你的胜率是多少（%）？",
+      "rule24": {
+        "flop": "翻牌时你有 {{outs}} 张补牌，还有两张牌要发。用 2 与 4 法则，你中牌的机会是多少（%）？",
+        "turn": "转牌时你有 {{outs}} 张补牌，还有一张牌要发。用 2 与 4 法则，你中牌的机会是多少（%）？"
+      },
+      "combos": "{{hand}} 还剩多少种组合？"
+    },
+    "anyHand": "{{hand}}（同花与不同花）",
+    "why": {
+      "outs": "干净补牌：{{cards}}",
+      "notClean": "也能改善你但不干净：{{cards}}",
+      "outsRule": "补牌须让你成为两对或更好。若它让你成顺子或同花却使公共牌成对，或让你成顺子却在公共牌出现第三张同花色，就不算干净。",
+      "potOdds": "跟注 {{bet}} ÷（底池 {{pot}} + 跟注 {{bet}} = {{total}}）= {{pct}}%",
+      "equity": "计算所有剩余公共牌后的精确胜率：{{pct}}%",
+      "rule24": {
+        "flop": "速算：{{outs}} × 4 = {{shortcut}}%。精确值：{{exact}}%。",
+        "turn": "速算：{{outs}} × 2 = {{shortcut}}%。精确值：{{exact}}%。"
+      },
+      "combos": "把仍未出现的两张牌组合逐一计数：{{n}} 种组合。"
+    },
+    "elapsed": "{{n}} 秒",
+    "finish": "结束",
+    "answerPct": "你的答案（%）",
+    "answerCount": "你的答案",
+    "check": "检查答案（Enter）",
+    "answerWas": "答案：{{value}}",
+    "tolerance": "（相差 {{n}} 个百分点以内算对）",
+    "shortcutWas": "2 与 4 法则速算：{{value}}"
+  },
+  "ranges": {
+    "title": "范围编辑器",
+    "coachUses": "✓ 教练正在使用",
+    "useForCoach": "设为教练使用",
+    "copy": "复制一份",
+    "copyName": "{{name}}（我的副本）",
+    "exportJson": "导出 JSON",
+    "importJson": "导入 JSON",
+    "resetStarter": "恢复入门范围",
+    "deletePack": "删除范围包",
+    "starterNote": "入门练习范围，不是求解器结果。你的修改保存在本设备上。",
+    "starterEdited": "你已修改此范围包，教练和训练会使用你的版本。",
+    "textError": "无法读取文字：{{error}}",
+    "textApplied": "范围已更新。",
+    "importError": "无法导入：{{error}}",
+    "imported": "已导入“{{name}}”。",
+    "charts": "范围图",
+    "played": "入池：{{combos}} 种组合（占所有手牌 {{pct}}%）",
+    "noCharts": "此范围包没有范围图。",
+    "paint": "涂色",
+    "frequency": "频率：{{pct}}%",
+    "actionCount": "{{action}}：{{combos}} 种组合（占所有手牌 {{pct}}%）",
+    "asText": "{{action}}范围（文字）",
+    "textHint": "例如 AA,AKs,KQo:0.5,T9s-65s。未列出的牌会移除此动作。",
+    "applyText": "套用文字"
   }
 }

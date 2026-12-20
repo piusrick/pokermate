@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 import { startFastGame, waitForHero } from './helpers';
@@ -98,5 +99,57 @@ test('play a hand at the bot table with the coach on: suggestion shown on every 
     }
   }
   expect(turns).toBeGreaterThan(0);
+  expect(pageErrors).toEqual([]);
+});
+
+test('range pack export then import gives the same pack', async ({ page, pageErrors }) => {
+  await page.goto('/drills/ranges');
+  await expect(page.getByRole('heading', { name: 'UTG open' })).toBeVisible();
+  // Make an edit so the pack is not just the built-in file.
+  await page.getByRole('slider').fill('0.5');
+  await page.getByTestId('range-grid').getByRole('button', { name: /^72o:/ }).click();
+  await expect(page.getByRole('button', { name: 'Reset to starter' })).toBeEnabled();
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export JSON' }).click();
+  const file = await (await download).path();
+  const exported = JSON.parse(await readFile(file, 'utf8')) as { charts: unknown[] };
+  // Reset, then import the exported file: the pack comes back exactly.
+  await page.getByRole('button', { name: 'Reset to starter' }).click();
+  await expect(page.getByRole('button', { name: 'Reset to starter' })).toBeDisabled();
+  await page.getByTestId('import-json').setInputFiles(file);
+  await expect(page.getByText(/^Imported "/)).toBeVisible();
+  const stored = await page.evaluate(
+    () =>
+      new Promise<unknown>((resolve, reject) => {
+        const open = indexedDB.open('pokermate');
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const all = open.result.transaction('ranges', 'readonly').objectStore('ranges').getAll();
+          all.onsuccess = () => {
+            const [p] = all.result as Record<string, unknown>[];
+            delete p!.updatedAt;
+            resolve(p);
+          };
+        };
+      }),
+  );
+  expect(stored).toEqual(exported);
+  expect(pageErrors).toEqual([]);
+});
+
+test('odds drills: answer one of each type', async ({ page, pageErrors }) => {
+  for (const name of ['Outs', 'Pot odds', 'Equity', 'Rule of 2 and 4', 'Combinations']) {
+    await page.goto('/drills/odds');
+    await page.getByRole('button', { name, exact: true }).click();
+    await page.getByRole('button', { name: 'Start' }).click();
+    await expect(page.getByTestId('odds-question')).toBeVisible();
+    await page.getByRole('spinbutton').fill('10');
+    await page.keyboard.press('Enter');
+    await expect(page.getByTestId('drill-feedback')).toBeVisible();
+    await expect(page.getByTestId('odds-expected')).toContainText('Answer:');
+    await expect(page.getByTestId('coach-advice')).toBeVisible();
+  }
+  await page.goto('/drills');
+  await expect(page.getByTestId('drill-card-odds')).toContainText('5');
   expect(pageErrors).toEqual([]);
 });

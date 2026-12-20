@@ -372,7 +372,20 @@
     "chartEmpty": "還沒有可繪圖的手牌。",
     "chartLabel": "{{n}} 手牌的累計結果",
     "chartReadout": "第 {{n}} 手後：{{amount}}（{{bb}}bb）",
-    "handsAxis": "{{n}} 手"
+    "handsAxis": "{{n}} 手",
+    "drills": {
+      "title": "訓練正確率",
+      "empty": "還沒有訓練紀錄。到「訓練」頁面試試看吧。",
+      "what": "項目",
+      "byDrill": "依訓練項目",
+      "byPosition": "翻牌前（依位置）",
+      "bySpot": "翻牌前（依情境）",
+      "otherSpot": "其他情境",
+      "overTime": "正確率走勢",
+      "chartLabel": "{{n}} 天內每日訓練正確率",
+      "readout_one": "{{day}}：{{count}} 題中正確率 {{pct}}%",
+      "readout_other": "{{day}}：{{count}} 題中正確率 {{pct}}%"
+    }
   },
   "coach": {
     "title": "教練",
@@ -480,7 +493,7 @@
       "body": "系統依情境發給你一手牌，選擇棄牌、跟注或加注，再查看範圍圖。"
     },
     "pack": "範圍包",
-    "starterNote": "入門練習範圍，不是求解器結果。之後可在範圍編輯器中修改（即將推出）。",
+    "starterNote": "入門練習範圍，不是求解器結果。可在範圍編輯器中修改。",
     "spots": "情境",
     "groups": {
       "all": "全部情境",
@@ -569,7 +582,7 @@
       "answered": "已作答",
       "lastPlayed": "上次練習",
       "open": "開啟翻牌前訓練",
-      "mistakesBody": "各項訓練中答錯的牌，依間隔重複再次出現。",
+      "mistakesBody": "翻牌前訓練中答錯的牌，依間隔重複再次出現。",
       "dueNow_one": "題目前到期",
       "dueNow_other": "題目前到期",
       "queued_one": "佇列中有 {{count}} 題",
@@ -578,7 +591,88 @@
       "odds": "賠率與勝率訓練",
       "oddsBody": "補牌數、底池賠率、勝率和組合數。",
       "ranges": "範圍編輯器",
-      "rangesBody": "繪製範圍，匯入和匯出範圍包。"
+      "rangesBody": "繪製範圍，匯入和匯出範圍包。",
+      "openOdds": "開啟賠率訓練",
+      "openRanges": "開啟範圍編輯器"
     }
+  },
+  "odds": {
+    "title": "賠率與勝率訓練",
+    "pick": "訓練項目",
+    "drills": {
+      "outs": "補牌數",
+      "potOdds": "底池賠率",
+      "equity": "勝率",
+      "rule24": "2 與 4 法則",
+      "combos": "組合數"
+    },
+    "hints": {
+      "outs": "數出你在翻牌或轉牌的乾淨補牌。",
+      "potOdds": "算出跟注所需的勝率。",
+      "equity": "估算你對一手牌或一個範圍的勝率，相差 5 個百分點以內算對。",
+      "rule24": "用 2 與 4 法則估算中牌機會，同時顯示精確數值。",
+      "combos": "數出公共牌移除後某手牌還剩多少組合。"
+    },
+    "yourHand": "你的手牌",
+    "board": "公共牌",
+    "theirHand": "對手手牌",
+    "theirRange": "對手範圍",
+    "ask": {
+      "outs": "你有多少張乾淨補牌？",
+      "potOdds": "對手下注 {{bet}} 後底池為 {{pot}}。你需要多少勝率才能跟注？",
+      "equity": "你的勝率是多少（%）？",
+      "rule24": {
+        "flop": "翻牌時你有 {{outs}} 張補牌，還有兩張牌要發。用 2 與 4 法則，你中牌的機會是多少（%）？",
+        "turn": "轉牌時你有 {{outs}} 張補牌，還有一張牌要發。用 2 與 4 法則，你中牌的機會是多少（%）？"
+      },
+      "combos": "{{hand}} 還剩多少種組合？"
+    },
+    "anyHand": "{{hand}}（同花與不同花）",
+    "why": {
+      "outs": "乾淨補牌：{{cards}}",
+      "notClean": "也能改善你但不乾淨：{{cards}}",
+      "outsRule": "補牌須讓你成為兩對或更好。若它讓你成順子或同花卻使公共牌成對，或讓你成順子卻在公共牌出現第三張同花色，就不算乾淨。",
+      "potOdds": "跟注 {{bet}} ÷（底池 {{pot}} + 跟注 {{bet}} = {{total}}）= {{pct}}%",
+      "equity": "計算所有剩餘公共牌後的精確勝率：{{pct}}%",
+      "rule24": {
+        "flop": "速算：{{outs}} × 4 = {{shortcut}}%。精確值：{{exact}}%。",
+        "turn": "速算：{{outs}} × 2 = {{shortcut}}%。精確值：{{exact}}%。"
+      },
+      "combos": "把仍未出現的兩張牌組合逐一計數：{{n}} 種組合。"
+    },
+    "elapsed": "{{n}} 秒",
+    "finish": "結束",
+    "answerPct": "你的答案（%）",
+    "answerCount": "你的答案",
+    "check": "檢查答案（Enter）",
+    "answerWas": "答案：{{value}}",
+    "tolerance": "（相差 {{n}} 個百分點以內算對）",
+    "shortcutWas": "2 與 4 法則速算：{{value}}"
+  },
+  "ranges": {
+    "title": "範圍編輯器",
+    "coachUses": "✓ 教練正在使用",
+    "useForCoach": "設為教練使用",
+    "copy": "複製一份",
+    "copyName": "{{name}}（我的副本）",
+    "exportJson": "匯出 JSON",
+    "importJson": "匯入 JSON",
+    "resetStarter": "還原入門範圍",
+    "deletePack": "刪除範圍包",
+    "starterNote": "入門練習範圍，不是求解器結果。你的修改儲存在本裝置上。",
+    "starterEdited": "你已修改此範圍包，教練和訓練會使用你的版本。",
+    "textError": "無法讀取文字：{{error}}",
+    "textApplied": "範圍已更新。",
+    "importError": "無法匯入：{{error}}",
+    "imported": "已匯入「{{name}}」。",
+    "charts": "範圍圖",
+    "played": "入池：{{combos}} 種組合（佔所有手牌 {{pct}}%）",
+    "noCharts": "此範圍包沒有範圍圖。",
+    "paint": "塗色",
+    "frequency": "頻率：{{pct}}%",
+    "actionCount": "{{action}}：{{combos}} 種組合（佔所有手牌 {{pct}}%）",
+    "asText": "{{action}}範圍（文字）",
+    "textHint": "例如 AA,AKs,KQo:0.5,T9s-65s。未列出的牌會移除此動作。",
+    "applyText": "套用文字"
   }
 }

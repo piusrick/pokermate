@@ -10,6 +10,7 @@ import type { StoredHand } from './game/summary';
 import { inlineRunner } from './game/botRunner';
 import { setGameDeps, useGame } from './game/store';
 import { createI18n } from './i18n';
+import { resetRangePacks } from './drills/packs';
 
 let dbCount = 0;
 
@@ -24,6 +25,7 @@ export function freshGame(seedBase = Number(process.env.TEST_SEED ?? 1)): PokerM
   const now = () => new Date((tick += 1000)).toISOString();
   setGameDeps({ runner: inlineRunner, wait: () => Promise.resolve(), seed, now });
   useGame.getState().reset();
+  resetRangePacks();
   return database;
 }
 

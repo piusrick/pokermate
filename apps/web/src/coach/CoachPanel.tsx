@@ -6,6 +6,7 @@ import type { HandMeta } from '../db/database';
 import { HERO_SEAT } from '../game/setup';
 import { useFormatAmount, useSeatName } from '../table/format';
 import { decodeAdvice, difference, heroAdvice } from './advice';
+import { useRangePacks } from '../drills/packs';
 import { CoachFrame } from './CoachFrame';
 import { useCoachSettings } from './settings';
 
@@ -158,10 +159,11 @@ function Review({ hand, handMeta }: { hand: HandState; handMeta: HandMeta }) {
 export function CoachPanel({ hand, handMeta, botProfiles, revealed, onReveal }: Props) {
   const { t } = useTranslation();
   const mode = useCoachSettings((s) => s.mode);
+  const pack = useRangePacks((s) => s.active);
   const heroTurn = hand.status === 'betting' && hand.toAct === HERO_SEAT;
   const advice = useMemo(
-    () => (heroTurn && mode !== 'off' ? heroAdvice(hand, botProfiles) : null),
-    [hand, botProfiles, heroTurn, mode],
+    () => (heroTurn && mode !== 'off' ? heroAdvice(hand, botProfiles, pack) : null),
+    [hand, botProfiles, heroTurn, mode, pack],
   );
 
   let body: ReactNode;

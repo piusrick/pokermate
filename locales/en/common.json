@@ -372,7 +372,20 @@
     "chartEmpty": "No hands to chart yet.",
     "chartLabel": "Running total of your results over {{n}} hands",
     "chartReadout": "After hand {{n}}: {{amount}} ({{bb}}bb)",
-    "handsAxis": "{{n}} hands"
+    "handsAxis": "{{n}} hands",
+    "drills": {
+      "title": "Drill accuracy",
+      "empty": "No drill answers yet. Try a drill from the Drills screen.",
+      "what": "Drill",
+      "byDrill": "By drill",
+      "byPosition": "Preflop by position",
+      "bySpot": "Preflop by spot",
+      "otherSpot": "Other spots",
+      "overTime": "Accuracy over time",
+      "chartLabel": "Drill accuracy per day over {{n}} days",
+      "readout_one": "{{day}}: {{pct}}% of {{count}} answer",
+      "readout_other": "{{day}}: {{pct}}% of {{count}} answers"
+    }
   },
   "coach": {
     "title": "Coach",
@@ -480,7 +493,7 @@
       "body": "You're dealt a hand for a spot. Pick fold, call or raise and see the range chart."
     },
     "pack": "Range pack",
-    "starterNote": "Starter ranges for practice, not solver output. You can edit them in the range editor (coming next).",
+    "starterNote": "Starter ranges for practice, not solver output. Edit them in the range editor.",
     "spots": "Spots",
     "groups": {
       "all": "All spots",
@@ -569,7 +582,7 @@
       "answered": "Answered",
       "lastPlayed": "Last played",
       "open": "Open preflop trainer",
-      "mistakesBody": "Hands you got wrong in any drill, brought back by spaced repetition.",
+      "mistakesBody": "Preflop hands you got wrong, brought back by spaced repetition.",
       "dueNow_one": "hand due now",
       "dueNow_other": "hands due now",
       "queued_one": "{{count}} hand in the queue",
@@ -578,7 +591,88 @@
       "odds": "Odds and equity drills",
       "oddsBody": "Outs, pot odds, equity and combinations.",
       "ranges": "Range editor",
-      "rangesBody": "Paint ranges, import and export packs."
+      "rangesBody": "Paint ranges, import and export packs.",
+      "openOdds": "Open odds drills",
+      "openRanges": "Open range editor"
     }
+  },
+  "odds": {
+    "title": "Odds and equity drills",
+    "pick": "Drill",
+    "drills": {
+      "outs": "Outs",
+      "potOdds": "Pot odds",
+      "equity": "Equity",
+      "rule24": "Rule of 2 and 4",
+      "combos": "Combinations"
+    },
+    "hints": {
+      "outs": "Count your clean outs on the flop or turn.",
+      "potOdds": "Work out the equity you need to call a bet.",
+      "equity": "Estimate your equity against a hand or a range. Within 5 points counts.",
+      "rule24": "Estimate your chance to hit with the rule of 2 and 4; the exact figure is shown alongside.",
+      "combos": "Count the combinations of a hand left after the board's cards."
+    },
+    "yourHand": "Your hand",
+    "board": "Board",
+    "theirHand": "Their hand",
+    "theirRange": "Their range",
+    "ask": {
+      "outs": "How many clean outs do you have?",
+      "potOdds": "The pot is {{pot}} after their bet of {{bet}}. What equity do you need to call?",
+      "equity": "What is your equity (%)?",
+      "rule24": {
+        "flop": "You have {{outs}} outs on the flop with two cards to come. Using the rule of 2 and 4, what is your chance to hit (%)?",
+        "turn": "You have {{outs}} outs on the turn with one card to come. Using the rule of 2 and 4, what is your chance to hit (%)?"
+      },
+      "combos": "How many combinations of {{hand}} are left?"
+    },
+    "anyHand": "{{hand}} (suited and offsuit)",
+    "why": {
+      "outs": "Clean outs: {{cards}}",
+      "notClean": "Also improve you but are not clean: {{cards}}",
+      "outsRule": "An out makes you two pair or better. It is not clean if it pairs the board when it gives you a straight or flush, or puts a third suited card on the board when it gives you a straight.",
+      "potOdds": "Call {{bet}} ÷ (pot {{pot}} + call {{bet}} = {{total}}) = {{pct}}%",
+      "equity": "Exact equity over every remaining board: {{pct}}%",
+      "rule24": {
+        "flop": "Shortcut: {{outs}} × 4 = {{shortcut}}%. Exact: {{exact}}%.",
+        "turn": "Shortcut: {{outs}} × 2 = {{shortcut}}%. Exact: {{exact}}%."
+      },
+      "combos": "Count each pair of cards that is still unseen: {{n}} combinations."
+    },
+    "elapsed": "{{n}}s",
+    "finish": "Finish",
+    "answerPct": "Your answer (%)",
+    "answerCount": "Your answer",
+    "check": "Check answer (Enter)",
+    "answerWas": "Answer: {{value}}",
+    "tolerance": "(within {{n}} points counts)",
+    "shortcutWas": "Rule of 2 and 4 shortcut: {{value}}"
+  },
+  "ranges": {
+    "title": "Range editor",
+    "coachUses": "✓ Used by the coach",
+    "useForCoach": "Use for the coach",
+    "copy": "Make a copy",
+    "copyName": "{{name}} (my copy)",
+    "exportJson": "Export JSON",
+    "importJson": "Import JSON",
+    "resetStarter": "Reset to starter",
+    "deletePack": "Delete pack",
+    "starterNote": "Starter ranges for practice, not solver output. Your edits are kept on this device.",
+    "starterEdited": "You have edited this pack; the coach and the trainer use your version.",
+    "textError": "Could not read the text: {{error}}",
+    "textApplied": "Range updated.",
+    "importError": "Could not import: {{error}}",
+    "imported": "Imported \"{{name}}\".",
+    "charts": "Charts",
+    "played": "Played: {{combos}} combos ({{pct}}% of hands)",
+    "noCharts": "This pack has no charts.",
+    "paint": "Paint",
+    "frequency": "Frequency: {{pct}}%",
+    "actionCount": "{{action}}: {{combos}} combos ({{pct}}% of hands)",
+    "asText": "{{action}} range as text",
+    "textHint": "For example AA,AKs,KQo:0.5,T9s-65s. Hands not listed lose this action.",
+    "applyText": "Apply text"
   }
 }

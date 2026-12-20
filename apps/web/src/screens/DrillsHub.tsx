@@ -3,41 +3,34 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { drillDeps } from '../drills/deps';
 import { formatWhen } from '../history/filters';
-import { preflopSummary, type DrillSummary } from '../drills/preflop';
-
-function Soon({ title, body }: { title: string; body: string }) {
-  const { t } = useTranslation();
-  return (
-    <div className="rounded-2xl bg-white/60 p-5 ring-1 ring-line">
-      <div className="flex items-center gap-2">
-        <h2 className="text-lg font-semibold text-ink">{title}</h2>
-        <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent-strong">
-          {t('comingSoon.title')}
-        </span>
-      </div>
-      <p className="mt-1 text-sm text-muted">{body}</p>
-    </div>
-  );
-}
+import {
+  oddsSummary,
+  preflopSummary,
+  type DrillSummary,
+  type OddsSummary,
+} from '../drills/preflop';
 
 /** Drills hub: one card per drill with accuracy and last played, and the Mistakes Only count. */
 export function DrillsHub() {
   const { t } = useTranslation();
   const [summary, setSummary] = useState<DrillSummary | null>(null);
+  const [odds, setOdds] = useState<OddsSummary | null>(null);
 
   useEffect(() => {
     let live = true;
     preflopSummary(drillDeps.now().getTime())
       .then((s) => live && setSummary(s))
       .catch(() => undefined);
+    oddsSummary()
+      .then((s) => live && setOdds(s))
+      .catch(() => undefined);
     return () => {
       live = false;
     };
   }, []);
 
-  const last = summary?.lastPlayed
-    ? formatWhen(summary.lastPlayed).slice(0, 10)
-    : t('drills.hub.never');
+  const date = (iso: string | null) => (iso ? formatWhen(iso).slice(0, 10) : t('drills.hub.never'));
+  const last = date(summary?.lastPlayed ?? null);
 
   return (
     <div className="mx-auto max-w-4xl space-y-4 p-4 sm:p-6">
@@ -94,8 +87,39 @@ export function DrillsHub() {
             </Link>
           )}
         </div>
-        <Soon title={t('drills.hub.odds')} body={t('drills.hub.oddsBody')} />
-        <Soon title={t('drills.hub.ranges')} body={t('drills.hub.rangesBody')} />
+        <div className="rounded-2xl bg-white/90 p-5 ring-1 ring-line" data-testid="drill-card-odds">
+          <h2 className="text-lg font-semibold text-ink">{t('drills.hub.odds')}</h2>
+          <p className="mt-1 text-sm text-muted">{t('drills.hub.oddsBody')}</p>
+          <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
+            <dt className="text-muted">{t('drills.stat.accuracy')}</dt>
+            <dd className="font-semibold text-ink" data-testid="hub-odds-accuracy">
+              {odds?.accuracy == null ? '–' : `${odds.accuracy}%`}
+            </dd>
+            <dt className="text-muted">{t('drills.hub.answered')}</dt>
+            <dd className="font-semibold text-ink">{odds?.attempts ?? 0}</dd>
+            <dt className="text-muted">{t('drills.hub.lastPlayed')}</dt>
+            <dd className="font-semibold text-ink">{date(odds?.lastPlayed ?? null)}</dd>
+          </dl>
+          <Link
+            to="/drills/odds"
+            className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-accent px-5 font-semibold text-white hover:bg-accent-strong"
+          >
+            {t('drills.hub.openOdds')}
+          </Link>
+        </div>
+        <div
+          className="rounded-2xl bg-white/90 p-5 ring-1 ring-line"
+          data-testid="drill-card-ranges"
+        >
+          <h2 className="text-lg font-semibold text-ink">{t('drills.hub.ranges')}</h2>
+          <p className="mt-1 text-sm text-muted">{t('drills.hub.rangesBody')}</p>
+          <Link
+            to="/drills/ranges"
+            className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-accent px-5 font-semibold text-white hover:bg-accent-strong"
+          >
+            {t('drills.hub.openRanges')}
+          </Link>
+        </div>
       </div>
     </div>
   );

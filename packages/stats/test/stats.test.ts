@@ -71,3 +71,14 @@ describe('stats definitions', () => {
     expect(cumulative(hands)).toEqual([{ net: 450, netBb: 1.5 }]);
   });
 });
+
+describe('rounding', () => {
+  it('bb and bb/100 round half away from zero, as History and the summary do', () => {
+    const t = report([]).all;
+    // 20 hands, -158,985 chips at 300 a big blind: -529.95bb, -2,649.75 bb/100.
+    const line = statLine({ ...t, hands: 20, net: -158_985, netBb: -158_985 / 300 });
+    expect(line.netBb).toBe(-530);
+    expect(line.bbPer100).toBe(-2649.8);
+    expect(statLine({ ...t, hands: 20, net: 158_985, netBb: 158_985 / 300 }).bbPer100).toBe(2649.8);
+  });
+});

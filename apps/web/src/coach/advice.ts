@@ -2,11 +2,10 @@ import { advise, type Advice } from '@pokermate/coach';
 import { playerView, seededRng, type HandState } from '@pokermate/engine';
 import type { Action } from '@pokermate/shared';
 import type { RangePack } from '@pokermate/trainer';
-import starter from '../../../../data/ranges/starter-6max-100bb.json';
 import { HERO_SEAT } from '../game/setup';
+import { useRangePacks } from '../drills/packs';
 
-/** The range pack the coach reads. The range editor (M4 part 2) lets the owner replace it. */
-export const STARTER_PACK = starter as unknown as RangePack;
+export { STARTER_PACK } from '../drills/packs';
 
 /** A 32-hex seed from any text (FNV-1a, four lanes), so the same decision always gets the same advice. */
 function seedFrom(text: string): string {
@@ -23,7 +22,7 @@ function seedFrom(text: string): string {
 export function heroAdvice(
   hand: HandState,
   botProfiles: Record<number, string>,
-  pack: RangePack = STARTER_PACK,
+  pack: RangePack = useRangePacks.getState().active,
 ): Advice | null {
   if (hand.status !== 'betting' || hand.toAct !== HERO_SEAT) return null;
   const rng = seededRng(seedFrom(`${hand.seed}:${hand.actions.length}`));
