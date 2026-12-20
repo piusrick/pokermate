@@ -1,9 +1,10 @@
 import Dexie, { type Table } from 'dexie';
+import { positionOf } from '@pokermate/stats';
 import type { HandState, TableState } from '@pokermate/engine';
 import type { PlaySetup } from '../game/setup';
 import type { StoredHand } from '../game/summary';
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export interface SessionRecord {
   schemaVersion: number;
@@ -23,6 +24,7 @@ export interface HandMeta {
   botSeed: string;
   flagged: boolean;
   isReplay: boolean;
+  practiceKind?: 'replay' | 'playFromHere';
 }
 
 /** The game in progress, saved after every action so a refresh resumes the same hand. */
@@ -60,6 +62,18 @@ export class PokerMateDB extends Dexie {
       settings: 'id',
       current: 'id',
     });
+    // Version 2 (M3): index the hero's position for History filters; fill it in for old hands.
+    this.version(2)
+      .stores({ hands: 'id, sessionId, startedAt, flaggedKey, *tags, heroPosition' })
+      .upgrade((tx) =>
+        tx
+          .table<StoredHand, string>('hands')
+          .toCollection()
+          .modify((h) => {
+            h.heroPosition = positionOf(h, h.heroSeat);
+            h.schemaVersion ??= 1;
+          }),
+      );
   }
 }
 

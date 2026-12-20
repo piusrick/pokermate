@@ -188,3 +188,56 @@ describe('game store', () => {
     expect(g().error).toBe('boom');
   });
 });
+
+describe('play from here', () => {
+  beforeEach(() => {
+    database = freshGame();
+  });
+
+  it('"Play from here" starts a practice hand at the chosen decision with the same cards', async () => {
+    await g().startSession(setup());
+    // Play until a hand where the hero acted at least once.
+    let stored;
+    for (let i = 0; i < 20 && !stored; i++) {
+      await playOut();
+      const id = g().hand!.config.meta.id;
+      const h = (await database.hands.get(id))!;
+      if (h.actions.some((a) => a.seat === HERO_SEAT)) stored = h;
+      await g().nextHand();
+    }
+    expect(stored).toBeDefined();
+    // Finish the hand in progress first.
+    await playOut();
+    const step = stored!.actions.findIndex((a) => a.seat === HERO_SEAT);
+    const tableBefore = g().table;
+    expect(await g().playFromHere(stored!, step)).toBe(true);
+    const h = g().hand!;
+    expect(g().handMeta).toMatchObject({ isReplay: true, practiceKind: 'playFromHere' });
+    expect(h.toAct).toBe(HERO_SEAT);
+    expect(h.actions).toEqual(stored!.actions.slice(0, step));
+    expect(h.players.map((p) => p.hole)).toEqual(stored!.seats.map((s) => stored!.holeCards[s.seat]));
+    await playOut();
+    const saved = await database.hands.get(h.config.meta.id);
+    expect(saved).toMatchObject({ isReplay: true, practiceKind: 'playFromHere', tags: ['practice'] });
+    expect(g().table).toEqual(tableBefore);
+  });
+
+  it('"Play from here" reopens the old table when that session has ended', async () => {
+    await g().startSession(setup());
+    let stored;
+    for (let i = 0; i < 20 && !stored; i++) {
+      await playOut();
+      const h = (await database.hands.get(g().hand!.config.meta.id))!;
+      if (h.actions.some((a) => a.seat === HERO_SEAT)) stored = h;
+      await g().nextHand();
+    }
+    const oldSession = g().session!;
+    await g().endSession();
+    const step = stored!.actions.findIndex((a) => a.seat === HERO_SEAT);
+    expect(await g().playFromHere(stored!, step)).toBe(true);
+    expect(g().status).toBe('playing');
+    expect(g().session!.id).not.toBe(oldSession.id);
+    expect(g().session!.botNames).toEqual(oldSession.botNames);
+    expect(g().session!.botProfiles).toEqual(oldSession.botProfiles);
+  });
+});
