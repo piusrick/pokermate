@@ -16,7 +16,7 @@ import {
   type Rng,
 } from '@pokermate/trainer';
 import coachPreflop from '../../../../data/coach/preflop.json';
-import { STARTER_PACK } from '../coach/advice';
+import { useRangePacks } from './packs';
 import { db, type DrillAttempt } from '../db/database';
 
 /** Which spots a run asks about. */
@@ -83,15 +83,10 @@ export function reviewQuestion(pack: RangePack, item: ReviewItem, rng: Rng): Que
   return { chart, deal: { hand, cards }, review: item };
 }
 
-/** Packs the trainer can use: the built-in starter pack (or the owner's edited copy) and imports. */
+/** Packs the trainer can use: the starter pack (or the owner's edited copy) and any others. */
 export async function loadPacks(): Promise<RangePack[]> {
-  let stored: RangePack[] = [];
-  try {
-    stored = await db().ranges.toArray();
-  } catch {
-    // Storage blocked: the starter pack still works.
-  }
-  return stored.some((p) => p.id === STARTER_PACK.id) ? stored : [STARTER_PACK, ...stored];
+  await useRangePacks.getState().load();
+  return useRangePacks.getState().packs;
 }
 
 /** Mistakes Only items for the preflop trainer that are due now. */
@@ -176,5 +171,22 @@ export async function preflopSummary(now = Date.now()): Promise<DrillSummary> {
     lastPlayed: last,
     queued: queue.length,
     due: dueItems(queue, now).length,
+  };
+}
+
+export type OddsSummary = Pick<DrillSummary, 'attempts' | 'correct' | 'accuracy' | 'lastPlayed'>;
+
+/** What the Drills hub shows for the odds and equity drills (all five kinds together). */
+export async function oddsSummary(): Promise<OddsSummary> {
+  const attempts = await db()
+    .drillAttempts.where('drill')
+    .anyOf(['outs', 'potOdds', 'equity', 'rule24', 'combos'])
+    .toArray();
+  const correct = attempts.filter((a) => a.correct === true).length;
+  return {
+    attempts: attempts.length,
+    correct,
+    accuracy: attempts.length ? Math.round((correct / attempts.length) * 1000) / 10 : null,
+    lastPlayed: attempts.reduce<string | null>((m, a) => (m === null || a.at > m ? a.at : m), null),
   };
 }

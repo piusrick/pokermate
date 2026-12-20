@@ -8,6 +8,7 @@ import type { StoredHand } from '../game/summary';
 import { formatResult } from '../history/filters';
 import { toPlayerHands } from '../stats/hands';
 import { WinningsChart } from '../stats/WinningsChart';
+import { DrillAccuracy } from '../stats/DrillAccuracy';
 
 const POSITION_ORDER: Position[] = [
   'UTG',
@@ -182,6 +183,7 @@ export function Stats() {
           </p>
         </>
       )}
+      <DrillAccuracy />
     </div>
   );
 }

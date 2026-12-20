@@ -15,6 +15,7 @@ import { useBotRemark, useDealerLine } from '../table/chatter';
 import { useHandLines } from '../table/handLines';
 import { TableView } from '../table/TableView';
 import { useKeyboardShortcuts } from '../table/useKeyboardShortcuts';
+import { useRangePacks } from '../drills/packs';
 import { useFormatAmount } from '../table/format';
 
 const quiet =
@@ -28,6 +29,7 @@ export function TableScreen() {
 
   useEffect(() => {
     if (!useCoachSettings.getState().loaded) void useCoachSettings.getState().load();
+    if (!useRangePacks.getState().loaded) void useRangePacks.getState().load();
   }, []);
 
   useEffect(() => {

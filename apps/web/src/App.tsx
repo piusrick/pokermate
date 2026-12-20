@@ -3,6 +3,8 @@ import { Layout } from './app/Layout';
 import { ComingSoon } from './screens/ComingSoon';
 import { DrillsHub } from './screens/DrillsHub';
 import { PreflopDrill } from './screens/PreflopDrill';
+import { OddsDrill } from './screens/OddsDrill';
+import { RangeEditor } from './screens/RangeEditor';
 import { History } from './screens/History';
 import { Home } from './screens/Home';
 import { PlaySetup } from './screens/PlaySetup';
@@ -23,6 +25,8 @@ export function App() {
         <Route path="rooms" element={<ComingSoon screenKey="nav.rooms" />} />
         <Route path="drills" element={<DrillsHub />} />
         <Route path="drills/preflop" element={<PreflopDrill />} />
+        <Route path="drills/odds" element={<OddsDrill />} />
+        <Route path="drills/ranges" element={<RangeEditor />} />
         <Route path="history" element={<History />} />
         <Route path="history/:id" element={<Replayer />} />
         <Route path="stats" element={<Stats />} />

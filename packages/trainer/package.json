@@ -10,6 +10,8 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@pokermate/engine": "workspace:*",
+    "@pokermate/equity": "workspace:*",
     "@pokermate/shared": "workspace:*"
   }
 }
