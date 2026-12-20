@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import { heroCards, startFastGame, storedHands, waitForHero } from './helpers';
+import { heroCards, oneDecimal, startFastGame, storedHands, waitForHero } from './helpers';
 
 test('play 20 hands of 6-max at fastest bot speed with no errors; session summary totals match the stored hands', async ({
   page,
@@ -25,7 +25,7 @@ test('play 20 hands of 6-max at fastest bot speed with no errors; session summar
   await expect(page.getByTestId('summary-hands')).toHaveText('20');
   const hands = (await storedHands(page)).filter((h) => !h.isReplay);
   expect(hands).toHaveLength(20);
-  const netBb = Math.round(hands.reduce((a, h) => a + h.netHero / h.bigBlind, 0) * 10) / 10;
+  const netBb = oneDecimal(hands.reduce((a, h) => a + h.netHero / h.bigBlind, 0));
   const shown = (await page.getByTestId('summary-net').textContent())!
     .replace('bb', '')
     .replace('+', '');

@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from './fixtures';
-import { playHands, storedHands } from './helpers';
+import { oneDecimal, playHands, storedHands } from './helpers';
 
 test('play 5 hands, open History, open a hand, step through it to the river and back', async ({
   page,
@@ -90,14 +90,14 @@ test('stats screen numbers match the stored hands after a 20-hand session', asyn
   const hands = (await storedHands(page)).filter((h) => !h.isReplay);
   expect(hands).toHaveLength(20);
   const net = hands.reduce((a, h) => a + h.netHero, 0);
-  const netBb = Math.round((net / 300) * 10) / 10;
+  const netBb = oneDecimal(net / 300);
   const fmt = new Intl.NumberFormat('en').format(Math.abs(net));
   const sign = net > 0 ? '+' : net < 0 ? '-' : '';
   await expect(page.getByTestId('stats-hands')).toHaveText('20');
   await expect(page.getByTestId('stats-net')).toHaveText(
     `${sign}${fmt} (${sign}${Math.abs(netBb)}bb)`,
   );
-  const per100 = Math.round((net / 300 / 20) * 100 * 10) / 10;
+  const per100 = oneDecimal((net / 300 / 20) * 100);
   await expect(page.getByTestId('stats-bbPer100')).toHaveText(`${per100 > 0 ? '+' : ''}${per100}`);
   // The chart ends at the same running total.
   const points = (await page.getByTestId('winnings-chart').getAttribute('data-points'))!.split(',');
