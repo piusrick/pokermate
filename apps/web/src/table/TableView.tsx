@@ -1,0 +1,84 @@
+import { useTranslation } from 'react-i18next';
+import type { PlayerView } from '@pokermate/engine';
+import { getProfile } from '@pokermate/bots';
+import { HERO_SEAT } from '../game/setup';
+import { Card } from './Card';
+import { Seat } from './Seat';
+import { bb, seatPosition } from './format';
+
+interface Props {
+  view: PlayerView;
+  tableSize: number;
+  botProfiles: Record<number, string>;
+  thinking: boolean;
+}
+
+export function TableView({ view, tableSize, botProfiles, thinking }: Props) {
+  const { t } = useTranslation();
+  const streetBets = view.players.reduce((a, p) => a + p.committed, 0);
+  const middlePot = view.status === 'complete' ? view.pot : view.pot - streetBets;
+  return (
+    <div className="relative mx-auto my-12 aspect-[16/10] w-full max-w-4xl">
+      <div className="absolute inset-[9%] rounded-[50%] border-[10px] border-amber-900/70 bg-[radial-gradient(ellipse_at_center,oklch(0.62_0.11_160),oklch(0.48_0.1_165))] shadow-inner" />
+      <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2">
+        <div className="flex gap-1" data-testid="board">
+          {view.board.map((c) => (
+            <Card key={c} card={c} size="lg" />
+          ))}
+        </div>
+        {middlePot > 0 && (
+          <div
+            className="rounded-full bg-black/30 px-3 py-1 text-sm font-semibold text-white"
+            data-testid="pot"
+          >
+            {t('table.pot', { bb: bb(middlePot, view.bigBlind) })}
+          </div>
+        )}
+      </div>
+      {view.players.map((seatView) => {
+        // After the hand, show stacks with the pot paid out, and what each winner took.
+        const final = view.result?.finalStacks[seatView.seat];
+        const p = final === undefined ? seatView : { ...seatView, stack: final };
+        const won = view.result
+          ? view.result.pots.reduce(
+              (a, pot) =>
+                a +
+                (pot.winners.includes(p.seat) ? Math.floor(pot.amount / pot.winners.length) : 0),
+              0,
+            )
+          : 0;
+        const pos = seatPosition(p.seat, tableSize);
+        const betPos = seatPosition(p.seat, tableSize, { x: 27, y: 22 });
+        const profileId = botProfiles[p.seat];
+        return (
+          <div key={p.seat}>
+            <div
+              className="absolute -translate-x-1/2 -translate-y-1/2"
+              style={{ left: `${pos.left}%`, top: `${pos.top}%` }}
+            >
+              <Seat
+                player={p}
+                bigBlind={view.bigBlind}
+                isButton={view.buttonSeat === p.seat}
+                isTurn={view.status === 'betting' && view.toAct === p.seat}
+                isHero={p.seat === HERO_SEAT}
+                profileKey={profileId ? getProfile(profileId).nameKey : undefined}
+                inHand={view.status === 'betting'}
+                thinking={thinking && view.toAct === p.seat}
+                won={won}
+              />
+            </div>
+            {p.committed > 0 && view.status === 'betting' && (
+              <div
+                className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/90 px-2 py-0.5 text-xs font-semibold text-ink shadow"
+                style={{ left: `${betPos.left}%`, top: `${betPos.top}%` }}
+              >
+                {t('table.bb', { bb: bb(p.committed, view.bigBlind) })}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}

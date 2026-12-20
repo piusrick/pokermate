@@ -1,31 +1,40 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { I18nextProvider } from 'react-i18next';
+import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { App } from './App';
-import { createI18n } from './i18n';
 import { LANGUAGE_STORAGE_KEY } from './language';
-
-function renderApp() {
-  const i18n = createI18n('en');
-  render(
-    <I18nextProvider i18n={i18n}>
-      <App />
-    </I18nextProvider>,
-  );
-}
+import { freshGame, renderWithApp } from './test-utils';
 
 describe('app shell', () => {
-  beforeEach(() => localStorage.clear());
+  beforeEach(() => {
+    localStorage.clear();
+    freshGame();
+  });
   afterEach(cleanup);
 
   it('shows the shell in English by default', () => {
-    renderApp();
+    renderWithApp(<App />);
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Welcome to PokerMate');
     expect(screen.getByText('Play money only')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Play 6-max' })).toBeTruthy();
+  });
+
+  it('has a sidebar with every main screen', () => {
+    renderWithApp(<App />);
+    const nav = screen.getByRole('navigation', { name: 'Main menu' });
+    expect(nav.querySelectorAll('a').length).toBe(7);
+    for (const name of ['Home', 'Play', 'Rooms', 'Drills', 'History', 'Stats', 'Settings']) {
+      expect(screen.getByRole('link', { name: new RegExp(name) })).toBeTruthy();
+    }
+  });
+
+  it('shows a coming-soon note for later screens', () => {
+    renderWithApp(<App />, '/history');
+    expect(screen.getByRole('heading', { level: 1, name: 'History' })).toBeTruthy();
+    expect(screen.getByText('Coming soon')).toBeTruthy();
   });
 
   it('switches to Simplified Chinese, then Traditional Chinese, then back to English', () => {
-    renderApp();
+    renderWithApp(<App />);
 
     fireEvent.click(screen.getByRole('button', { name: '简体中文' }));
     expect(screen.getByRole('heading', { level: 1, name: '欢迎来到 PokerMate' })).toBeTruthy();

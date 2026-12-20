@@ -5,6 +5,7 @@ import en from '../../../locales/en/common.json';
 import zhHans from '../../../locales/zh-Hans/common.json';
 import zhHant from '../../../locales/zh-Hant/common.json';
 import { loadLanguage, saveLanguage } from './language';
+import { storeLanguage } from './db/settings';
 
 export const resources = {
   en: { common: en },
@@ -31,4 +32,5 @@ export function createI18n(initial: Language = loadLanguage()) {
 export function applyLanguage(language: Language): void {
   document.documentElement.lang = language;
   saveLanguage(language);
+  void storeLanguage(language);
 }

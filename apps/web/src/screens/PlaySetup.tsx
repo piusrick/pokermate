@@ -1,0 +1,174 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router';
+import { getProfile, PROFILE_IDS, type Difficulty } from '@pokermate/bots';
+import {
+  defaultSetup,
+  MAX_BOT_DELAY_MS,
+  MAX_STACK_BB,
+  MIN_STACK_BB,
+  normalizeSetup,
+  TABLE_SIZES,
+  type PlaySetup as Setup,
+  type SeatChoice,
+  type TableSize,
+} from '../game/setup';
+import { useGame } from '../game/store';
+
+const DIFFICULTIES: Difficulty[] = ['easy', 'medium', 'hard'];
+
+const chip = (on: boolean) =>
+  'min-h-11 rounded-xl border-2 px-4 font-medium transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent ' +
+  (on
+    ? 'border-accent bg-accent-soft text-accent-strong'
+    : 'border-line bg-white text-ink hover:border-accent/60');
+
+export function PlaySetup() {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const [setup, setSetup] = useState<Setup>(() => defaultSetup());
+  const [starting, setStarting] = useState(false);
+  const update = (patch: Partial<Setup>) => setSetup((s) => normalizeSetup({ ...s, ...patch }));
+
+  const start = async () => {
+    setStarting(true);
+    await useGame.getState().startSession(setup);
+    void navigate('/play/table');
+  };
+
+  return (
+    <div className="mx-auto max-w-2xl p-6">
+      <h1 className="text-2xl font-bold text-ink">{t('setup.title')}</h1>
+      <form
+        className="mt-6 space-y-7"
+        onSubmit={(e) => {
+          e.preventDefault();
+          void start();
+        }}
+      >
+        <fieldset>
+          <legend className="mb-2 font-semibold text-ink">{t('setup.tableSize')}</legend>
+          <div className="flex flex-wrap gap-2">
+            {TABLE_SIZES.map((n) => (
+              <button
+                key={n}
+                type="button"
+                aria-pressed={setup.tableSize === n}
+                className={chip(setup.tableSize === n)}
+                onClick={() => update({ tableSize: n as TableSize })}
+              >
+                {t(`setup.sizes.${n}`)}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <div>
+          <label htmlFor="stack" className="font-semibold text-ink">
+            {t('setup.stack')}: {t('setup.stackValue', { bb: setup.stackBb })}
+          </label>
+          <input
+            id="stack"
+            type="range"
+            min={MIN_STACK_BB}
+            max={MAX_STACK_BB}
+            step={10}
+            value={setup.stackBb}
+            onChange={(e) => update({ stackBb: Number(e.target.value) })}
+            className="mt-2 h-11 w-full accent-[var(--color-accent)]"
+          />
+          <p className="text-sm text-muted">{t('setup.stackHint')}</p>
+          <label className="mt-3 flex min-h-11 items-center gap-3 text-ink">
+            <input
+              type="checkbox"
+              checked={setup.autoTopUp}
+              onChange={(e) => update({ autoTopUp: e.target.checked })}
+              className="size-5 accent-[var(--color-accent)]"
+            />
+            {t('setup.autoTopUp')}
+          </label>
+          <p className="text-sm text-muted">{t('setup.autoTopUpHint')}</p>
+        </div>
+
+        <fieldset>
+          <legend className="mb-2 font-semibold text-ink">{t('setup.bots')}</legend>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {setup.bots.map((choice, i) => (
+              <label
+                key={i}
+                className="flex items-center justify-between gap-3 rounded-xl bg-white p-2 ring-1 ring-line"
+              >
+                <span className="text-ink">{t('setup.seat', { n: i + 1 })}</span>
+                <select
+                  value={choice}
+                  onChange={(e) => {
+                    const bots = [...setup.bots];
+                    bots[i] = e.target.value as SeatChoice;
+                    update({ bots });
+                  }}
+                  className="min-h-11 rounded-lg border border-line bg-white px-2"
+                >
+                  <option value="random">{t('setup.random')}</option>
+                  {PROFILE_IDS.map((id) => (
+                    <option key={id} value={id}>
+                      {t(getProfile(id).nameKey)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="mt-2 text-sm font-medium text-accent-strong underline"
+            onClick={() => update({ bots: setup.bots.map(() => 'random') })}
+          >
+            {t('setup.allRandom')}
+          </button>
+        </fieldset>
+
+        <fieldset>
+          <legend className="mb-2 font-semibold text-ink">{t('setup.difficulty')}</legend>
+          <div className="flex gap-2">
+            {DIFFICULTIES.map((d) => (
+              <button
+                key={d}
+                type="button"
+                aria-pressed={setup.difficulty === d}
+                className={chip(setup.difficulty === d)}
+                onClick={() => update({ difficulty: d })}
+              >
+                {t(`setup.difficulties.${d}`)}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <div>
+          <label htmlFor="speed" className="font-semibold text-ink">
+            {t('setup.speed')}: {t('setup.speedValue', { s: setup.botDelayMs / 1000 })}
+          </label>
+          <input
+            id="speed"
+            type="range"
+            min={0}
+            max={MAX_BOT_DELAY_MS}
+            step={100}
+            value={setup.botDelayMs}
+            onChange={(e) => update({ botDelayMs: Number(e.target.value) })}
+            className="mt-2 h-11 w-full accent-[var(--color-accent)]"
+          />
+          <p className="text-sm text-muted">{t('setup.speedHint')}</p>
+        </div>
+
+        <button
+          type="submit"
+          disabled={starting}
+          className="min-h-14 w-full rounded-2xl bg-accent text-lg font-semibold text-white hover:bg-accent-strong disabled:opacity-50"
+        >
+          {t('setup.start')}
+        </button>
+      </form>
+    </div>
+  );
+}

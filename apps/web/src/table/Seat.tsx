@@ -1,0 +1,83 @@
+import { useTranslation } from 'react-i18next';
+import type { PlayerViewSeat } from '@pokermate/engine';
+import { Card } from './Card';
+import { bb, seatName } from './format';
+
+interface Props {
+  player: PlayerViewSeat;
+  bigBlind: number;
+  isButton: boolean;
+  isTurn: boolean;
+  isHero: boolean;
+  profileKey?: string | undefined;
+  /** Show card backs for players still in the hand whose cards are hidden. */
+  inHand: boolean;
+  thinking: boolean;
+  /** Chips won at the end of the hand (0 if none). */
+  won?: number;
+}
+
+export function Seat({
+  player,
+  bigBlind,
+  isButton,
+  isTurn,
+  isHero,
+  profileKey,
+  inHand,
+  thinking,
+  won = 0,
+}: Props) {
+  const { t } = useTranslation();
+  const cards = player.holeCards;
+  return (
+    <div
+      data-testid={`seat-${player.seat}`}
+      aria-current={isTurn ? 'true' : undefined}
+      className={`relative flex min-w-28 flex-col items-center gap-1 ${player.folded ? 'opacity-60' : ''}`}
+    >
+      <div className="flex gap-1">
+        {cards
+          ? cards.map((c) => (
+              <Card key={c} card={c} size={isHero ? 'lg' : 'md'} dim={player.folded} />
+            ))
+          : inHand && !player.folded
+            ? [0, 1].map((i) => <Card key={i} card={null} />)
+            : null}
+      </div>
+      <div
+        className={`rounded-xl px-3 py-1 text-center shadow ${isTurn ? 'bg-amber-100 ring-2 ring-amber-400' : won > 0 ? 'bg-amber-50 ring-2 ring-amber-300' : 'bg-white'}`}
+      >
+        <div className="text-sm font-semibold text-ink">
+          {seatName(t, player.seat)}
+          {isButton && (
+            <span
+              title={t('table.dealer')}
+              aria-label={t('table.dealer')}
+              className="ml-1 inline-flex size-5 items-center justify-center rounded-full bg-ink text-[10px] font-bold text-white"
+            >
+              D
+            </span>
+          )}
+        </div>
+        {profileKey && <div className="text-xs text-muted">{t(profileKey)}</div>}
+        <div
+          className="text-base font-bold text-accent-strong"
+          data-testid={`stack-${player.seat}`}
+        >
+          {t('table.bb', { bb: bb(player.stack, bigBlind) })}
+        </div>
+        {player.folded && <div className="text-xs text-muted">{t('table.folded')}</div>}
+        {player.allIn && (
+          <div className="text-xs font-semibold text-red-600">{t('table.allIn')}</div>
+        )}
+        {thinking && <div className="text-xs text-muted">{t('table.thinking')}</div>}
+        {won > 0 && (
+          <div className="text-xs font-semibold text-amber-700">
+            {t('table.wins', { bb: bb(won, bigBlind) })}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

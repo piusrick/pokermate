@@ -16,5 +16,170 @@
     },
     "choose": "选择语言",
     "hint": "之后可随时在设置中更改。"
+  },
+  "nav": {
+    "label": "主菜单",
+    "home": "首页",
+    "play": "对局",
+    "rooms": "房间",
+    "drills": "练习",
+    "history": "历史",
+    "stats": "统计",
+    "settings": "设置"
+  },
+  "home": {
+    "play6": "开始 6 人桌",
+    "playHint": "六个座位，100bb 筹码，随机搭配机器人。",
+    "choose": "选择牌桌设置",
+    "resume": "继续你的牌局"
+  },
+  "comingSoon": {
+    "title": "即将推出",
+    "body": "{{screen}} 将在之后的更新中推出。现在可以先在“对局”里玩一局。"
+  },
+  "setup": {
+    "title": "与机器人对局",
+    "tableSize": "牌桌人数",
+    "sizes": {
+      "2": "单挑",
+      "6": "6 人桌",
+      "9": "9 人桌",
+      "10": "10 人桌"
+    },
+    "stack": "起始筹码",
+    "stackValue": "{{bb}}bb",
+    "stackHint": "20bb 到 200bb",
+    "autoTopUp": "筹码减少时自动补满",
+    "autoTopUpHint": "如果关闭此项并输光所有筹码，本次对局将结束。",
+    "bots": "机器人",
+    "seat": "座位 {{n}}",
+    "random": "随机搭配",
+    "allRandom": "全部设为随机搭配",
+    "difficulty": "难度",
+    "difficulties": {
+      "easy": "简单",
+      "medium": "中等",
+      "hard": "困难"
+    },
+    "speed": "机器人速度",
+    "speedValue": "{{s}} 秒",
+    "speedHint": "机器人行动前的思考时间（0 到 2 秒）。",
+    "start": "开始对局"
+  },
+  "bots": {
+    "profiles": {
+      "nit": "极紧型",
+      "tag": "紧凶型",
+      "lag": "松凶型",
+      "station": "跟注站",
+      "maniac": "疯狂型",
+      "regular": "常规型"
+    },
+    "name": "机器人 {{n}}"
+  },
+  "table": {
+    "you": "你",
+    "pot": "底池 {{bb}}bb",
+    "bb": "{{bb}}bb",
+    "dealer": "庄家按钮",
+    "folded": "已弃牌",
+    "allIn": "全下",
+    "thinking": "思考中…",
+    "fold": "弃牌",
+    "check": "过牌",
+    "call": "跟注 {{bb}}bb",
+    "bet": "下注",
+    "raise": "加注",
+    "betTo": "下注 {{bb}}bb",
+    "raiseTo": "加注到 {{bb}}bb",
+    "allInTo": "全下 {{bb}}bb",
+    "amount": "金额（大盲注）",
+    "slider": "下注大小",
+    "preset": {
+      "times": "{{x}}x",
+      "third": "1/3",
+      "half": "1/2",
+      "twoThirds": "2/3",
+      "pot": "底池",
+      "allIn": "全下"
+    },
+    "shortcuts": "快捷键：F 弃牌，C 过牌或跟注，R 加注，1 到 5 选择大小，Enter 确认",
+    "fastForward": "快进到我下次行动",
+    "flag": "标记以复盘",
+    "flagged": "已标记",
+    "nextHand": "下一手",
+    "replay": "重玩这手牌",
+    "replayBadge": "重玩：不计入你的统计",
+    "end": "结束对局",
+    "handLog": "牌局记录",
+    "noGame": "当前没有进行中的牌局。",
+    "startOne": "开始一局",
+    "loading": "加载中…",
+    "yourResult": "本手：{{bb}}bb",
+    "error": "出了点问题：{{message}}",
+    "wins": "赢得 {{bb}}bb"
+  },
+  "log": {
+    "smallBlind": "{{name}} 下小盲注 {{bb}}bb",
+    "bigBlind": "{{name}} 下大盲注 {{bb}}bb",
+    "post": "{{name}} 补盲 {{bb}}bb",
+    "fold": "{{name}} 弃牌",
+    "check": "{{name}} 过牌",
+    "call": "{{name}} 跟注 {{bb}}bb",
+    "bet": "{{name}} 下注 {{bb}}bb",
+    "raise": "{{name}} 加注到 {{bb}}bb",
+    "allIn": "{{name}} 全下 {{bb}}bb",
+    "street": {
+      "flop": "翻牌",
+      "turn": "转牌",
+      "river": "河牌"
+    },
+    "shows": "{{name}} 亮牌 {{cards}}",
+    "returned": "退还 {{bb}}bb 给 {{name}}",
+    "won": "{{name}} 赢得 {{bb}}bb",
+    "wonWith": "{{name}} 以{{hand}}赢得 {{bb}}bb",
+    "you": {
+      "smallBlind": "你下小盲注 {{bb}}bb",
+      "bigBlind": "你下大盲注 {{bb}}bb",
+      "post": "你补盲 {{bb}}bb",
+      "fold": "你弃牌",
+      "check": "你过牌",
+      "call": "你跟注 {{bb}}bb",
+      "bet": "你下注 {{bb}}bb",
+      "raise": "你加注到 {{bb}}bb",
+      "allIn": "你全下 {{bb}}bb",
+      "shows": "你亮牌 {{cards}}",
+      "returned": "退还 {{bb}}bb 给你",
+      "won": "你赢得 {{bb}}bb",
+      "wonWith": "你以{{hand}}赢得 {{bb}}bb"
+    }
+  },
+  "hands": {
+    "highCard": "高牌",
+    "onePair": "一对",
+    "twoPair": "两对",
+    "threeOfAKind": "三条",
+    "straight": "顺子",
+    "flush": "同花",
+    "fullHouse": "葫芦",
+    "fourOfAKind": "四条",
+    "straightFlush": "同花顺"
+  },
+  "summary": {
+    "title": "对局总结",
+    "hands": "已玩手数",
+    "net": "净结果",
+    "bbPer100": "bb/100",
+    "vpip": "VPIP",
+    "pfr": "PFR",
+    "flagged": "已标记的牌",
+    "flaggedNone": "无",
+    "flaggedHint": "你可以在“历史”中复盘这些牌（下次更新推出）。",
+    "playAgain": "再来一局",
+    "home": "返回首页",
+    "notFound": "找不到这次对局。",
+    "bbValue": "{{bb}}bb",
+    "pct": "{{v}}%",
+    "handN": "第 {{n}} 手"
   }
 }

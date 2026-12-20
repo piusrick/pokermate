@@ -1,0 +1,58 @@
+import { expect, type Page } from '@playwright/test';
+
+/** Start a 6-max game from Play setup with bots acting instantly. */
+export async function startFastGame(page: Page): Promise<void> {
+  await page.goto('/play');
+  const speed = page.getByLabel(/Bot speed/);
+  await speed.focus();
+  await page.keyboard.press('Home'); // 0 seconds
+  await expect(page.getByText('Bot speed: 0 s')).toBeVisible();
+  await page.getByRole('button', { name: 'Start game' }).click();
+  await page.waitForURL('**/play/table');
+}
+
+/** Wait until it is the hero's turn or the hand is over; returns which. */
+export async function waitForHero(page: Page): Promise<'turn' | 'done'> {
+  const bar = page.getByTestId('action-bar');
+  const result = page.getByTestId('hand-result');
+  await expect(bar.or(result)).toBeVisible({ timeout: 30_000 });
+  return (await result.isVisible()) ? 'done' : 'turn';
+}
+
+export async function heroCards(page: Page): Promise<string[]> {
+  return page
+    .getByTestId('seat-0')
+    .locator('[data-card]')
+    .evaluateAll((els) => els.map((e) => e.getAttribute('data-card') ?? ''));
+}
+
+/** Read every stored hand from IndexedDB in the page. */
+export async function storedHands(page: Page) {
+  return page.evaluate(
+    () =>
+      new Promise<{ netHero: number; bigBlind: number; isReplay: boolean }[]>((resolve, reject) => {
+        const open = indexedDB.open('pokermate');
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const tx = open.result.transaction('hands', 'readonly');
+          const all = tx.objectStore('hands').getAll();
+          all.onsuccess = () =>
+            resolve(
+              (
+                all.result as {
+                  netResult: Record<number, number>;
+                  heroSeat: number;
+                  bigBlind: number;
+                  isReplay: boolean;
+                }[]
+              ).map((h) => ({
+                netHero: h.netResult[h.heroSeat] ?? 0,
+                bigBlind: h.bigBlind,
+                isReplay: h.isReplay,
+              })),
+            );
+          all.onerror = () => reject(all.error);
+        };
+      }),
+  );
+}

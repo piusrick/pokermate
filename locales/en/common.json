@@ -16,5 +16,170 @@
     },
     "choose": "Choose your language",
     "hint": "You can change this any time in Settings."
+  },
+  "nav": {
+    "label": "Main menu",
+    "home": "Home",
+    "play": "Play",
+    "rooms": "Rooms",
+    "drills": "Drills",
+    "history": "History",
+    "stats": "Stats",
+    "settings": "Settings"
+  },
+  "home": {
+    "play6": "Play 6-max",
+    "playHint": "Six seats, 100bb stacks, a random mix of bots.",
+    "choose": "Choose table settings",
+    "resume": "Resume your game"
+  },
+  "comingSoon": {
+    "title": "Coming soon",
+    "body": "{{screen}} arrives in a later update. For now, try a game in Play."
+  },
+  "setup": {
+    "title": "Play against bots",
+    "tableSize": "Table size",
+    "sizes": {
+      "2": "Heads-up",
+      "6": "6-max",
+      "9": "9-max",
+      "10": "10-max"
+    },
+    "stack": "Starting stack",
+    "stackValue": "{{bb}}bb",
+    "stackHint": "20bb to 200bb",
+    "autoTopUp": "Top up automatically when my stack drops",
+    "autoTopUpHint": "If this is off and you lose all your chips, the session ends.",
+    "bots": "Bots",
+    "seat": "Seat {{n}}",
+    "random": "Random mix",
+    "allRandom": "Set all to random mix",
+    "difficulty": "Difficulty",
+    "difficulties": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
+    "speed": "Bot speed",
+    "speedValue": "{{s}} s",
+    "speedHint": "How long bots take to act (0 to 2 seconds).",
+    "start": "Start game"
+  },
+  "bots": {
+    "profiles": {
+      "nit": "Nit",
+      "tag": "Tight-aggressive",
+      "lag": "Loose-aggressive",
+      "station": "Calling station",
+      "maniac": "Maniac",
+      "regular": "Regular"
+    },
+    "name": "Bot {{n}}"
+  },
+  "table": {
+    "you": "You",
+    "pot": "Pot {{bb}}bb",
+    "bb": "{{bb}}bb",
+    "dealer": "Dealer button",
+    "folded": "Folded",
+    "allIn": "All-in",
+    "thinking": "Thinking…",
+    "fold": "Fold",
+    "check": "Check",
+    "call": "Call {{bb}}bb",
+    "bet": "Bet",
+    "raise": "Raise",
+    "betTo": "Bet {{bb}}bb",
+    "raiseTo": "Raise to {{bb}}bb",
+    "allInTo": "All-in {{bb}}bb",
+    "amount": "Amount in big blinds",
+    "slider": "Bet size",
+    "preset": {
+      "times": "{{x}}x",
+      "third": "1/3",
+      "half": "1/2",
+      "twoThirds": "2/3",
+      "pot": "Pot",
+      "allIn": "All-in"
+    },
+    "shortcuts": "Keys: F fold, C check or call, R raise, 1 to 5 sizes, Enter confirm",
+    "fastForward": "Fast-forward to my next decision",
+    "flag": "Flag for review",
+    "flagged": "Flagged",
+    "nextHand": "Next hand",
+    "replay": "Replay this deal",
+    "replayBadge": "Replay: not counted in your totals",
+    "end": "End session",
+    "handLog": "Hand log",
+    "noGame": "No game in progress.",
+    "startOne": "Start a game",
+    "loading": "Loading…",
+    "yourResult": "This hand: {{bb}}bb",
+    "error": "Something went wrong: {{message}}",
+    "wins": "Wins {{bb}}bb"
+  },
+  "log": {
+    "smallBlind": "{{name}} posts small blind {{bb}}bb",
+    "bigBlind": "{{name}} posts big blind {{bb}}bb",
+    "post": "{{name}} posts {{bb}}bb",
+    "fold": "{{name}} folds",
+    "check": "{{name}} checks",
+    "call": "{{name}} calls {{bb}}bb",
+    "bet": "{{name}} bets {{bb}}bb",
+    "raise": "{{name}} raises to {{bb}}bb",
+    "allIn": "{{name}} is all-in for {{bb}}bb",
+    "street": {
+      "flop": "Flop",
+      "turn": "Turn",
+      "river": "River"
+    },
+    "shows": "{{name}} shows {{cards}}",
+    "returned": "{{bb}}bb returned to {{name}}",
+    "you": {
+      "smallBlind": "You post small blind {{bb}}bb",
+      "bigBlind": "You post big blind {{bb}}bb",
+      "post": "You post {{bb}}bb",
+      "fold": "You fold",
+      "check": "You check",
+      "call": "You call {{bb}}bb",
+      "bet": "You bet {{bb}}bb",
+      "raise": "You raise to {{bb}}bb",
+      "allIn": "You are all-in for {{bb}}bb",
+      "shows": "You show {{cards}}",
+      "returned": "{{bb}}bb returned to you",
+      "won": "You win {{bb}}bb",
+      "wonWith": "You win {{bb}}bb with {{hand}}"
+    },
+    "won": "{{name}} wins {{bb}}bb",
+    "wonWith": "{{name}} wins {{bb}}bb with {{hand}}"
+  },
+  "hands": {
+    "highCard": "high card",
+    "onePair": "a pair",
+    "twoPair": "two pair",
+    "threeOfAKind": "three of a kind",
+    "straight": "a straight",
+    "flush": "a flush",
+    "fullHouse": "a full house",
+    "fourOfAKind": "four of a kind",
+    "straightFlush": "a straight flush"
+  },
+  "summary": {
+    "title": "Session summary",
+    "hands": "Hands played",
+    "net": "Net result",
+    "bbPer100": "bb/100",
+    "vpip": "VPIP",
+    "pfr": "PFR",
+    "flagged": "Flagged hands",
+    "flaggedNone": "None",
+    "flaggedHint": "You can review these in History (coming in the next update).",
+    "playAgain": "Play again",
+    "home": "Back to home",
+    "notFound": "Session not found.",
+    "bbValue": "{{bb}}bb",
+    "pct": "{{v}}%",
+    "handN": "Hand {{n}}"
   }
 }

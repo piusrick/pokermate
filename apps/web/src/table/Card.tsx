@@ -1,0 +1,52 @@
+import type { Card as CardCode } from '@pokermate/shared';
+
+import { cardText, SUIT_SYMBOL } from './format';
+const TWO_COLOUR = {
+  s: 'text-slate-900',
+  h: 'text-red-600',
+  d: 'text-red-600',
+  c: 'text-slate-900',
+} as const;
+const FOUR_COLOUR = {
+  s: 'text-slate-900',
+  h: 'text-red-600',
+  d: 'text-blue-600',
+  c: 'text-green-700',
+} as const;
+
+interface Props {
+  card: CardCode | null;
+  size?: 'md' | 'lg';
+  fourColour?: boolean;
+  dim?: boolean;
+}
+
+/** A large, readable playing card. `null` draws the card back. */
+export function Card({ card, size = 'md', fourColour = false, dim = false }: Props) {
+  const box =
+    size === 'lg'
+      ? 'h-20 w-14 text-2xl sm:h-24 sm:w-16 sm:text-3xl'
+      : 'h-14 w-10 text-lg sm:h-16 sm:w-12 sm:text-xl';
+  if (!card) {
+    return (
+      <div
+        aria-hidden="true"
+        className={`${box} rounded-lg border-2 border-white bg-[repeating-linear-gradient(45deg,var(--color-accent-strong)_0_6px,var(--color-accent)_6px_12px)] shadow-md`}
+      />
+    );
+  }
+  const suit = card[1] as keyof typeof SUIT_SYMBOL;
+  const colour = (fourColour ? FOUR_COLOUR : TWO_COLOUR)[suit];
+  const text = cardText(card);
+  return (
+    <div
+      role="img"
+      aria-label={text}
+      data-card={card}
+      className={`${box} ${colour} ${dim ? 'opacity-50' : ''} flex flex-col items-center justify-center rounded-lg border border-slate-300 bg-white font-bold leading-none shadow-md`}
+    >
+      <span>{text.slice(0, -1)}</span>
+      <span aria-hidden="true">{SUIT_SYMBOL[suit]}</span>
+    </div>
+  );
+}

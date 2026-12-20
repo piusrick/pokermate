@@ -1,34 +1,27 @@
-import { useTranslation } from 'react-i18next';
-import { LanguageSwitcher } from './components/LanguageSwitcher';
-import { Logo } from './components/Logo';
+import { Route, Routes } from 'react-router';
+import { Layout } from './app/Layout';
+import { ComingSoon } from './screens/ComingSoon';
+import { Home } from './screens/Home';
+import { PlaySetup } from './screens/PlaySetup';
+import { SessionSummary } from './screens/SessionSummary';
+import { TableScreen } from './screens/TableScreen';
 
+/** The app's routes. main.tsx wraps this in a BrowserRouter; tests use a MemoryRouter. */
 export function App() {
-  const { t } = useTranslation();
-
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-surface via-accent-soft/40 to-mint p-6 font-sans text-ink">
-      <div className="animate-rise w-full max-w-xl rounded-3xl bg-white/90 p-8 text-center shadow-[0_20px_60px_-20px_rgba(15,80,75,0.25)] sm:p-10">
-        <div className="mb-5 flex justify-center">
-          <Logo />
-        </div>
-        <p className="sr-only">{t('app.name')}</p>
-        <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-          {t('shell.welcome')}
-        </h1>
-        <p className="mx-auto mt-3 max-w-md text-lg leading-relaxed text-muted">
-          {t('shell.subtitle')}
-        </p>
-        <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-sm font-medium text-accent-strong">
-          <span aria-hidden="true">●</span>
-          {t('shell.badge')}
-        </p>
-
-        <section className="mt-8 text-left">
-          <h2 className="mb-3 text-base font-semibold text-ink">{t('language.choose')}</h2>
-          <LanguageSwitcher />
-          <p className="mt-3 text-sm text-muted">{t('language.hint')}</p>
-        </section>
-      </div>
-    </main>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Home />} />
+        <Route path="play" element={<PlaySetup />} />
+        <Route path="play/table" element={<TableScreen />} />
+        <Route path="play/summary/:id" element={<SessionSummary />} />
+        <Route path="rooms" element={<ComingSoon screenKey="nav.rooms" />} />
+        <Route path="drills" element={<ComingSoon screenKey="nav.drills" />} />
+        <Route path="history" element={<ComingSoon screenKey="nav.history" />} />
+        <Route path="stats" element={<ComingSoon screenKey="nav.stats" />} />
+        <Route path="settings" element={<ComingSoon screenKey="nav.settings" />} />
+        <Route path="*" element={<Home />} />
+      </Route>
+    </Routes>
   );
 }
