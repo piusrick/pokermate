@@ -307,6 +307,24 @@ importers:
         specifier: workspace:*
         version: link:../shared
 
+  packages/coach:
+    dependencies:
+      '@pokermate/bots':
+        specifier: workspace:*
+        version: link:../bots
+      '@pokermate/engine':
+        specifier: workspace:*
+        version: link:../engine
+      '@pokermate/equity':
+        specifier: workspace:*
+        version: link:../equity
+      '@pokermate/shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@pokermate/trainer':
+        specifier: workspace:*
+        version: link:../trainer
+
   packages/engine:
     dependencies:
       '@pokermate/shared':

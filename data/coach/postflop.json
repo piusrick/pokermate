@@ -1,0 +1,59 @@
+{
+  "note": "Postflop rules, checked in order; the first that matches gives the suggestion. Edge = your equity minus your fair share (1 / players in the hand). 'overOdds' = equity minus the pot odds needed. Sizes: 'pot' is a share of the pot, 'bet' a multiple of the bet you face. Starter values to tune, not solver output.",
+  "trials": 1200,
+  "rules": [
+    {
+      "id": "valueRaise",
+      "when": { "facingBet": true, "minEdge": 0.3 },
+      "do": "raise",
+      "size": 3,
+      "sizeOf": "bet"
+    },
+    {
+      "id": "shortStackShove",
+      "when": { "facingBet": true, "maxSpr": 1.5, "minOverOdds": 0.05 },
+      "do": "allIn"
+    },
+    { "id": "callOdds", "when": { "facingBet": true, "minOverOdds": 0 }, "do": "call" },
+    {
+      "id": "impliedOdds",
+      "when": {
+        "facingBet": true,
+        "minOuts": 8,
+        "streets": ["flop", "turn"],
+        "minSpr": 4,
+        "minOverOdds": -0.08
+      },
+      "do": "call"
+    },
+    { "id": "foldNoOdds", "when": { "facingBet": true }, "do": "fold" },
+    {
+      "id": "valueBet",
+      "when": { "facingBet": false, "minEdge": 0.15 },
+      "do": "bet",
+      "size": 0.66,
+      "sizeOf": "pot"
+    },
+    {
+      "id": "semiBluff",
+      "when": { "facingBet": false, "minOuts": 8, "streets": ["flop", "turn"] },
+      "do": "bet",
+      "size": 0.5,
+      "sizeOf": "pot"
+    },
+    {
+      "id": "cbet",
+      "when": {
+        "facingBet": false,
+        "preflopAggressor": true,
+        "streets": ["flop"],
+        "headsUp": true,
+        "minEquity": 0.3
+      },
+      "do": "bet",
+      "size": 0.33,
+      "sizeOf": "pot"
+    },
+    { "id": "checkBehind", "when": { "facingBet": false }, "do": "check" }
+  ]
+}

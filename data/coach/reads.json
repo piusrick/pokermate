@@ -1,0 +1,90 @@
+{
+  "note": "How the coach reads each table style. Widths are shares of all starting hands (0 to 1), strongest first, matching how each bot style plays (data/bots). 'keep' is the share of a player's range they keep when they bet, raise or call after the flop, ranked by made-hand strength on that board. Starter values to tune, not verified strategy.",
+  "default": "regular",
+  "styles": {
+    "nit": {
+      "open": {
+        "early": 0.158,
+        "middle": 0.202,
+        "late": 0.315,
+        "smallBlind": 0.247,
+        "headsUp": 0.787
+      },
+      "threeBet": 0.064,
+      "call": 0.022,
+      "bigBlindCall": 0.089,
+      "fourBet": 0.031,
+      "limp": 0.3,
+      "keep": { "bet": 0.45, "raise": 0.2, "call": 0.6 }
+    },
+    "tag": {
+      "open": {
+        "early": 0.262,
+        "middle": 0.351,
+        "late": 0.591,
+        "smallBlind": 0.482,
+        "headsUp": 0.95
+      },
+      "threeBet": 0.113,
+      "call": 0.043,
+      "bigBlindCall": 0.153,
+      "fourBet": 0.056,
+      "limp": 0.4,
+      "keep": { "bet": 0.55, "raise": 0.3, "call": 0.7 }
+    },
+    "regular": {
+      "open": {
+        "early": 0.262,
+        "middle": 0.351,
+        "late": 0.591,
+        "smallBlind": 0.482,
+        "headsUp": 0.95
+      },
+      "threeBet": 0.113,
+      "call": 0.043,
+      "bigBlindCall": 0.153,
+      "fourBet": 0.056,
+      "limp": 0.4,
+      "keep": { "bet": 0.55, "raise": 0.3, "call": 0.7 }
+    },
+    "lag": {
+      "open": {
+        "early": 0.35,
+        "middle": 0.466,
+        "late": 0.777,
+        "smallBlind": 0.64,
+        "headsUp": 0.95
+      },
+      "threeBet": 0.179,
+      "call": 0.065,
+      "bigBlindCall": 0.242,
+      "fourBet": 0.1,
+      "limp": 0.5,
+      "keep": { "bet": 0.7, "raise": 0.4, "call": 0.75 }
+    },
+    "station": {
+      "open": { "early": 0.15, "middle": 0.18, "late": 0.24, "smallBlind": 0.21, "headsUp": 0.45 },
+      "threeBet": 0.039,
+      "call": 0.436,
+      "bigBlindCall": 0.582,
+      "fourBet": 0.019,
+      "limp": 0.75,
+      "keep": { "bet": 0.45, "raise": 0.25, "call": 0.95 }
+    },
+    "maniac": {
+      "open": {
+        "early": 0.538,
+        "middle": 0.598,
+        "late": 0.718,
+        "smallBlind": 0.657,
+        "headsUp": 0.95
+      },
+      "threeBet": 0.362,
+      "call": 0.24,
+      "bigBlindCall": 0.48,
+      "fourBet": 0.242,
+      "limp": 0.7,
+      "keep": { "bet": 0.9, "raise": 0.7, "call": 0.85 }
+    }
+  }
+}
