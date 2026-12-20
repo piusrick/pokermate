@@ -1,5 +1,6 @@
 import { chipsToBb, type Card } from '@pokermate/shared';
 import type { TFunction } from 'i18next';
+import { createContext, useContext } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { AmountDisplay } from '../game/setup';
 import { useGame } from '../game/store';
@@ -20,10 +21,15 @@ export function seatName(t: TFunction, seat: number, names?: Record<number, stri
   return names?.[seat] ?? t('bots.name', { n: seat });
 }
 
+/** Seat names for a stored hand shown outside its game (the replayer); overrides the session's names. */
+export const SeatNamesContext = createContext<Record<number, string> | null>(null);
+
 /** Seat names for the current game: "You" for the hero, the bot's name otherwise. */
 export function useSeatName(): (seat: number) => string {
   const { t } = useTranslation();
-  const names = useGame((s) => s.session?.botNames);
+  const sessionNames = useGame((s) => s.session?.botNames);
+  const override = useContext(SeatNamesContext);
+  const names = override ?? sessionNames;
   return (seat) => seatName(t, seat, names);
 }
 

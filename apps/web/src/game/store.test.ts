@@ -215,10 +215,16 @@ describe('play from here', () => {
     expect(g().handMeta).toMatchObject({ isReplay: true, practiceKind: 'playFromHere' });
     expect(h.toAct).toBe(HERO_SEAT);
     expect(h.actions).toEqual(stored!.actions.slice(0, step));
-    expect(h.players.map((p) => p.hole)).toEqual(stored!.seats.map((s) => stored!.holeCards[s.seat]));
+    expect(h.players.map((p) => p.hole)).toEqual(
+      stored!.seats.map((s) => stored!.holeCards[s.seat]),
+    );
     await playOut();
     const saved = await database.hands.get(h.config.meta.id);
-    expect(saved).toMatchObject({ isReplay: true, practiceKind: 'playFromHere', tags: ['practice'] });
+    expect(saved).toMatchObject({
+      isReplay: true,
+      practiceKind: 'playFromHere',
+      tags: ['practice'],
+    });
     expect(g().table).toEqual(tableBefore);
   });
 

@@ -47,7 +47,9 @@ describe('database', () => {
       const before = hands.find((x) => x.id === h.id)!;
       expect({ ...h, heroPosition: undefined }).toEqual({ ...before, heroPosition: undefined });
     }
-    expect(await v2.hands.where('heroPosition').equals(upgraded[0]!.heroPosition!).count()).toBeGreaterThan(0);
+    expect(
+      await v2.hands.where('heroPosition').equals(upgraded[0]!.heroPosition!).count(),
+    ).toBeGreaterThan(0);
     v2.close();
   });
 });

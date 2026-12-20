@@ -63,7 +63,11 @@ export function SessionSummary() {
           <>
             <ul className="mt-2 list-inside list-disc text-ink" data-testid="summary-flagged">
               {summary.flagged.map((hid) => (
-                <li key={hid}>{t('summary.handN', { n: realOrder.indexOf(hid) + 1 || '–' })}</li>
+                <li key={hid}>
+                  <Link to={`/history/${hid}`} className="text-accent-strong underline">
+                    {t('summary.handN', { n: realOrder.indexOf(hid) + 1 || '–' })}
+                  </Link>
+                </li>
               ))}
             </ul>
             <p className="mt-1 text-sm text-muted">{t('summary.flaggedHint')}</p>

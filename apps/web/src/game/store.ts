@@ -191,7 +191,8 @@ export const useGame = create<GameState>()((set, get) => {
       try {
         action = await d.runner.decide({
           profileId:
-            hand.config.seats.find((x) => x.seat === seat)?.botProfileId ?? session.botProfiles[seat]!,
+            hand.config.seats.find((x) => x.seat === seat)?.botProfileId ??
+            session.botProfiles[seat]!,
           difficulty: session.setup.difficulty,
           view: playerView(hand, seat),
           legal,
@@ -281,7 +282,10 @@ export const useGame = create<GameState>()((set, get) => {
       if (!session || session.id !== source.sessionId || get().status !== 'playing') {
         if (session && get().status === 'playing') await get().endSession();
         const original = await db().sessions.get(source.sessionId);
-        await openSession(original ? normalizeSetup(original.setup) : normalizeSetup(defaultSetup()), original);
+        await openSession(
+          original ? normalizeSetup(original.setup) : normalizeSetup(defaultSetup()),
+          original,
+        );
       }
       const { config, source: deck } = replaySource(source);
       const meta: HandMeta = {
@@ -292,7 +296,10 @@ export const useGame = create<GameState>()((set, get) => {
         practiceKind: 'playFromHere',
       };
       let state = createHand(
-        { ...config, meta: { id: meta.id, sessionId: get().session!.id, mode: 'bots', startedAt: d.now() } },
+        {
+          ...config,
+          meta: { id: meta.id, sessionId: get().session!.id, mode: 'bots', startedAt: d.now() },
+        },
         deck,
       );
       for (const a of source.actions.slice(0, step)) {
