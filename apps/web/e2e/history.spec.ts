@@ -37,9 +37,10 @@ test('play 5 hands, open History, open a hand, step through it to the river and 
     expect(seen).toBe(5);
     await page.getByRole('button', { name: 'River' }).click();
     await expect(board).toHaveCount(5);
+    // River jumps to the start of the river; go back to the end (already there otherwise).
+    await page.getByRole('button', { name: 'Go to end' }).click();
   }
   // And back to the start: one step with the Back button, the rest with the arrow key.
-  await page.getByRole('button', { name: 'Go to end' }).click();
   await page.getByRole('button', { name: '← Back' }).click();
   await expect(stepText).toHaveText(`Step ${total - 1} of ${total}`);
   for (let i = 1; i < total; i++) await page.keyboard.press('ArrowLeft');
