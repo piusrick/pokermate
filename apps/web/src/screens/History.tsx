@@ -76,6 +76,7 @@ export function History() {
         <label className="flex flex-col gap-1 text-sm text-muted">
           {t('history.from')}
           <input
+            aria-label={t('history.from')}
             type="date"
             className={field}
             value={filters.from}
@@ -85,6 +86,7 @@ export function History() {
         <label className="flex flex-col gap-1 text-sm text-muted">
           {t('history.to')}
           <input
+            aria-label={t('history.to')}
             type="date"
             className={field}
             value={filters.to}
@@ -94,6 +96,7 @@ export function History() {
         <label className="flex flex-col gap-1 text-sm text-muted">
           {t('history.position')}
           <select
+            aria-label={t('history.position')}
             className={field}
             value={filters.position}
             onChange={(e) => set('position', e.target.value as Position | '')}
@@ -109,6 +112,7 @@ export function History() {
         <label className="flex flex-col gap-1 text-sm text-muted">
           {t('history.result')}
           <select
+            aria-label={t('history.result')}
             className={field}
             value={filters.result}
             onChange={(e) => set('result', e.target.value as ResultFilter)}
@@ -121,6 +125,7 @@ export function History() {
         <label className="flex flex-col gap-1 text-sm text-muted">
           {t('history.tag')}
           <select
+            aria-label={t('history.tag')}
             className={field}
             value={filters.tag}
             onChange={(e) => set('tag', e.target.value)}
@@ -136,6 +141,7 @@ export function History() {
         <label className="flex flex-col gap-1 text-sm text-muted">
           {t('history.minPot')}
           <input
+            aria-label={t('history.minPot')}
             type="number"
             min={0}
             step={1}
@@ -147,6 +153,7 @@ export function History() {
         <label className="col-span-2 flex flex-col gap-1 text-sm text-muted sm:col-span-2">
           {t('history.search')}
           <input
+            aria-label={t('history.search')}
             type="search"
             className={field}
             placeholder={t('history.searchHint')}

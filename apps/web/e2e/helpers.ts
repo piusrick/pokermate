@@ -56,3 +56,19 @@ export async function storedHands(page: Page) {
       }),
   );
 }
+
+/** Play `count` hands from a fresh game: mostly check or call, fold now and then. */
+export async function playHands(page: Page, count: number): Promise<void> {
+  await startFastGame(page);
+  let finished = 0;
+  let decisions = 0;
+  while (finished < count) {
+    if ((await waitForHero(page)) === 'turn') {
+      await page.keyboard.press(decisions++ % 4 === 3 ? 'f' : 'c');
+      await page.waitForTimeout(20);
+      continue;
+    }
+    finished++;
+    if (finished < count) await page.getByRole('button', { name: 'Next hand' }).click();
+  }
+}

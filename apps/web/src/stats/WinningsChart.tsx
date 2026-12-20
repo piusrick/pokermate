@@ -7,6 +7,10 @@ export interface ChartPoint {
   netBb: number;
 }
 
+/** Big blinds to one decimal, rounding the size (as History and Stats do): -49.15 is "-49.2". */
+const bbText = (v: number) =>
+  `${v > 0 ? '+' : v < 0 ? '-' : ''}${Math.round(Math.abs(v) * 10) / 10}`;
+
 const W = 640;
 const H = 240;
 const PAD = { left: 64, right: 16, top: 16, bottom: 32 };
@@ -56,10 +60,7 @@ export function WinningsChart({ points }: { points: readonly ChartPoint[] }) {
         {t('stats.chartReadout', {
           n: shown,
           amount: `${sign(series[shown]!)}${fmt.format(series[shown]!)}`,
-          bb:
-            shown === 0
-              ? '0'
-              : `${sign(points[shown - 1]!.netBb)}${Math.round(points[shown - 1]!.netBb * 10) / 10}`,
+          bb: shown === 0 ? '0' : bbText(points[shown - 1]!.netBb),
         })}
       </p>
       <svg
