@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import type { PlayerViewSeat } from '@pokermate/engine';
+import { Avatar } from './Avatar';
 import { Card } from './Card';
 import { useFormatAmount, useSeatName } from './format';
 
@@ -65,51 +66,56 @@ export function Seat({
       <div
         className={`rounded-xl px-3 py-1 text-center shadow ${isTurn ? 'bg-amber-100 ring-2 ring-amber-400' : won > 0 ? 'bg-amber-50 ring-2 ring-amber-300' : 'bg-white'}`}
       >
-        <div className="text-sm font-semibold text-ink">
-          {nameOf(player.seat)}
-          {isButton && (
-            <span
-              title={t('table.dealer')}
-              aria-label={t('table.dealer')}
-              className="ml-1 inline-flex size-5 items-center justify-center rounded-full bg-ink text-[10px] font-bold text-white"
+        <div className="flex items-center gap-2">
+          {!isHero && <Avatar name={player.name} />}
+          <div>
+            <div className="text-sm font-semibold text-ink">
+              {nameOf(player.seat)}
+              {isButton && (
+                <span
+                  title={t('table.dealer')}
+                  aria-label={t('table.dealer')}
+                  className="ml-1 inline-flex size-5 items-center justify-center rounded-full bg-ink text-[10px] font-bold text-white"
+                >
+                  D
+                </span>
+              )}
+            </div>
+            {position && (
+              <div
+                data-testid={`position-${player.seat}`}
+                title={t('positions.help')}
+                className={
+                  'mx-auto mt-0.5 w-fit rounded-md px-1.5 text-[11px] font-bold tracking-wide ' +
+                  (position === 'BTN'
+                    ? 'bg-ink text-white'
+                    : position === 'SB' || position === 'BB'
+                      ? 'bg-amber-200 text-amber-900'
+                      : 'bg-accent-soft text-accent-strong')
+                }
+              >
+                {t(`positions.${position}`)}
+              </div>
+            )}
+            {profileKey && <div className="text-xs text-muted">{t(profileKey)}</div>}
+            <div
+              className="text-base font-bold text-accent-strong"
+              data-testid={`stack-${player.seat}`}
             >
-              D
-            </span>
-          )}
-        </div>
-        {position && (
-          <div
-            data-testid={`position-${player.seat}`}
-            title={t('positions.help')}
-            className={
-              'mx-auto mt-0.5 w-fit rounded-md px-1.5 text-[11px] font-bold tracking-wide ' +
-              (position === 'BTN'
-                ? 'bg-ink text-white'
-                : position === 'SB' || position === 'BB'
-                  ? 'bg-amber-200 text-amber-900'
-                  : 'bg-accent-soft text-accent-strong')
-            }
-          >
-            {t(`positions.${position}`)}
+              {t('table.bb', { amount: fmt(player.stack) })}
+            </div>
+            {player.folded && <div className="text-xs text-muted">{t('table.folded')}</div>}
+            {player.allIn && (
+              <div className="text-xs font-semibold text-red-600">{t('table.allIn')}</div>
+            )}
+            {thinking && <div className="text-xs text-muted">{t('table.thinking')}</div>}
+            {won > 0 && (
+              <div className="text-xs font-semibold text-amber-700">
+                {t('table.wins', { amount: fmt(won) })}
+              </div>
+            )}
           </div>
-        )}
-        {profileKey && <div className="text-xs text-muted">{t(profileKey)}</div>}
-        <div
-          className="text-base font-bold text-accent-strong"
-          data-testid={`stack-${player.seat}`}
-        >
-          {t('table.bb', { amount: fmt(player.stack) })}
         </div>
-        {player.folded && <div className="text-xs text-muted">{t('table.folded')}</div>}
-        {player.allIn && (
-          <div className="text-xs font-semibold text-red-600">{t('table.allIn')}</div>
-        )}
-        {thinking && <div className="text-xs text-muted">{t('table.thinking')}</div>}
-        {won > 0 && (
-          <div className="text-xs font-semibold text-amber-700">
-            {t('table.wins', { amount: fmt(won) })}
-          </div>
-        )}
       </div>
     </div>
   );

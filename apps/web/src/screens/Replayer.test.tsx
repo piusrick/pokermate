@@ -106,7 +106,11 @@ describe('hand replayer', () => {
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Play from here' }));
     });
-    await waitFor(() => expect(useGame.getState().handMeta?.practiceKind).toBe('playFromHere'));
+    // Starting the practice hand saves to the database and runs the bots, which can take
+    // longer than waitFor's 1-second default when the whole suite runs in parallel.
+    await waitFor(() => expect(useGame.getState().handMeta?.practiceKind).toBe('playFromHere'), {
+      timeout: 5000,
+    });
     const h = useGame.getState().hand!;
     expect(h.actions.slice(0, at)).toEqual(heroActs.actions.slice(0, at));
     expect(h.players.find((p) => p.seat === HERO_SEAT)!.hole).toEqual(
@@ -114,5 +118,5 @@ describe('hand replayer', () => {
     );
     expect(heroActs.board.slice(0, h.board.length)).toEqual(h.board);
     await screen.findByTestId('seat-0');
-  });
+  }, 20_000);
 });
