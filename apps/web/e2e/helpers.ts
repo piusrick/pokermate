@@ -86,6 +86,6 @@ export async function playHands(page: Page, count: number): Promise<void> {
 
 /** One decimal place, half away from zero, the way the app shows big blinds. */
 export function oneDecimal(x: number): number {
-  const r = Math.round(Math.abs(x) * 10) / 10;
+  const r = Math.round(Math.abs(x) * 10 + 1e-7) / 10;
   return x < 0 ? -r : r;
 }
