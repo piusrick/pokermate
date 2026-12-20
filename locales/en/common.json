@@ -31,7 +31,10 @@
     "play6": "Play 6-max",
     "playHint": "Six seats, 30,000 chips each (100bb), a random mix of bots.",
     "choose": "Choose table settings",
-    "resume": "Resume your game"
+    "resume": "Resume your game",
+    "quick20": "Preflop Quick 20",
+    "mistakes_one": "{{count}} drill mistake to review",
+    "mistakes_other": "{{count}} drill mistakes to review"
   },
   "comingSoon": {
     "title": "Coming soon",
@@ -468,6 +471,114 @@
       "bigBlindCall": "defended the big blind",
       "limp": "limped",
       "blind": "in the blinds without raising"
+    }
+  },
+  "drills": {
+    "title": "Drills",
+    "preflop": {
+      "title": "Preflop trainer",
+      "body": "You're dealt a hand for a spot. Pick fold, call or raise and see the range chart."
+    },
+    "pack": "Range pack",
+    "starterNote": "Starter ranges for practice, not solver output. You can edit them in the range editor (coming next).",
+    "spots": "Spots",
+    "groups": {
+      "all": "All spots",
+      "open": "First in (open)",
+      "vsOpen": "Facing an open",
+      "vs3bet": "Facing a 3-bet"
+    },
+    "mode": "Mode",
+    "modes": {
+      "quick20": "Quick 20",
+      "timed": "Timed",
+      "endless": "Endless",
+      "mistakes": "Mistakes Only"
+    },
+    "modeHints": {
+      "quick20": "20 questions, then your score.",
+      "timed": "20 questions with a countdown. Running out of time counts as wrong.",
+      "endless": "Keep going until you press Finish.",
+      "mistakes": "Hands you got wrong come back until you answer them right three times. {{n}} due now."
+    },
+    "seconds": "Seconds per question",
+    "borderline": "Borderline hands",
+    "borderlineHint": "{{pct}}% weighting towards close decisions. 0% deals every hand evenly.",
+    "start": "Start",
+    "mixedNote": "This hand is mixed: any action played at least 25% of the time counts as correct.",
+    "hint": "Hint: the chart's main play here is {{action}}.",
+    "coachAfter": "Answer first. The coach explains each answer here.",
+    "noQuestions": "No questions for these settings.",
+    "done": "Drill complete",
+    "stat": {
+      "asked": "Questions",
+      "correct": "Correct",
+      "inaccurate": "Inaccurate",
+      "bestStreak": "Best streak",
+      "accuracy": "Accuracy"
+    },
+    "again": "Go again",
+    "changeSettings": "Change settings",
+    "questionN": "Question {{n}}",
+    "questionOf": "Question {{n}} of {{total}}",
+    "streak": "Streak {{n}}",
+    "secondsLeft": "{{n}}s left",
+    "yourAction": "Your action",
+    "answer": {
+      "open": {
+        "fold": "Fold",
+        "call": "Limp",
+        "raise": "Open",
+        "allIn": "All-in"
+      },
+      "vsOpen": {
+        "fold": "Fold",
+        "call": "Call",
+        "raise": "3-bet",
+        "allIn": "All-in"
+      },
+      "vs3bet": {
+        "fold": "Fold",
+        "call": "Call",
+        "raise": "4-bet",
+        "allIn": "All-in"
+      }
+    },
+    "grade": {
+      "right": "✓ Correct",
+      "wrong": "✗ Wrong",
+      "inaccurate": "≈ Inaccurate: the chart rarely plays it that way",
+      "timeout": "⏱ Time's up (counts as wrong)"
+    },
+    "best": "Main play: {{action}}",
+    "action": {
+      "fold": "Fold",
+      "call": "Call",
+      "raise": "Raise",
+      "allIn": "All-in"
+    },
+    "next": "Next (Enter)",
+    "finish": "See results (Enter)",
+    "spot": {
+      "open": "Folded to you in the {{pos}}, {{stack}}bb deep. Open or fold?",
+      "vsOpen": "{{opener}} opens to {{size}}bb, you're in the {{pos}}, {{stack}}bb deep.",
+      "vs3bet": "You opened from the {{pos}} and face a 3-bet, {{stack}}bb deep."
+    },
+    "hub": {
+      "never": "Not yet",
+      "answered": "Answered",
+      "lastPlayed": "Last played",
+      "open": "Open preflop trainer",
+      "mistakesBody": "Hands you got wrong in any drill, brought back by spaced repetition.",
+      "dueNow_one": "hand due now",
+      "dueNow_other": "hands due now",
+      "queued_one": "{{count}} hand in the queue",
+      "queued_other": "{{count}} hands in the queue",
+      "reviewMistakes": "Review mistakes",
+      "odds": "Odds and equity drills",
+      "oddsBody": "Outs, pot odds, equity and combinations.",
+      "ranges": "Range editor",
+      "rangesBody": "Paint ranges, import and export packs."
     }
   }
 }

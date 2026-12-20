@@ -6,7 +6,8 @@ import type { HandMeta } from '../db/database';
 import { HERO_SEAT } from '../game/setup';
 import { useFormatAmount, useSeatName } from '../table/format';
 import { decodeAdvice, difference, heroAdvice } from './advice';
-import { COACH_MODES, useCoachSettings, type CoachMode } from './settings';
+import { CoachFrame } from './CoachFrame';
+import { useCoachSettings } from './settings';
 
 interface Props {
   hand: HandState;
@@ -157,7 +158,6 @@ function Review({ hand, handMeta }: { hand: HandState; handMeta: HandMeta }) {
 export function CoachPanel({ hand, handMeta, botProfiles, revealed, onReveal }: Props) {
   const { t } = useTranslation();
   const mode = useCoachSettings((s) => s.mode);
-  const setMode = useCoachSettings((s) => s.setMode);
   const heroTurn = hand.status === 'betting' && hand.toAct === HERO_SEAT;
   const advice = useMemo(
     () => (heroTurn && mode !== 'off' ? heroAdvice(hand, botProfiles) : null),
@@ -186,33 +186,5 @@ export function CoachPanel({ hand, handMeta, botProfiles, revealed, onReveal }: 
     );
   else body = <Suggestion advice={advice} bigBlind={hand.bigBlind} />;
 
-  return (
-    <section
-      aria-labelledby="coach-title"
-      data-testid="coach-panel"
-      className="rounded-2xl bg-white/90 p-4 ring-1 ring-line"
-    >
-      <div className="mb-2 flex items-center gap-2">
-        <h2 id="coach-title" className="text-sm font-semibold text-ink">
-          {t('coach.title')}
-        </h2>
-        <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-900">
-          {t('coach.referenceOnly')}
-        </span>
-        <select
-          aria-label={t('coach.mode')}
-          className="ml-auto rounded-lg border border-line bg-white px-1 py-0.5 text-xs text-ink"
-          value={mode}
-          onChange={(e) => void setMode(e.target.value as CoachMode)}
-        >
-          {COACH_MODES.map((m) => (
-            <option key={m} value={m}>
-              {t(`coach.modes.${m}`)}
-            </option>
-          ))}
-        </select>
-      </div>
-      {body}
-    </section>
-  );
+  return <CoachFrame>{body}</CoachFrame>;
 }

@@ -3,8 +3,9 @@ import { positionOf } from '@pokermate/stats';
 import type { HandState, TableState } from '@pokermate/engine';
 import type { PlaySetup } from '../game/setup';
 import type { StoredHand } from '../game/summary';
+import type { ChartAction, RangePack, ReviewItem } from '@pokermate/trainer';
 
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 export interface SessionRecord {
   schemaVersion: number;
@@ -50,16 +51,47 @@ export interface SettingsRecord {
   coachMode?: 'off' | 'onRequest' | 'always' | 'review';
 }
 
+/** One drill answer (docs/SPEC.md DrillAttempt, plus the fields the hub and Stats filter on). */
+export interface DrillAttempt {
+  id: string;
+  drill: 'preflop' | 'outs' | 'potOdds' | 'equity' | 'combos' | 'postflop';
+  /** Which question: for the preflop trainer, "chartId|handClass". */
+  promptRef: string;
+  /** The action chosen, or null when the timer ran out. */
+  answer: ChartAction | null;
+  correct: boolean | 'inaccurate';
+  /** The same as `correct` as text, because IndexedDB cannot index true/false. */
+  result: 'right' | 'wrong' | 'inaccurate';
+  msTaken: number;
+  at: string;
+  /** One run of a drill (a Quick 20, a timed set and so on). */
+  runId: string;
+  mode: string;
+  packId?: string;
+  chartId?: string;
+  heroPos?: string;
+  /** The coach mode during the answer, and whether the hint was shown first. */
+  coachMode?: string;
+  hinted?: boolean;
+}
+
+/** A range pack kept on this device (the starter pack is built in and only stored once edited). */
+export interface RangePackRecord extends RangePack {
+  updatedAt: string;
+}
+
 export class PokerMateDB extends Dexie {
   sessions!: Table<SessionRecord, string>;
   hands!: Table<StoredHand, string>;
   settings!: Table<SettingsRecord, string>;
   current!: Table<CurrentGame, string>;
+  ranges!: Table<RangePackRecord, string>;
+  drillAttempts!: Table<DrillAttempt, string>;
+  reviewQueue!: Table<ReviewItem, string>;
 
   constructor(name = 'pokermate') {
     super(name);
     // Spec tables (sessions, hands, settings) plus `current` for the hand in progress.
-    // ranges, drillAttempts and reviewQueue arrive with the milestones that use them.
     this.version(1).stores({
       sessions: 'id, startedAt',
       hands: 'id, sessionId, startedAt, flaggedKey, *tags',
@@ -78,6 +110,12 @@ export class PokerMateDB extends Dexie {
             h.schemaVersion ??= 1;
           }),
       );
+    // Version 3 (M4): range packs, drill answers and the Mistakes Only queue.
+    this.version(3).stores({
+      ranges: 'id',
+      drillAttempts: 'id, drill, at, result, runId',
+      reviewQueue: 'id, dueAt, drill',
+    });
   }
 }
 

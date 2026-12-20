@@ -31,7 +31,10 @@
     "play6": "開始 6 人桌",
     "playHint": "六個座位，每人 30,000 籌碼（100bb），隨機搭配機器人。",
     "choose": "選擇牌桌設定",
-    "resume": "繼續你的牌局"
+    "resume": "繼續你的牌局",
+    "quick20": "翻牌前快速 20 題",
+    "mistakes_one": "有 {{count}} 道錯題待複習",
+    "mistakes_other": "有 {{count}} 道錯題待複習"
   },
   "comingSoon": {
     "title": "即將推出",
@@ -468,6 +471,114 @@
       "bigBlindCall": "大盲防守",
       "limp": "跛入",
       "blind": "在盲注位未加注"
+    }
+  },
+  "drills": {
+    "title": "訓練",
+    "preflop": {
+      "title": "翻牌前訓練",
+      "body": "系統依情境發給你一手牌，選擇棄牌、跟注或加注，再查看範圍圖。"
+    },
+    "pack": "範圍包",
+    "starterNote": "入門練習範圍，不是求解器結果。之後可在範圍編輯器中修改（即將推出）。",
+    "spots": "情境",
+    "groups": {
+      "all": "全部情境",
+      "open": "率先入池（開局加注）",
+      "vsOpen": "面對開局加注",
+      "vs3bet": "面對 3-bet"
+    },
+    "mode": "模式",
+    "modes": {
+      "quick20": "快速 20 題",
+      "timed": "限時",
+      "endless": "無盡",
+      "mistakes": "只練錯題"
+    },
+    "modeHints": {
+      "quick20": "20 道題，然後顯示分數。",
+      "timed": "20 道題，每題倒數計時。超時算答錯。",
+      "endless": "一直練，直到你按「結束」。",
+      "mistakes": "答錯的牌會再次出現，直到連續答對三次。目前有 {{n}} 題到期。"
+    },
+    "seconds": "每題秒數",
+    "borderline": "邊緣牌",
+    "borderlineHint": "{{pct}}% 偏向難以決定的牌。0% 表示所有牌平均發出。",
+    "start": "開始",
+    "mixedNote": "這手牌是混合策略：頻率至少 25% 的動作都算正確。",
+    "hint": "提示：範圍圖在這裡的主要打法是{{action}}。",
+    "coachAfter": "先作答，教練會在這裡解說每一題。",
+    "noQuestions": "這些設定下沒有題目。",
+    "done": "訓練完成",
+    "stat": {
+      "asked": "題數",
+      "correct": "正確",
+      "inaccurate": "不夠準確",
+      "bestStreak": "最佳連勝",
+      "accuracy": "正確率"
+    },
+    "again": "再來一次",
+    "changeSettings": "變更設定",
+    "questionN": "第 {{n}} 題",
+    "questionOf": "第 {{n}} 題，共 {{total}} 題",
+    "streak": "連對 {{n}}",
+    "secondsLeft": "剩下 {{n}} 秒",
+    "yourAction": "你的動作",
+    "answer": {
+      "open": {
+        "fold": "棄牌",
+        "call": "平跛",
+        "raise": "開局加注",
+        "allIn": "全下"
+      },
+      "vsOpen": {
+        "fold": "棄牌",
+        "call": "跟注",
+        "raise": "3-bet",
+        "allIn": "全下"
+      },
+      "vs3bet": {
+        "fold": "棄牌",
+        "call": "跟注",
+        "raise": "4-bet",
+        "allIn": "全下"
+      }
+    },
+    "grade": {
+      "right": "✓ 正確",
+      "wrong": "✗ 錯誤",
+      "inaccurate": "≈ 不夠準確：範圍圖很少這樣打",
+      "timeout": "⏱ 時間到（算答錯）"
+    },
+    "best": "主要打法：{{action}}",
+    "action": {
+      "fold": "棄牌",
+      "call": "跟注",
+      "raise": "加注",
+      "allIn": "全下"
+    },
+    "next": "下一題（Enter）",
+    "finish": "查看結果（Enter）",
+    "spot": {
+      "open": "前面都棄牌，你在 {{pos}}，籌碼 {{stack}}bb。開局加注還是棄牌？",
+      "vsOpen": "{{opener}} 加注到 {{size}}bb，你在 {{pos}}，籌碼 {{stack}}bb。",
+      "vs3bet": "你在 {{pos}} 開局加注，遇到 3-bet，籌碼 {{stack}}bb。"
+    },
+    "hub": {
+      "never": "尚未練習",
+      "answered": "已作答",
+      "lastPlayed": "上次練習",
+      "open": "開啟翻牌前訓練",
+      "mistakesBody": "各項訓練中答錯的牌，依間隔重複再次出現。",
+      "dueNow_one": "題目前到期",
+      "dueNow_other": "題目前到期",
+      "queued_one": "佇列中有 {{count}} 題",
+      "queued_other": "佇列中有 {{count}} 題",
+      "reviewMistakes": "複習錯題",
+      "odds": "賠率與勝率訓練",
+      "oddsBody": "補牌數、底池賠率、勝率和組合數。",
+      "ranges": "範圍編輯器",
+      "rangesBody": "繪製範圍，匯入和匯出範圍包。"
     }
   }
 }
