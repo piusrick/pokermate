@@ -140,6 +140,20 @@ describe('range editor', () => {
     await waitFor(async () => expect(await db().ranges.count()).toBe(1));
   });
 
+  it('an edit made while packs are still loading is not lost', async () => {
+    const loading = useRangePacks.getState().load();
+    const edited = {
+      ...STARTER_PACK,
+      charts: STARTER_PACK.charts.map((c) =>
+        c.id === 'rfi-UTG' ? paintCell(c, '72o', 'raise', 1) : c,
+      ),
+    };
+    await useRangePacks.getState().save(edited);
+    await loading;
+    const chart = useRangePacks.getState().active.charts.find((c) => c.id === 'rfi-UTG')!;
+    expect(freqsFor(chart, '72o')).toEqual({ raise: 1 });
+  });
+
   it('range editor import and export (text and JSON)', async () => {
     renderAt('/drills/ranges');
     await screen.findByRole('heading', { name: 'UTG open' });

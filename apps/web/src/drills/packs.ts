@@ -48,6 +48,9 @@ async function storeActiveId(id: string) {
   });
 }
 
+/** Bumped by every change, so a slow load cannot overwrite an edit made while it ran. */
+let changes = 0;
+
 /** Range packs on this device, and which one the coach uses. */
 export const useRangePacks = create<RangePacks>()((set, get) => ({
   packs: [STARTER_PACK],
@@ -55,12 +58,17 @@ export const useRangePacks = create<RangePacks>()((set, get) => ({
   activeId: STARTER_PACK.id,
   loaded: false,
   async load() {
+    const at = changes;
     try {
       const d = db();
       const [stored, settings] = await Promise.all([
         d.ranges.toArray(),
         d.settings.get('settings'),
       ]);
+      if (at !== changes) {
+        set({ loaded: true });
+        return;
+      }
       set({
         ...arrange(stored.map(strip), settings?.coachPackId ?? STARTER_PACK.id),
         loaded: true,
@@ -70,17 +78,20 @@ export const useRangePacks = create<RangePacks>()((set, get) => ({
     }
   },
   async save(pack) {
+    changes++;
     const others = get().packs.filter((p) => p.id !== pack.id && p !== STARTER_PACK);
     set(arrange([...others, pack], get().activeId));
     await db().ranges.put({ ...pack, updatedAt: new Date().toISOString() });
   },
   async remove(id) {
+    changes++;
     const others = get().packs.filter((p) => p.id !== id && p !== STARTER_PACK);
     set(arrange(others, get().activeId === id ? STARTER_PACK.id : get().activeId));
     await db().ranges.delete(id);
     if (get().activeId !== id) await storeActiveId(get().activeId);
   },
   async setActive(id) {
+    changes++;
     set(
       arrange(
         get().packs.filter((p) => p !== STARTER_PACK),
