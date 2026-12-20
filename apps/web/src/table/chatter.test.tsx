@@ -12,7 +12,7 @@ import { defaultSetup } from '../game/setup';
 import { Dealer } from './Dealer';
 import { hashUnit, remarkKey, useDealerLine } from './chatter';
 import { SessionPanel } from './SessionPanel';
-import { EMPTY_COUNTS } from '../game/heroStats';
+import { EMPTY_COUNTS } from '@pokermate/stats';
 import en from '../../../../locales/en/common.json';
 
 const seats = [0, 1, 2].map((seat) => ({

@@ -34,7 +34,7 @@ import {
   type PlaySetup,
 } from './setup';
 import type { StoredHand } from './summary';
-import { addCounts, EMPTY_COUNTS, handCounts, type StatCounts } from './heroStats';
+import { addCounts, EMPTY_COUNTS, handCounts, type StatCounts } from '@pokermate/stats';
 
 export { HERO_SEAT };
 
