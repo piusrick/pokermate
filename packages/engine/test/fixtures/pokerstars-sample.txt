@@ -1,0 +1,43 @@
+PokerMate Hand #sample-1: Hold'em No Limit (150/300) - 2026/12/20 03:45:00 UTC
+Table 'PokerMate' 6-max Seat #6 is the button
+Seat 1: Mei (30000 in chips)
+Seat 2: Wei (30000 in chips)
+Seat 3: Arjun (30000 in chips)
+Seat 4: Olivia (30000 in chips)
+Seat 5: Hero (30000 in chips)
+Seat 6: Jack (30000 in chips)
+Mei: posts small blind 150
+Wei: posts big blind 300
+*** HOLE CARDS ***
+Dealt to Hero [Ah Kh]
+Arjun: folds
+Olivia: folds
+Hero: raises 450 to 750
+Jack: calls 750
+Mei: folds
+Wei: calls 450
+*** FLOP *** [Kd 8c 3s]
+Wei: checks
+Hero: checks
+Jack: checks
+*** TURN *** [Kd 8c 3s] [2h]
+Wei: checks
+Hero: bets 1500
+Jack: calls 1500
+Wei: folds
+*** RIVER *** [Kd 8c 3s 2h] [4c]
+Hero: checks
+Jack: checks
+*** SHOW DOWN ***
+Hero: shows [Ah Kh] (a pair)
+Jack: mucks hand
+Hero collected 5400 from pot
+*** SUMMARY ***
+Total pot 5400 | Rake 0
+Board [Kd 8c 3s 2h 4c]
+Seat 1: Mei folded before Flop
+Seat 2: Wei folded on the Turn
+Seat 3: Arjun folded before Flop
+Seat 4: Olivia folded before Flop
+Seat 5: Hero showed [Ah Kh] and won (5400)
+Seat 6: Jack (button) mucked
