@@ -187,7 +187,11 @@
     "notFound": "Session not found.",
     "bbValue": "{{bb}}bb",
     "pct": "{{v}}%",
-    "handN": "Hand {{n}}"
+    "handN": "Hand {{n}}",
+    "coachTitle": "Where you and the coach differed most",
+    "coachNone": "No differences this session.",
+    "coachDecisions_one": "{{count}} decision differed",
+    "coachDecisions_other": "{{count}} decisions differed"
   },
   "dealer": {
     "title": "Dealer",
@@ -366,5 +370,104 @@
     "chartLabel": "Running total of your results over {{n}} hands",
     "chartReadout": "After hand {{n}}: {{amount}} ({{bb}}bb)",
     "handsAxis": "{{n}} hands"
+  },
+  "coach": {
+    "title": "Coach",
+    "referenceOnly": "Reference only",
+    "mode": "Coach mode",
+    "modeHint": "The coach gives reference advice on your turn. Your choice is remembered.",
+    "modes": {
+      "off": "Off",
+      "onRequest": "Hint on request",
+      "always": "Always show",
+      "review": "Review after my action"
+    },
+    "showHint": "Show hint (H)",
+    "waiting": "The coach speaks on your turn.",
+    "offNote": "The coach is off. Choose a mode to turn it on.",
+    "reviewAfter": "Make your choice. The coach will review it afterwards.",
+    "reviewWaiting": "Your decisions this hand will be reviewed here.",
+    "reviewMatched": "✓ Same as the coach",
+    "reviewDiffered": "Different from the coach",
+    "reviewSuggested": "The coach suggested: {{suggestion}}",
+    "why": "Why?",
+    "suggest": {
+      "fold": "Fold",
+      "check": "Check",
+      "call": "Call {{amount}}",
+      "bet": "Bet {{amount}}",
+      "raise": "Raise to {{amount}}",
+      "allIn": "All-in ({{amount}})"
+    },
+    "actionWord": {
+      "fold": "fold",
+      "check": "check",
+      "call": "call",
+      "bet": "bet",
+      "raise": "raise",
+      "allIn": "all-in"
+    },
+    "reason": {
+      "chart": "The {{chart}} chart plays this hand as {{actionWord}} {{pct}}% of the time.",
+      "chartVsRaise": "{{name}} ({{style}}) raised, likely with about {{widthPct}}% of hands. The {{chart}} chart says {{actionWord}} here {{pct}}% of the time.",
+      "looseOpener": "{{name}} ({{style}}) opens about {{widthPct}}% of hands, so this hand is good enough to call even though the chart folds it.",
+      "tightOpener": "{{name}} ({{style}}) only opens about {{widthPct}}% of hands. Call rather than 3-bet with this hand.",
+      "limpedPot": "No chart covers limped pots. Your hand is in the top {{handTop}}% of starting hands, so {{actionWord}}.",
+      "bigPot": "After a 4-bet only the strongest hands continue. Your hand is in the top {{handTop}}%, so {{actionWord}}.",
+      "valueRaise": "You have about {{equity}}% against {{name}}'s likely hands: raise for value.",
+      "shortStackShove": "Stacks are short compared with the pot and you have about {{equity}}%: go all-in.",
+      "callOdds": "You need {{potOdds}}% to call and have about {{equity}}% against {{name}} ({{style}}).",
+      "impliedOdds": "You need {{potOdds}}% and have {{equity}}%, but with {{outs}} outs and deep stacks a call can pay off later.",
+      "foldNoOdds": "You need {{potOdds}}% to call but have only about {{equity}}% against {{name}} ({{style}}).",
+      "valueBet": "Your {{handName}} is ahead of most of what they hold (about {{equity}}%): bet for value.",
+      "semiBluff": "You have a draw with {{outs}} outs: a bet can win the pot now or improve later.",
+      "cbet": "You raised before the flop: a small continuation bet keeps the lead.",
+      "checkBehind": "Not strong enough to bet (about {{equity}}%): check."
+    },
+    "ruleName": {
+      "chart": "Range chart",
+      "looseOpener": "Wider defence against a loose opener",
+      "tightOpener": "Tighter 3-bets against a tight opener",
+      "limpedPot": "Limped pot by hand strength",
+      "bigPot": "Big preflop pot by hand strength",
+      "valueRaise": "Raise for value",
+      "shortStackShove": "Short stacks: all-in",
+      "callOdds": "Equity beats pot odds: call",
+      "impliedOdds": "Draw with implied odds: call",
+      "foldNoOdds": "Not enough equity: fold",
+      "valueBet": "Bet for value",
+      "semiBluff": "Semi-bluff with a draw",
+      "cbet": "Continuation bet",
+      "checkBehind": "Check"
+    },
+    "facts": {
+      "chart": "Chart",
+      "frequencies": "Frequencies",
+      "handTop": "Hand strength",
+      "topPct": "Top {{pct}}% of starting hands",
+      "hand": "Your hand",
+      "draws": "Draws",
+      "none": "None",
+      "flushDraw": "Flush draw",
+      "openEnded": "Open-ended straight draw",
+      "gutshot": "Gutshot",
+      "outsN": "{{n}} outs",
+      "potOdds": "Pot odds needed",
+      "equity": "Your equity (estimate)",
+      "trials": "{{n}} samples",
+      "spr": "Stack-to-pot ratio",
+      "rule": "Rule",
+      "reads": "How the coach reads the other players",
+      "read": "{{name}} ({{style}}): {{what}}, about {{pct}}% of hands"
+    },
+    "preflop": {
+      "open": "opened",
+      "threeBet": "3-bet",
+      "fourBet": "4-bet",
+      "call": "called a raise",
+      "bigBlindCall": "defended the big blind",
+      "limp": "limped",
+      "blind": "in the blinds without raising"
+    }
   }
 }

@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { CoachPanel } from '../coach/CoachPanel';
+import { useCoachSettings } from '../coach/settings';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
 import { legalActions, playerView, type HandState } from '@pokermate/engine';
@@ -23,6 +25,10 @@ export function TableScreen() {
   const navigate = useNavigate();
   const game = useGame();
   const [missing, setMissing] = useState(false);
+
+  useEffect(() => {
+    if (!useCoachSettings.getState().loaded) void useCoachSettings.getState().load();
+  }, []);
 
   useEffect(() => {
     if (useGame.getState().status === 'idle') {
@@ -85,6 +91,10 @@ function PlayingTable({
   const heroTurn = hand.status === 'betting' && hand.toAct === HERO_SEAT;
   const legal = heroTurn ? legalActions(hand) : null;
   const heroNet = hand.result?.netResult[HERO_SEAT];
+  // Hint on request: remember which decision the hero asked about (button or H).
+  const decision = `${hand.seed}:${hand.actions.length}`;
+  const [revealedFor, setRevealedFor] = useState<string | null>(null);
+  useKeyboardShortcuts({ h: () => setRevealedFor(decision) }, heroTurn);
 
   return (
     <div className="flex flex-col gap-4 p-4 lg:flex-row">
@@ -177,6 +187,13 @@ function PlayingTable({
         </div>
       </div>
       <aside className="flex w-full flex-col gap-3 lg:w-72">
+        <CoachPanel
+          hand={hand}
+          handMeta={handMeta}
+          botProfiles={session.botProfiles}
+          revealed={revealedFor === decision}
+          onReveal={() => setRevealedFor(decision)}
+        />
         <SessionPanel bigBlind={hand.bigBlind} />
         {session.setup.chatter !== false && <Dealer line={dealerLine} />}
         <HandLog hand={hand} />

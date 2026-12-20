@@ -25,6 +25,8 @@ export interface HandMeta {
   flagged: boolean;
   isReplay: boolean;
   practiceKind?: 'replay' | 'playFromHere';
+  /** The coach's suggestion at each hero decision, by action seq (see coach/advice.ts encodeAdvice). */
+  coachAdvice?: Record<number, string>;
 }
 
 /** The game in progress, saved after every action so a refresh resumes the same hand. */
@@ -44,6 +46,8 @@ export interface SettingsRecord {
   id: 'settings';
   schemaVersion: number;
   language: string;
+  /** Virtual coach mode (M4); "always" when not set. */
+  coachMode?: 'off' | 'onRequest' | 'always' | 'review';
 }
 
 export class PokerMateDB extends Dexie {

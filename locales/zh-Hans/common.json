@@ -187,7 +187,11 @@
     "notFound": "找不到这次对局。",
     "bbValue": "{{bb}}bb",
     "pct": "{{v}}%",
-    "handN": "第 {{n}} 手"
+    "handN": "第 {{n}} 手",
+    "coachTitle": "你与教练差异最大的手牌",
+    "coachNone": "本局没有差异。",
+    "coachDecisions_one": "{{count}} 个决定不同",
+    "coachDecisions_other": "{{count}} 个决定不同"
   },
   "dealer": {
     "title": "荷官",
@@ -366,5 +370,104 @@
     "chartLabel": "{{n}} 手牌的累计结果",
     "chartReadout": "第 {{n}} 手后：{{amount}}（{{bb}}bb）",
     "handsAxis": "{{n}} 手"
+  },
+  "coach": {
+    "title": "教练",
+    "referenceOnly": "仅供参考",
+    "mode": "教练模式",
+    "modeHint": "教练会在轮到你时给出参考建议。你的选择会被记住。",
+    "modes": {
+      "off": "关闭",
+      "onRequest": "按需提示",
+      "always": "始终显示",
+      "review": "行动后点评"
+    },
+    "showHint": "显示提示 (H)",
+    "waiting": "轮到你时教练会给出建议。",
+    "offNote": "教练已关闭。选择一个模式即可开启。",
+    "reviewAfter": "请做出选择，教练会在之后点评。",
+    "reviewWaiting": "你这手牌的决定会在这里点评。",
+    "reviewMatched": "✓ 与教练一致",
+    "reviewDiffered": "与教练不同",
+    "reviewSuggested": "教练建议：{{suggestion}}",
+    "why": "为什么？",
+    "suggest": {
+      "fold": "弃牌",
+      "check": "过牌",
+      "call": "跟注 {{amount}}",
+      "bet": "下注 {{amount}}",
+      "raise": "加注到 {{amount}}",
+      "allIn": "全下（{{amount}}）"
+    },
+    "actionWord": {
+      "fold": "弃牌",
+      "check": "过牌",
+      "call": "跟注",
+      "bet": "下注",
+      "raise": "加注",
+      "allIn": "全下"
+    },
+    "reason": {
+      "chart": "“{{chart}}”范围表中，这手牌有 {{pct}}% 的时间选择{{actionWord}}。",
+      "chartVsRaise": "{{name}}（{{style}}）加注，大约用 {{widthPct}}% 的手牌。“{{chart}}”范围表在这里有 {{pct}}% 的时间选择{{actionWord}}。",
+      "looseOpener": "{{name}}（{{style}}）大约用 {{widthPct}}% 的手牌开池，所以虽然范围表弃掉这手牌，它也足够跟注。",
+      "tightOpener": "{{name}}（{{style}}）只用大约 {{widthPct}}% 的手牌开池。这手牌宜跟注，不宜 3-bet。",
+      "limpedPot": "没有适用于溜入底池的范围表。你的手牌位于起手牌前 {{handTop}}%，所以选择{{actionWord}}。",
+      "bigPot": "面对 4-bet，只有最强的手牌才继续。你的手牌位于前 {{handTop}}%，所以选择{{actionWord}}。",
+      "valueRaise": "面对 {{name}} 可能的手牌，你约有 {{equity}}% 的胜率：加注拿价值。",
+      "shortStackShove": "筹码相对底池较浅，你约有 {{equity}}% 的胜率：全下。",
+      "callOdds": "跟注需要 {{potOdds}}% 的胜率，你面对 {{name}}（{{style}}）约有 {{equity}}%。",
+      "impliedOdds": "你需要 {{potOdds}}%，现有 {{equity}}%，但有 {{outs}} 张补牌且筹码够深，跟注之后可能有回报。",
+      "foldNoOdds": "跟注需要 {{potOdds}}%，但你面对 {{name}}（{{style}}）只有约 {{equity}}%。",
+      "valueBet": "你的{{handName}}领先对手大部分手牌（约 {{equity}}%）：下注拿价值。",
+      "semiBluff": "你有 {{outs}} 张补牌的听牌：下注可以现在赢下底池，或之后成牌。",
+      "cbet": "你翻牌前加注过：小额持续下注保持主动。",
+      "checkBehind": "牌力不足以下注（约 {{equity}}%）：过牌。"
+    },
+    "ruleName": {
+      "chart": "范围表",
+      "looseOpener": "对松凶开池者放宽防守",
+      "tightOpener": "对紧手开池者收紧 3-bet",
+      "limpedPot": "按牌力处理溜入底池",
+      "bigPot": "按牌力处理大底池",
+      "valueRaise": "加注拿价值",
+      "shortStackShove": "浅筹码：全下",
+      "callOdds": "胜率高于底池赔率：跟注",
+      "impliedOdds": "有隐含赔率的听牌：跟注",
+      "foldNoOdds": "胜率不足：弃牌",
+      "valueBet": "下注拿价值",
+      "semiBluff": "听牌半诈唬",
+      "cbet": "持续下注",
+      "checkBehind": "过牌"
+    },
+    "facts": {
+      "chart": "范围表",
+      "frequencies": "频率",
+      "handTop": "牌力",
+      "topPct": "起手牌前 {{pct}}%",
+      "hand": "你的牌",
+      "draws": "听牌",
+      "none": "无",
+      "flushDraw": "同花听牌",
+      "openEnded": "两头顺子听牌",
+      "gutshot": "卡顺听牌",
+      "outsN": "{{n}} 张补牌",
+      "potOdds": "所需底池赔率",
+      "equity": "你的胜率（估算）",
+      "trials": "{{n}} 次模拟",
+      "spr": "筹码底池比",
+      "rule": "规则",
+      "reads": "教练如何解读其他玩家",
+      "read": "{{name}}（{{style}}）：{{what}}，约 {{pct}}% 的手牌"
+    },
+    "preflop": {
+      "open": "开池加注",
+      "threeBet": "3-bet",
+      "fourBet": "4-bet",
+      "call": "跟注了加注",
+      "bigBlindCall": "大盲防守",
+      "limp": "溜入",
+      "blind": "在盲注位未加注"
+    }
   }
 }

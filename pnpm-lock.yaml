@@ -227,6 +227,9 @@ importers:
       '@pokermate/bots':
         specifier: workspace:*
         version: link:../../packages/bots
+      '@pokermate/coach':
+        specifier: workspace:*
+        version: link:../../packages/coach
       '@pokermate/engine':
         specifier: workspace:*
         version: link:../../packages/engine
@@ -239,6 +242,9 @@ importers:
       '@pokermate/stats':
         specifier: workspace:*
         version: link:../../packages/stats
+      '@pokermate/trainer':
+        specifier: workspace:*
+        version: link:../../packages/trainer
       dexie:
         specifier: 4.4.7
         version: 4.4.7

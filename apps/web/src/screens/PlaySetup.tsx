@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { COACH_MODES, useCoachSettings } from '../coach/settings';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { getProfile, PROFILE_IDS, type Difficulty } from '@pokermate/bots';
@@ -31,6 +32,11 @@ export function PlaySetup() {
   const navigate = useNavigate();
   const [setup, setSetup] = useState<Setup>(() => defaultSetup());
   const [starting, setStarting] = useState(false);
+  const coachMode = useCoachSettings((s) => s.mode);
+  const setCoachMode = useCoachSettings((s) => s.setMode);
+  useEffect(() => {
+    if (!useCoachSettings.getState().loaded) void useCoachSettings.getState().load();
+  }, []);
   const update = (patch: Partial<Setup>) => setSetup((s) => normalizeSetup({ ...s, ...patch }));
 
   const start = async () => {
@@ -199,6 +205,24 @@ export function PlaySetup() {
           </label>
           <p className="text-sm text-muted">{t('setup.chatterHint')}</p>
         </div>
+
+        <fieldset>
+          <legend className="font-semibold text-ink">{t('coach.mode')}</legend>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {COACH_MODES.map((m) => (
+              <button
+                key={m}
+                type="button"
+                aria-pressed={coachMode === m}
+                className={chip(coachMode === m)}
+                onClick={() => void setCoachMode(m)}
+              >
+                {t(`coach.modes.${m}`)}
+              </button>
+            ))}
+          </div>
+          <p className="mt-1 text-sm text-muted">{t('coach.modeHint')}</p>
+        </fieldset>
 
         <button
           type="submit"

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
+import { handDifference } from '../coach/advice';
 import { db } from '../db/database';
 import { summarise, type SessionSummary as Summary, type StoredHand } from '../game/summary';
 
@@ -41,6 +42,13 @@ export function SessionSummary() {
     ['pfr', t('summary.pfr'), t('summary.pct', { v: summary.pfr })],
   ];
   const realOrder = hands.filter((h) => !h.isReplay).map((h) => h.id);
+  // The hands where the hero's play differed most from the coach (up to five).
+  const coachDiffs = hands
+    .filter((h) => !h.isReplay)
+    .map((h) => ({ id: h.id, ...handDifference(h) }))
+    .filter((d) => d.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 5);
 
   return (
     <div className="mx-auto max-w-2xl p-6">
@@ -72,6 +80,25 @@ export function SessionSummary() {
             </ul>
             <p className="mt-1 text-sm text-muted">{t('summary.flaggedHint')}</p>
           </>
+        )}
+      </section>
+      <section className="mt-6">
+        <h2 className="font-semibold text-ink">{t('summary.coachTitle')}</h2>
+        {coachDiffs.length === 0 ? (
+          <p className="text-muted">{t('summary.coachNone')}</p>
+        ) : (
+          <ul className="mt-2 list-inside list-disc text-ink" data-testid="summary-coach">
+            {coachDiffs.map((d) => (
+              <li key={d.id}>
+                <Link to={`/history/${d.id}`} className="text-accent-strong underline">
+                  {t('summary.handN', { n: realOrder.indexOf(d.id) + 1 || '–' })}
+                </Link>{' '}
+                <span className="text-muted">
+                  {t('summary.coachDecisions', { count: d.decisions })}
+                </span>
+              </li>
+            ))}
+          </ul>
         )}
       </section>
       <div className="mt-8 flex flex-wrap gap-3">
