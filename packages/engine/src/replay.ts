@@ -19,15 +19,19 @@ function configOf(h: HandHistory): HandConfig {
 /**
  * The deck that deals exactly the recorded cards: hole cards two rounds clockwise from the
  * seat left of the button, then (burn,) flop, (burn,) turn, (burn,) river. Unused cards follow.
+ * A room player's copy of a hand lacks other players' unshown cards; those seats get unused
+ * stand-in cards, which only matter for a showdown result the replayer takes from the record.
  */
 function recordedDeck(h: HandHistory): Card[] {
   const n = h.tableSize;
   const order = h.seats
     .map((s) => s.seat)
     .sort((a, b) => ((a - h.buttonSeat - 1 + n) % n) - ((b - h.buttonSeat - 1 + n) % n));
+  const known = new Set<Card>([...Object.values(h.holeCards).flat(), ...h.board, ...h.burns]);
+  const spare = createDeck().filter((c) => !known.has(c));
   const deck: Card[] = [];
   for (let round = 0; round < 2; round++)
-    for (const seat of order) deck.push(h.holeCards[seat]![round]!);
+    for (const seat of order) deck.push(h.holeCards[seat]?.[round] ?? spare.shift()!);
   const sizes = [3, 1, 1];
   let b = 0;
   sizes.forEach((size, street) => {
