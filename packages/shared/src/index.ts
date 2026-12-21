@@ -11,3 +11,4 @@ export function isLanguage(value: unknown): value is Language {
 
 export * from './poker';
 export * from './chips';
+export * from './nickname';

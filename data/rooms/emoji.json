@@ -1,0 +1,13 @@
+{
+  "note": "Emoji reactions allowed at a room table (docs/SPEC.md F11). Codes are sent; glyphs are drawn by the app.",
+  "emoji": [
+    { "code": "thumbsUp", "glyph": "👍" },
+    { "code": "clap", "glyph": "👏" },
+    { "code": "laugh", "glyph": "😂" },
+    { "code": "wow", "glyph": "😮" },
+    { "code": "think", "glyph": "🤔" },
+    { "code": "sad", "glyph": "😢" },
+    { "code": "fire", "glyph": "🔥" },
+    { "code": "handshake", "glyph": "🤝" }
+  ]
+}
