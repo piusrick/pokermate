@@ -34,7 +34,9 @@
     "resume": "Resume your game",
     "quick20": "Preflop Quick 20",
     "mistakes_one": "{{count}} drill mistake to review",
-    "mistakes_other": "{{count}} drill mistakes to review"
+    "mistakes_other": "{{count}} drill mistakes to review",
+    "oddsMistakes_one": "{{count}} odds mistake to review",
+    "oddsMistakes_other": "{{count}} odds mistakes to review"
   },
   "comingSoon": {
     "title": "Coming soon",
@@ -674,7 +676,9 @@
     "check": "Check answer (Enter)",
     "answerWas": "Answer: {{value}}",
     "tolerance": "(within {{n}} points counts)",
-    "shortcutWas": "Rule of 2 and 4 shortcut: {{value}}"
+    "shortcutWas": "Rule of 2 and 4 shortcut: {{value}}",
+    "mistakesDue_one": "{{count}} question due again now.",
+    "mistakesDue_other": "{{count}} questions due again now."
   },
   "ranges": {
     "title": "Range editor",
@@ -842,5 +846,10 @@
     "undo": "Undo last action",
     "clear": "Clear the action",
     "coachWaiting": "The coach suggests a play when it is your turn."
+  },
+  "update": {
+    "available": "A new version of PokerMate is ready.",
+    "reload": "Reload",
+    "later": "Not now"
   }
 }

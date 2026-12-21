@@ -22,8 +22,10 @@ export function HandLog({ hand }: { hand: HandState }) {
       </h2>
       <ol
         ref={list}
+        tabIndex={0}
+        aria-labelledby="hand-log-title"
         aria-live="polite"
-        className="max-h-64 space-y-1 overflow-y-auto text-sm text-muted lg:max-h-[60vh]"
+        className="max-h-64 space-y-1 overflow-y-auto rounded-lg text-sm text-muted focus-visible:outline-3 focus-visible:outline-accent lg:max-h-[60vh]"
       >
         {lines.map((line, i) => (
           <li key={i}>{line}</li>

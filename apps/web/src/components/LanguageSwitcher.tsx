@@ -1,12 +1,12 @@
 import { useTranslation } from 'react-i18next';
 import { SUPPORTED_LANGUAGES, type Language } from '@pokermate/shared';
-import { applyLanguage } from '../i18n';
+import { applyLanguage, switchLanguage } from '../i18n';
 
 export function LanguageSwitcher() {
   const { t, i18n } = useTranslation();
 
   const choose = (language: Language) => {
-    void i18n.changeLanguage(language);
+    void switchLanguage(i18n, language);
     applyLanguage(language);
   };
 

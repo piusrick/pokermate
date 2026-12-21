@@ -5,21 +5,16 @@ import { BrowserRouter } from 'react-router';
 import { isLanguage } from '@pokermate/shared';
 import { App } from './App';
 import { loadStoredLanguage } from './db/settings';
-import { applyLanguage, createI18n } from './i18n';
+import { applyLanguage, createI18n, loadBundle, switchLanguage } from './i18n';
+import { loadLanguage } from './language';
 import { useSettings } from './settings/store';
 import { watchSystemTheme } from './settings/theme';
+import { registerServiceWorker } from './sw/register';
 import './styles.css';
 
-const i18n = createI18n();
+const first = loadLanguage();
+const i18n = createI18n(first);
 if (isLanguage(i18n.language)) document.documentElement.lang = i18n.language;
-
-// The Dexie settings record is the saved choice; switch if it differs from the quick local copy.
-void loadStoredLanguage().then((stored) => {
-  if (stored && stored !== i18n.language) {
-    void i18n.changeLanguage(stored);
-    applyLanguage(stored);
-  }
-});
 
 if (import.meta.env.MODE === 'e2e') {
   void import('./e2eHooks').then((m) => m.installE2eHooks());
@@ -30,6 +25,14 @@ if (!root) throw new Error('Missing #root element');
 
 // Settings decide the theme and whether the first-run screens show, so read them before drawing.
 async function start(): Promise<void> {
+  // Only the language in use is downloaded; the others load when chosen.
+  i18n.addResourceBundle(first, 'common', await loadBundle(first));
+  // The Dexie settings record is the saved choice; switch if it differs from the quick local copy.
+  const stored = await loadStoredLanguage();
+  if (stored && stored !== i18n.language) {
+    await switchLanguage(i18n, stored);
+    applyLanguage(stored);
+  }
   const settings = useSettings.getState();
   await settings.load();
   if (
@@ -42,6 +45,7 @@ async function start(): Promise<void> {
   }
   watchSystemTheme();
   render();
+  if (import.meta.env.PROD) registerServiceWorker();
 }
 
 function render(): void {

@@ -67,7 +67,12 @@ export function WinningsChart({
 
   return (
     <figure>
-      <p className="text-sm text-ink" aria-live="polite" data-testid="chart-readout">
+      <p
+        id="chart-readout"
+        className="text-sm text-ink"
+        aria-live="polite"
+        data-testid="chart-readout"
+      >
         {t('stats.chartReadout', {
           n: shown,
           amount: `${sign(series[shown]!)}${fmt.format(series[shown]!)}`,
@@ -99,11 +104,30 @@ export function WinningsChart({
       )}
       <svg
         viewBox={`0 0 ${W} ${H}`}
-        className="mt-1 h-auto w-full touch-none"
+        className="mt-1 h-auto w-full touch-none rounded-lg focus-visible:outline-3 focus-visible:outline-accent"
         role="img"
         aria-label={t('stats.chartLabel', { n: points.length })}
         onPointerMove={onMove}
         onPointerLeave={() => setHover(null)}
+        tabIndex={0}
+        aria-describedby="chart-readout"
+        onKeyDown={(e) => {
+          // Left and right arrows step through the hands; Home and End jump.
+          const at = hover ?? last;
+          const to =
+            e.key === 'ArrowLeft'
+              ? at - 1
+              : e.key === 'ArrowRight'
+                ? at + 1
+                : e.key === 'Home'
+                  ? 0
+                  : e.key === 'End'
+                    ? last
+                    : null;
+          if (to === null) return;
+          e.preventDefault();
+          setHover(Math.max(0, Math.min(last, to)));
+        }}
         data-testid="winnings-chart"
         data-points={series.join(',')}
       >

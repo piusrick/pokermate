@@ -19,11 +19,12 @@ import { useCoachSettings } from '../coach/settings';
 import { useRangePacks } from '../drills/packs';
 import { drillDeps } from '../drills/deps';
 import { equityRanges, saveOddsAnswer } from '../drills/odds';
+import { dueOddsMistakes } from '../drills/mistakes';
 import { Card } from '../table/Card';
 import { cardText } from '../table/format';
 
-type RunMode = 'quick20' | 'endless';
-const RUN_MODES: RunMode[] = ['quick20', 'endless'];
+type RunMode = 'quick20' | 'endless' | 'mistakes';
+const RUN_MODES: RunMode[] = ['quick20', 'endless', 'mistakes'];
 
 const chip = (on: boolean) =>
   `min-h-11 rounded-xl px-4 font-medium ring-1 ${
@@ -163,7 +164,18 @@ export function OddsDrill() {
     ? (params.get('drill') as OddsDrillKind)
     : 'outs';
   const [drill, setDrill] = useState<OddsDrillKind>(first);
-  const [runMode, setRunMode] = useState<RunMode>('quick20');
+  const [runMode, setRunMode] = useState<RunMode>(
+    params.get('mode') === 'mistakes' ? 'mistakes' : 'quick20',
+  );
+  // Mistakes Only: the odds questions due again, asked in order.
+  const [queue, setQueue] = useState<OddsQuestion[] | null>(null);
+  useEffect(() => {
+    let live = true;
+    void dueOddsMistakes(drillDeps.now().getTime()).then((q) => live && setQueue(q));
+    return () => {
+      live = false;
+    };
+  }, []);
   const coachMode = useCoachSettings((s) => s.mode);
   const loadCoach = useCoachSettings((s) => s.load);
   const pack = useRangePacks((s) => s.active);
@@ -197,11 +209,23 @@ export function OddsDrill() {
     [ranges],
   );
 
+  const askFromQueue = (q: OddsQuestion[]) => {
+    const [head, ...rest] = q;
+    if (!head) return;
+    setQueue(rest);
+    setQuestion(head);
+    setValue('');
+    setGrade(null);
+    setElapsed(0);
+    askedAt.current = drillDeps.now().getTime();
+  };
+
   const start = () => {
     runId.current = drillDeps.id();
     setProgress(startProgress(runMode));
     setEnded(false);
-    ask(drill);
+    if (runMode === 'mistakes') askFromQueue(queue ?? []);
+    else ask(drill);
   };
 
   // A per-question timer that counts up while the question is open.
@@ -235,10 +259,14 @@ export function OddsDrill() {
     }
   };
 
-  const last = progress !== null && grade !== null && isFinished(progress);
+  const last =
+    progress !== null &&
+    grade !== null &&
+    isFinished(progress, runMode === 'mistakes' ? (queue?.length ?? 0) : Infinity);
   const next = () => {
     if (!grade) return;
     if (last) setEnded(true);
+    else if (runMode === 'mistakes') askFromQueue(queue ?? []);
     else ask(drill);
   };
 
@@ -288,11 +316,17 @@ export function OddsDrill() {
                 </button>
               ))}
             </div>
+            {runMode === 'mistakes' && (
+              <p className="mt-2 text-sm text-muted" data-testid="odds-due">
+                {t('odds.mistakesDue', { count: queue?.length ?? 0 })}
+              </p>
+            )}
           </fieldset>
           <button
             type="button"
             onClick={start}
-            className="min-h-12 rounded-xl bg-accent px-6 text-lg font-semibold text-white hover:bg-accent-deep"
+            disabled={runMode === 'mistakes' && !queue?.length}
+            className="min-h-12 rounded-xl bg-accent px-6 text-lg font-semibold text-white hover:bg-accent-deep disabled:opacity-50"
           >
             {t('drills.start')}
           </button>

@@ -2,8 +2,8 @@
 
 @theme {
   /* Clean, fresh look (SPEC: Design direction): light background, one teal-green accent. */
-  --color-accent: oklch(0.6 0.11 180);
-  --color-accent-strong: oklch(0.5 0.11 180);
+  --color-accent: oklch(0.5 0.1 180);
+  --color-accent-strong: oklch(0.45 0.1 180);
   --color-surface: oklch(0.99 0.005 180);
   --color-ink: oklch(0.25 0.02 220);
   --color-muted: oklch(0.5 0.02 220);
@@ -13,7 +13,7 @@
   /* Panels and controls sit on this; the dark theme swaps it (see .dark below). */
   --color-panel: oklch(1 0 0);
   /* Hover for filled accent buttons with white text; the same in both themes. */
-  --color-accent-deep: oklch(0.5 0.11 180);
+  --color-accent-deep: oklch(0.42 0.09 180);
 
   --animate-rise: rise 220ms ease-out both;
 

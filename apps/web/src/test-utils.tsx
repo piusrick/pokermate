@@ -10,6 +10,7 @@ import type { StoredHand } from './game/summary';
 import { inlineRunner } from './game/botRunner';
 import { setGameDeps, useGame } from './game/store';
 import { createI18n } from './i18n';
+import { resources } from './allLocales';
 import { resetRangePacks } from './drills/packs';
 import { resetSettingsStore } from './settings/store';
 
@@ -32,7 +33,7 @@ export function freshGame(seedBase = Number(process.env.TEST_SEED ?? 1)): PokerM
 }
 
 export function renderWithApp(ui: ReactNode, path = '/', language: Language = 'en') {
-  const i18n = createI18n(language);
+  const i18n = createI18n(language, resources);
   return render(
     <I18nextProvider i18n={i18n}>
       <MemoryRouter initialEntries={[path]}>{ui}</MemoryRouter>

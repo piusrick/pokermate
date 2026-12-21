@@ -34,7 +34,9 @@
     "resume": "繼續你的牌局",
     "quick20": "翻牌前快速 20 題",
     "mistakes_one": "有 {{count}} 道錯題待複習",
-    "mistakes_other": "有 {{count}} 道錯題待複習"
+    "mistakes_other": "有 {{count}} 道錯題待複習",
+    "oddsMistakes_other": "有 {{count}} 道賠率錯題待複習",
+    "oddsMistakes_one": "有 {{count}} 道賠率錯題待複習"
   },
   "comingSoon": {
     "title": "即將推出",
@@ -638,10 +640,10 @@
       "potOdds": "算出跟注所需的勝率。",
       "equity": "估算你對一手牌或一個範圍的勝率，相差 5 個百分點以內算對。",
       "rule24": "用 2 與 4 法則估算中牌機會，同時顯示精確數值。",
-      "combos": "數出公共牌移除後某手牌還剩多少組合。"
+      "combos": "數出公牌移除後某手牌還剩多少組合。"
     },
     "yourHand": "你的手牌",
-    "board": "公共牌",
+    "board": "公牌",
     "theirHand": "對手手牌",
     "theirRange": "對手範圍",
     "ask": {
@@ -658,9 +660,9 @@
     "why": {
       "outs": "乾淨補牌：{{cards}}",
       "notClean": "也能改善你但不乾淨：{{cards}}",
-      "outsRule": "補牌須讓你成為兩對或更好。若它讓你成順子或同花卻使公共牌成對，或讓你成順子卻在公共牌出現第三張同花色，就不算乾淨。",
+      "outsRule": "補牌須讓你成為兩對或更好。若它讓你成順子或同花卻使公牌成對，或讓你成順子卻在公牌出現第三張同花色，就不算乾淨。",
       "potOdds": "跟注 {{bet}} ÷（底池 {{pot}} + 跟注 {{bet}} = {{total}}）= {{pct}}%",
-      "equity": "計算所有剩餘公共牌後的精確勝率：{{pct}}%",
+      "equity": "計算所有剩餘公牌後的精確勝率：{{pct}}%",
       "rule24": {
         "flop": "速算：{{outs}} × 4 = {{shortcut}}%。精確值：{{exact}}%。",
         "turn": "速算：{{outs}} × 2 = {{shortcut}}%。精確值：{{exact}}%。"
@@ -674,7 +676,9 @@
     "check": "檢查答案（Enter）",
     "answerWas": "答案：{{value}}",
     "tolerance": "（相差 {{n}} 個百分點以內算對）",
-    "shortcutWas": "2 與 4 法則速算：{{value}}"
+    "shortcutWas": "2 與 4 法則速算：{{value}}",
+    "mistakesDue_other": "現在有 {{count}} 道題需要再答。",
+    "mistakesDue_one": "現在有 {{count}} 道題需要再答。"
   },
   "ranges": {
     "title": "範圍編輯器",
@@ -842,5 +846,10 @@
     "undo": "復原上一個行動",
     "clear": "清除行動",
     "coachWaiting": "輪到你時，教練會給出建議。"
+  },
+  "update": {
+    "available": "PokerMate 新版本已就緒。",
+    "reload": "重新載入",
+    "later": "稍後"
   }
 }

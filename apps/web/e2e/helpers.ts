@@ -89,3 +89,21 @@ export function oneDecimal(x: number): number {
   const r = Math.round(Math.abs(x) * 10 + 1e-7) / 10;
   return x < 0 ? -r : r;
 }
+
+/** Every screen, with a game in progress and some history so nothing is empty. */
+export const SCREENS = [
+  '/',
+  '/play',
+  '/play/table',
+  '/rooms',
+  '/drills',
+  '/drills/preflop',
+  '/drills/odds',
+  '/drills/ranges',
+  '/drills/equity',
+  '/drills/spot',
+  '/history',
+  '/stats',
+  '/settings',
+  '/settings/about',
+];

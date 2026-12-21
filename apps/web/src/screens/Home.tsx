@@ -4,15 +4,14 @@ import { Link, useNavigate } from 'react-router';
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import { Logo } from '../components/Logo';
 import { db } from '../db/database';
-import { dueMistakes } from '../drills/preflop';
+import { homeMistakes } from '../drills/mistakes';
 import { defaultSetup } from '../game/setup';
-import { useGame } from '../game/store';
 
 export function Home() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [canResume, setCanResume] = useState(false);
-  const [mistakes, setMistakes] = useState(0);
+  const [mistakes, setMistakes] = useState({ preflop: 0, odds: 0 });
 
   useEffect(() => {
     let live = true;
@@ -20,8 +19,8 @@ export function Home() {
       .current.get('current')
       .then((c) => live && setCanResume(Boolean(c)))
       .catch(() => undefined);
-    dueMistakes()
-      .then((d) => live && setMistakes(d.length))
+    homeMistakes()
+      .then((m) => live && setMistakes(m))
       .catch(() => undefined);
     return () => {
       live = false;
@@ -29,6 +28,8 @@ export function Home() {
   }, []);
 
   const play6 = async () => {
+    // The game (engine, bots and coach) loads on demand, keeping the first screen small.
+    const { useGame } = await import('../game/store');
     await useGame.getState().startSession(defaultSetup(6));
     void navigate('/play/table');
   };
@@ -82,13 +83,22 @@ export function Home() {
           >
             {t('home.quick20')}
           </Link>
-          {mistakes > 0 && (
+          {mistakes.preflop > 0 && (
             <Link
               to="/drills/preflop?mode=mistakes"
               data-testid="home-mistakes"
               className="text-sm font-medium text-accent-strong underline"
             >
-              {t('home.mistakes', { count: mistakes })}
+              {t('home.mistakes', { count: mistakes.preflop })}
+            </Link>
+          )}
+          {mistakes.odds > 0 && (
+            <Link
+              to="/drills/odds?mode=mistakes"
+              data-testid="home-odds-mistakes"
+              className="text-sm font-medium text-accent-strong underline"
+            >
+              {t('home.oddsMistakes', { count: mistakes.odds })}
             </Link>
           )}
         </div>

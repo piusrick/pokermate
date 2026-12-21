@@ -43,7 +43,7 @@ export function Seat({
     <div
       data-testid={`seat-${player.seat}`}
       aria-current={isTurn ? 'true' : undefined}
-      className={`relative flex min-w-28 flex-col items-center gap-1 ${player.folded ? 'opacity-60' : ''}`}
+      className={`relative flex min-w-28 flex-col items-center gap-1`}
     >
       {remark && (
         <p

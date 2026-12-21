@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { SUPPORTED_LANGUAGES } from '@pokermate/shared';
-import { resources } from './i18n';
+import { resources } from './allLocales';
+import twTerms from '../../../data/locales/tw-terms.json';
 
 type Tree = { [key: string]: string | Tree };
 
@@ -37,5 +38,15 @@ describe('locale files', () => {
     expect(flat['zh-Hans']?.['shell.subtitle']).not.toBe(flat.en?.['shell.subtitle']);
     expect(flat['zh-Hant']?.['shell.subtitle']).not.toBe(flat.en?.['shell.subtitle']);
     expect(flat['zh-Hans']?.['shell.subtitle']).not.toBe(flat['zh-Hant']?.['shell.subtitle']);
+  });
+
+  it('Traditional Chinese uses the Taiwan word list (data/locales/tw-terms.json)', () => {
+    const found = Object.entries(flat['zh-Hant'] ?? {}).flatMap(([key, text]) =>
+      twTerms.terms
+        .filter((t) => text.includes(t.avoid))
+        .map((t) => `${key}: ${t.avoid} → ${t.use}`),
+    );
+    expect(found).toEqual([]);
+    expect(twTerms.terms.length).toBeGreaterThan(10);
   });
 });

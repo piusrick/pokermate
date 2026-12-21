@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { loadStoredLanguage } from '../db/settings';
-import { applyLanguage } from '../i18n';
+import { applyLanguage, switchLanguage } from '../i18n';
 import { download } from '../history/filters';
 import {
   backupFileName,
@@ -52,7 +52,7 @@ export function BackupPanel() {
       await reloadAllStores();
       const lang = await loadStoredLanguage();
       if (lang && lang !== i18n.language) {
-        await i18n.changeLanguage(lang);
+        await switchLanguage(i18n, lang);
         applyLanguage(lang);
       }
       setStatus({ kind: 'imported' });

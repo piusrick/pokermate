@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink, Outlet } from 'react-router';
 import { Logo } from '../components/Logo';
@@ -41,7 +42,9 @@ export function Layout() {
         ))}
       </nav>
       <main className="min-w-0 flex-1">
-        <Outlet />
+        <Suspense fallback={<p className="p-8 text-center text-muted">{t('table.loading')}</p>}>
+          <Outlet />
+        </Suspense>
       </main>
     </div>
   );

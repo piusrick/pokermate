@@ -1,6 +1,7 @@
 import type { EquityRange, OddsGrade, OddsQuestion } from '@pokermate/trainer';
 import { gradeOdds } from '@pokermate/trainer';
 import { db, type DrillAttempt } from '../db/database';
+import { recordOddsReview } from './mistakes';
 import type { RangePack } from '@pokermate/trainer';
 
 /** Opening ranges from a pack, used as villain ranges in the equity drill ("UTG open" and so on). */
@@ -60,5 +61,6 @@ export async function saveOddsAnswer(input: OddsAnswerInput): Promise<OddsGrade>
     coachMode: input.coachMode,
   };
   await db().drillAttempts.put(attempt);
+  await recordOddsReview(input.question, attempt.promptRef, grade.correct, input.now.getTime());
   return grade;
 }

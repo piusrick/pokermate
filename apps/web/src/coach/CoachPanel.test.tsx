@@ -5,7 +5,7 @@ import { App } from '../App';
 import { db } from '../db/database';
 import { defaultSetup, HERO_SEAT } from '../game/setup';
 import { useGame } from '../game/store';
-import { resources } from '../i18n';
+import { resources } from '../allLocales';
 import { freshGame, playHands, renderWithApp } from '../test-utils';
 import { decodeAdvice, heroAdvice } from './advice';
 import { useCoachSettings } from './settings';

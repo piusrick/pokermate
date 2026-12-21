@@ -34,7 +34,9 @@
     "resume": "继续你的牌局",
     "quick20": "翻前快速 20 题",
     "mistakes_one": "有 {{count}} 道错题待复习",
-    "mistakes_other": "有 {{count}} 道错题待复习"
+    "mistakes_other": "有 {{count}} 道错题待复习",
+    "oddsMistakes_other": "有 {{count}} 道赔率错题待复习",
+    "oddsMistakes_one": "有 {{count}} 道赔率错题待复习"
   },
   "comingSoon": {
     "title": "即将推出",
@@ -674,7 +676,9 @@
     "check": "检查答案（Enter）",
     "answerWas": "答案：{{value}}",
     "tolerance": "（相差 {{n}} 个百分点以内算对）",
-    "shortcutWas": "2 与 4 法则速算：{{value}}"
+    "shortcutWas": "2 与 4 法则速算：{{value}}",
+    "mistakesDue_other": "现在有 {{count}} 道题需要再答。",
+    "mistakesDue_one": "现在有 {{count}} 道题需要再答。"
   },
   "ranges": {
     "title": "范围编辑器",
@@ -842,5 +846,10 @@
     "undo": "撤销上一个行动",
     "clear": "清除行动",
     "coachWaiting": "轮到你时，教练会给出建议。"
+  },
+  "update": {
+    "available": "PokerMate 新版本已就绪。",
+    "reload": "重新载入",
+    "later": "稍后"
   }
 }
