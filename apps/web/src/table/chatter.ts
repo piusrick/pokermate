@@ -2,6 +2,8 @@ import { useTranslation } from 'react-i18next';
 import type { HandState } from '@pokermate/engine';
 import chatter from '../../../../data/table/chatter.json';
 import { HERO_SEAT } from '../game/setup';
+import { useGame } from '../game/store';
+import human from '../../../../data/bots/human.json';
 import { useFormatAmount, useSeatName } from './format';
 
 type ChatEvent = keyof typeof chatter.events;
@@ -21,27 +23,82 @@ function eventFor(type: string): ChatEvent | null {
   return null;
 }
 
+/** How often a bot of this style talks (quiet nits, chatty maniacs). */
+export function talkChance(profileId: string | undefined): number {
+  return (chatter.byStyle as Record<string, number>)[profileId ?? ''] ?? chatter.chance;
+}
+
 /** Pick a remark key (e.g. "chat.raise.b") for this moment, or null to stay quiet. */
-export function remarkKey(hand: HandState, moment: string, event: ChatEvent): string | null {
-  if (hashUnit(`${hand.seed}:${moment}:talk`) >= chatter.chance) return null;
+export function remarkKey(
+  hand: HandState,
+  moment: string,
+  event: ChatEvent,
+  chance: number = chatter.chance,
+): string | null {
+  if (hashUnit(`${hand.seed}:${moment}:talk`) >= chance) return null;
   const lines = chatter.events[event];
   const pick = lines[Math.floor(hashUnit(`${hand.seed}:${moment}:line`) * lines.length)]!;
   return `chat.${event}.${pick}`;
 }
 
-/** What a bot says right now: a remark on its latest action, or on winning the hand. */
+/**
+ * What a bot says after a hand: a bad-beat moan from a big loser at showdown, a "nice hand" when
+ * the hero wins a big showdown, or the winner's thanks.
+ */
+export function resultRemark(
+  hand: HandState,
+  styleOf: (seat: number) => string | undefined,
+): { seat: number; key: string } | null {
+  const result = hand.result;
+  if (!result) return null;
+  const net = result.netResult;
+  const bots = hand.players.map((p) => p.seat).filter((s) => s !== HERO_SEAT);
+  if (result.showdown) {
+    const loser = bots
+      .filter((s) => (net[s] ?? 0) <= -human.tilt.lossBb * hand.bigBlind)
+      .sort((a, b) => (net[a] ?? 0) - (net[b] ?? 0))[0];
+    if (loser !== undefined) {
+      const key = remarkKey(hand, 'badBeat', 'badBeat', talkChance(styleOf(loser)) * 2);
+      if (key) return { seat: loser, key };
+    }
+    if ((net[HERO_SEAT] ?? 0) >= chatter.bigPotBb * hand.bigBlind) {
+      const seat = bots[Math.floor(hashUnit(`${hand.seed}:nice:who`) * bots.length)];
+      if (seat !== undefined) {
+        const key = remarkKey(hand, 'niceHand', 'niceHand', talkChance(styleOf(seat)));
+        if (key) return { seat, key };
+      }
+    }
+  }
+  const winner = result.pots[0]?.winners[0];
+  if (winner === undefined || winner === HERO_SEAT) return null;
+  const key = remarkKey(hand, 'win', 'win', talkChance(styleOf(winner)));
+  return key ? { seat: winner, key } : null;
+}
+
+/** What a bot says right now: a long think, a remark on its latest action, or on the result. */
 export function useBotRemark(hand: HandState): { seat: number; text: string } | null {
   const { t } = useTranslation();
+  const session = useGame((s) => s.session);
+  const tilt = useGame((s) => s.botTilt);
+  const tank = useGame((s) => s.botTank);
+  const styleOf = (seat: number) =>
+    hand.config.seats.find((x) => x.seat === seat)?.botProfileId ?? session?.botProfiles[seat];
   if (hand.result) {
-    const winner = hand.result.pots[0]?.winners[0];
-    if (winner === undefined || winner === HERO_SEAT) return null;
-    const key = remarkKey(hand, 'win', 'win');
-    return key ? { seat: winner, text: t(key) } : null;
+    const r = resultRemark(hand, styleOf);
+    return r ? { seat: r.seat, text: t(r.key) } : null;
+  }
+  if (tank !== null && tank === hand.toAct) {
+    const key = remarkKey(hand, `${hand.actions.length}:tank`, 'tank', 1);
+    return key ? { seat: tank, text: t(key) } : null;
   }
   const last = hand.actions[hand.actions.length - 1];
   if (!last || last.seat === HERO_SEAT) return null;
-  const event = eventFor(last.action.type);
-  const key = event ? remarkKey(hand, String(last.seq), event) : null;
+  let event = eventFor(last.action.type);
+  // A bot on tilt says so when it bets or raises.
+  if ((event === 'raise' || event === 'allIn') && (tilt[last.seat] ?? 0) > 0) event = 'tilt';
+  const key = event
+    ? remarkKey(hand, String(last.seq), event, talkChance(styleOf(last.seat)))
+    : null;
   return key ? { seat: last.seat, text: t(key) } : null;
 }
 

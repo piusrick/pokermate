@@ -1,0 +1,31 @@
+{
+  "description": "How bots behave like people: thinking time, slips and tilt. Starting values to tune.",
+  "thinking": {
+    "quick": 0.5,
+    "normal": 1,
+    "hard": 1.8,
+    "bigCallShare": 0.33,
+    "spread": 0.35,
+    "tankChance": 0.06,
+    "tank": 3,
+    "maxMs": 4000
+  },
+  "mistakes": {
+    "chance": { "easy": 0.1, "medium": 0.05, "hard": 0.015 },
+    "preflopSlip": 0.08,
+    "callLoosen": 0.65
+  },
+  "tilt": {
+    "lossBb": 40,
+    "hands": 6,
+    "loosen": 0.5,
+    "byStyle": {
+      "nit": 0.3,
+      "tag": 0.4,
+      "regular": 0.5,
+      "station": 0.5,
+      "lag": 0.8,
+      "maniac": 1
+    }
+  }
+}

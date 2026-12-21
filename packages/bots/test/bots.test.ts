@@ -94,7 +94,7 @@ function facingPotBet(heroHole: string, board: string): { state: HandState } {
 describe('bot profiles', () => {
   it('every profile JSON file in data/bots passes validation', () => {
     const files = readdirSync(dataDir).filter(
-      (f) => f.endsWith('.json') && f !== 'preflop-order.json',
+      (f) => f.endsWith('.json') && f !== 'preflop-order.json' && f !== 'human.json',
     );
     expect(files.sort()).toEqual(PROFILE_IDS.map((id) => `${id}.json`).sort());
     for (const f of files)

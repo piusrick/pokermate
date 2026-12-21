@@ -1,5 +1,6 @@
 import type { Action } from '@pokermate/shared';
 import type { LegalActions, PlayerView, Rng } from '@pokermate/engine';
+import type { Mood } from './human';
 
 export type Difficulty = 'easy' | 'medium' | 'hard';
 
@@ -53,5 +54,6 @@ export interface BotProfile {
 export interface Bot {
   id: string;
   profile: BotProfile;
-  decide(view: PlayerView, legal: LegalActions, rng: Rng): Action;
+  /** `mood` (optional) adds tilt and slips; without it the bot plays its profile as written. */
+  decide(view: PlayerView, legal: LegalActions, rng: Rng, mood?: Mood): Action;
 }

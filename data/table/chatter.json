@@ -1,11 +1,24 @@
 {
-  "note": "How often bots talk. Lines live in locales/*/common.json under chat.<event>.",
+  "note": "How often bots talk, by style. Lines live in locales/*/common.json under chat.<event>.",
   "chance": 0.3,
+  "byStyle": {
+    "nit": 0.12,
+    "tag": 0.2,
+    "regular": 0.25,
+    "station": 0.3,
+    "lag": 0.4,
+    "maniac": 0.5
+  },
+  "bigPotBb": 20,
   "events": {
     "raise": ["a", "b", "c"],
     "call": ["a", "b", "c"],
     "fold": ["a", "b", "c"],
     "allIn": ["a", "b", "c"],
-    "win": ["a", "b", "c"]
+    "win": ["a", "b", "c"],
+    "badBeat": ["a", "b", "c"],
+    "niceHand": ["a", "b", "c"],
+    "tilt": ["a", "b", "c"],
+    "tank": ["a", "b", "c"]
   }
 }

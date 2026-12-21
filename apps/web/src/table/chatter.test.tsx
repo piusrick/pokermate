@@ -10,7 +10,14 @@ import { freshGame, renderWithApp } from '../test-utils';
 import { useGame } from '../game/store';
 import { defaultSetup } from '../game/setup';
 import { Dealer } from './Dealer';
-import { hashUnit, remarkKey, useDealerLine } from './chatter';
+import {
+  hashUnit,
+  remarkKey,
+  resultRemark,
+  talkChance,
+  useBotRemark,
+  useDealerLine,
+} from './chatter';
 import { SessionPanel } from './SessionPanel';
 import { EMPTY_COUNTS } from '@pokermate/stats';
 import en from '../../../../locales/en/common.json';
@@ -98,5 +105,74 @@ describe('table talk', () => {
     expect(screen.getByTestId('stat-vpip').textContent).toBe('50%');
     expect(screen.getByTestId('stat-threeBet').textContent).toBe('33.3%(3)');
     expect(screen.getByTestId('stat-steal').textContent).toBe('–(0)');
+  });
+
+  it('quiet styles talk less than chatty ones', () => {
+    expect(talkChance('nit')).toBeLessThan(talkChance('regular'));
+    expect(talkChance('regular')).toBeLessThan(talkChance('maniac'));
+    expect(talkChance(undefined)).toBe(chatter.chance);
+  });
+
+  it('after a big showdown a losing bot may moan about a bad beat, or compliment the hero', () => {
+    const seen = new Set<string>();
+    for (let i = 0; i < 80; i++) {
+      // Heads-up, both all in before the flop: the loser loses 100bb.
+      let h = createHand(
+        { tableSize: 2, buttonSeat: 0, seats: seats.slice(0, 2), smallBlind: 150, bigBlind: 300 },
+        { seed: (i + 1).toString(16).padStart(32, '0') },
+      );
+      h = step(h, { type: 'allIn', to: 30_000 });
+      h = step(h, { type: 'call', amount: 29_700 });
+      const r = resultRemark(h, () => 'nit');
+      if (!r) continue;
+      const [, event, line] = r.key.split('.');
+      seen.add(event!);
+      expect((en.chat as Record<string, Record<string, string>>)[event!]![line!]).toBeTruthy();
+      expect(r.seat).toBe(1);
+      if (event === 'badBeat') expect(h.result!.netResult[1]).toBeLessThanOrEqual(-12_000);
+      if (event === 'niceHand') expect(h.result!.netResult[0]).toBeGreaterThan(0);
+      expect(resultRemark(h, () => 'nit')).toEqual(r);
+    }
+    expect(seen).toContain('badBeat');
+    expect(seen).toContain('niceHand');
+    expect(seen).toContain('win');
+  });
+
+  function RemarkFor({ hand }: { hand: HandState }) {
+    const r = useBotRemark(hand);
+    return <p data-testid="remark">{r ? `${r.seat}: ${r.text}` : ''}</p>;
+  }
+
+  it('a bot on a long think says so, and a bot on tilt says so when it raises', () => {
+    const h = createHand(
+      { tableSize: 3, buttonSeat: 2, seats, smallBlind: 150, bigBlind: 300 },
+      { seed: '0123456789abcdef0123456789abcdef' },
+    );
+    useGame.setState({ botTank: 2 });
+    renderWithApp(<RemarkFor hand={h} />);
+    expect(Object.values(en.chat.tank)).toContain(
+      screen.getByTestId('remark').textContent!.slice(3),
+    );
+    cleanup();
+    useGame.setState({ botTank: null, botTilt: { 2: 4 } });
+    const tiltLines = Object.values(en.chat.tilt);
+    let spoke = 0;
+    for (let i = 0; i < 40; i++) {
+      const deal = createHand(
+        { tableSize: 3, buttonSeat: 2, seats, smallBlind: 150, bigBlind: 300 },
+        { seed: (i + 1).toString(16).padStart(32, 'a') },
+      );
+      const raised = step(deal, { type: 'raise', to: 750 });
+      const key = remarkKey(raised, String(raised.actions.at(-1)!.seq), 'tilt', 1);
+      expect(key).toMatch(/^chat\.tilt\./);
+      renderWithApp(<RemarkFor hand={raised} />);
+      const text = screen.getByTestId('remark').textContent!;
+      if (text) {
+        spoke++;
+        expect(tiltLines).toContain(text.slice(3));
+      }
+      cleanup();
+    }
+    expect(spoke).toBeGreaterThan(0);
   });
 });

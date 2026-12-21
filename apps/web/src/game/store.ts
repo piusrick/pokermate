@@ -10,6 +10,7 @@ import {
   legalActions,
   nextHand as nextHandConfig,
   playerView,
+  randomInt,
   recordHand,
   seededRng,
   type HandConfig,
@@ -23,6 +24,7 @@ import {
   type HandMeta,
   type SessionRecord,
 } from '../db/database';
+import { isSlip, thinkingTime, thoughtFor, tiltAfterHand, tiltFor } from '@pokermate/bots';
 import { defaultRunner, type BotRunner } from './botRunner';
 import { decisionSeed } from './seeds';
 import {
@@ -78,6 +80,10 @@ export interface GameState {
   lastHandId: string | null;
   fastForward: boolean;
   botThinking: boolean;
+  /** Hands of tilt each bot seat has left after a big loss (data/bots/human.json). */
+  botTilt: Record<number, number>;
+  /** The bot seat taking a long think right now, if any. */
+  botTank: number | null;
   error: string | null;
   /** Hero's running result this session (replays excluded). */
   sessionStats: { hands: number; net: number; counts: StatCounts };
@@ -104,6 +110,8 @@ const initial = {
   lastHandId: null,
   fastForward: false,
   botThinking: false,
+  botTilt: {} as Record<number, number>,
+  botTank: null as number | null,
   error: null,
   sessionStats: { hands: 0, net: 0, counts: EMPTY_COUNTS },
 };
@@ -152,6 +160,15 @@ export const useGame = create<GameState>()((set, get) => {
     let lastHandId = get().lastHandId;
     if (!handMeta.isReplay) {
       nextTable = recordHand(table, { buttonSeat: hand.buttonSeat, netResult: stored.netResult });
+      const tilt = { ...get().botTilt };
+      for (const p of hand.players)
+        if (p.seat !== HERO_SEAT)
+          tilt[p.seat] = tiltAfterHand(
+            tilt[p.seat] ?? 0,
+            stored.netResult[p.seat] ?? 0,
+            hand.bigBlind,
+          );
+      set({ botTilt: tilt });
       lastHandId = stored.id;
       const { hands, net, counts } = get().sessionStats;
       set({
@@ -186,25 +203,44 @@ export const useGame = create<GameState>()((set, get) => {
         return;
       }
       set({ botThinking: true });
-      if (!get().fastForward) await d.wait(session.setup.botDelayMs);
-      if (token !== loopToken) return;
       const legal = legalActions(hand)!;
+      const view = playerView(hand, seat);
+      const profileId =
+        hand.config.seats.find((x) => x.seat === seat)?.botProfileId ?? session.botProfiles[seat]!;
+      const seed = decisionSeed(handMeta.botSeed, hand.actions.length);
+      // A second stream from the same seed, so moods and thinking time never change the cards' luck.
+      const human = seededRng(decisionSeed(seed, 7919));
+      const mood = {
+        tilt: tiltFor(profileId, get().botTilt[seat] ?? 0),
+        slip: isSlip(randomInt(human, 1_000_000) / 1_000_000, session.setup.difficulty),
+      };
       let action: Action;
       try {
         action = await d.runner.decide({
-          profileId:
-            hand.config.seats.find((x) => x.seat === seat)?.botProfileId ??
-            session.botProfiles[seat]!,
+          profileId,
           difficulty: session.setup.difficulty,
-          view: playerView(hand, seat),
+          view,
           legal,
-          seed: decisionSeed(handMeta.botSeed, hand.actions.length),
+          seed,
+          mood,
         });
       } catch (err) {
         set({ error: err instanceof Error ? err.message : String(err), botThinking: false });
         return;
       }
       if (token !== loopToken || get().hand !== hand) return;
+      if (!get().fastForward) {
+        // Quick folds, longer thinks on big decisions, and now and then a long pause.
+        const think = thinkingTime(
+          thoughtFor(action, legal, view),
+          session.setup.botDelayMs,
+          human,
+        );
+        if (think.tank) set({ botTank: seat });
+        await d.wait(think.ms);
+        if (think.tank) set({ botTank: null });
+        if (token !== loopToken || get().hand !== hand) return;
+      }
       const r = applyAction(hand, action, seat);
       if (!r.ok) {
         set({ error: r.error.message, botThinking: false });

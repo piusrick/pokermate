@@ -236,6 +236,26 @@
       "a": "Nice pot.",
       "b": "Thanks, everyone.",
       "c": "Lucky me."
+    },
+    "badBeat": {
+      "a": "Unbelievable. Every time!",
+      "b": "How did that get there?",
+      "c": "I was ahead the whole way."
+    },
+    "niceHand": {
+      "a": "Nice hand.",
+      "b": "Well played.",
+      "c": "You had it this time."
+    },
+    "tilt": {
+      "a": "I'm due a hand.",
+      "b": "I'm not folding again.",
+      "c": "Let’s go, I want my chips back."
+    },
+    "tank": {
+      "a": "Hmm, let me think…",
+      "b": "Tough spot…",
+      "c": "Give me a second…"
     }
   },
   "session": {

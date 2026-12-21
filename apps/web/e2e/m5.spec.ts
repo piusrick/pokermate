@@ -386,7 +386,6 @@ test('export a backup, reset all data, import the backup, and see identical hist
   await page.getByLabel('Type RESET to confirm').fill('RESET');
   await page.getByRole('button', { name: 'Reset all data' }).click();
   // Reset starts again from the first-run screens.
-  await page.getByRole('button', { name: 'Next' }).click();
   await page.getByLabel('I am 18 or over').check();
   await page.getByRole('button', { name: 'Next' }).click();
   await page.getByRole('button', { name: 'Skip for now' }).click();
