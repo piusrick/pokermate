@@ -385,6 +385,24 @@
       "chartLabel": "{{n}} 天内每日训练正确率",
       "readout_one": "{{day}}：{{count}} 题中正确率 {{pct}}%",
       "readout_other": "{{day}}：{{count}} 题中正确率 {{pct}}%"
+    },
+    "luckReadout": "全下调整后 {{amount}}",
+    "legendActual": "实际结果",
+    "legendLuck": "全下调整（去除运气）",
+    "luckHint": "虚线把每次在河牌前的全下换成你当时的胜率，从而显示去除后续发牌运气后你的打法结果。",
+    "leaks": {
+      "title": "漏洞查找",
+      "summary_one": "{{count}} 项数据超出目标。",
+      "summary_other": "{{count}} 项数据超出目标。",
+      "placeholder": "在你于 data/stats/targets.json 设定自己的目标之前，这些目标只是占位值。",
+      "row": "{{pos}} {{stat}} {{value}}%，目标 {{range}}",
+      "rowNoValue": "{{pos}} {{stat}}，目标 {{range}}",
+      "range": "{{min}}% 到 {{max}}%",
+      "high": "高于目标",
+      "low": "低于目标",
+      "ok": "符合目标",
+      "tooFew": "需要 {{min}} 手，目前 {{hands}} 手",
+      "badFile": "无法读取目标文件：{{error}}"
     }
   },
   "coach": {

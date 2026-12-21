@@ -385,6 +385,24 @@
       "chartLabel": "Drill accuracy per day over {{n}} days",
       "readout_one": "{{day}}: {{pct}}% of {{count}} answer",
       "readout_other": "{{day}}: {{pct}}% of {{count}} answers"
+    },
+    "luckReadout": "all-in adjusted {{amount}}",
+    "legendActual": "Actual result",
+    "legendLuck": "All-in adjusted (luck taken out)",
+    "luckHint": "The dashed line replaces each all-in before the river with your equity at that moment, so it shows how you played without the luck of the cards that followed.",
+    "leaks": {
+      "title": "Leak finder",
+      "summary_one": "{{count}} stat outside its target.",
+      "summary_other": "{{count}} stats outside their targets.",
+      "placeholder": "The targets are placeholders until you set your own in data/stats/targets.json.",
+      "row": "{{pos}} {{stat}} {{value}}%, target {{range}}",
+      "rowNoValue": "{{pos}} {{stat}}, target {{range}}",
+      "range": "{{min}}% to {{max}}%",
+      "high": "Above target",
+      "low": "Below target",
+      "ok": "On target",
+      "tooFew": "{{hands}} of {{min}} hands needed",
+      "badFile": "The targets file could not be read: {{error}}"
     }
   },
   "coach": {

@@ -27,22 +27,33 @@ function niceStep(span: number, ticks = 4): number {
  * Cumulative winnings as a plain SVG line (no chart library). Hand 0 is the starting point at 0.
  * Hover or focus shows the hand number and running total.
  */
-export function WinningsChart({ points }: { points: readonly ChartPoint[] }) {
+export function WinningsChart({
+  points,
+  adjusted,
+}: {
+  points: readonly ChartPoint[];
+  /** Running all-in adjusted result in chips, one per point (the luck-adjusted line). */
+  adjusted?: readonly number[];
+}) {
   const { t, i18n } = useTranslation();
   const fmt = new Intl.NumberFormat(i18n.resolvedLanguage ?? 'en');
   const [hover, setHover] = useState<number | null>(null);
   if (points.length === 0) return <p className="text-muted">{t('stats.chartEmpty')}</p>;
 
   const series = [0, ...points.map((p) => p.net)];
-  const step = niceStep(Math.max(...series, 0) - Math.min(...series, 0));
-  const top = Math.ceil(Math.max(...series, 0) / step) * step || step;
-  const bottom = Math.floor(Math.min(...series, 0) / step) * step;
+  const luck = adjusted && adjusted.length === points.length ? [0, ...adjusted] : null;
+  const all = luck ? [...series, ...luck] : series;
+  const step = niceStep(Math.max(...all, 0) - Math.min(...all, 0));
+  const top = Math.ceil(Math.max(...all, 0) / step) * step || step;
+  const bottom = Math.floor(Math.min(...all, 0) / step) * step;
   const x = (i: number) =>
     PAD.left + (i / Math.max(1, series.length - 1)) * (W - PAD.left - PAD.right);
   const y = (v: number) => PAD.top + ((top - v) / (top - bottom)) * (H - PAD.top - PAD.bottom);
   const ticks: number[] = [];
   for (let v = bottom; v <= top + step / 2; v += step) ticks.push(v);
-  const path = series.map((v, i) => `${i === 0 ? 'M' : 'L'}${x(i)},${y(v)}`).join(' ');
+  const toPath = (vs: readonly number[]) =>
+    vs.map((v, i) => `${i === 0 ? 'M' : 'L'}${x(i)},${y(v)}`).join(' ');
+  const path = toPath(series);
   const last = series.length - 1;
   const shown = hover ?? last;
   const sign = (v: number) => (v > 0 ? '+' : '');
@@ -62,7 +73,30 @@ export function WinningsChart({ points }: { points: readonly ChartPoint[] }) {
           amount: `${sign(series[shown]!)}${fmt.format(series[shown]!)}`,
           bb: shown === 0 ? '0' : bbText(points[shown - 1]!.netBb),
         })}
+        {luck && (
+          <span data-testid="chart-luck">
+            {' · '}
+            {t('stats.luckReadout', {
+              amount: `${sign(Math.round(luck[shown]!))}${fmt.format(Math.round(luck[shown]!))}`,
+            })}
+          </span>
+        )}
       </p>
+      {luck && (
+        <p className="flex flex-wrap gap-4 text-xs text-muted">
+          <span className="flex items-center gap-1">
+            <span aria-hidden="true" className="inline-block h-0.5 w-5 bg-accent" />
+            {t('stats.legendActual')}
+          </span>
+          <span className="flex items-center gap-1">
+            <span
+              aria-hidden="true"
+              className="inline-block h-0 w-5 border-t-2 border-dashed border-amber-700"
+            />
+            {t('stats.legendLuck')}
+          </span>
+        </p>
+      )}
       <svg
         viewBox={`0 0 ${W} ${H}`}
         className="mt-1 h-auto w-full touch-none"
@@ -100,6 +134,16 @@ export function WinningsChart({ points }: { points: readonly ChartPoint[] }) {
         <text x={W - PAD.right} y={H - 8} textAnchor="end" className="fill-muted text-[11px]">
           {t('stats.handsAxis', { n: last })}
         </text>
+        {luck && (
+          <path
+            d={toPath(luck)}
+            fill="none"
+            className="stroke-amber-700"
+            strokeWidth={2}
+            strokeDasharray="6 4"
+            data-testid="luck-line"
+          />
+        )}
         <path
           d={path}
           fill="none"
@@ -122,7 +166,7 @@ export function WinningsChart({ points }: { points: readonly ChartPoint[] }) {
           cx={x(shown)}
           cy={y(series[shown]!)}
           r={4}
-          className="fill-accent stroke-white"
+          className="fill-accent stroke-panel"
           strokeWidth={2}
         />
       </svg>

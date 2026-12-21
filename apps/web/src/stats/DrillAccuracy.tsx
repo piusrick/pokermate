@@ -96,7 +96,7 @@ function AccuracyChart({ days }: { days: AccuracyRow[] }) {
               cx={x(i)}
               cy={y(d.accuracy ?? 0)}
               r={hover === i ? 6 : 4}
-              className="pointer-events-none fill-accent stroke-white"
+              className="pointer-events-none fill-accent stroke-panel"
               strokeWidth={2}
             />
           </g>

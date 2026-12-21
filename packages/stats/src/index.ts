@@ -12,3 +12,13 @@ export {
   type StatsReport,
   type Totals,
 } from './totals';
+export {
+  findLeaks,
+  TARGET_STATS,
+  validateTargets,
+  type LeakCheck,
+  type Target,
+  type TargetsFile,
+  type TargetStat,
+} from './leaks';
+export { allInAdjusted, luckLine, type AllInResult, type LuckLine } from './allIn';
