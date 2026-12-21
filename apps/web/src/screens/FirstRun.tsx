@@ -6,15 +6,16 @@ import { NicknameField } from '../settings/NicknameField';
 import { useSettings } from '../settings/store';
 import { primary, quiet } from '../settings/ui';
 
-type Step = 'language' | 'welcome' | 'nickname';
+type Step = 'welcome' | 'nickname';
 
 /**
- * First run (docs/SPEC.md flow 1): language, then the play-money welcome with the 18+
- * confirmation, then a nickname. The app stays behind this screen until 18+ is confirmed.
+ * First run (docs/SPEC.md flow 1): one page with the language choice, the play-money welcome
+ * and the 18+ confirmation, then a nickname. The app stays behind this screen until 18+ is
+ * confirmed.
  */
 export function FirstRun({ now = () => new Date().toISOString() }: { now?: () => string }) {
   const { t } = useTranslation();
-  const [step, setStep] = useState<Step>('language');
+  const [step, setStep] = useState<Step>('welcome');
   const [adult, setAdult] = useState(false);
   const finish = () => void useSettings.getState().set({ ageConfirmedAt: now() });
 
@@ -25,32 +26,17 @@ export function FirstRun({ now = () => new Date().toISOString() }: { now?: () =>
           <Logo />
         </div>
         <p className="mb-4 text-center text-sm text-muted">
-          {t('firstRun.step', {
-            n: step === 'language' ? 1 : step === 'welcome' ? 2 : 3,
-            total: 3,
-          })}
+          {t('firstRun.step', { n: step === 'welcome' ? 1 : 2, total: 2 })}
         </p>
-
-        {step === 'language' && (
-          <section aria-labelledby="fr-title">
-            <h1 id="fr-title" className="mb-4 text-center text-2xl font-bold">
-              {t('language.choose')}
-            </h1>
-            <LanguageSwitcher />
-            <div className="mt-6 flex justify-end">
-              <button type="button" className={primary} onClick={() => setStep('welcome')}>
-                {t('firstRun.next')}
-              </button>
-            </div>
-          </section>
-        )}
 
         {step === 'welcome' && (
           <section aria-labelledby="fr-title">
-            <h1 id="fr-title" className="text-center text-2xl font-bold">
+            <h1 id="fr-title" className="mb-4 text-center text-2xl font-bold">
               {t('firstRun.welcomeTitle')}
             </h1>
-            <p className="mt-3 text-ink">{t('about.playMoney')}</p>
+            <h2 className="mb-2 text-sm font-semibold text-muted">{t('language.choose')}</h2>
+            <LanguageSwitcher />
+            <p className="mt-5 text-ink">{t('about.playMoney')}</p>
             <p className="mt-2 text-ink">{t('about.adults')}</p>
             <label className="mt-5 flex min-h-11 items-center gap-3 font-semibold">
               <input
@@ -61,10 +47,7 @@ export function FirstRun({ now = () => new Date().toISOString() }: { now?: () =>
               />
               {t('firstRun.confirmAdult')}
             </label>
-            <div className="mt-6 flex justify-between gap-2">
-              <button type="button" className={quiet} onClick={() => setStep('language')}>
-                {t('firstRun.back')}
-              </button>
+            <div className="mt-6 flex justify-end">
               <button
                 type="button"
                 className={primary}

@@ -263,12 +263,13 @@ describe('first run and About', () => {
     freshGame();
   });
 
-  it('first run: language, then welcome with 18+ confirmation, then nickname, then Home', async () => {
+  it('first run: language and 18+ confirmation on one page, then nickname, then Home', async () => {
     await s().load();
     renderWithApp(<App />, '/');
-    expect(screen.getByText('Step 1 of 3')).toBeTruthy();
+    expect(screen.getByText('Step 1 of 2')).toBeTruthy();
+    expect(screen.getByLabelText('I am 18 or over')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: '繁體中文' }));
-    fireEvent.click(screen.getByRole('button', { name: '下一步' }));
+    expect(screen.getByText('第 1 步，共 2 步')).toBeTruthy();
     expect(screen.getByRole('heading', { level: 1, name: '歡迎使用 PokerMate' })).toBeTruthy();
     expect(screen.getByText(/遊戲幣/)).toBeTruthy();
     const next = screen.getByRole('button', { name: '下一步' });
@@ -287,8 +288,7 @@ describe('first run and About', () => {
     await s().load();
     const { unmount } = renderWithApp(<App />, '/stats');
     expect(screen.queryByRole('navigation')).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
-    // Skipping back and forth never reaches the app without the tick.
+    // Without the tick there is no way on to the app.
     expect(screen.getByRole('button', { name: 'Next' }).hasAttribute('disabled')).toBe(true);
     fireEvent.click(screen.getByLabelText('I am 18 or over'));
     fireEvent.click(screen.getByRole('button', { name: 'Next' }));

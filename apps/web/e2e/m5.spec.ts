@@ -22,15 +22,14 @@ async function ready(page: Page) {
 
 test.describe('first run', () => {
   test.use({ firstRun: true });
-  test('first run: language, welcome with 18+, nickname, then Home; remembered after reload', async ({
+  test('first run: language and 18+ on one page, then nickname, then Home; remembered after reload', async ({
     page,
     pageErrors,
   }) => {
     await page.goto('/stats');
-    await expect(page.getByText('Step 1 of 3')).toBeVisible();
+    await expect(page.getByText('Step 1 of 2')).toBeVisible();
     await expect(page.getByRole('navigation')).toHaveCount(0);
     await page.getByRole('button', { name: '简体中文' }).click();
-    await page.getByRole('button', { name: '下一步' }).click();
     await expect(page.getByRole('button', { name: '下一步' })).toBeDisabled();
     await page.getByLabel('我已年满 18 岁').check();
     await page.getByRole('button', { name: '下一步' }).click();
