@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { expect, type Page } from '@playwright/test';
 
 /** Start a 6-max game from Play setup with bots acting instantly. */
@@ -136,4 +138,75 @@ export async function settingSaved(
   check: (s: Record<string, unknown>) => boolean,
 ): Promise<void> {
   await expect.poll(async () => check(await storedSettings(page))).toBe(true);
+}
+
+/** Wait for the screen's heading (lazy screens load on demand). */
+export async function ready(page: Page) {
+  await expect(
+    page.locator('main h1, main h2').first(),
+    `a heading on ${new URL(page.url()).pathname}`,
+  ).toBeVisible({ timeout: 15_000 });
+}
+
+const ROOT = join(import.meta.dirname, '..', '..', '..');
+const readJson = async <T>(path: string) =>
+  JSON.parse(await readFile(join(ROOT, path), 'utf8')) as T;
+
+/** Text that looks like an untranslated key ("stats.title") or a leftover {{placeholder}}. */
+export async function rawKeyPattern(): Promise<RegExp> {
+  const en = await readJson<Record<string, unknown>>('locales/en/common.json');
+  return new RegExp(`\\{\\{|\\}\\}|\\b(${Object.keys(en).join('|')})\\.[a-zA-Z]+`);
+}
+
+/**
+ * English words allowed on Chinese screens: data rather than interface text (bot names, the
+ * starter pack's chart names, package names in the licences), poker shorthand players use as is,
+ * and a few fixed words (the language's own name, file formats, the word typed to reset).
+ */
+export async function allowedWords(): Promise<Set<string>> {
+  const words = new Set(
+    'PokerMate English JSON PokerStars RESET VPIP Gambling Help Online gamblinghelponline AsKs'.split(
+      ' ',
+    ),
+  );
+  const add = (text: string) => (text.match(/[A-Za-z]{4,}/g) ?? []).forEach((w) => words.add(w));
+  (await readJson<{ names: string[] }>('data/table/bot-names.json')).names.forEach(add);
+  const pack = await readJson<{ name: string; charts: { name: string }[] }>(
+    'data/ranges/starter-6max-100bb.json',
+  );
+  add(pack.name);
+  pack.charts.forEach((c) => add(c.name));
+  const licences = await readJson<{ packages: { name: string; licence: string }[] }>(
+    'data/about/licences.json',
+  );
+  licences.packages.forEach((p) => add(`${p.name} ${p.licence}`));
+  // The leak finder names its file, data/stats/targets.json.
+  add('data stats targets json');
+  return words;
+}
+
+export async function screenText(page: Page) {
+  return page.locator('body').innerText();
+}
+
+export async function cutOff(page: Page) {
+  return page.evaluate(() => {
+    const bad: string[] = [];
+    for (const el of document.querySelectorAll<HTMLElement>('main *, nav *')) {
+      if (!el.childNodes.length || el.closest('[aria-hidden="true"]')) continue;
+      const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim());
+      if (!own) continue;
+      const s = getComputedStyle(el);
+      const clips = s.overflowX === 'hidden' || s.overflowX === 'clip';
+      // Screen-reader-only text is clipped on purpose.
+      if (el.clientWidth <= 1 || el.closest('.sr-only')) continue;
+      if (clips && el.scrollWidth > el.clientWidth + 1 && !el.title)
+        bad.push(
+          `${el.tagName.toLowerCase()}.${el.className} ${el.textContent!.trim().slice(0, 40)}`,
+        );
+    }
+    if (document.documentElement.scrollWidth > window.innerWidth + 1)
+      bad.push('(page scrolls sideways)');
+    return bad;
+  });
 }
