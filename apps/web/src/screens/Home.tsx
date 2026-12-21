@@ -4,15 +4,14 @@ import { Link, useNavigate } from 'react-router';
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import { Logo } from '../components/Logo';
 import { db } from '../db/database';
-import { dueMistakes } from '../drills/preflop';
+import { homeMistakes } from '../drills/mistakes';
 import { defaultSetup } from '../game/setup';
-import { useGame } from '../game/store';
 
 export function Home() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [canResume, setCanResume] = useState(false);
-  const [mistakes, setMistakes] = useState(0);
+  const [mistakes, setMistakes] = useState({ preflop: 0, odds: 0 });
 
   useEffect(() => {
     let live = true;
@@ -20,8 +19,8 @@ export function Home() {
       .current.get('current')
       .then((c) => live && setCanResume(Boolean(c)))
       .catch(() => undefined);
-    dueMistakes()
-      .then((d) => live && setMistakes(d.length))
+    homeMistakes()
+      .then((m) => live && setMistakes(m))
       .catch(() => undefined);
     return () => {
       live = false;
@@ -29,13 +28,15 @@ export function Home() {
   }, []);
 
   const play6 = async () => {
+    // The game (engine, bots and coach) loads on demand, keeping the first screen small.
+    const { useGame } = await import('../game/store');
     await useGame.getState().startSession(defaultSetup(6));
     void navigate('/play/table');
   };
 
   return (
     <div className="flex min-h-full items-center justify-center p-6">
-      <div className="animate-rise w-full max-w-xl rounded-3xl bg-white/90 p-8 text-center shadow-[0_20px_60px_-20px_rgba(15,80,75,0.25)] sm:p-10">
+      <div className="animate-rise w-full max-w-xl rounded-3xl bg-panel/90 p-8 text-center shadow-[0_20px_60px_-20px_rgba(15,80,75,0.25)] sm:p-10">
         <div className="mb-5 flex justify-center">
           <Logo />
         </div>
@@ -55,7 +56,7 @@ export function Home() {
           {canResume && (
             <Link
               to="/play/table"
-              className="flex min-h-14 w-full items-center justify-center rounded-2xl bg-accent text-lg font-semibold text-white hover:bg-accent-strong"
+              className="flex min-h-14 w-full items-center justify-center rounded-2xl bg-accent text-lg font-semibold text-white hover:bg-accent-deep"
             >
               {t('home.resume')}
             </Link>
@@ -66,8 +67,8 @@ export function Home() {
             className={
               'min-h-14 w-full rounded-2xl text-lg font-semibold ' +
               (canResume
-                ? 'bg-white text-ink ring-1 ring-line hover:bg-accent-soft'
-                : 'bg-accent text-white hover:bg-accent-strong')
+                ? 'bg-panel text-ink ring-1 ring-line hover:bg-accent-soft'
+                : 'bg-accent text-white hover:bg-accent-deep')
             }
           >
             {t('home.play6')}
@@ -78,17 +79,26 @@ export function Home() {
           </Link>
           <Link
             to="/drills/preflop?mode=quick20"
-            className="mt-2 flex min-h-12 w-full items-center justify-center rounded-2xl bg-white text-lg font-semibold text-ink ring-1 ring-line hover:bg-accent-soft"
+            className="mt-2 flex min-h-12 w-full items-center justify-center rounded-2xl bg-panel text-lg font-semibold text-ink ring-1 ring-line hover:bg-accent-soft"
           >
             {t('home.quick20')}
           </Link>
-          {mistakes > 0 && (
+          {mistakes.preflop > 0 && (
             <Link
               to="/drills/preflop?mode=mistakes"
               data-testid="home-mistakes"
               className="text-sm font-medium text-accent-strong underline"
             >
-              {t('home.mistakes', { count: mistakes })}
+              {t('home.mistakes', { count: mistakes.preflop })}
+            </Link>
+          )}
+          {mistakes.odds > 0 && (
+            <Link
+              to="/drills/odds?mode=mistakes"
+              data-testid="home-odds-mistakes"
+              className="text-sm font-medium text-accent-strong underline"
+            >
+              {t('home.oddsMistakes', { count: mistakes.odds })}
             </Link>
           )}
         </div>

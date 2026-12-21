@@ -1,0 +1,59 @@
+{
+  "note": "Open-source packages shipped in the PokerMate web app. Update when a dependency is added.",
+  "packages": [
+    {
+      "name": "React",
+      "version": "19.3.1",
+      "licence": "MIT",
+      "url": "https://github.com/facebook/react"
+    },
+    {
+      "name": "React DOM",
+      "version": "19.3.1",
+      "licence": "MIT",
+      "url": "https://github.com/facebook/react"
+    },
+    {
+      "name": "React Router",
+      "version": "8.5.5",
+      "licence": "MIT",
+      "url": "https://github.com/remix-run/react-router"
+    },
+    {
+      "name": "i18next",
+      "version": "27.2.15",
+      "licence": "MIT",
+      "url": "https://github.com/i18next/i18next"
+    },
+    {
+      "name": "react-i18next",
+      "version": "18.0.3",
+      "licence": "MIT",
+      "url": "https://github.com/i18next/react-i18next"
+    },
+    {
+      "name": "Zustand",
+      "version": "5.1.0",
+      "licence": "MIT",
+      "url": "https://github.com/pmndrs/zustand"
+    },
+    {
+      "name": "Dexie.js",
+      "version": "4.4.7",
+      "licence": "Apache-2.0",
+      "url": "https://github.com/dexie/Dexie.js"
+    },
+    {
+      "name": "Workbox (service worker, via vite-plugin-pwa)",
+      "version": "7.4.1",
+      "licence": "MIT",
+      "url": "https://github.com/GoogleChrome/workbox"
+    },
+    {
+      "name": "Tailwind CSS (build-time styles)",
+      "version": "4.3.5",
+      "licence": "MIT",
+      "url": "https://github.com/tailwindlabs/tailwindcss"
+    }
+  ]
+}

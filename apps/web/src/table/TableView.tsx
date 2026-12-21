@@ -79,7 +79,7 @@ export function TableView({ view, tableSize, botProfiles, thinking, remark = nul
             </div>
             {p.committed > 0 && view.status === 'betting' && (
               <div
-                className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/90 px-2 py-0.5 text-xs font-semibold text-ink shadow"
+                className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-panel/90 px-2 py-0.5 text-xs font-semibold text-ink shadow"
                 style={{ left: `${betPos.left}%`, top: `${betPos.top}%` }}
               >
                 {t('table.bb', { amount: fmt(p.committed) })}

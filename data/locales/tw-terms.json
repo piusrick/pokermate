@@ -1,0 +1,113 @@
+{
+  "note": "Traditional Chinese uses Taiwan wording (docs/DECISIONS.md). Each pair is a mainland-style word that must not appear in locales/zh-Hant and the Taiwan word to use instead. Add pairs as they come up.",
+  "terms": [
+    {
+      "avoid": "公共牌",
+      "use": "公牌"
+    },
+    {
+      "avoid": "信息",
+      "use": "資訊"
+    },
+    {
+      "avoid": "文件",
+      "use": "檔案"
+    },
+    {
+      "avoid": "默認",
+      "use": "預設"
+    },
+    {
+      "avoid": "設置",
+      "use": "設定"
+    },
+    {
+      "avoid": "視頻",
+      "use": "影片"
+    },
+    {
+      "avoid": "軟件",
+      "use": "軟體"
+    },
+    {
+      "avoid": "程序",
+      "use": "程式"
+    },
+    {
+      "avoid": "數據庫",
+      "use": "資料庫"
+    },
+    {
+      "avoid": "網絡",
+      "use": "網路"
+    },
+    {
+      "avoid": "用戶",
+      "use": "使用者"
+    },
+    {
+      "avoid": "質量",
+      "use": "品質"
+    },
+    {
+      "avoid": "加載",
+      "use": "載入"
+    },
+    {
+      "avoid": "屏幕",
+      "use": "螢幕"
+    },
+    {
+      "avoid": "鼠標",
+      "use": "滑鼠"
+    },
+    {
+      "avoid": "導出",
+      "use": "匯出"
+    },
+    {
+      "avoid": "導入",
+      "use": "匯入"
+    },
+    {
+      "avoid": "保存",
+      "use": "儲存"
+    },
+    {
+      "avoid": "激活",
+      "use": "啟用"
+    },
+    {
+      "avoid": "菜單",
+      "use": "選單"
+    },
+    {
+      "avoid": "刷新",
+      "use": "重新整理"
+    },
+    {
+      "avoid": "搜索",
+      "use": "搜尋"
+    },
+    {
+      "avoid": "鏈接",
+      "use": "連結"
+    },
+    {
+      "avoid": "運行",
+      "use": "執行"
+    },
+    {
+      "avoid": "優化",
+      "use": "最佳化"
+    },
+    {
+      "avoid": "賬戶",
+      "use": "帳戶"
+    },
+    {
+      "avoid": "撤銷",
+      "use": "復原"
+    }
+  ]
+}

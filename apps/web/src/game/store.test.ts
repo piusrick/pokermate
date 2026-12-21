@@ -117,7 +117,9 @@ describe('game store', () => {
     });
     // Hero is the small blind: seats 2 to 5 act first preflop, then seat 0.
     await g().startSession(setup({ botDelayMs: 800 }));
-    expect(waits).toEqual([800]);
+    // One wait (the first bot's think, varied around 800 ms), then none.
+    expect(waits).toHaveLength(1);
+    expect(waits[0]).toBeGreaterThan(0);
     expect(g().fastForward).toBe(false); // switched off again at hero's decision
     expect(g().hand!.toAct).toBe(HERO_SEAT);
   });
@@ -245,5 +247,51 @@ describe('play from here', () => {
     expect(g().session!.id).not.toBe(oldSession.id);
     expect(g().session!.botNames).toEqual(oldSession.botNames);
     expect(g().session!.botProfiles).toEqual(oldSession.botProfiles);
+  });
+});
+
+describe('bots act more like people', () => {
+  beforeEach(() => {
+    freshGame();
+  });
+
+  it('bots take varied thinking time around the chosen speed, and none at the fastest speed', async () => {
+    const waits: number[] = [];
+    setGameDeps({ wait: (ms) => (waits.push(ms), Promise.resolve()) });
+    await g().startSession(setup({ botDelayMs: 800 }));
+    for (let i = 0; i < 15; i++) {
+      await playOut();
+      await g().nextHand();
+    }
+    expect(waits.length).toBeGreaterThan(20);
+    expect(new Set(waits).size).toBeGreaterThan(10);
+    expect(Math.min(...waits)).toBeLessThan(800);
+    expect(Math.max(...waits)).toBeGreaterThan(800);
+    expect(Math.max(...waits)).toBeLessThanOrEqual(4000);
+    expect(g().botTank).toBeNull();
+    await g().endSession();
+    waits.length = 0;
+    await g().startSession(setup({ botDelayMs: 0 }));
+    await playOut();
+    expect(waits.every((ms) => ms === 0)).toBe(true);
+  });
+
+  it('a bot that loses 40bb or more in a hand is on tilt for the next 6 hands', async () => {
+    await g().startSession(setup());
+    let tiltSeen = false;
+    for (let i = 0; i < 60; i++) {
+      const before = { ...g().botTilt };
+      await playOut();
+      const net = g().hand!.result!.netResult;
+      for (const p of g().hand!.players) {
+        if (p.seat === HERO_SEAT) continue;
+        const expected =
+          (net[p.seat] ?? 0) <= -40 * 300 ? 6 : Math.max(0, (before[p.seat] ?? 0) - 1);
+        expect(g().botTilt[p.seat]).toBe(expected);
+        if (expected === 6) tiltSeen = true;
+      }
+      await g().nextHand();
+    }
+    expect(tiltSeen).toBe(true);
   });
 });

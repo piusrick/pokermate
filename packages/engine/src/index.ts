@@ -1,4 +1,5 @@
 export { cardToIndex, createDeck, indexToCard, isCard, parseCards } from './cards';
+export { arrangeDeck } from './deck';
 export { generateSeed, randomInt, secureRng, seededRng, type Rng } from './rng';
 export { shuffle } from './shuffle';
 export {

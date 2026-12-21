@@ -37,7 +37,7 @@ export function DrillsHub() {
       <h1 className="text-2xl font-bold text-ink">{t('drills.title')}</h1>
       <div className="grid gap-4 sm:grid-cols-2">
         <div
-          className="rounded-2xl bg-white/90 p-5 ring-1 ring-line"
+          className="rounded-2xl bg-panel/90 p-5 ring-1 ring-line"
           data-testid="drill-card-preflop"
         >
           <h2 className="text-lg font-semibold text-ink">{t('drills.preflop.title')}</h2>
@@ -58,13 +58,13 @@ export function DrillsHub() {
           </dl>
           <Link
             to="/drills/preflop"
-            className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-accent px-5 font-semibold text-white hover:bg-accent-strong"
+            className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-accent px-5 font-semibold text-white hover:bg-accent-deep"
           >
             {t('drills.hub.open')}
           </Link>
         </div>
         <div
-          className="rounded-2xl bg-white/90 p-5 ring-1 ring-line"
+          className="rounded-2xl bg-panel/90 p-5 ring-1 ring-line"
           data-testid="drill-card-mistakes"
         >
           <h2 className="text-lg font-semibold text-ink">{t('drills.modes.mistakes')}</h2>
@@ -81,13 +81,13 @@ export function DrillsHub() {
           {(summary?.due ?? 0) > 0 && (
             <Link
               to="/drills/preflop?mode=mistakes"
-              className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-accent px-5 font-semibold text-white hover:bg-accent-strong"
+              className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-accent px-5 font-semibold text-white hover:bg-accent-deep"
             >
               {t('drills.hub.reviewMistakes')}
             </Link>
           )}
         </div>
-        <div className="rounded-2xl bg-white/90 p-5 ring-1 ring-line" data-testid="drill-card-odds">
+        <div className="rounded-2xl bg-panel/90 p-5 ring-1 ring-line" data-testid="drill-card-odds">
           <h2 className="text-lg font-semibold text-ink">{t('drills.hub.odds')}</h2>
           <p className="mt-1 text-sm text-muted">{t('drills.hub.oddsBody')}</p>
           <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
@@ -102,22 +102,45 @@ export function DrillsHub() {
           </dl>
           <Link
             to="/drills/odds"
-            className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-accent px-5 font-semibold text-white hover:bg-accent-strong"
+            className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-accent px-5 font-semibold text-white hover:bg-accent-deep"
           >
             {t('drills.hub.openOdds')}
           </Link>
         </div>
         <div
-          className="rounded-2xl bg-white/90 p-5 ring-1 ring-line"
+          className="rounded-2xl bg-panel/90 p-5 ring-1 ring-line"
           data-testid="drill-card-ranges"
         >
           <h2 className="text-lg font-semibold text-ink">{t('drills.hub.ranges')}</h2>
           <p className="mt-1 text-sm text-muted">{t('drills.hub.rangesBody')}</p>
           <Link
             to="/drills/ranges"
-            className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-accent px-5 font-semibold text-white hover:bg-accent-strong"
+            className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-accent px-5 font-semibold text-white hover:bg-accent-deep"
           >
             {t('drills.hub.openRanges')}
+          </Link>
+        </div>
+        <div
+          className="rounded-2xl bg-panel/90 p-5 ring-1 ring-line"
+          data-testid="drill-card-equity"
+        >
+          <h2 className="text-lg font-semibold text-ink">{t('drills.hub.equity')}</h2>
+          <p className="mt-1 text-sm text-muted">{t('drills.hub.equityBody')}</p>
+          <Link
+            to="/drills/equity"
+            className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-accent px-5 font-semibold text-white hover:bg-accent-deep"
+          >
+            {t('drills.hub.openEquity')}
+          </Link>
+        </div>
+        <div className="rounded-2xl bg-panel/90 p-5 ring-1 ring-line" data-testid="drill-card-spot">
+          <h2 className="text-lg font-semibold text-ink">{t('drills.hub.spot')}</h2>
+          <p className="mt-1 text-sm text-muted">{t('drills.hub.spotBody')}</p>
+          <Link
+            to="/drills/spot"
+            className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-accent px-5 font-semibold text-white hover:bg-accent-deep"
+          >
+            {t('drills.hub.openSpot')}
           </Link>
         </div>
       </div>

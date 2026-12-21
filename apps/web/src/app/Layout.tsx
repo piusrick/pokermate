@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink, Outlet } from 'react-router';
 import { Logo } from '../components/Logo';
@@ -18,7 +19,7 @@ export function Layout() {
     <div className="flex min-h-screen flex-col bg-gradient-to-br from-surface via-accent-soft/40 to-mint font-sans text-ink md:flex-row">
       <nav
         aria-label={t('nav.label')}
-        className="flex shrink-0 gap-1 overflow-x-auto border-b border-line bg-white/80 p-2 md:w-52 md:flex-col md:border-r md:border-b-0 md:p-3"
+        className="flex shrink-0 gap-1 overflow-x-auto border-b border-line bg-panel/80 p-2 md:w-52 md:flex-col md:border-r md:border-b-0 md:p-3"
       >
         <div className="hidden px-2 pb-4 md:block">
           <Logo />
@@ -41,7 +42,9 @@ export function Layout() {
         ))}
       </nav>
       <main className="min-w-0 flex-1">
-        <Outlet />
+        <Suspense fallback={<p className="p-8 text-center text-muted">{t('table.loading')}</p>}>
+          <Outlet />
+        </Suspense>
       </main>
     </div>
   );

@@ -17,9 +17,10 @@ import { TableView } from '../table/TableView';
 import { useKeyboardShortcuts } from '../table/useKeyboardShortcuts';
 import { useRangePacks } from '../drills/packs';
 import { useFormatAmount } from '../table/format';
+import { useTableSounds } from '../settings/sounds';
 
 const quiet =
-  'min-h-11 rounded-xl px-4 font-medium text-ink ring-1 ring-line hover:bg-white disabled:opacity-40 focus-visible:outline-3 focus-visible:outline-accent';
+  'min-h-11 rounded-xl px-4 font-medium text-ink ring-1 ring-line hover:bg-panel disabled:opacity-40 focus-visible:outline-3 focus-visible:outline-accent';
 
 export function TableScreen() {
   const { t } = useTranslation();
@@ -88,6 +89,7 @@ function PlayingTable({
   const lines = useHandLines(hand);
   const dealerLine = useDealerLine(hand, lines[lines.length - 1]);
   const remark = useBotRemark(hand);
+  useTableSounds(hand, HERO_SEAT);
 
   const view = playerView(hand, HERO_SEAT);
   const heroTurn = hand.status === 'betting' && hand.toAct === HERO_SEAT;
@@ -177,7 +179,7 @@ function PlayingTable({
                     type="button"
                     autoFocus
                     aria-keyshortcuts="Enter"
-                    className="min-h-14 rounded-2xl bg-accent px-6 text-lg font-semibold text-white hover:bg-accent-strong"
+                    className="min-h-14 rounded-2xl bg-accent px-6 text-lg font-semibold text-white hover:bg-accent-deep"
                     onClick={() => void game.nextHand()}
                   >
                     {t('table.nextHand')}

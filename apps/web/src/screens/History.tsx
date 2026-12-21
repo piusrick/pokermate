@@ -23,7 +23,7 @@ import { cardText } from '../table/format';
 const POSITIONS: Position[] = ['UTG', 'UTG+1', 'UTG+2', 'MP', 'LJ', 'HJ', 'CO', 'BTN', 'SB', 'BB'];
 
 const field =
-  'min-h-11 rounded-xl border border-line bg-white px-3 text-ink focus-visible:outline-3 focus-visible:outline-accent';
+  'min-h-11 rounded-xl border border-line bg-panel px-3 text-ink focus-visible:outline-3 focus-visible:outline-accent';
 
 /** Every stored hand, newest first, with filters, search and export. */
 export function History() {
@@ -71,7 +71,7 @@ export function History() {
 
       <section
         aria-label={t('history.filters')}
-        className="mt-4 grid grid-cols-2 gap-3 rounded-2xl bg-white/90 p-4 ring-1 ring-line sm:grid-cols-3 lg:grid-cols-5"
+        className="mt-4 grid grid-cols-2 gap-3 rounded-2xl bg-panel/90 p-4 ring-1 ring-line sm:grid-cols-3 lg:grid-cols-5"
       >
         <label className="flex flex-col gap-1 text-sm text-muted">
           {t('history.from')}
@@ -214,7 +214,7 @@ export function History() {
       </div>
 
       {hands.length === 0 ? (
-        <div className="mt-6 rounded-2xl bg-white/90 p-8 text-center ring-1 ring-line">
+        <div className="mt-6 rounded-2xl bg-panel/90 p-8 text-center ring-1 ring-line">
           <p className="text-ink">{t('history.empty')}</p>
           <Link
             to="/play"
@@ -224,7 +224,7 @@ export function History() {
           </Link>
         </div>
       ) : (
-        <div className="mt-3 overflow-x-auto rounded-2xl bg-white/90 ring-1 ring-line">
+        <div className="mt-3 overflow-x-auto rounded-2xl bg-panel/90 ring-1 ring-line">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-line text-muted">
               <tr>

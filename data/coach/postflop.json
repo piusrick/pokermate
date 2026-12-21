@@ -1,20 +1,34 @@
 {
-  "note": "Postflop rules, checked in order; the first that matches gives the suggestion. Edge = your equity minus your fair share (1 / players in the hand). 'overOdds' = equity minus the pot odds needed. Sizes: 'pot' is a share of the pot, 'bet' a multiple of the bet you face. Starter values to tune, not solver output.",
+  "note": "Postflop rules, checked in order; the first that matches gives the suggestion. Edge = your equity minus your fair share (1 / players in the hand). 'overOdds' = equity minus the pot odds needed. Sizes: 'pot' is a share of the pot, 'bet' a multiple of the bet you face. Starter values to tune, not solver output. Bluffs: 'minFoldEdge' = estimated chance everyone folds minus the fold rate the bet needs to break even (size / (pot + size)); 'maxEquity' keeps bluffs for hands that rarely win at showdown. Fold chance per opponent = style foldToBet, plus foldModel.checkedBonus if they checked this street, capped at foldModel.maxFold.",
   "trials": 1200,
   "rules": [
     {
       "id": "valueRaise",
-      "when": { "facingBet": true, "minEdge": 0.3 },
+      "when": {
+        "facingBet": true,
+        "minEdge": 0.3
+      },
       "do": "raise",
       "size": 3,
       "sizeOf": "bet"
     },
     {
       "id": "shortStackShove",
-      "when": { "facingBet": true, "maxSpr": 1.5, "minOverOdds": 0.05 },
+      "when": {
+        "facingBet": true,
+        "maxSpr": 1.5,
+        "minOverOdds": 0.05
+      },
       "do": "allIn"
     },
-    { "id": "callOdds", "when": { "facingBet": true, "minOverOdds": 0 }, "do": "call" },
+    {
+      "id": "callOdds",
+      "when": {
+        "facingBet": true,
+        "minOverOdds": 0
+      },
+      "do": "call"
+    },
     {
       "id": "impliedOdds",
       "when": {
@@ -26,17 +40,42 @@
       },
       "do": "call"
     },
-    { "id": "foldNoOdds", "when": { "facingBet": true }, "do": "fold" },
+    {
+      "id": "foldNoOdds",
+      "when": {
+        "facingBet": true
+      },
+      "do": "fold"
+    },
     {
       "id": "valueBet",
-      "when": { "facingBet": false, "minEdge": 0.15 },
+      "when": {
+        "facingBet": false,
+        "minEdge": 0.15
+      },
       "do": "bet",
       "size": 0.66,
       "sizeOf": "pot"
     },
     {
       "id": "semiBluff",
-      "when": { "facingBet": false, "minOuts": 8, "streets": ["flop", "turn"] },
+      "when": {
+        "facingBet": false,
+        "minOuts": 8,
+        "streets": ["flop", "turn"]
+      },
+      "do": "bet",
+      "size": 0.5,
+      "sizeOf": "pot"
+    },
+    {
+      "id": "bluff",
+      "when": {
+        "facingBet": false,
+        "maxEquity": 0.35,
+        "minFoldEdge": 0.1,
+        "maxOpponents": 2
+      },
       "do": "bet",
       "size": 0.5,
       "sizeOf": "pot"
@@ -54,6 +93,16 @@
       "size": 0.33,
       "sizeOf": "pot"
     },
-    { "id": "checkBehind", "when": { "facingBet": false }, "do": "check" }
-  ]
+    {
+      "id": "checkBehind",
+      "when": {
+        "facingBet": false
+      },
+      "do": "check"
+    }
+  ],
+  "foldModel": {
+    "checkedBonus": 0.12,
+    "maxFold": 0.85
+  }
 }

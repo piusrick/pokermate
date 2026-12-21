@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { render } from '@testing-library/react';
 import { I18nextProvider } from 'react-i18next';
 import { MemoryRouter } from 'react-router';
-import type { Action } from '@pokermate/shared';
+import type { Action, Language } from '@pokermate/shared';
 import { legalActions } from '@pokermate/engine';
 import { db, PokerMateDB, setDatabase } from './db/database';
 import { defaultSetup, HERO_SEAT } from './game/setup';
@@ -10,7 +10,9 @@ import type { StoredHand } from './game/summary';
 import { inlineRunner } from './game/botRunner';
 import { setGameDeps, useGame } from './game/store';
 import { createI18n } from './i18n';
+import { resources } from './allLocales';
 import { resetRangePacks } from './drills/packs';
+import { resetSettingsStore } from './settings/store';
 
 let dbCount = 0;
 
@@ -26,11 +28,12 @@ export function freshGame(seedBase = Number(process.env.TEST_SEED ?? 1)): PokerM
   setGameDeps({ runner: inlineRunner, wait: () => Promise.resolve(), seed, now });
   useGame.getState().reset();
   resetRangePacks();
+  resetSettingsStore();
   return database;
 }
 
-export function renderWithApp(ui: ReactNode, path = '/') {
-  const i18n = createI18n('en');
+export function renderWithApp(ui: ReactNode, path = '/', language: Language = 'en') {
+  const i18n = createI18n(language, resources);
   return render(
     <I18nextProvider i18n={i18n}>
       <MemoryRouter initialEntries={[path]}>{ui}</MemoryRouter>

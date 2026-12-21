@@ -81,7 +81,7 @@ export function ActionBar({ view, legal, onAct }: Props) {
   return (
     <div className="relative flex flex-col items-end gap-3" data-testid="action-bar">
       {open && range && (
-        <div className="absolute right-0 bottom-full z-10 mb-3 w-[min(28rem,90vw)] rounded-2xl bg-white p-4 shadow-lg ring-1 ring-line">
+        <div className="absolute right-0 bottom-full z-10 mb-3 w-[min(28rem,90vw)] rounded-2xl bg-panel p-4 shadow-lg ring-1 ring-line">
           <div role="group" aria-label={t('table.slider')} className="flex flex-wrap gap-2">
             {options.map((p, i) => (
               <button
@@ -128,7 +128,7 @@ export function ActionBar({ view, legal, onAct }: Props) {
           onClick={fold}
           disabled={!canFold}
           aria-keyshortcuts="F"
-          className={`${big} bg-white text-ink ring-1 ring-line hover:bg-slate-50`}
+          className={`${big} bg-panel text-ink ring-1 ring-line hover:bg-accent-soft`}
         >
           {t('table.fold')}
         </button>
@@ -136,7 +136,7 @@ export function ActionBar({ view, legal, onAct }: Props) {
           type="button"
           onClick={checkOrCall}
           aria-keyshortcuts="C"
-          className={`${big} bg-white text-ink ring-1 ring-line hover:bg-slate-50`}
+          className={`${big} bg-panel text-ink ring-1 ring-line hover:bg-accent-soft`}
         >
           {legal.canCheck
             ? t('table.check')
@@ -149,7 +149,7 @@ export function ActionBar({ view, legal, onAct }: Props) {
           onClick={openOrConfirm}
           disabled={!range}
           aria-keyshortcuts="R"
-          className={`${big} bg-accent text-white hover:bg-accent-strong`}
+          className={`${big} bg-accent text-white hover:bg-accent-deep`}
         >
           {open ? confirmLabel : isBet ? t('table.bet') : t('table.raise')}
         </button>

@@ -28,8 +28,8 @@ describe('app shell', () => {
   });
 
   it('shows a coming-soon note for later screens', () => {
-    renderWithApp(<App />, '/settings');
-    expect(screen.getByRole('heading', { level: 1, name: 'Settings' })).toBeTruthy();
+    renderWithApp(<App />, '/rooms');
+    expect(screen.getByRole('heading', { level: 1, name: 'Rooms' })).toBeTruthy();
     expect(screen.getByText('Coming soon')).toBeTruthy();
   });
 

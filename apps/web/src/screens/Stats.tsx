@@ -2,13 +2,21 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import type { Position } from '@pokermate/shared';
-import { cumulative, EMPTY_TOTALS, report, statLine, type StatLine } from '@pokermate/stats';
+import {
+  cumulative,
+  EMPTY_TOTALS,
+  luckLine,
+  report,
+  statLine,
+  type StatLine,
+} from '@pokermate/stats';
 import { db, type SessionRecord } from '../db/database';
 import type { StoredHand } from '../game/summary';
 import { formatResult } from '../history/filters';
 import { toPlayerHands } from '../stats/hands';
 import { WinningsChart } from '../stats/WinningsChart';
 import { DrillAccuracy } from '../stats/DrillAccuracy';
+import { LeakFinder } from '../stats/LeakFinder';
 
 const POSITION_ORDER: Position[] = [
   'UTG',
@@ -69,10 +77,12 @@ export function Stats() {
     return toPlayerHands(list);
   }, [data, scope]);
   const rep = useMemo(() => report(inScope, includePractice), [inScope, includePractice]);
-  const chart = useMemo(
-    () => cumulative(includePractice ? inScope.map((h) => ({ ...h, practice: false })) : inScope),
+  const counted = useMemo(
+    () => (includePractice ? inScope.map((h) => ({ ...h, practice: false })) : inScope),
     [inScope, includePractice],
   );
+  const chart = useMemo(() => cumulative(counted), [counted]);
+  const luck = useMemo(() => luckLine(counted).map((p) => p.adjusted), [counted]);
 
   if (data === null) return <p className="p-8 text-center text-muted">{t('table.loading')}</p>;
 
@@ -119,7 +129,7 @@ export function Stats() {
       </div>
 
       {inScope.length === 0 ? (
-        <div className="mt-6 rounded-2xl bg-white/90 p-8 text-center ring-1 ring-line">
+        <div className="mt-6 rounded-2xl bg-panel/90 p-8 text-center ring-1 ring-line">
           <p className="text-ink">{t('stats.empty')}</p>
           <Link
             to="/play"
@@ -174,13 +184,15 @@ export function Stats() {
             ))}
           </dl>
 
-          <section className="mt-6 rounded-2xl bg-white/90 p-4 ring-1 ring-line">
+          <section className="mt-6 rounded-2xl bg-panel/90 p-4 ring-1 ring-line">
             <h2 className="font-semibold text-ink">{t('stats.chartTitle')}</h2>
-            <WinningsChart points={chart} />
+            <WinningsChart points={chart} adjusted={luck} />
+            <p className="mt-2 text-xs text-muted">{t('stats.luckHint')}</p>
           </section>
           <p className="mt-3 text-sm text-muted">
             {includePractice ? t('stats.practiceIncluded') : t('stats.practiceExcluded')}
           </p>
+          <LeakFinder report={rep} />
         </>
       )}
       <DrillAccuracy />
@@ -200,7 +212,7 @@ function Tile({
   help?: string;
 }) {
   return (
-    <div className="rounded-2xl bg-white p-4 ring-1 ring-line" title={help}>
+    <div className="rounded-2xl bg-panel p-4 ring-1 ring-line" title={help}>
       <dt className="text-sm text-muted">{label}</dt>
       <dd className="text-xl font-bold text-ink" data-testid={`stats-${id}`}>
         {value}

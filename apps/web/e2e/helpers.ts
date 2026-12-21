@@ -89,3 +89,51 @@ export function oneDecimal(x: number): number {
   const r = Math.round(Math.abs(x) * 10 + 1e-7) / 10;
   return x < 0 ? -r : r;
 }
+
+/** Every screen, with a game in progress and some history so nothing is empty. */
+export const SCREENS = [
+  '/',
+  '/play',
+  '/play/table',
+  '/rooms',
+  '/drills',
+  '/drills/preflop',
+  '/drills/odds',
+  '/drills/ranges',
+  '/drills/equity',
+  '/drills/spot',
+  '/history',
+  '/stats',
+  '/settings',
+  '/settings/about',
+];
+
+/** The saved settings record, read straight from IndexedDB. */
+export async function storedSettings(page: Page): Promise<Record<string, unknown>> {
+  return page.evaluate(
+    () =>
+      new Promise<Record<string, unknown>>((resolve, reject) => {
+        const open = indexedDB.open('pokermate');
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const get = open.result
+            .transaction('settings', 'readonly')
+            .objectStore('settings')
+            .get('settings');
+          get.onsuccess = () => {
+            open.result.close();
+            resolve((get.result as Record<string, unknown> | undefined) ?? {});
+          };
+          get.onerror = () => reject(get.error);
+        };
+      }),
+  );
+}
+
+/** Wait until a saved setting has been written, so a reload or new page sees it. */
+export async function settingSaved(
+  page: Page,
+  check: (s: Record<string, unknown>) => boolean,
+): Promise<void> {
+  await expect.poll(async () => check(await storedSettings(page))).toBe(true);
+}

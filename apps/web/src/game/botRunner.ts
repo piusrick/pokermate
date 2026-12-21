@@ -1,5 +1,5 @@
 import type { Action } from '@pokermate/shared';
-import { createBot, type Difficulty } from '@pokermate/bots';
+import { createBot, type Difficulty, type Mood } from '@pokermate/bots';
 import { seededRng, type LegalActions, type PlayerView } from '@pokermate/engine';
 
 export interface BotRequest {
@@ -8,14 +8,16 @@ export interface BotRequest {
   view: PlayerView;
   legal: LegalActions;
   seed: string;
+  /** Tilt and slips for this decision; left out, the bot plays its profile as written. */
+  mood?: Mood;
 }
 
 export interface BotRunner {
   decide(request: BotRequest): Promise<Action>;
 }
 
-export function decideNow({ profileId, difficulty, view, legal, seed }: BotRequest): Action {
-  return createBot(profileId, difficulty).decide(view, legal, seededRng(seed));
+export function decideNow({ profileId, difficulty, view, legal, seed, mood }: BotRequest): Action {
+  return createBot(profileId, difficulty).decide(view, legal, seededRng(seed), mood);
 }
 
 /** Runs bots on the main thread (tests and browsers without workers). */

@@ -43,13 +43,13 @@ export function Seat({
     <div
       data-testid={`seat-${player.seat}`}
       aria-current={isTurn ? 'true' : undefined}
-      className={`relative flex min-w-28 flex-col items-center gap-1 ${player.folded ? 'opacity-60' : ''}`}
+      className={`relative flex min-w-28 flex-col items-center gap-1`}
     >
       {remark && (
         <p
           key={remark}
           data-testid={`remark-${player.seat}`}
-          className="animate-pop absolute -top-9 z-10 max-w-40 rounded-xl bg-white px-2 py-1 text-xs text-ink shadow-md ring-1 ring-line"
+          className="animate-pop absolute -top-9 z-10 max-w-40 rounded-xl bg-panel px-2 py-1 text-xs text-ink shadow-md ring-1 ring-line"
         >
           {remark}
         </p>
@@ -64,7 +64,7 @@ export function Seat({
             : null}
       </div>
       <div
-        className={`rounded-xl px-3 py-1 text-center shadow ${isTurn ? 'bg-amber-100 ring-2 ring-amber-400' : won > 0 ? 'bg-amber-50 ring-2 ring-amber-300' : 'bg-white'}`}
+        className={`rounded-xl px-3 py-1 text-center shadow ${isTurn ? 'bg-amber-100 ring-2 ring-amber-400' : won > 0 ? 'bg-amber-50 ring-2 ring-amber-300' : 'bg-panel'}`}
       >
         <div className="flex items-center gap-2">
           {!isHero && <Avatar name={player.name} />}
@@ -75,7 +75,7 @@ export function Seat({
                 <span
                   title={t('table.dealer')}
                   aria-label={t('table.dealer')}
-                  className="ml-1 inline-flex size-5 items-center justify-center rounded-full bg-ink text-[10px] font-bold text-white"
+                  className="ml-1 inline-flex size-5 items-center justify-center rounded-full bg-ink text-[10px] font-bold text-panel"
                 >
                   D
                 </span>
@@ -88,7 +88,7 @@ export function Seat({
                 className={
                   'mx-auto mt-0.5 w-fit rounded-md px-1.5 text-[11px] font-bold tracking-wide ' +
                   (position === 'BTN'
-                    ? 'bg-ink text-white'
+                    ? 'bg-ink text-panel'
                     : position === 'SB' || position === 'BB'
                       ? 'bg-amber-200 text-amber-900'
                       : 'bg-accent-soft text-accent-strong')
@@ -106,7 +106,7 @@ export function Seat({
             </div>
             {player.folded && <div className="text-xs text-muted">{t('table.folded')}</div>}
             {player.allIn && (
-              <div className="text-xs font-semibold text-red-600">{t('table.allIn')}</div>
+              <div className="text-xs font-semibold text-red-700">{t('table.allIn')}</div>
             )}
             {thinking && <div className="text-xs text-muted">{t('table.thinking')}</div>}
             {won > 0 && (

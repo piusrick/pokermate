@@ -8,7 +8,7 @@ import {
   type Rng,
 } from '@pokermate/engine';
 import { createBot } from '../src/index';
-import type { Difficulty } from '../src/index';
+import type { Difficulty, Mood } from '../src/index';
 
 export interface PreflopStats {
   hands: number;
@@ -25,6 +25,7 @@ export function measurePreflop(
   hands: number,
   seed: string,
   difficulty: Difficulty = 'medium',
+  mood?: Mood,
 ): PreflopStats {
   const rng: Rng = seededRng(seed);
   const others = ['tag', 'lag', 'nit', 'station', 'maniac'];
@@ -42,7 +43,12 @@ export function measurePreflop(
     let raised = false;
     while (state.status === 'betting' && state.street === 'preflop') {
       const legal = legalActions(state)!;
-      const action = bots[legal.seat]!.decide(playerView(state, legal.seat), legal, rng);
+      const action = bots[legal.seat]!.decide(
+        playerView(state, legal.seat),
+        legal,
+        rng,
+        legal.seat === 0 ? mood : undefined,
+      );
       if (legal.seat === 0) {
         if (
           action.type === 'call' ||

@@ -1,12 +1,12 @@
 import { useTranslation } from 'react-i18next';
 import { SUPPORTED_LANGUAGES, type Language } from '@pokermate/shared';
-import { applyLanguage } from '../i18n';
+import { applyLanguage, switchLanguage } from '../i18n';
 
 export function LanguageSwitcher() {
   const { t, i18n } = useTranslation();
 
   const choose = (language: Language) => {
-    void i18n.changeLanguage(language);
+    void switchLanguage(i18n, language);
     applyLanguage(language);
   };
 
@@ -29,7 +29,7 @@ export function LanguageSwitcher() {
               'flex min-h-14 items-center justify-center gap-2 rounded-2xl border-2 px-4 py-3 text-lg font-medium transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent ' +
               (active
                 ? 'border-accent bg-accent-soft text-accent-strong'
-                : 'border-line bg-white text-ink hover:border-accent/60 hover:bg-accent-soft/50')
+                : 'border-line bg-panel text-ink hover:border-accent/60 hover:bg-accent-soft/50')
             }
           >
             <span

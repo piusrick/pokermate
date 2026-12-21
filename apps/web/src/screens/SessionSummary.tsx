@@ -55,7 +55,7 @@ export function SessionSummary() {
       <h1 className="text-2xl font-bold text-ink">{t('summary.title')}</h1>
       <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {stats.map(([key, label, value]) => (
-          <div key={key} className="rounded-2xl bg-white p-4 ring-1 ring-line">
+          <div key={key} className="rounded-2xl bg-panel p-4 ring-1 ring-line">
             <dt className="text-sm text-muted">{label}</dt>
             <dd className="text-2xl font-bold text-ink" data-testid={`summary-${key}`}>
               {value}

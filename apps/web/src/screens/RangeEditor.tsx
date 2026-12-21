@@ -22,7 +22,7 @@ import { RangeGrid } from '../drills/RangeGrid';
 
 const chip = (on: boolean) =>
   `min-h-11 rounded-xl px-4 font-medium ring-1 ${
-    on ? 'bg-accent text-white ring-accent' : 'bg-white text-ink ring-line hover:bg-accent-soft'
+    on ? 'bg-accent text-white ring-accent' : 'bg-panel text-ink ring-line hover:bg-accent-soft'
   }`;
 const quiet =
   'min-h-11 rounded-xl px-4 font-medium text-ink ring-1 ring-line hover:bg-accent-soft disabled:opacity-40';
@@ -107,11 +107,11 @@ export function RangeEditor() {
         <h1 className="text-2xl font-bold text-ink">{t('ranges.title')}</h1>
       </div>
 
-      <div className="flex flex-wrap items-end gap-3 rounded-2xl bg-white/90 p-4 ring-1 ring-line">
+      <div className="flex flex-wrap items-end gap-3 rounded-2xl bg-panel/90 p-4 ring-1 ring-line">
         <label className="block">
           <span className="text-sm font-semibold text-ink">{t('drills.pack')}</span>
           <select
-            className="mt-1 block min-h-11 rounded-xl border border-line bg-white px-3 text-ink"
+            className="mt-1 block min-h-11 rounded-xl border border-line bg-panel px-3 text-ink"
             value={pack.id}
             onChange={(e) => {
               setPackId(e.target.value);
@@ -189,7 +189,7 @@ export function RangeEditor() {
       <div className="grid gap-4 lg:grid-cols-[16rem_1fr_18rem]">
         <nav
           aria-label={t('ranges.charts')}
-          className="rounded-2xl bg-white/90 p-3 ring-1 ring-line"
+          className="rounded-2xl bg-panel/90 p-3 ring-1 ring-line"
         >
           <ul className="max-h-[32rem] space-y-1 overflow-auto">
             {pack.charts.map((c) => (
@@ -212,7 +212,7 @@ export function RangeEditor() {
           </ul>
         </nav>
 
-        <div className="rounded-2xl bg-white/90 p-4 ring-1 ring-line">
+        <div className="rounded-2xl bg-panel/90 p-4 ring-1 ring-line">
           {chart ? (
             <>
               <h2 className="font-semibold text-ink">{chart.name}</h2>
@@ -232,7 +232,7 @@ export function RangeEditor() {
         </div>
 
         <div className="space-y-4">
-          <fieldset className="rounded-2xl bg-white/90 p-4 ring-1 ring-line">
+          <fieldset className="rounded-2xl bg-panel/90 p-4 ring-1 ring-line">
             <legend className="sr-only">{t('ranges.paint')}</legend>
             <p className="font-semibold text-ink">{t('ranges.paint')}</p>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -271,7 +271,7 @@ export function RangeEditor() {
             </p>
           </fieldset>
 
-          <div className="rounded-2xl bg-white/90 p-4 ring-1 ring-line">
+          <div className="rounded-2xl bg-panel/90 p-4 ring-1 ring-line">
             <label className="block">
               <span className="font-semibold text-ink">
                 {t('ranges.asText', { action: t(`drills.action.${action}`) })}
@@ -281,7 +281,7 @@ export function RangeEditor() {
                 onChange={(e) => setText(e.target.value)}
                 rows={5}
                 spellCheck={false}
-                className="mt-1 block w-full rounded-xl border border-line bg-white p-2 font-mono text-sm text-ink"
+                className="mt-1 block w-full rounded-xl border border-line bg-panel p-2 font-mono text-sm text-ink"
               />
             </label>
             <p className="mt-1 text-xs text-muted">{t('ranges.textHint')}</p>

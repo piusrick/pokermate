@@ -5,7 +5,7 @@ import type { PlaySetup } from '../game/setup';
 import type { StoredHand } from '../game/summary';
 import type { ChartAction, RangePack, ReviewItem } from '@pokermate/trainer';
 
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
 
 export interface SessionRecord {
   schemaVersion: number;
@@ -51,6 +51,8 @@ export interface SettingsRecord {
   coachMode?: 'off' | 'onRequest' | 'always' | 'review';
   /** Range pack the coach and the equity drill use (M4); the starter pack when not set. */
   coachPackId?: string;
+  /** Settings screen choices (M5, database version 4); see settings/store.ts. */
+  preferences?: Partial<import('../settings/store').Preferences>;
 }
 
 /** One drill answer (docs/SPEC.md DrillAttempt, plus the fields the hub and Stats filter on). */
@@ -118,6 +120,8 @@ export class PokerMateDB extends Dexie {
       drillAttempts: 'id, drill, at, result, runId',
       reviewQueue: 'id, dueAt, drill',
     });
+    // Version 4 (M5): settings gain `preferences` (no new index); hands and drills are untouched.
+    this.version(4).stores({});
   }
 }
 

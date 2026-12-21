@@ -23,7 +23,7 @@ export function SessionPanel({ bigBlind }: { bigBlind: number }) {
   return (
     <section
       aria-labelledby="session-panel-title"
-      className="rounded-2xl bg-white/90 p-4 ring-1 ring-line"
+      className="rounded-2xl bg-panel/90 p-4 ring-1 ring-line"
     >
       <h2 id="session-panel-title" className="text-sm font-semibold text-ink">
         {t('session.title')}

@@ -34,7 +34,9 @@
     "resume": "繼續你的牌局",
     "quick20": "翻牌前快速 20 題",
     "mistakes_one": "有 {{count}} 道錯題待複習",
-    "mistakes_other": "有 {{count}} 道錯題待複習"
+    "mistakes_other": "有 {{count}} 道錯題待複習",
+    "oddsMistakes_other": "有 {{count}} 道賠率錯題待複習",
+    "oddsMistakes_one": "有 {{count}} 道賠率錯題待複習"
   },
   "comingSoon": {
     "title": "即將推出",
@@ -234,6 +236,26 @@
       "a": "好底池。",
       "b": "謝謝大家。",
       "c": "運氣不錯。"
+    },
+    "badBeat": {
+      "a": "難以置信，每次都這樣！",
+      "b": "這也能中？",
+      "c": "我一路都領先的。"
+    },
+    "niceHand": {
+      "a": "好牌。",
+      "b": "打得漂亮。",
+      "c": "這次算你厲害。"
+    },
+    "tilt": {
+      "a": "也該輪到我了。",
+      "b": "這把我不蓋了。",
+      "c": "來吧，我要把籌碼贏回來。"
+    },
+    "tank": {
+      "a": "嗯，讓我想想……",
+      "b": "這手牌不好打……",
+      "c": "等我一下……"
     }
   },
   "session": {
@@ -385,6 +407,24 @@
       "chartLabel": "{{n}} 天內每日訓練正確率",
       "readout_one": "{{day}}：{{count}} 題中正確率 {{pct}}%",
       "readout_other": "{{day}}：{{count}} 題中正確率 {{pct}}%"
+    },
+    "luckReadout": "全下調整後 {{amount}}",
+    "legendActual": "實際結果",
+    "legendLuck": "全下調整（去除運氣）",
+    "luckHint": "虛線把每次在河牌前的全下換成你當時的勝率，藉此顯示去除後續發牌運氣後你的打法結果。",
+    "leaks": {
+      "title": "漏洞偵測",
+      "summary_one": "{{count}} 項數據超出目標。",
+      "summary_other": "{{count}} 項數據超出目標。",
+      "placeholder": "在你於 data/stats/targets.json 設定自己的目標之前，這些目標只是暫定值。",
+      "row": "{{pos}} {{stat}} {{value}}%，目標 {{range}}",
+      "rowNoValue": "{{pos}} {{stat}}，目標 {{range}}",
+      "range": "{{min}}% 到 {{max}}%",
+      "high": "高於目標",
+      "low": "低於目標",
+      "ok": "符合目標",
+      "tooFew": "需要 {{min}} 手，目前 {{hands}} 手",
+      "badFile": "無法讀取目標檔案：{{error}}"
     }
   },
   "coach": {
@@ -438,7 +478,8 @@
       "valueBet": "你的{{handName}}領先對手大部分手牌（約 {{equity}}%）：下注拿價值。",
       "semiBluff": "你有 {{outs}} 張補牌的聽牌：下注可以現在贏下底池，或之後成牌。",
       "cbet": "你翻牌前加注過：小額持續下注保持主動。",
-      "checkBehind": "牌力不足以下注（約 {{equity}}%）：過牌。"
+      "checkBehind": "牌力不足以下注（約 {{equity}}%）：過牌。",
+      "bluff": "你的牌攤牌時很少能贏，但 {{name}}（{{style}}）常常棄牌，而且已經示弱：依這個判斷，所有人棄牌的機會約為 {{foldPct}}%，高於半池下注獲利所需的 {{needPct}}%。這裡值得詐唬。"
     },
     "ruleName": {
       "chart": "範圍表",
@@ -454,7 +495,8 @@
       "valueBet": "下注拿價值",
       "semiBluff": "聽牌半詐唬",
       "cbet": "持續下注",
-      "checkBehind": "過牌"
+      "checkBehind": "過牌",
+      "bluff": "詐唬：對手常棄牌"
     },
     "facts": {
       "chart": "範圍表",
@@ -474,7 +516,8 @@
       "spr": "籌碼底池比",
       "rule": "規則",
       "reads": "教練如何解讀其他玩家",
-      "read": "{{name}}（{{style}}）：{{what}}，約 {{pct}}% 的手牌"
+      "read": "{{name}}（{{style}}）：{{what}}，約 {{pct}}% 的手牌",
+      "foldChance": "所有人棄牌的機會"
     },
     "preflop": {
       "open": "開池加注",
@@ -593,7 +636,13 @@
       "ranges": "範圍編輯器",
       "rangesBody": "繪製範圍，匯入和匯出範圍包。",
       "openOdds": "開啟賠率訓練",
-      "openRanges": "開啟範圍編輯器"
+      "openRanges": "開啟範圍編輯器",
+      "equity": "勝率計算機",
+      "equityBody": "手牌對手牌、手牌對範圍或範圍對範圍，可加入公牌和死牌。",
+      "openEquity": "開啟計算機",
+      "spot": "牌局分析",
+      "spotBody": "輸入你的手牌、公牌和之前的行動，看看教練會怎麼做以及原因。",
+      "openSpot": "分析一手牌"
     }
   },
   "odds": {
@@ -611,10 +660,10 @@
       "potOdds": "算出跟注所需的勝率。",
       "equity": "估算你對一手牌或一個範圍的勝率，相差 5 個百分點以內算對。",
       "rule24": "用 2 與 4 法則估算中牌機會，同時顯示精確數值。",
-      "combos": "數出公共牌移除後某手牌還剩多少組合。"
+      "combos": "數出公牌移除後某手牌還剩多少組合。"
     },
     "yourHand": "你的手牌",
-    "board": "公共牌",
+    "board": "公牌",
     "theirHand": "對手手牌",
     "theirRange": "對手範圍",
     "ask": {
@@ -631,9 +680,9 @@
     "why": {
       "outs": "乾淨補牌：{{cards}}",
       "notClean": "也能改善你但不乾淨：{{cards}}",
-      "outsRule": "補牌須讓你成為兩對或更好。若它讓你成順子或同花卻使公共牌成對，或讓你成順子卻在公共牌出現第三張同花色，就不算乾淨。",
+      "outsRule": "補牌須讓你成為兩對或更好。若它讓你成順子或同花卻使公牌成對，或讓你成順子卻在公牌出現第三張同花色，就不算乾淨。",
       "potOdds": "跟注 {{bet}} ÷（底池 {{pot}} + 跟注 {{bet}} = {{total}}）= {{pct}}%",
-      "equity": "計算所有剩餘公共牌後的精確勝率：{{pct}}%",
+      "equity": "計算所有剩餘公牌後的精確勝率：{{pct}}%",
       "rule24": {
         "flop": "速算：{{outs}} × 4 = {{shortcut}}%。精確值：{{exact}}%。",
         "turn": "速算：{{outs}} × 2 = {{shortcut}}%。精確值：{{exact}}%。"
@@ -647,7 +696,9 @@
     "check": "檢查答案（Enter）",
     "answerWas": "答案：{{value}}",
     "tolerance": "（相差 {{n}} 個百分點以內算對）",
-    "shortcutWas": "2 與 4 法則速算：{{value}}"
+    "shortcutWas": "2 與 4 法則速算：{{value}}",
+    "mistakesDue_other": "現在有 {{count}} 道題需要再答。",
+    "mistakesDue_one": "現在有 {{count}} 道題需要再答。"
   },
   "ranges": {
     "title": "範圍編輯器",
@@ -674,5 +725,151 @@
     "asText": "{{action}}範圍（文字）",
     "textHint": "例如 AA,AKs,KQo:0.5,T9s-65s。未列出的牌會移除此動作。",
     "applyText": "套用文字"
+  },
+  "settings": {
+    "title": "設定",
+    "look": "外觀與音效",
+    "theme": "主題",
+    "themes": {
+      "system": "跟隨裝置",
+      "light": "淺色",
+      "dark": "深色"
+    },
+    "fourColour": "四色牌（藍色方塊、綠色梅花）",
+    "motion": "動畫速度",
+    "motions": {
+      "normal": "正常",
+      "fast": "快",
+      "off": "關閉"
+    },
+    "sound": "音效",
+    "soundHint": "發牌、輪到你行動和贏得底池時播放短提示音。",
+    "playDefaults": "新牌局預設值",
+    "you": "你",
+    "nickname": "私人房間暱稱",
+    "nicknameHint": "1 到 {{max}} 個字元。朋友在房間裡會看到這個名字。",
+    "nicknameInvalid": "請至少輸入一個字母、數字或中文字。",
+    "save": "儲存",
+    "saved": "已儲存。",
+    "data": {
+      "title": "你的資料",
+      "hint": "所有資料只儲存在這台裝置上。備份後可以移到其他瀏覽器，或留作副本。",
+      "export": "備份到檔案",
+      "import": "從檔案還原",
+      "importHint": "還原會用備份取代這台裝置上的全部資料。檔案會先經過檢查；如果被拒絕，什麼都不會改變。",
+      "exported": "備份已儲存。",
+      "imported": "備份已還原。",
+      "resetTitle": "重設全部資料",
+      "resetHint": "刪除這台裝置上的所有手牌、牌局、練習答案、範圍包和設定。輸入 {{word}} 以確認。",
+      "resetLabel": "輸入 {{word}} 以確認",
+      "reset": "重設全部資料",
+      "resetDone": "全部資料已刪除。",
+      "errors": {
+        "notJson": "這個檔案不是 PokerMate 備份（無法讀取）。",
+        "wrongFormat": "這個檔案不是 PokerMate 備份。",
+        "newerVersion": "這個備份來自較新版本的 PokerMate（資料庫版本 {{detail}}）。請先更新 App。",
+        "olderVersion": "這個備份來自無法還原的舊資料庫版本（{{detail}}）。",
+        "badTable": "備份已損毀：缺少 {{detail}} 清單。",
+        "badRow": "備份已損毀：第 {{detail}} 項不完整。"
+      }
+    }
+  },
+  "about": {
+    "title": "關於 PokerMate",
+    "back": "返回設定",
+    "linkHint": "僅限遊戲幣、18 歲以上、求助與開放原始碼授權。",
+    "practiceTitle": "僅供練習",
+    "playMoney": "PokerMate 是使用遊戲幣的練習 App。籌碼沒有任何價值：不能購買、出售、作為獎品贏取或兌換任何東西。",
+    "adults": "PokerMate 僅供 18 歲以上的成年人使用。",
+    "noLiveHelp": "教練只在 PokerMate 內部運作。請勿在真錢牌局中使用。",
+    "privacy": "你的手牌、練習和設定都儲存在這台裝置上。",
+    "helpTitle": "需要找人聊聊嗎？",
+    "helpBody": "如果賭博為你或身邊的人帶來困擾，隨時可以獲得免費且保密的協助。",
+    "helpLink": "Gambling Help Online（gamblinghelponline.org.au）",
+    "licencesTitle": "開放原始碼授權",
+    "licencesBody": "PokerMate 使用了以下開放原始碼套件。"
+  },
+  "firstRun": {
+    "step": "第 {{n}} 步，共 {{total}} 步",
+    "next": "下一步",
+    "back": "返回",
+    "skip": "暫時略過",
+    "finish": "儲存並開始",
+    "welcomeTitle": "歡迎使用 PokerMate",
+    "confirmAdult": "我已年滿 18 歲",
+    "nicknameTitle": "選一個暱稱"
+  },
+  "equity": {
+    "title": "勝率計算機",
+    "intro": "每手牌或每個範圍到河牌時獲勝的頻率。平分按比例計算。",
+    "player": "玩家 {{n}}",
+    "playerPlaceholder": "AsKs 或 QQ+,AKs",
+    "playerHint": "輸入兩張牌（AsKs）或一個範圍（QQ+,AKs,KQo:0.5）。點數 A K Q J T 9 到 2；花色 s h d c。",
+    "addPlayer": "新增玩家",
+    "removePlayer": "移除玩家 {{n}}",
+    "board": "公牌（0、3、4 或 5 張）",
+    "dead": "死牌",
+    "trials": "非精確時的模擬次數",
+    "trialsHint": "小問題會精確計算；大問題使用隨機模擬。",
+    "run": "計算",
+    "cancel": "取消",
+    "result": "結果",
+    "working": "計算中…",
+    "cancelled": "已取消。",
+    "exact": "精確：檢查了 {{n}} 種發牌。",
+    "monteCarlo": "蒙地卡羅：{{n}} 次模擬。",
+    "monteCarloRunning": "蒙地卡羅：{{n}} / {{total}} 次模擬…",
+    "errors": {
+      "badCards": "{{where}}：無法讀取這些牌。每張牌用兩個字元，例如 As 或 Td。",
+      "badRange": "{{where}}：無法讀取這個範圍。",
+      "empty": "{{where}}：請輸入兩張牌或一個範圍。",
+      "tooFewPlayers": "請至少輸入兩名玩家。",
+      "tooManyPlayers": "最多六名玩家。",
+      "boardSize": "公牌需要 0、3、4 或 5 張。",
+      "duplicateCard": "同一張牌被使用了兩次。",
+      "emptyRange": "去掉公牌和死牌後，某個範圍已沒有可用手牌。",
+      "noDeal": "範圍衝突太多，無法發牌。"
+    }
+  },
+  "spot": {
+    "title": "牌局分析",
+    "intro": "設定一手你打過或正在思考的牌。依座位逐一輸入行動；輪到你時，教練會給出建議和理由。僅供參考。",
+    "setup": "這手牌",
+    "position": "你的位置",
+    "heroCards": "你的手牌",
+    "board": "公牌（0、3、4 或 5 張）",
+    "stack": "籌碼：每人 {{bb}}bb",
+    "style": "對手的打法像",
+    "cardsHint": "每張牌兩個字元：點數（A K Q J T 9 到 2）加花色（s h d c），例如 Ah Qd。",
+    "errors": {
+      "heroCards": "請輸入你的兩張手牌，例如 Ah Qd。",
+      "board": "公牌需要 0、3、4 或 5 張。",
+      "overlap": "有一張牌同時出現在你的手牌和公牌中。"
+    },
+    "action": "行動",
+    "yourCards": "你的手牌",
+    "actionSoFar": "目前的行動",
+    "toAct": "輪到 {{name}} 行動",
+    "heroToAct": "輪到你：教練給出建議",
+    "enterAction": "輸入接下來發生的行動：",
+    "fold": "棄牌",
+    "check": "過牌",
+    "call": "跟注 {{amount}}",
+    "allIn": "全下（{{amount}}）",
+    "bet": "下注",
+    "raise": "加注",
+    "betSize": "下注大小（bb，{{min}} 到 {{max}}）",
+    "raiseSize": "加注到（bb，{{min}} 到 {{max}}）",
+    "needsBoard_one": "下注輪已結束：請輸入下一張公牌以繼續。",
+    "needsBoard_other": "下注輪已結束：請輸入公牌（{{count}} 張）以繼續。",
+    "handOver": "這手牌已結束。復原一個行動或清除後嘗試其他打法。",
+    "undo": "復原上一個行動",
+    "clear": "清除行動",
+    "coachWaiting": "輪到你時，教練會給出建議。"
+  },
+  "update": {
+    "available": "PokerMate 新版本已就緒。",
+    "reload": "重新載入",
+    "later": "稍後"
   }
 }

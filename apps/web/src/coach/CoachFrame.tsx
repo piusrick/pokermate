@@ -11,9 +11,9 @@ export function CoachFrame({ children }: { children: ReactNode }) {
     <section
       aria-labelledby="coach-title"
       data-testid="coach-panel"
-      className="rounded-2xl bg-white/90 p-4 ring-1 ring-line"
+      className="rounded-2xl bg-panel/90 p-4 ring-1 ring-line"
     >
-      <div className="mb-2 flex items-center gap-2">
+      <div className="mb-2 flex flex-wrap items-center gap-2">
         <h2 id="coach-title" className="text-sm font-semibold text-ink">
           {t('coach.title')}
         </h2>
@@ -22,7 +22,7 @@ export function CoachFrame({ children }: { children: ReactNode }) {
         </span>
         <select
           aria-label={t('coach.mode')}
-          className="ml-auto rounded-lg border border-line bg-white px-1 py-0.5 text-xs text-ink"
+          className="ml-auto max-w-full min-w-0 rounded-lg border border-line bg-panel px-1 py-0.5 text-xs text-ink"
           value={mode}
           onChange={(e) => void setMode(e.target.value as CoachMode)}
         >

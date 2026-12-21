@@ -34,7 +34,9 @@
     "resume": "继续你的牌局",
     "quick20": "翻前快速 20 题",
     "mistakes_one": "有 {{count}} 道错题待复习",
-    "mistakes_other": "有 {{count}} 道错题待复习"
+    "mistakes_other": "有 {{count}} 道错题待复习",
+    "oddsMistakes_other": "有 {{count}} 道赔率错题待复习",
+    "oddsMistakes_one": "有 {{count}} 道赔率错题待复习"
   },
   "comingSoon": {
     "title": "即将推出",
@@ -234,6 +236,26 @@
       "a": "好底池。",
       "b": "谢谢大家。",
       "c": "运气不错。"
+    },
+    "badBeat": {
+      "a": "难以置信，每次都这样！",
+      "b": "这也能中？",
+      "c": "我一路都领先的。"
+    },
+    "niceHand": {
+      "a": "好牌。",
+      "b": "打得漂亮。",
+      "c": "这次算你厉害。"
+    },
+    "tilt": {
+      "a": "也该轮到我了。",
+      "b": "这把我不弃了。",
+      "c": "来吧，我要把筹码赢回来。"
+    },
+    "tank": {
+      "a": "嗯，让我想想……",
+      "b": "这手牌不好打……",
+      "c": "等我一下……"
     }
   },
   "session": {
@@ -385,6 +407,24 @@
       "chartLabel": "{{n}} 天内每日训练正确率",
       "readout_one": "{{day}}：{{count}} 题中正确率 {{pct}}%",
       "readout_other": "{{day}}：{{count}} 题中正确率 {{pct}}%"
+    },
+    "luckReadout": "全下调整后 {{amount}}",
+    "legendActual": "实际结果",
+    "legendLuck": "全下调整（去除运气）",
+    "luckHint": "虚线把每次在河牌前的全下换成你当时的胜率，从而显示去除后续发牌运气后你的打法结果。",
+    "leaks": {
+      "title": "漏洞查找",
+      "summary_one": "{{count}} 项数据超出目标。",
+      "summary_other": "{{count}} 项数据超出目标。",
+      "placeholder": "在你于 data/stats/targets.json 设定自己的目标之前，这些目标只是占位值。",
+      "row": "{{pos}} {{stat}} {{value}}%，目标 {{range}}",
+      "rowNoValue": "{{pos}} {{stat}}，目标 {{range}}",
+      "range": "{{min}}% 到 {{max}}%",
+      "high": "高于目标",
+      "low": "低于目标",
+      "ok": "符合目标",
+      "tooFew": "需要 {{min}} 手，目前 {{hands}} 手",
+      "badFile": "无法读取目标文件：{{error}}"
     }
   },
   "coach": {
@@ -438,7 +478,8 @@
       "valueBet": "你的{{handName}}领先对手大部分手牌（约 {{equity}}%）：下注拿价值。",
       "semiBluff": "你有 {{outs}} 张补牌的听牌：下注可以现在赢下底池，或之后成牌。",
       "cbet": "你翻牌前加注过：小额持续下注保持主动。",
-      "checkBehind": "牌力不足以下注（约 {{equity}}%）：过牌。"
+      "checkBehind": "牌力不足以下注（约 {{equity}}%）：过牌。",
+      "bluff": "你的牌摊牌时很少能赢，但 {{name}}（{{style}}）常常弃牌，而且已经示弱：按这个判断，所有人弃牌的机会约为 {{foldPct}}%，高于半池下注获利所需的 {{needPct}}%。这里值得诈唬。"
     },
     "ruleName": {
       "chart": "范围表",
@@ -454,7 +495,8 @@
       "valueBet": "下注拿价值",
       "semiBluff": "听牌半诈唬",
       "cbet": "持续下注",
-      "checkBehind": "过牌"
+      "checkBehind": "过牌",
+      "bluff": "诈唬：对手常弃牌"
     },
     "facts": {
       "chart": "范围表",
@@ -474,7 +516,8 @@
       "spr": "筹码底池比",
       "rule": "规则",
       "reads": "教练如何解读其他玩家",
-      "read": "{{name}}（{{style}}）：{{what}}，约 {{pct}}% 的手牌"
+      "read": "{{name}}（{{style}}）：{{what}}，约 {{pct}}% 的手牌",
+      "foldChance": "所有人弃牌的机会"
     },
     "preflop": {
       "open": "开池加注",
@@ -593,7 +636,13 @@
       "ranges": "范围编辑器",
       "rangesBody": "绘制范围，导入和导出范围包。",
       "openOdds": "打开赔率训练",
-      "openRanges": "打开范围编辑器"
+      "openRanges": "打开范围编辑器",
+      "equity": "胜率计算器",
+      "equityBody": "手牌对手牌、手牌对范围或范围对范围，可加入公共牌和死牌。",
+      "openEquity": "打开计算器",
+      "spot": "牌局分析",
+      "spotBody": "输入你的手牌、公共牌和之前的行动，看看教练会怎么做以及原因。",
+      "openSpot": "分析一手牌"
     }
   },
   "odds": {
@@ -647,7 +696,9 @@
     "check": "检查答案（Enter）",
     "answerWas": "答案：{{value}}",
     "tolerance": "（相差 {{n}} 个百分点以内算对）",
-    "shortcutWas": "2 与 4 法则速算：{{value}}"
+    "shortcutWas": "2 与 4 法则速算：{{value}}",
+    "mistakesDue_other": "现在有 {{count}} 道题需要再答。",
+    "mistakesDue_one": "现在有 {{count}} 道题需要再答。"
   },
   "ranges": {
     "title": "范围编辑器",
@@ -674,5 +725,151 @@
     "asText": "{{action}}范围（文字）",
     "textHint": "例如 AA,AKs,KQo:0.5,T9s-65s。未列出的牌会移除此动作。",
     "applyText": "套用文字"
+  },
+  "settings": {
+    "title": "设置",
+    "look": "外观与声音",
+    "theme": "主题",
+    "themes": {
+      "system": "跟随设备",
+      "light": "浅色",
+      "dark": "深色"
+    },
+    "fourColour": "四色牌（蓝色方块、绿色梅花）",
+    "motion": "动画速度",
+    "motions": {
+      "normal": "正常",
+      "fast": "快",
+      "off": "关闭"
+    },
+    "sound": "声音",
+    "soundHint": "发牌、轮到你行动和赢得底池时播放短提示音。",
+    "playDefaults": "新牌局默认值",
+    "you": "你",
+    "nickname": "私人房间昵称",
+    "nicknameHint": "1 到 {{max}} 个字符。朋友在房间里会看到这个名字。",
+    "nicknameInvalid": "请至少输入一个字母、数字或汉字。",
+    "save": "保存",
+    "saved": "已保存。",
+    "data": {
+      "title": "你的数据",
+      "hint": "所有数据只保存在这台设备上。备份后可以转到其他浏览器，或留作副本。",
+      "export": "备份到文件",
+      "import": "从文件恢复",
+      "importHint": "恢复会用备份替换这台设备上的全部数据。文件会先经过检查；如果被拒绝，什么都不会改变。",
+      "exported": "备份已保存。",
+      "imported": "备份已恢复。",
+      "resetTitle": "重置全部数据",
+      "resetHint": "删除这台设备上的所有手牌、牌局、练习答案、范围包和设置。输入 {{word}} 以确认。",
+      "resetLabel": "输入 {{word}} 以确认",
+      "reset": "重置全部数据",
+      "resetDone": "全部数据已删除。",
+      "errors": {
+        "notJson": "这个文件不是 PokerMate 备份（无法读取）。",
+        "wrongFormat": "这个文件不是 PokerMate 备份。",
+        "newerVersion": "这个备份来自更新版本的 PokerMate（数据库版本 {{detail}}）。请先更新应用。",
+        "olderVersion": "这个备份来自无法恢复的旧数据库版本（{{detail}}）。",
+        "badTable": "备份已损坏：缺少 {{detail}} 列表。",
+        "badRow": "备份已损坏：第 {{detail}} 项不完整。"
+      }
+    }
+  },
+  "about": {
+    "title": "关于 PokerMate",
+    "back": "返回设置",
+    "linkHint": "仅限游戏币、18 岁以上、求助与开源许可。",
+    "practiceTitle": "仅供练习",
+    "playMoney": "PokerMate 是使用游戏币的练习应用。筹码没有任何价值：不能购买、出售、作为奖品赢取或兑换任何东西。",
+    "adults": "PokerMate 仅供 18 岁及以上的成年人使用。",
+    "noLiveHelp": "教练只在 PokerMate 内部工作。请勿在真钱牌局中使用。",
+    "privacy": "你的手牌、练习和设置都保存在这台设备上。",
+    "helpTitle": "需要找人聊聊吗？",
+    "helpBody": "如果赌博给你或身边的人带来困扰，随时可以获得免费且保密的帮助。",
+    "helpLink": "Gambling Help Online（gamblinghelponline.org.au）",
+    "licencesTitle": "开源许可",
+    "licencesBody": "PokerMate 使用了以下开源软件包。"
+  },
+  "firstRun": {
+    "step": "第 {{n}} 步，共 {{total}} 步",
+    "next": "下一步",
+    "back": "返回",
+    "skip": "暂时跳过",
+    "finish": "保存并开始",
+    "welcomeTitle": "欢迎使用 PokerMate",
+    "confirmAdult": "我已年满 18 岁",
+    "nicknameTitle": "选一个昵称"
+  },
+  "equity": {
+    "title": "胜率计算器",
+    "intro": "每手牌或每个范围到河牌时获胜的频率。平分按比例计算。",
+    "player": "玩家 {{n}}",
+    "playerPlaceholder": "AsKs 或 QQ+,AKs",
+    "playerHint": "输入两张牌（AsKs）或一个范围（QQ+,AKs,KQo:0.5）。点数 A K Q J T 9 到 2；花色 s h d c。",
+    "addPlayer": "添加玩家",
+    "removePlayer": "移除玩家 {{n}}",
+    "board": "公共牌（0、3、4 或 5 张）",
+    "dead": "死牌",
+    "trials": "非精确时的模拟次数",
+    "trialsHint": "小问题会精确计算；大问题使用随机模拟。",
+    "run": "计算",
+    "cancel": "取消",
+    "result": "结果",
+    "working": "计算中…",
+    "cancelled": "已取消。",
+    "exact": "精确：检查了 {{n}} 种发牌。",
+    "monteCarlo": "蒙特卡洛：{{n}} 次模拟。",
+    "monteCarloRunning": "蒙特卡洛：{{n}} / {{total}} 次模拟…",
+    "errors": {
+      "badCards": "{{where}}：无法读取这些牌。每张牌用两个字符，例如 As 或 Td。",
+      "badRange": "{{where}}：无法读取这个范围。",
+      "empty": "{{where}}：请输入两张牌或一个范围。",
+      "tooFewPlayers": "请至少输入两名玩家。",
+      "tooManyPlayers": "最多六名玩家。",
+      "boardSize": "公共牌需要 0、3、4 或 5 张。",
+      "duplicateCard": "同一张牌被使用了两次。",
+      "emptyRange": "去掉公共牌和死牌后，某个范围已没有可用手牌。",
+      "noDeal": "范围冲突太多，无法发牌。"
+    }
+  },
+  "spot": {
+    "title": "牌局分析",
+    "intro": "设定一手你打过或正在思考的牌。按座位逐一输入行动；轮到你时，教练会给出建议和理由。仅供参考。",
+    "setup": "这手牌",
+    "position": "你的位置",
+    "heroCards": "你的手牌",
+    "board": "公共牌（0、3、4 或 5 张）",
+    "stack": "筹码：每人 {{bb}}bb",
+    "style": "对手的打法像",
+    "cardsHint": "每张牌两个字符：点数（A K Q J T 9 到 2）加花色（s h d c），例如 Ah Qd。",
+    "errors": {
+      "heroCards": "请输入你的两张手牌，例如 Ah Qd。",
+      "board": "公共牌需要 0、3、4 或 5 张。",
+      "overlap": "有一张牌同时出现在你的手牌和公共牌中。"
+    },
+    "action": "行动",
+    "yourCards": "你的手牌",
+    "actionSoFar": "目前的行动",
+    "toAct": "轮到 {{name}} 行动",
+    "heroToAct": "轮到你：教练给出建议",
+    "enterAction": "输入接下来发生的行动：",
+    "fold": "弃牌",
+    "check": "过牌",
+    "call": "跟注 {{amount}}",
+    "allIn": "全下（{{amount}}）",
+    "bet": "下注",
+    "raise": "加注",
+    "betSize": "下注大小（bb，{{min}} 到 {{max}}）",
+    "raiseSize": "加注到（bb，{{min}} 到 {{max}}）",
+    "needsBoard_one": "下注轮已结束：请输入下一张公共牌以继续。",
+    "needsBoard_other": "下注轮已结束：请输入公共牌（{{count}} 张）以继续。",
+    "handOver": "这手牌已结束。撤销一个行动或清除后尝试其他打法。",
+    "undo": "撤销上一个行动",
+    "clear": "清除行动",
+    "coachWaiting": "轮到你时，教练会给出建议。"
+  },
+  "update": {
+    "available": "PokerMate 新版本已就绪。",
+    "reload": "重新载入",
+    "later": "稍后"
   }
 }

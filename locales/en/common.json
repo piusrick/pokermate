@@ -34,7 +34,9 @@
     "resume": "Resume your game",
     "quick20": "Preflop Quick 20",
     "mistakes_one": "{{count}} drill mistake to review",
-    "mistakes_other": "{{count}} drill mistakes to review"
+    "mistakes_other": "{{count}} drill mistakes to review",
+    "oddsMistakes_one": "{{count}} odds mistake to review",
+    "oddsMistakes_other": "{{count}} odds mistakes to review"
   },
   "comingSoon": {
     "title": "Coming soon",
@@ -234,6 +236,26 @@
       "a": "Nice pot.",
       "b": "Thanks, everyone.",
       "c": "Lucky me."
+    },
+    "badBeat": {
+      "a": "Unbelievable. Every time!",
+      "b": "How did that get there?",
+      "c": "I was ahead the whole way."
+    },
+    "niceHand": {
+      "a": "Nice hand.",
+      "b": "Well played.",
+      "c": "You had it this time."
+    },
+    "tilt": {
+      "a": "I'm due a hand.",
+      "b": "I'm not folding again.",
+      "c": "Let’s go, I want my chips back."
+    },
+    "tank": {
+      "a": "Hmm, let me think…",
+      "b": "Tough spot…",
+      "c": "Give me a second…"
     }
   },
   "session": {
@@ -385,6 +407,24 @@
       "chartLabel": "Drill accuracy per day over {{n}} days",
       "readout_one": "{{day}}: {{pct}}% of {{count}} answer",
       "readout_other": "{{day}}: {{pct}}% of {{count}} answers"
+    },
+    "luckReadout": "all-in adjusted {{amount}}",
+    "legendActual": "Actual result",
+    "legendLuck": "All-in adjusted (luck taken out)",
+    "luckHint": "The dashed line replaces each all-in before the river with your equity at that moment, so it shows how you played without the luck of the cards that followed.",
+    "leaks": {
+      "title": "Leak finder",
+      "summary_one": "{{count}} stat outside its target.",
+      "summary_other": "{{count}} stats outside their targets.",
+      "placeholder": "The targets are placeholders until you set your own in data/stats/targets.json.",
+      "row": "{{pos}} {{stat}} {{value}}%, target {{range}}",
+      "rowNoValue": "{{pos}} {{stat}}, target {{range}}",
+      "range": "{{min}}% to {{max}}%",
+      "high": "Above target",
+      "low": "Below target",
+      "ok": "On target",
+      "tooFew": "{{hands}} of {{min}} hands needed",
+      "badFile": "The targets file could not be read: {{error}}"
     }
   },
   "coach": {
@@ -438,7 +478,8 @@
       "valueBet": "Your {{handName}} is ahead of most of what they hold (about {{equity}}%): bet for value.",
       "semiBluff": "You have a draw with {{outs}} outs: a bet can win the pot now or improve later.",
       "cbet": "You raised before the flop: a small continuation bet keeps the lead.",
-      "checkBehind": "Not strong enough to bet (about {{equity}}%): check."
+      "checkBehind": "Not strong enough to bet (about {{equity}}%): check.",
+      "bluff": "Your hand rarely wins at showdown, but {{name}} ({{style}}) folds a lot and has shown weakness: by this read everyone folds about {{foldPct}}% of the time, more than the {{needPct}}% a half-pot bet needs to show a profit. A bluff is worth it here."
     },
     "ruleName": {
       "chart": "Range chart",
@@ -454,7 +495,8 @@
       "valueBet": "Bet for value",
       "semiBluff": "Semi-bluff with a draw",
       "cbet": "Continuation bet",
-      "checkBehind": "Check"
+      "checkBehind": "Check",
+      "bluff": "Bluff: they fold often"
     },
     "facts": {
       "chart": "Chart",
@@ -474,7 +516,8 @@
       "spr": "Stack-to-pot ratio",
       "rule": "Rule",
       "reads": "How the coach reads the other players",
-      "read": "{{name}} ({{style}}): {{what}}, about {{pct}}% of hands"
+      "read": "{{name}} ({{style}}): {{what}}, about {{pct}}% of hands",
+      "foldChance": "Chance they all fold"
     },
     "preflop": {
       "open": "opened",
@@ -593,7 +636,13 @@
       "ranges": "Range editor",
       "rangesBody": "Paint ranges, import and export packs.",
       "openOdds": "Open odds drills",
-      "openRanges": "Open range editor"
+      "openRanges": "Open range editor",
+      "equity": "Equity calculator",
+      "equityBody": "Hand against hand, hand against range or range against range, with a board and dead cards.",
+      "openEquity": "Open calculator",
+      "spot": "Spot analyser",
+      "spotBody": "Enter your cards, the board and the action so far, and see what the coach would do and why.",
+      "openSpot": "Analyse a spot"
     }
   },
   "odds": {
@@ -647,7 +696,9 @@
     "check": "Check answer (Enter)",
     "answerWas": "Answer: {{value}}",
     "tolerance": "(within {{n}} points counts)",
-    "shortcutWas": "Rule of 2 and 4 shortcut: {{value}}"
+    "shortcutWas": "Rule of 2 and 4 shortcut: {{value}}",
+    "mistakesDue_one": "{{count}} question due again now.",
+    "mistakesDue_other": "{{count}} questions due again now."
   },
   "ranges": {
     "title": "Range editor",
@@ -674,5 +725,151 @@
     "asText": "{{action}} range as text",
     "textHint": "For example AA,AKs,KQo:0.5,T9s-65s. Hands not listed lose this action.",
     "applyText": "Apply text"
+  },
+  "settings": {
+    "title": "Settings",
+    "look": "Look and sound",
+    "theme": "Theme",
+    "themes": {
+      "system": "Match my device",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "fourColour": "Four-colour deck (blue diamonds, green clubs)",
+    "motion": "Animation speed",
+    "motions": {
+      "normal": "Normal",
+      "fast": "Fast",
+      "off": "Off"
+    },
+    "sound": "Sounds",
+    "soundHint": "Short tones when cards are dealt, when it is your turn and when you win a pot.",
+    "playDefaults": "New game defaults",
+    "you": "You",
+    "nickname": "Nickname for private rooms",
+    "nicknameHint": "1 to {{max}} characters. Friends see this name in rooms.",
+    "nicknameInvalid": "Enter at least one letter or number.",
+    "save": "Save",
+    "saved": "Saved.",
+    "data": {
+      "title": "Your data",
+      "hint": "Everything is kept on this device only. Back it up to move it to another browser or keep a copy.",
+      "export": "Back up to a file",
+      "import": "Restore from a file",
+      "importHint": "Restoring replaces everything on this device with the backup. The file is checked first; nothing changes if it is refused.",
+      "exported": "Backup saved.",
+      "imported": "Backup restored.",
+      "resetTitle": "Reset all data",
+      "resetHint": "Deletes every hand, session, drill answer, range pack and setting on this device. Type {{word}} to confirm.",
+      "resetLabel": "Type {{word}} to confirm",
+      "reset": "Reset all data",
+      "resetDone": "All data deleted.",
+      "errors": {
+        "notJson": "That file is not a PokerMate backup (it could not be read).",
+        "wrongFormat": "That file is not a PokerMate backup.",
+        "newerVersion": "That backup is from a newer version of PokerMate (database version {{detail}}). Update the app first.",
+        "olderVersion": "That backup is from an older database version ({{detail}}) that cannot be restored.",
+        "badTable": "The backup is damaged: the {{detail}} list is missing.",
+        "badRow": "The backup is damaged: entry {{detail}} is incomplete."
+      }
+    }
+  },
+  "about": {
+    "title": "About PokerMate",
+    "back": "Back to Settings",
+    "linkHint": "Play money only, 18+, help and open-source licences.",
+    "practiceTitle": "Practice only",
+    "playMoney": "PokerMate is a play-money practice app. Chips have no value: they cannot be bought, sold, won as prizes or exchanged for anything.",
+    "adults": "PokerMate is for adults aged 18 or over.",
+    "noLiveHelp": "The coach only works inside PokerMate. Do not use it during real-money games.",
+    "privacy": "Your hands, drills and settings stay on this device.",
+    "helpTitle": "Need to talk to someone?",
+    "helpBody": "If gambling is causing problems for you or someone close to you, free and confidential help is available any time.",
+    "helpLink": "Gambling Help Online (gamblinghelponline.org.au)",
+    "licencesTitle": "Open-source licences",
+    "licencesBody": "PokerMate is built with these open-source packages."
+  },
+  "firstRun": {
+    "step": "Step {{n}} of {{total}}",
+    "next": "Next",
+    "back": "Back",
+    "skip": "Skip for now",
+    "finish": "Save and start",
+    "welcomeTitle": "Welcome to PokerMate",
+    "confirmAdult": "I am 18 or over",
+    "nicknameTitle": "Pick a nickname"
+  },
+  "equity": {
+    "title": "Equity calculator",
+    "intro": "How often each hand or range wins by the river. Ties are split.",
+    "player": "Player {{n}}",
+    "playerPlaceholder": "AsKs or QQ+,AKs",
+    "playerHint": "Enter two cards (AsKs) or a range (QQ+,AKs,KQo:0.5). Ranks A K Q J T 9 to 2; suits s h d c.",
+    "addPlayer": "Add a player",
+    "removePlayer": "Remove player {{n}}",
+    "board": "Board (0, 3, 4 or 5 cards)",
+    "dead": "Dead cards",
+    "trials": "Trials if not exact",
+    "trialsHint": "Small problems are worked out exactly; bigger ones use random trials.",
+    "run": "Calculate",
+    "cancel": "Cancel",
+    "result": "Result",
+    "working": "Working…",
+    "cancelled": "Cancelled.",
+    "exact": "Exact: {{n}} deals checked.",
+    "monteCarlo": "Monte Carlo: {{n}} trials.",
+    "monteCarloRunning": "Monte Carlo: {{n}} of {{total}} trials…",
+    "errors": {
+      "badCards": "{{where}}: those cards could not be read. Use two characters per card, like As or Td.",
+      "badRange": "{{where}}: that range could not be read.",
+      "empty": "{{where}}: enter two cards or a range.",
+      "tooFewPlayers": "Enter at least two players.",
+      "tooManyPlayers": "At most six players.",
+      "boardSize": "The board needs 0, 3, 4 or 5 cards.",
+      "duplicateCard": "The same card is used twice.",
+      "emptyRange": "A range has no hands left once the board and dead cards are removed.",
+      "noDeal": "The ranges clash so much that no deal is possible."
+    }
+  },
+  "spot": {
+    "title": "Spot analyser",
+    "intro": "Set up a hand you played or are thinking about. Enter the action seat by seat; when it is your turn, the coach gives its suggestion and the reasons. Reference only.",
+    "setup": "The hand",
+    "position": "Your position",
+    "heroCards": "Your cards",
+    "board": "Board (0, 3, 4 or 5 cards)",
+    "stack": "Stacks: {{bb}}bb each",
+    "style": "Opponents play like",
+    "cardsHint": "Two characters per card: rank (A K Q J T 9 to 2) then suit (s h d c), for example Ah Qd.",
+    "errors": {
+      "heroCards": "Enter your two cards, for example Ah Qd.",
+      "board": "The board needs 0, 3, 4 or 5 cards.",
+      "overlap": "A card appears in both your hand and the board."
+    },
+    "action": "Action",
+    "yourCards": "Your cards",
+    "actionSoFar": "Action so far",
+    "toAct": "{{name}} to act",
+    "heroToAct": "Your turn: the coach suggests a play",
+    "enterAction": "Enter what happened next:",
+    "fold": "Fold",
+    "check": "Check",
+    "call": "Call {{amount}}",
+    "allIn": "All-in ({{amount}})",
+    "bet": "Bet",
+    "raise": "Raise",
+    "betSize": "Bet size in bb ({{min}} to {{max}})",
+    "raiseSize": "Raise to, in bb ({{min}} to {{max}})",
+    "needsBoard_one": "The betting moved on: enter the next board card to continue.",
+    "needsBoard_other": "The betting moved on: enter the board ({{count}} cards) to continue.",
+    "handOver": "The hand is over. Undo an action or clear to try another line.",
+    "undo": "Undo last action",
+    "clear": "Clear the action",
+    "coachWaiting": "The coach suggests a play when it is your turn."
+  },
+  "update": {
+    "available": "A new version of PokerMate is ready.",
+    "reload": "Reload",
+    "later": "Not now"
   }
 }

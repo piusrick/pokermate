@@ -19,15 +19,16 @@ import { useCoachSettings } from '../coach/settings';
 import { useRangePacks } from '../drills/packs';
 import { drillDeps } from '../drills/deps';
 import { equityRanges, saveOddsAnswer } from '../drills/odds';
+import { dueOddsMistakes } from '../drills/mistakes';
 import { Card } from '../table/Card';
 import { cardText } from '../table/format';
 
-type RunMode = 'quick20' | 'endless';
-const RUN_MODES: RunMode[] = ['quick20', 'endless'];
+type RunMode = 'quick20' | 'endless' | 'mistakes';
+const RUN_MODES: RunMode[] = ['quick20', 'endless', 'mistakes'];
 
 const chip = (on: boolean) =>
   `min-h-11 rounded-xl px-4 font-medium ring-1 ${
-    on ? 'bg-accent text-white ring-accent' : 'bg-white text-ink ring-line hover:bg-accent-soft'
+    on ? 'bg-accent text-white ring-accent' : 'bg-panel text-ink ring-line hover:bg-accent-soft'
   }`;
 
 const one = (x: number) => Math.round(x * 10) / 10;
@@ -163,7 +164,18 @@ export function OddsDrill() {
     ? (params.get('drill') as OddsDrillKind)
     : 'outs';
   const [drill, setDrill] = useState<OddsDrillKind>(first);
-  const [runMode, setRunMode] = useState<RunMode>('quick20');
+  const [runMode, setRunMode] = useState<RunMode>(
+    params.get('mode') === 'mistakes' ? 'mistakes' : 'quick20',
+  );
+  // Mistakes Only: the odds questions due again, asked in order.
+  const [queue, setQueue] = useState<OddsQuestion[] | null>(null);
+  useEffect(() => {
+    let live = true;
+    void dueOddsMistakes(drillDeps.now().getTime()).then((q) => live && setQueue(q));
+    return () => {
+      live = false;
+    };
+  }, []);
   const coachMode = useCoachSettings((s) => s.mode);
   const loadCoach = useCoachSettings((s) => s.load);
   const pack = useRangePacks((s) => s.active);
@@ -197,11 +209,23 @@ export function OddsDrill() {
     [ranges],
   );
 
+  const askFromQueue = (q: OddsQuestion[]) => {
+    const [head, ...rest] = q;
+    if (!head) return;
+    setQueue(rest);
+    setQuestion(head);
+    setValue('');
+    setGrade(null);
+    setElapsed(0);
+    askedAt.current = drillDeps.now().getTime();
+  };
+
   const start = () => {
     runId.current = drillDeps.id();
     setProgress(startProgress(runMode));
     setEnded(false);
-    ask(drill);
+    if (runMode === 'mistakes') askFromQueue(queue ?? []);
+    else ask(drill);
   };
 
   // A per-question timer that counts up while the question is open.
@@ -235,10 +259,14 @@ export function OddsDrill() {
     }
   };
 
-  const last = progress !== null && grade !== null && isFinished(progress);
+  const last =
+    progress !== null &&
+    grade !== null &&
+    isFinished(progress, runMode === 'mistakes' ? (queue?.length ?? 0) : Infinity);
   const next = () => {
     if (!grade) return;
     if (last) setEnded(true);
+    else if (runMode === 'mistakes') askFromQueue(queue ?? []);
     else ask(drill);
   };
 
@@ -255,7 +283,7 @@ export function OddsDrill() {
     return (
       <div className="mx-auto max-w-3xl space-y-4 p-4 sm:p-6">
         {header}
-        <div className="space-y-5 rounded-2xl bg-white/90 p-5 ring-1 ring-line">
+        <div className="space-y-5 rounded-2xl bg-panel/90 p-5 ring-1 ring-line">
           <fieldset>
             <legend className="font-semibold text-ink">{t('odds.pick')}</legend>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -288,11 +316,17 @@ export function OddsDrill() {
                 </button>
               ))}
             </div>
+            {runMode === 'mistakes' && (
+              <p className="mt-2 text-sm text-muted" data-testid="odds-due">
+                {t('odds.mistakesDue', { count: queue?.length ?? 0 })}
+              </p>
+            )}
           </fieldset>
           <button
             type="button"
             onClick={start}
-            className="min-h-12 rounded-xl bg-accent px-6 text-lg font-semibold text-white hover:bg-accent-strong"
+            disabled={runMode === 'mistakes' && !queue?.length}
+            className="min-h-12 rounded-xl bg-accent px-6 text-lg font-semibold text-white hover:bg-accent-deep disabled:opacity-50"
           >
             {t('drills.start')}
           </button>
@@ -306,7 +340,7 @@ export function OddsDrill() {
     return (
       <div className="mx-auto max-w-3xl space-y-4 p-4 sm:p-6">
         {header}
-        <div className="rounded-2xl bg-white/90 p-6 ring-1 ring-line" data-testid="drill-result">
+        <div className="rounded-2xl bg-panel/90 p-6 ring-1 ring-line" data-testid="drill-result">
           <h2 className="text-xl font-bold text-ink">{t('drills.done')}</h2>
           <dl className="mt-4 grid grid-cols-3 gap-3">
             {(
@@ -385,7 +419,7 @@ export function OddsDrill() {
       </div>
       <div className="grid gap-4 lg:grid-cols-[1fr_20rem]">
         <div className="space-y-4">
-          <div className="rounded-2xl bg-white/90 p-5 ring-1 ring-line" data-testid="odds-question">
+          <div className="rounded-2xl bg-panel/90 p-5 ring-1 ring-line" data-testid="odds-question">
             <Prompt q={question} rangeName={rangeName} />
             <form
               className="mt-4 flex flex-wrap items-end gap-2"
@@ -407,13 +441,13 @@ export function OddsDrill() {
                   value={value}
                   disabled={grade !== null}
                   onChange={(e) => setValue(e.target.value)}
-                  className="mt-1 block min-h-12 w-32 rounded-xl border border-line bg-white px-3 text-lg text-ink"
+                  className="mt-1 block min-h-12 w-32 rounded-xl border border-line bg-panel px-3 text-lg text-ink"
                 />
               </label>
               {!grade ? (
                 <button
                   type="submit"
-                  className="min-h-12 rounded-xl bg-accent px-6 font-semibold text-white hover:bg-accent-strong"
+                  className="min-h-12 rounded-xl bg-accent px-6 font-semibold text-white hover:bg-accent-deep"
                 >
                   {t('odds.check')}
                 </button>
@@ -421,7 +455,7 @@ export function OddsDrill() {
                 <button
                   type="submit"
                   autoFocus
-                  className="min-h-12 rounded-xl bg-accent px-6 font-semibold text-white hover:bg-accent-strong"
+                  className="min-h-12 rounded-xl bg-accent px-6 font-semibold text-white hover:bg-accent-deep"
                 >
                   {last ? t('drills.finish') : t('drills.next')}
                 </button>
@@ -430,7 +464,7 @@ export function OddsDrill() {
           </div>
           {grade && (
             <div
-              className="rounded-2xl bg-white/90 p-5 ring-1 ring-line"
+              className="rounded-2xl bg-panel/90 p-5 ring-1 ring-line"
               data-testid="drill-feedback"
             >
               <p

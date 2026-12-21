@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "note": "PLACEHOLDER targets for the leak finder, to be set by the owner. Percentages; min and max are inclusive. A position is only checked once it has at least minHands hands.",
+  "minHands": 50,
+  "targets": [
+    { "stat": "vpip", "position": "all", "min": 18, "max": 28 },
+    { "stat": "pfr", "position": "all", "min": 14, "max": 22 },
+    { "stat": "threeBet", "position": "all", "min": 5, "max": 10 },
+    { "stat": "foldToThreeBet", "position": "all", "min": 40, "max": 65 },
+    { "stat": "cbet", "position": "all", "min": 50, "max": 75 },
+    { "stat": "wentToShowdown", "position": "all", "min": 22, "max": 32 },
+    { "stat": "vpip", "position": "UTG", "min": 12, "max": 16 },
+    { "stat": "vpip", "position": "HJ", "min": 15, "max": 20 },
+    { "stat": "vpip", "position": "CO", "min": 20, "max": 28 },
+    { "stat": "vpip", "position": "BTN", "min": 35, "max": 50 },
+    { "stat": "vpip", "position": "SB", "min": 25, "max": 40 },
+    { "stat": "steal", "position": "BTN", "min": 35, "max": 55 },
+    { "stat": "steal", "position": "CO", "min": 25, "max": 40 }
+  ]
+}

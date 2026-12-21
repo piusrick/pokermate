@@ -66,7 +66,7 @@ export function RangeGrid({
                     data-hand={hand}
                     data-highlight={mine || undefined}
                     className={`h-6 rounded-sm text-center font-medium sm:h-7 ${
-                      light ? 'text-ink' : 'text-white'
+                      light ? 'text-slate-900' : 'text-white'
                     } ${mine ? 'outline-3 outline-offset-1 outline-sky-500' : ''}`}
                     style={{ background: fill(freqs) }}
                   >
@@ -85,7 +85,26 @@ export function RangeGrid({
                           if (e.key === 'Enter' || e.key === ' ') {
                             e.preventDefault();
                             onPaint(hand);
+                            return;
                           }
+                          // Arrow keys move around the grid.
+                          const step = {
+                            ArrowLeft: [0, -1],
+                            ArrowRight: [0, 1],
+                            ArrowUp: [-1, 0],
+                            ArrowDown: [1, 0],
+                          }[e.key];
+                          if (!step) return;
+                          e.preventDefault();
+                          const grid = gridClasses();
+                          const r = grid.findIndex((x) => x.includes(hand));
+                          const c = grid[r]!.indexOf(hand);
+                          const next = grid[r + step[0]!]?.[c + step[1]!];
+                          if (next)
+                            e.currentTarget
+                              .closest('table')
+                              ?.querySelector<HTMLButtonElement>(`[data-hand="${next}"] button`)
+                              ?.focus();
                         }}
                       >
                         {hand}

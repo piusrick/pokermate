@@ -1,6 +1,6 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { report, statLine } from '@pokermate/stats';
+import { luckLine, report, statLine } from '@pokermate/stats';
 import { App } from '../App';
 import { db } from '../db/database';
 import { useGame } from '../game/store';
@@ -65,5 +65,21 @@ describe('Stats screen', () => {
     expect(
       screen.getByTestId('winnings-chart').getAttribute('data-points')!.split(','),
     ).toHaveLength(5);
+  });
+
+  it('shows the leak finder and the all-in adjusted line beside the winnings', async () => {
+    const hands = await playHands(6);
+    renderWithApp(<App />, '/stats');
+    const finder = await screen.findByTestId('leak-finder');
+    // Six hands is under the 50-hand minimum: every target shows the sample instead of a flag.
+    const rows = finder.querySelectorAll('li');
+    expect(rows.length).toBeGreaterThan(0);
+    for (const row of rows) expect(row.getAttribute('data-status')).toBe('tooFew');
+    expect(finder.textContent).toContain('6 of 50 hands needed');
+    expect(screen.getByTestId('luck-line')).toBeTruthy();
+    const luck = luckLine(toPlayerHands(hands));
+    expect(screen.getByTestId('chart-luck').textContent).toContain(
+      new Intl.NumberFormat('en').format(Math.abs(Math.round(luck.at(-1)!.adjusted))),
+    );
   });
 });
