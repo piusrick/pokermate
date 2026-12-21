@@ -133,6 +133,16 @@ export function DrillsHub() {
             {t('drills.hub.openEquity')}
           </Link>
         </div>
+        <div className="rounded-2xl bg-panel/90 p-5 ring-1 ring-line" data-testid="drill-card-spot">
+          <h2 className="text-lg font-semibold text-ink">{t('drills.hub.spot')}</h2>
+          <p className="mt-1 text-sm text-muted">{t('drills.hub.spotBody')}</p>
+          <Link
+            to="/drills/spot"
+            className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-accent px-5 font-semibold text-white hover:bg-accent-deep"
+          >
+            {t('drills.hub.openSpot')}
+          </Link>
+        </div>
       </div>
     </div>
   );

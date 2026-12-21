@@ -617,7 +617,10 @@
       "openRanges": "Open range editor",
       "equity": "Equity calculator",
       "equityBody": "Hand against hand, hand against range or range against range, with a board and dead cards.",
-      "openEquity": "Open calculator"
+      "openEquity": "Open calculator",
+      "spot": "Spot analyser",
+      "spotBody": "Enter your cards, the board and the action so far, and see what the coach would do and why.",
+      "openSpot": "Analyse a spot"
     }
   },
   "odds": {
@@ -803,5 +806,41 @@
       "emptyRange": "A range has no hands left once the board and dead cards are removed.",
       "noDeal": "The ranges clash so much that no deal is possible."
     }
+  },
+  "spot": {
+    "title": "Spot analyser",
+    "intro": "Set up a hand you played or are thinking about. Enter the action seat by seat; when it is your turn, the coach gives its suggestion and the reasons. Reference only.",
+    "setup": "The hand",
+    "position": "Your position",
+    "heroCards": "Your cards",
+    "board": "Board (0, 3, 4 or 5 cards)",
+    "stack": "Stacks: {{bb}}bb each",
+    "style": "Opponents play like",
+    "cardsHint": "Two characters per card: rank (A K Q J T 9 to 2) then suit (s h d c), for example Ah Qd.",
+    "errors": {
+      "heroCards": "Enter your two cards, for example Ah Qd.",
+      "board": "The board needs 0, 3, 4 or 5 cards.",
+      "overlap": "A card appears in both your hand and the board."
+    },
+    "action": "Action",
+    "yourCards": "Your cards",
+    "actionSoFar": "Action so far",
+    "toAct": "{{name}} to act",
+    "heroToAct": "Your turn: the coach suggests a play",
+    "enterAction": "Enter what happened next:",
+    "fold": "Fold",
+    "check": "Check",
+    "call": "Call {{amount}}",
+    "allIn": "All-in ({{amount}})",
+    "bet": "Bet",
+    "raise": "Raise",
+    "betSize": "Bet size in bb ({{min}} to {{max}})",
+    "raiseSize": "Raise to, in bb ({{min}} to {{max}})",
+    "needsBoard_one": "The betting moved on: enter the next board card to continue.",
+    "needsBoard_other": "The betting moved on: enter the board ({{count}} cards) to continue.",
+    "handOver": "The hand is over. Undo an action or clear to try another line.",
+    "undo": "Undo last action",
+    "clear": "Clear the action",
+    "coachWaiting": "The coach suggests a play when it is your turn."
   }
 }

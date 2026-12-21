@@ -36,7 +36,7 @@ function useReasonText() {
   };
 }
 
-function Suggestion({ advice, bigBlind }: { advice: Advice; bigBlind: number }) {
+export function Suggestion({ advice, bigBlind }: { advice: Advice; bigBlind: number }) {
   const { t } = useTranslation();
   const fmt = useFormatAmount(bigBlind);
   const name = useSeatName();

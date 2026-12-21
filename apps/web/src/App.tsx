@@ -6,6 +6,7 @@ import { PreflopDrill } from './screens/PreflopDrill';
 import { OddsDrill } from './screens/OddsDrill';
 import { RangeEditor } from './screens/RangeEditor';
 import { EquityCalculator } from './screens/EquityCalculator';
+import { SpotAnalyser } from './screens/SpotAnalyser';
 import { History } from './screens/History';
 import { Home } from './screens/Home';
 import { PlaySetup } from './screens/PlaySetup';
@@ -37,6 +38,7 @@ export function App() {
         <Route path="drills/odds" element={<OddsDrill />} />
         <Route path="drills/ranges" element={<RangeEditor />} />
         <Route path="drills/equity" element={<EquityCalculator />} />
+        <Route path="drills/spot" element={<SpotAnalyser />} />
         <Route path="history" element={<History />} />
         <Route path="history/:id" element={<Replayer />} />
         <Route path="stats" element={<Stats />} />

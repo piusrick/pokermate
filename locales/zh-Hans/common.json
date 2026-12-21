@@ -617,7 +617,10 @@
       "openRanges": "打开范围编辑器",
       "equity": "胜率计算器",
       "equityBody": "手牌对手牌、手牌对范围或范围对范围，可加入公共牌和死牌。",
-      "openEquity": "打开计算器"
+      "openEquity": "打开计算器",
+      "spot": "牌局分析",
+      "spotBody": "输入你的手牌、公共牌和之前的行动，看看教练会怎么做以及原因。",
+      "openSpot": "分析一手牌"
     }
   },
   "odds": {
@@ -803,5 +806,41 @@
       "emptyRange": "去掉公共牌和死牌后，某个范围已没有可用手牌。",
       "noDeal": "范围冲突太多，无法发牌。"
     }
+  },
+  "spot": {
+    "title": "牌局分析",
+    "intro": "设定一手你打过或正在思考的牌。按座位逐一输入行动；轮到你时，教练会给出建议和理由。仅供参考。",
+    "setup": "这手牌",
+    "position": "你的位置",
+    "heroCards": "你的手牌",
+    "board": "公共牌（0、3、4 或 5 张）",
+    "stack": "筹码：每人 {{bb}}bb",
+    "style": "对手的打法像",
+    "cardsHint": "每张牌两个字符：点数（A K Q J T 9 到 2）加花色（s h d c），例如 Ah Qd。",
+    "errors": {
+      "heroCards": "请输入你的两张手牌，例如 Ah Qd。",
+      "board": "公共牌需要 0、3、4 或 5 张。",
+      "overlap": "有一张牌同时出现在你的手牌和公共牌中。"
+    },
+    "action": "行动",
+    "yourCards": "你的手牌",
+    "actionSoFar": "目前的行动",
+    "toAct": "轮到 {{name}} 行动",
+    "heroToAct": "轮到你：教练给出建议",
+    "enterAction": "输入接下来发生的行动：",
+    "fold": "弃牌",
+    "check": "过牌",
+    "call": "跟注 {{amount}}",
+    "allIn": "全下（{{amount}}）",
+    "bet": "下注",
+    "raise": "加注",
+    "betSize": "下注大小（bb，{{min}} 到 {{max}}）",
+    "raiseSize": "加注到（bb，{{min}} 到 {{max}}）",
+    "needsBoard_one": "下注轮已结束：请输入下一张公共牌以继续。",
+    "needsBoard_other": "下注轮已结束：请输入公共牌（{{count}} 张）以继续。",
+    "handOver": "这手牌已结束。撤销一个行动或清除后尝试其他打法。",
+    "undo": "撤销上一个行动",
+    "clear": "清除行动",
+    "coachWaiting": "轮到你时，教练会给出建议。"
   }
 }
