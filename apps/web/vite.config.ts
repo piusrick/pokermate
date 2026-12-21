@@ -14,7 +14,8 @@ export const CSP = [
   "style-src 'self'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  "connect-src 'self'",
+  // Rooms: the room server's WebSocket is on this site (/ws) unless VITE_ROOM_SERVER_URL names another.
+  `connect-src 'self'${process.env.VITE_ROOM_SERVER_URL ? ` ${new URL(process.env.VITE_ROOM_SERVER_URL).origin.replace(/^http/, 'ws')}` : ''}`,
   "worker-src 'self'",
   "manifest-src 'self'",
   "object-src 'none'",
@@ -33,6 +34,14 @@ function contentSecurityPolicy(): Plugin {
         injectTo: 'head-prepend',
       },
     ],
+  };
+}
+
+function roomProxy() {
+  const port = process.env.ROOM_SERVER_PORT ?? '8080';
+  return {
+    '/ws': { target: `ws://127.0.0.1:${port}`, ws: true },
+    '/health': { target: `http://127.0.0.1:${port}` },
   };
 }
 
@@ -62,6 +71,10 @@ export default defineConfig({
       },
     }),
   ],
+  // Rooms in `pnpm dev` and `vite preview`: pass /ws to a room server on port 8080
+  // (`pnpm --filter @pokermate/server dev`, or ROOM_SERVER_PORT for tests).
+  server: { proxy: roomProxy() },
+  preview: { proxy: roomProxy() },
   build: {
     rolldownOptions: {
       output: {

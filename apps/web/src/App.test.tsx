@@ -27,10 +27,9 @@ describe('app shell', () => {
     }
   });
 
-  it('shows a coming-soon note for later screens', () => {
+  it('opens the private rooms lobby', async () => {
     renderWithApp(<App />, '/rooms');
-    expect(screen.getByRole('heading', { level: 1, name: 'Rooms' })).toBeTruthy();
-    expect(screen.getByText('Coming soon')).toBeTruthy();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Private rooms' })).toBeTruthy();
   });
 
   it('switches to Simplified Chinese, then Traditional Chinese, then back to English', () => {

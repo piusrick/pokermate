@@ -264,6 +264,9 @@ importers:
       '@pokermate/equity':
         specifier: workspace:*
         version: link:../../packages/equity
+      '@pokermate/protocol':
+        specifier: workspace:*
+        version: link:../../packages/protocol
       '@pokermate/shared':
         specifier: workspace:*
         version: link:../../packages/shared

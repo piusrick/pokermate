@@ -1,9 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { HandState } from '@pokermate/engine';
-import { useHandLines } from './handLines';
+import { useHandLines, type LogHand } from './handLines';
 
-export function HandLog({ hand }: { hand: HandState }) {
+export function HandLog({ hand }: { hand: LogHand }) {
   const { t } = useTranslation();
   const lines = useHandLines(hand);
   const list = useRef<HTMLOListElement>(null);

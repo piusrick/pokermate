@@ -12,6 +12,8 @@ const server = await startServer({
   port: Number(process.env.PORT ?? 8080),
   host: process.env.HOST ?? '0.0.0.0',
   trustProxy: process.env.TRUST_PROXY === '1',
+  // Pause between hands; only the end-to-end tests shorten it.
+  ...(process.env.BETWEEN_HANDS_MS ? { betweenHandsMs: Number(process.env.BETWEEN_HANDS_MS) } : {}),
 });
 console.log(`PokerMate room server listening on port ${server.port}`);
 

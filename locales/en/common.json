@@ -38,10 +38,6 @@
     "oddsMistakes_one": "{{count}} odds mistake to review",
     "oddsMistakes_other": "{{count}} odds mistakes to review"
   },
-  "comingSoon": {
-    "title": "Coming soon",
-    "body": "{{screen}} arrives in a later update. For now, try a game in Play."
-  },
   "setup": {
     "title": "Play against bots",
     "tableSize": "Table size",
@@ -871,5 +867,134 @@
     "available": "A new version of PokerMate is ready.",
     "reload": "Reload",
     "later": "Not now"
+  },
+  "rooms": {
+    "title": "Private rooms",
+    "intro": "Play your friends with play-money chips. Friends join with a code, and you approve each one.",
+    "rules": "Rooms are for play money only. Chips have no value, and rooms must never be used to settle real-money games.",
+    "offline": "Rooms need an internet connection to the room server.",
+    "connecting": "Connecting…",
+    "create": {
+      "title": "Create a room",
+      "nickname": "Your nickname",
+      "tableSize": "Seats",
+      "smallBlind": "Small blind (chips)",
+      "bigBlind": "Big blind (chips)",
+      "stack": "Starting stack (chips)",
+      "timer": "Action timer (seconds)",
+      "timeBank": "Time bank (seconds)",
+      "rebuy": "Rebuys",
+      "rebuyOff": "None",
+      "rebuyHost": "I approve each",
+      "rebuyAuto": "Automatic",
+      "joinRule": "Players joining a game in progress",
+      "joinWait": "Wait for the big blind",
+      "joinPost": "Post a big blind to play at once",
+      "idle": "Close after this many idle minutes",
+      "historyDays": "Keep room hands for (days after the room closes)",
+      "password": "Room password (optional)",
+      "passwordHint": "A second check besides the code.",
+      "submit": "Create room",
+      "problem": "Please check: {{field}}"
+    },
+    "join": {
+      "title": "Join a room",
+      "code": "Room code",
+      "codeHint": "6 letters and numbers, from the host.",
+      "nickname": "Your nickname",
+      "password": "Room password, if the host set one",
+      "adult": "I am 18 or over",
+      "stored": "The room server stores your nickname, the room settings and the room's hands. They are deleted 30 to 90 days after the room closes, as the host chose. Nothing else is kept.",
+      "submit": "Ask to join"
+    },
+    "hosted": {
+      "title": "Rooms I host",
+      "open": "Open {{code}}",
+      "none": "No rooms yet."
+    },
+    "waiting": {
+      "title": "Waiting for the host",
+      "body": "The host has your request. You'll see the table as soon as they approve it.",
+      "cancel": "Cancel request"
+    },
+    "declined": "The host declined your request.",
+    "removed": "The host removed you from the room.",
+    "closed": "This room has closed.",
+    "backToRooms": "Back to rooms",
+    "errors": {
+      "badMessage": "Something went wrong. Please try again.",
+      "tooBig": "Something went wrong. Please try again.",
+      "badCode": "No open room has that code.",
+      "roomClosed": "This room has closed.",
+      "badPassword": "That password is not right.",
+      "rateLimited": "Too many wrong tries. Please wait a minute.",
+      "badNickname": "Please enter a nickname.",
+      "badSettings": "Those room settings are not allowed.",
+      "notInRoom": "You are not in this room.",
+      "notHost": "Only the host can do that.",
+      "seatTaken": "That seat is taken.",
+      "badSeat": "Choose a seat first.",
+      "notYourTurn": "It is not your turn.",
+      "oldHand": "That hand has finished.",
+      "illegalAction": "That move is not allowed now.",
+      "rebuyOff": "This room has no rebuys.",
+      "notNow": "That can't be done right now.",
+      "unknownKey": "This browser is not in that room.",
+      "offline": "Can't reach the room server. Trying again…"
+    },
+    "table": {
+      "code": "Room code {{code}}",
+      "copyLink": "Copy invite link",
+      "copied": "Link copied",
+      "status": {
+        "waiting": "Waiting for the host to start",
+        "running": "Game on",
+        "paused": "Paused by the host",
+        "ended": "Game over"
+      },
+      "pickSeat": "Pick a seat",
+      "sitHere": "Sit in seat {{n}}",
+      "sitOut": "Sit out",
+      "back": "I'm back",
+      "rebuy": "Rebuy",
+      "rebuyAsked": "Rebuy requested",
+      "leave": "Leave room",
+      "timeLeft": "{{name}}: {{s}} s",
+      "timeBank": "{{name}}: {{s}} s (time bank)",
+      "noHand": "The next hand starts when at least two players are seated.",
+      "waitingBb": "Waiting for the big blind",
+      "sittingOut": "Sitting out",
+      "away": "Disconnected",
+      "show": "Show amounts as",
+      "players": "Players",
+      "emoji": "Send a reaction",
+      "noCoach": "The coach is off in private rooms, so games stay fair."
+    },
+    "host": {
+      "title": "Host controls",
+      "start": "Start game",
+      "pause": "Pause",
+      "resume": "Resume",
+      "end": "End game",
+      "endConfirm": "End the game now? Everyone sees the results.",
+      "endYes": "Yes, end the game",
+      "endNo": "Keep playing",
+      "requests": "Join requests",
+      "noRequests": "No one waiting.",
+      "approve": "Approve {{name}}",
+      "decline": "Decline {{name}}",
+      "remove": "Remove {{name}}",
+      "approveRebuy": "Approve rebuy for {{name}}",
+      "blinds": "Blinds from the next hand",
+      "setBlinds": "Change blinds",
+      "nextBlinds": "Next hand: {{sb}}/{{bb}}"
+    },
+    "summary": {
+      "title": "Results",
+      "intro": "Each player's result in big blinds. Play money only: nothing is owed.",
+      "row": "{{name}}: {{bb}}bb",
+      "history": "Your room hands are in History, marked Room."
+    },
+    "badge": "Room"
   }
 }

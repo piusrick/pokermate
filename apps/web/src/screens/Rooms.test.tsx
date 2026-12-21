@@ -1,0 +1,227 @@
+import { act, fireEvent, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { applyAction, createHand, handHistory, playerView } from '@pokermate/engine';
+import {
+  DEFAULT_ROOM_SETTINGS,
+  historyForSeat,
+  type ClientMsg,
+  type RoomPlayerInfo,
+  type ServerMsg,
+} from '@pokermate/protocol';
+import type { Language } from '@pokermate/shared';
+import { App } from '../App';
+import { useCoachSettings } from '../coach/settings';
+import { db } from '../db/database';
+import { resources } from '../allLocales';
+import { saveRoomHand } from '../rooms/history';
+import { setRoomDeps, useRoom } from '../rooms/store';
+import type { SocketHandlers } from '../rooms/socket';
+import { freshGame, playHands, renderWithApp } from '../test-utils';
+
+/** A stand-in room server: records what the page sends and lets the test answer. */
+function fakeServer() {
+  const sent: ClientMsg[] = [];
+  let handlers: SocketHandlers | null = null;
+  setRoomDeps({
+    socket: (h) => {
+      handlers = h;
+      queueMicrotask(() => h.onOpen());
+      return { send: (m) => sent.push(m), close: () => undefined };
+    },
+    setTimeout: () => 0,
+  });
+  return {
+    sent,
+    push: (msg: ServerMsg) => act(() => handlers!.onMessage(msg)),
+  };
+}
+
+const CODE = 'ABC234';
+const players = (): RoomPlayerInfo[] =>
+  ['Ricky', 'Amy'].map((nickname, seat) => ({
+    playerId: `p${seat}`,
+    nickname,
+    seat,
+    stack: 30000,
+    status: 'active',
+    connected: true,
+    timeBankLeftSec: 60,
+    rebuyRequested: false,
+  }));
+
+/** A two-player room hand, dealt with the engine, as the server would run it. */
+function roomHand() {
+  return createHand(
+    {
+      tableSize: 6,
+      buttonSeat: 0,
+      smallBlind: 150,
+      bigBlind: 300,
+      seats: players().map((p) => ({
+        seat: p.seat!,
+        name: p.nickname,
+        isHero: false,
+        playerId: p.playerId,
+        stack: 30000,
+      })),
+      meta: {
+        id: 'room-hand-1',
+        sessionId: 'room-1',
+        mode: 'room',
+        startedAt: '2026-12-21T00:00:00Z',
+      },
+    },
+    { seed: 'ab'.repeat(16) },
+  );
+}
+
+/** Join as Ricky (p0, the host) and show a hand in progress. */
+async function inRoom(server: ReturnType<typeof fakeServer>) {
+  renderWithApp(<App />, `/rooms/${CODE}`);
+  await screen.findByRole('heading', { name: 'Private rooms' });
+  act(() => useRoom.getState().resume(CODE));
+  await act(() => Promise.resolve());
+  server.push({ t: 'joined', playerId: 'p0', code: CODE });
+  server.push({
+    t: 'room',
+    room: {
+      code: CODE,
+      status: 'running',
+      settings: DEFAULT_ROOM_SETTINGS,
+      hasPassword: false,
+      hostPlayerId: 'p0',
+      nextBlinds: null,
+    },
+    players: players(),
+    requests: [],
+  });
+  const hand = roomHand();
+  server.push({ t: 'view', handId: 'room-hand-1', view: playerView(hand, 0) });
+  await screen.findByTestId('room-code');
+}
+
+describe('Rooms screens', () => {
+  beforeEach(() => {
+    freshGame();
+    localStorage.clear();
+    useRoom.getState().reset();
+  });
+  afterEach(() => useRoom.getState().reset());
+
+  it('the lobby create form checks every field, then shows the code and share link', async () => {
+    const server = fakeServer();
+    renderWithApp(<App />, '/rooms');
+    const form = await screen.findByRole('form', { name: 'Create a room' });
+    const f = within(form);
+    fireEvent.change(f.getByLabelText('Your nickname'), { target: { value: 'Ricky' } });
+    const fields: [string, string][] = [
+      ['Seats', '11'],
+      ['Starting stack (chips)', '0'],
+      ['Big blind (chips)', '100'],
+      ['Action timer (seconds)', '5'],
+      ['Time bank (seconds)', '9999'],
+      ['Close after this many idle minutes', '0'],
+      ['Keep room hands for (days after the room closes)', '10'],
+    ];
+    for (const [label, bad] of fields) {
+      const input = f.getByLabelText(label);
+      const good = (input as HTMLInputElement).value;
+      fireEvent.change(input, { target: { value: bad } });
+      fireEvent.submit(form);
+      expect(screen.getByRole('alert').textContent, label).toContain('Please check');
+      fireEvent.change(input, { target: { value: good } });
+    }
+    expect(server.sent).toEqual([]);
+    fireEvent.click(f.getByRole('button', { name: 'Create room' }));
+    await act(() => Promise.resolve());
+    expect(server.sent[0]).toMatchObject({ t: 'create', nickname: 'Ricky' });
+    server.push({ t: 'joined', playerId: 'p0', code: CODE });
+    server.push({
+      t: 'room',
+      room: {
+        code: CODE,
+        status: 'waiting',
+        settings: DEFAULT_ROOM_SETTINGS,
+        hasPassword: false,
+        hostPlayerId: 'p0',
+        nextBlinds: null,
+      },
+      players: players().slice(0, 1),
+      requests: [],
+    });
+    expect((await screen.findByTestId('room-code')).textContent).toContain(CODE);
+    expect(screen.getByRole('button', { name: 'Copy invite link' })).toBeTruthy();
+    expect(localStorage.getItem('pokermate.hostedRooms') ?? '').toContain(CODE);
+  });
+
+  it('opening a share link fills in the code', async () => {
+    renderWithApp(<App />, `/rooms/${CODE.toLowerCase()}`);
+    const form = await screen.findByRole('form', { name: 'Join a room' });
+    expect((within(form).getByLabelText(/^Room code/) as HTMLInputElement).value).toBe(CODE);
+  });
+
+  it('joining asks for 18+ and shows what the server stores', async () => {
+    const server = fakeServer();
+    renderWithApp(<App />, `/rooms/${CODE}`);
+    const form = within(await screen.findByRole('form', { name: 'Join a room' }));
+    fireEvent.change(form.getByLabelText('Your nickname'), { target: { value: 'Amy' } });
+    expect(form.getByText(/stores your nickname/)).toBeTruthy();
+    const ask = form.getByRole('button', { name: 'Ask to join' }) as HTMLButtonElement;
+    expect(ask.disabled).toBe(true);
+    fireEvent.click(form.getByRole('checkbox', { name: 'I am 18 or over' }));
+    expect(ask.disabled).toBe(false);
+    fireEvent.click(ask);
+    await act(() => Promise.resolve());
+    expect(server.sent[0]).toMatchObject({ t: 'join', code: CODE, nickname: 'Amy' });
+    server.push({ t: 'waiting' });
+    expect(await screen.findByText('Waiting for the host')).toBeTruthy();
+  });
+
+  it('the coach cannot be opened in a room by button, shortcut (C) or settings', async () => {
+    await useCoachSettings.getState().setMode('always');
+    const server = fakeServer();
+    await inRoom(server);
+    expect(screen.getByText('The coach is off in private rooms, so games stay fair.')).toBeTruthy();
+    expect(screen.queryByTestId('coach-panel')).toBeNull();
+    expect(screen.queryByRole('button', { name: /coach/i })).toBeNull();
+    fireEvent.keyDown(window, { key: 'c' });
+    fireEvent.keyDown(window, { key: 'h' });
+    expect(screen.queryByTestId('coach-panel')).toBeNull();
+    expect(screen.queryByTestId('coach-advice')).toBeNull();
+  });
+
+  it('room hands appear in History marked Room and are left out of Stats and the leak finder', async () => {
+    await playHands(2);
+    const folded = applyAction(roomHand(), { type: 'fold' });
+    if (!folded.ok) throw new Error(folded.error.message);
+    const hand = handHistory(folded.state);
+    await saveRoomHand(historyForSeat(hand, 1), 'p1');
+    const stored = await db().hands.get('room-hand-1');
+    expect(stored?.mode).toBe('room');
+    expect(stored?.heroSeat).toBe(1);
+    // Only my own cards are kept.
+    expect(Object.keys(stored?.holeCards ?? {})).toEqual(['1']);
+
+    const history = renderWithApp(<App />, '/history');
+    expect(await screen.findAllByTestId('room-badge')).toHaveLength(1);
+    history.unmount();
+    renderWithApp(<App />, '/stats');
+    expect((await screen.findByTestId('stats-hands')).textContent).toBe('2');
+  });
+
+  it.each(['en', 'zh-Hans', 'zh-Hant'] as Language[])(
+    'no Rooms screen shows a money value or payment link (%s)',
+    async (language) => {
+      const text = JSON.stringify(resources[language]!.common.rooms);
+      const money =
+        /(\$|A\$|AUD|USD|€|£|¥)\s?\d|\b(deposit|withdraw|cash ?out|buy chips|purchase|pay now)\b|美元|澳元|人民幣|人民币|充值|提現|提现|儲值|付款/i;
+      expect(text).not.toMatch(money);
+      expect(text).not.toMatch(/https?:/);
+      fakeServer();
+      renderWithApp(<App />, '/rooms', language);
+      await screen.findAllByRole('form');
+      expect(document.body.textContent).not.toMatch(money);
+      expect(document.querySelectorAll('a[href^="http"]')).toHaveLength(0);
+    },
+  );
+});

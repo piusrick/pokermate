@@ -11,6 +11,7 @@ import {
   type StatLine,
 } from '@pokermate/stats';
 import { db, type SessionRecord } from '../db/database';
+import { notRoomHands } from '../rooms/history';
 import type { StoredHand } from '../game/summary';
 import { formatResult } from '../history/filters';
 import { toPlayerHands } from '../stats/hands';
@@ -59,7 +60,8 @@ export function Stats() {
   useEffect(() => {
     let live = true;
     void (async () => {
-      const hands = await db().hands.orderBy('startedAt').toArray();
+      // Training stats count bot games only; private-room hands stay in History.
+      const hands = notRoomHands(await db().hands.orderBy('startedAt').toArray());
       const latest = (await db().sessions.orderBy('startedAt').last()) ?? null;
       if (live) setData({ hands, latest });
     })();

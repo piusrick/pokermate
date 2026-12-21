@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { positions, type PlayerView } from '@pokermate/engine';
 import { getProfile } from '@pokermate/bots';
-import { HERO_SEAT } from '../game/setup';
 import { Card } from './Card';
 import { Seat } from './Seat';
-import { seatPosition, useFormatAmount } from './format';
+import { useContext } from 'react';
+import { HeroSeatContext, seatPosition, useFormatAmount } from './format';
 
 interface Props {
   view: PlayerView;
@@ -18,6 +18,7 @@ interface Props {
 export function TableView({ view, tableSize, botProfiles, thinking, remark = null }: Props) {
   const { t } = useTranslation();
   const fmt = useFormatAmount(view.bigBlind);
+  const hero = useContext(HeroSeatContext);
   const posOf = positions(view);
   const streetBets = view.players.reduce((a, p) => a + p.committed, 0);
   // After the hand, show what was actually won (uncalled chips go back, so they are not in the pot).
@@ -54,8 +55,8 @@ export function TableView({ view, tableSize, botProfiles, thinking, remark = nul
               0,
             )
           : 0;
-        const pos = seatPosition(p.seat, tableSize);
-        const betPos = seatPosition(p.seat, tableSize, { x: 27, y: 22 });
+        const pos = seatPosition(p.seat, tableSize, undefined, hero);
+        const betPos = seatPosition(p.seat, tableSize, { x: 27, y: 22 }, hero);
         const profileId = botProfiles[p.seat];
         return (
           <div key={p.seat}>
@@ -69,7 +70,7 @@ export function TableView({ view, tableSize, botProfiles, thinking, remark = nul
                 isButton={view.buttonSeat === p.seat}
                 position={posOf[p.seat]}
                 isTurn={view.status === 'betting' && view.toAct === p.seat}
-                isHero={p.seat === HERO_SEAT}
+                isHero={p.seat === hero}
                 profileKey={profileId ? getProfile(profileId).nameKey : undefined}
                 inHand={view.status === 'betting'}
                 thinking={thinking && view.toAct === p.seat}
