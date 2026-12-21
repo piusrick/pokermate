@@ -456,7 +456,8 @@
       "valueBet": "Your {{handName}} is ahead of most of what they hold (about {{equity}}%): bet for value.",
       "semiBluff": "You have a draw with {{outs}} outs: a bet can win the pot now or improve later.",
       "cbet": "You raised before the flop: a small continuation bet keeps the lead.",
-      "checkBehind": "Not strong enough to bet (about {{equity}}%): check."
+      "checkBehind": "Not strong enough to bet (about {{equity}}%): check.",
+      "bluff": "Your hand rarely wins at showdown, but {{name}} ({{style}}) folds a lot and has shown weakness: by this read everyone folds about {{foldPct}}% of the time, more than the {{needPct}}% a half-pot bet needs to show a profit. A bluff is worth it here."
     },
     "ruleName": {
       "chart": "Range chart",
@@ -472,7 +473,8 @@
       "valueBet": "Bet for value",
       "semiBluff": "Semi-bluff with a draw",
       "cbet": "Continuation bet",
-      "checkBehind": "Check"
+      "checkBehind": "Check",
+      "bluff": "Bluff: they fold often"
     },
     "facts": {
       "chart": "Chart",
@@ -492,7 +494,8 @@
       "spr": "Stack-to-pot ratio",
       "rule": "Rule",
       "reads": "How the coach reads the other players",
-      "read": "{{name}} ({{style}}): {{what}}, about {{pct}}% of hands"
+      "read": "{{name}} ({{style}}): {{what}}, about {{pct}}% of hands",
+      "foldChance": "Chance they all fold"
     },
     "preflop": {
       "open": "opened",

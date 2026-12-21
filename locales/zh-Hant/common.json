@@ -456,7 +456,8 @@
       "valueBet": "你的{{handName}}領先對手大部分手牌（約 {{equity}}%）：下注拿價值。",
       "semiBluff": "你有 {{outs}} 張補牌的聽牌：下注可以現在贏下底池，或之後成牌。",
       "cbet": "你翻牌前加注過：小額持續下注保持主動。",
-      "checkBehind": "牌力不足以下注（約 {{equity}}%）：過牌。"
+      "checkBehind": "牌力不足以下注（約 {{equity}}%）：過牌。",
+      "bluff": "你的牌攤牌時很少能贏，但 {{name}}（{{style}}）常常棄牌，而且已經示弱：依這個判斷，所有人棄牌的機會約為 {{foldPct}}%，高於半池下注獲利所需的 {{needPct}}%。這裡值得詐唬。"
     },
     "ruleName": {
       "chart": "範圍表",
@@ -472,7 +473,8 @@
       "valueBet": "下注拿價值",
       "semiBluff": "聽牌半詐唬",
       "cbet": "持續下注",
-      "checkBehind": "過牌"
+      "checkBehind": "過牌",
+      "bluff": "詐唬：對手常棄牌"
     },
     "facts": {
       "chart": "範圍表",
@@ -492,7 +494,8 @@
       "spr": "籌碼底池比",
       "rule": "規則",
       "reads": "教練如何解讀其他玩家",
-      "read": "{{name}}（{{style}}）：{{what}}，約 {{pct}}% 的手牌"
+      "read": "{{name}}（{{style}}）：{{what}}，約 {{pct}}% 的手牌",
+      "foldChance": "所有人棄牌的機會"
     },
     "preflop": {
       "open": "開池加注",

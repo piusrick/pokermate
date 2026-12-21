@@ -103,6 +103,12 @@ function Suggestion({ advice, bigBlind }: { advice: Advice; bigBlind: number }) 
               </dd>
               <dt>{t('coach.facts.spr')}</dt>
               <dd className="text-ink">{Number.isFinite(f.spr) ? f.spr.toFixed(1) : '–'}</dd>
+              {f.foldChance > 0 && (
+                <>
+                  <dt>{t('coach.facts.foldChance')}</dt>
+                  <dd className="text-ink">{Math.round(f.foldChance * 100)}%</dd>
+                </>
+              )}
             </>
           )}
           <dt>{t('coach.facts.rule')}</dt>

@@ -28,6 +28,8 @@ export interface PostflopFacts {
   /** Effective stack (smallest of yours and the biggest opponent's) divided by the pot. */
   spr: number;
   opponents: number;
+  /** Estimated chance that every opponent folds to a bet now (0 when facing a bet). */
+  foldChance: number;
 }
 
 const rankOf = (c: Card) => '23456789TJQKA'.indexOf(c[0]!);
@@ -111,6 +113,7 @@ export function postflopFacts(
     trials,
     spr: pot > 0 ? effective / pot : Infinity,
     opponents: reads.length,
+    foldChance: 0,
   };
 }
 
@@ -134,4 +137,26 @@ function equityAgainst(
       ),
     );
   }
+}
+
+/**
+ * Chance that every opponent folds to a bet: each one's style fold rate, raised when they have
+ * already checked on this street (a sign of weakness), multiplied together.
+ */
+export function foldChance(
+  view: PlayerView,
+  reads: readonly OpponentRead[],
+  foldToBet: (style: string) => number,
+  model: { checkedBonus: number; maxFold: number },
+): number {
+  if ((view.legal?.toCall ?? 0) > 0 || reads.length === 0) return 0;
+  const street = view.board.length === 3 ? 'flop' : view.board.length === 4 ? 'turn' : 'river';
+  let all = 1;
+  for (const r of reads) {
+    const checked = view.actions.some(
+      (a) => a.street === street && a.seat === r.seat && a.action.type === 'check',
+    );
+    all *= Math.min(model.maxFold, foldToBet(r.style) + (checked ? model.checkedBonus : 0));
+  }
+  return all;
 }

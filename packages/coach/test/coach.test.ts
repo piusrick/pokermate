@@ -188,6 +188,39 @@ describe('virtual coach', () => {
     expect(bet.amount).toBe(Math.round(1650 * 0.66));
   });
 
+  it('spots a pure bluff when a folding style checks to you, but not against a calling station', () => {
+    // UTG opens, the big blind calls and checks a dry flop; UTG has five-high with no draw.
+    const view = viewAfter(UTG, [r(750), f, f, f, f, c(450), k], { [UTG]: '5c4d' }, 'Kh9s2c');
+    const vsNit = advise({ view, styles: styles('nit'), pack, rng: rng() })!;
+    expect(vsNit).toMatchObject({ action: 'bet', why: { ruleId: 'bluff' } });
+    expect(vsNit.amount).toBe(Math.round(1650 * 0.5));
+    // A nit folds 55% of the time, 67% after checking: well over the 33% a half-pot bet needs.
+    expect(vsNit.reason.values).toMatchObject({ foldPct: 67, needPct: 33 });
+    const vsStation = advise({ view, styles: styles('station'), pack, rng: rng() })!;
+    expect(vsStation.why.ruleId).not.toBe('bluff');
+    // On the river, a missed draw against a checking nit is a bluff spot too.
+    const river = viewAfter(
+      UTG,
+      [r(750), f, f, f, f, c(450), k, k, k, k, k],
+      { [UTG]: '6h5h' },
+      'Kh9s2c Jd 3s',
+    );
+    expect(advise({ view: river, styles: styles('nit'), pack, rng: rng() })!.why.ruleId).toBe(
+      'bluff',
+    );
+    // Bluffs are for weak hands only: the rule's maxEquity keeps value hands on valueBet.
+    const strong = viewAfter(UTG, [r(750), f, f, f, f, c(450), k], { [UTG]: 'KsKd' }, 'Kh9s2c');
+    expect(advise({ view: strong, styles: styles('nit'), pack, rng: rng() })!.why.ruleId).toBe(
+      'valueBet',
+    );
+    // Editing the fold rates in data/coach/reads.json changes the read.
+    const edited: CoachData = structuredClone(DEFAULT_DATA);
+    edited.reads.styles.nit!.foldToBet = 0.1;
+    expect(
+      advise({ view, styles: styles('nit'), pack, rng: rng(), data: edited })!.why.ruleId,
+    ).not.toBe('bluff');
+  });
+
   it("advice never uses another player's hidden cards (only the hero's PlayerView)", () => {
     const a = viewAfter(
       BB,

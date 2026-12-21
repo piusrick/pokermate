@@ -10,6 +10,8 @@ export interface StyleRead {
   fourBet: number;
   limp: number;
   keep: { bet: number; raise: number; call: number };
+  /** How often this style folds when bet into after the flop, 0 to 1. */
+  foldToBet: number;
 }
 
 export interface ReadsData {
@@ -44,6 +46,10 @@ export interface RuleCondition {
   minOverOdds?: number;
   minOuts?: number;
   minSpr?: number;
+  maxEquity?: number;
+  /** Chance everyone folds minus the break-even fold rate for this bet size. */
+  minFoldEdge?: number;
+  maxOpponents?: number;
   maxSpr?: number;
   streets?: string[];
   preflopAggressor?: boolean;
@@ -60,6 +66,8 @@ export interface PostflopRule {
 
 export interface PostflopData {
   trials: number;
+  /** How the coach estimates fold chances for bluffs. */
+  foldModel: { checkedBonus: number; maxFold: number };
   rules: PostflopRule[];
 }
 

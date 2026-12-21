@@ -8,8 +8,14 @@ import {
   type RangeChart,
   type RangePack,
 } from '@pokermate/trainer';
-import { DEFAULT_DATA, type CoachData, type PostflopRule, type RuleAction } from './data';
-import { postflopFacts, type PostflopFacts } from './postflop';
+import {
+  DEFAULT_DATA,
+  styleRead,
+  type CoachData,
+  type PostflopRule,
+  type RuleAction,
+} from './data';
+import { foldChance, postflopFacts, type PostflopFacts } from './postflop';
 import { readOpponent, type OpponentRead } from './reads';
 import { preflopLine, spotKey } from './spot';
 
@@ -258,6 +264,13 @@ export function ruleMatches(
   if (w.preflopAggressor !== undefined && w.preflopAggressor !== extra.preflopAggressor)
     return false;
   if (w.headsUp !== undefined && w.headsUp !== (f.opponents === 1)) return false;
+  if (w.maxEquity !== undefined && f.equity > w.maxEquity) return false;
+  if (w.maxOpponents !== undefined && f.opponents > w.maxOpponents) return false;
+  if (w.minFoldEdge !== undefined) {
+    // A pot-sized share s needs folds s / (1 + s) of the time to break even.
+    const size = rule.sizeOf === 'pot' ? (rule.size ?? 0.5) : 0.5;
+    if (f.foldChance - size / (1 + size) < w.minFoldEdge) return false;
+  }
   return true;
 }
 
@@ -266,6 +279,12 @@ function postflopAdvice(ctx: CoachContext, data: CoachData): Advice {
   const legal = view.legal!;
   const reads = readsFor(ctx, data);
   const facts = postflopFacts(view, reads, data.postflop.trials, ctx.rng);
+  facts.foldChance = foldChance(
+    view,
+    reads,
+    (style) => styleRead(data, style).foldToBet,
+    data.postflop.foldModel,
+  );
   const line = preflopLine(view);
   const preflopAggressor = line.raises.at(-1)?.seat === view.seat;
   const rule =
@@ -296,6 +315,8 @@ function postflopAdvice(ctx: CoachContext, data: CoachData): Advice {
         style: main?.style ?? '',
         widthPct: main ? pctOf(main.width) : 0,
         opponents: facts.opponents,
+        foldPct: Math.round(facts.foldChance * 100),
+        needPct: Math.round(((rule.size ?? 0.5) / (1 + (rule.size ?? 0.5))) * 100),
         action: played.action,
       },
     },
