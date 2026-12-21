@@ -4,9 +4,9 @@ import { I18nextProvider } from 'react-i18next';
 import { BrowserRouter } from 'react-router';
 import { isLanguage } from '@pokermate/shared';
 import { App } from './App';
-import { loadStoredLanguage } from './db/settings';
+import { loadStoredLanguage, storeLanguage } from './db/settings';
 import { applyLanguage, createI18n, loadBundle, switchLanguage } from './i18n';
-import { loadLanguage } from './language';
+import { loadLanguage, savedLanguage } from './language';
 import { useSettings } from './settings/store';
 import { watchSystemTheme } from './settings/theme';
 import { registerServiceWorker } from './sw/register';
@@ -27,9 +27,14 @@ if (!root) throw new Error('Missing #root element');
 async function start(): Promise<void> {
   // Only the language in use is downloaded; the others load when chosen.
   i18n.addResourceBundle(first, 'common', await loadBundle(first));
-  // The Dexie settings record is the saved choice; switch if it differs from the quick local copy.
+  // Every language change writes the local copy at once and the Dexie record a moment later, so
+  // the local copy is the newer one (a reload can land before the Dexie write). Dexie is used
+  // only when there is no local copy, e.g. after the browser's site storage was partly cleared.
   const stored = await loadStoredLanguage();
-  if (stored && stored !== i18n.language) {
+  const local = savedLanguage();
+  if (local) {
+    if (stored !== local) void storeLanguage(local);
+  } else if (stored && stored !== i18n.language) {
     await switchLanguage(i18n, stored);
     applyLanguage(stored);
   }

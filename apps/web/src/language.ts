@@ -33,10 +33,14 @@ function storage(): Storage | null {
   }
 }
 
-export function loadLanguage(): Language {
+/** The language saved on this device, or null if none was saved. */
+export function savedLanguage(): Language | null {
   const saved = storage()?.getItem(LANGUAGE_STORAGE_KEY);
-  if (isLanguage(saved)) return saved;
-  return detectLanguage(globalThis.navigator?.languages ?? []);
+  return isLanguage(saved) ? saved : null;
+}
+
+export function loadLanguage(): Language {
+  return savedLanguage() ?? detectLanguage(globalThis.navigator?.languages ?? []);
 }
 
 export function saveLanguage(language: Language): void {

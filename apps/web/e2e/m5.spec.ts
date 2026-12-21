@@ -2,7 +2,14 @@ import { readFile, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
-import { playHands, SCREENS, startFastGame, storedHands, waitForHero } from './helpers';
+import {
+  playHands,
+  SCREENS,
+  settingSaved,
+  startFastGame,
+  storedHands,
+  waitForHero,
+} from './helpers';
 
 const DIST = join(import.meta.dirname, '..', 'dist');
 
@@ -30,6 +37,10 @@ test.describe('first run', () => {
     await page.getByLabel('私人房间昵称').fill('  Ricky ');
     await page.getByRole('button', { name: '保存并开始' }).click();
     await expect(page.getByRole('navigation', { name: '主菜单' })).toBeVisible();
+    await settingSaved(page, (s) => {
+      const p = s.preferences as { ageConfirmedAt?: string; nickname?: string } | undefined;
+      return s.language === 'zh-Hans' && Boolean(p?.ageConfirmedAt) && p?.nickname === 'Ricky';
+    });
     await page.reload();
     await expect(page.getByRole('navigation', { name: '主菜单' })).toBeVisible();
     await page.goto('/settings');
@@ -118,8 +129,8 @@ test('main bundle under 300 KB before gzip; drills, stats and the editor load on
   await ready(page);
   expect(loaded.filter((u) => /\/(Stats|RangeEditor|PreflopDrill|OddsDrill)-/.test(u))).toEqual([]);
   await page.getByRole('link', { name: 'Stats' }).click();
-  await ready(page);
-  expect(loaded.some((u) => /\/Stats-[^/]+\.js$/.test(u))).toBe(true);
+  await expect(page).toHaveURL(/\/stats$/);
+  await expect.poll(() => loaded.some((u) => /\/Stats-[^/]+\.js$/.test(u))).toBe(true);
 });
 
 test('Content Security Policy has no unsafe-eval and no inline scripts; the app runs under it', async ({
@@ -259,6 +270,7 @@ test('every screen in Simplified and Traditional Chinese: no raw keys or leftove
     await page.goto('/settings');
     await page.getByRole('button', { name: label }).click();
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await settingSaved(page, (s) => s.language === lang);
     for (const width of [1280, 1024]) {
       await page.setViewportSize({ width, height: 900 });
       for (const path of SCREENS) {
@@ -354,6 +366,7 @@ test('replace the starter pack by import, and the coach uses the new charts', as
   await page.getByTestId('import-json').setInputFiles(file);
   await expect(page.getByText(/^Imported "/)).toBeVisible();
   await page.getByRole('button', { name: 'Use for the coach' }).click();
+  await settingSaved(page, (s) => s.coachPackId === 'my-pack');
   expect(await coachSays()).toMatch(/Fold/);
   expect(pageErrors).toEqual([]);
 });

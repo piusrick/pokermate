@@ -107,3 +107,33 @@ export const SCREENS = [
   '/settings',
   '/settings/about',
 ];
+
+/** The saved settings record, read straight from IndexedDB. */
+export async function storedSettings(page: Page): Promise<Record<string, unknown>> {
+  return page.evaluate(
+    () =>
+      new Promise<Record<string, unknown>>((resolve, reject) => {
+        const open = indexedDB.open('pokermate');
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const get = open.result
+            .transaction('settings', 'readonly')
+            .objectStore('settings')
+            .get('settings');
+          get.onsuccess = () => {
+            open.result.close();
+            resolve((get.result as Record<string, unknown> | undefined) ?? {});
+          };
+          get.onerror = () => reject(get.error);
+        };
+      }),
+  );
+}
+
+/** Wait until a saved setting has been written, so a reload or new page sees it. */
+export async function settingSaved(
+  page: Page,
+  check: (s: Record<string, unknown>) => boolean,
+): Promise<void> {
+  await expect.poll(async () => check(await storedSettings(page))).toBe(true);
+}
