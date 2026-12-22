@@ -139,6 +139,45 @@ describe('virtual coach', () => {
     expect(eqManiac).toBeGreaterThan(eqNit);
   });
 
+  it('a big preflop all-in: the coach reads a narrow shoving range by style and calls only with enough equity', () => {
+    // UTG, HJ and CO (hero, AQo) limp; the button moves all-in for 130bb; the blinds and limpers fold.
+    const allIn = { type: 'allIn' as const, to: 39_000 };
+    const view = viewAfter(
+      CO,
+      [c(300), c(300), c(300), allIn, f, f, f, f],
+      { [CO]: 'AhQd' },
+      '',
+      39_000,
+    );
+    const shove = readOpponent(view, BTN, 'regular', DEFAULT_DATA);
+    expect(shove.preflop).toBe('shove');
+    const open = readOpponent(
+      viewAfter(CO, [r(750), f], { [CO]: 'AhQd' }),
+      UTG,
+      'regular',
+      DEFAULT_DATA,
+    );
+    expect(shove.preflopWidth).toBeLessThan(open.preflopWidth / 3);
+    const vsRegular = advise({ view, styles: { [BTN]: 'regular' }, pack, rng: rng() })!;
+    expect(vsRegular).toMatchObject({ action: 'fold', why: { ruleId: 'allInCall' } });
+    const values = vsRegular.reason.values as { equityPct: number; needPct: number };
+    expect(values.needPct).toBe(49); // 38,700 to call for a 79,050 pot
+    expect(values.equityPct).toBeLessThan(values.needPct);
+    const vsNit = advise({ view, styles: { [BTN]: 'nit' }, pack, rng: rng() })!;
+    expect(vsNit.action).toBe('fold');
+    const vsManiac = advise({ view, styles: { [BTN]: 'maniac' }, pack, rng: rng() })!;
+    expect(vsManiac).toMatchObject({ action: 'call', why: { ruleId: 'allInCall' } });
+    // Aces call every style.
+    const aces = viewAfter(
+      CO,
+      [c(300), c(300), c(300), allIn, f, f, f, f],
+      { [CO]: 'AhAd' },
+      '',
+      39_000,
+    );
+    expect(advise({ view: aces, styles: { [BTN]: 'nit' }, pack, rng: rng() })!.action).toBe('call');
+  });
+
   it('postflop facts: hand category, draws, outs, pot odds, SPR are correct for fixed spots', () => {
     expect(outsAndDraws(['Ah', 'Kh'], ['Qh', '7h', '2c'])).toEqual({
       outs: 15,

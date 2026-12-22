@@ -12,6 +12,8 @@ export interface StyleRead {
   keep: { bet: number; raise: number; call: number };
   /** How often this style folds when bet into after the flop, 0 to 1. */
   foldToBet: number;
+  /** Share of hands this style moves all-in with before the flop for a big bet (refBb or more). */
+  shove: number;
 }
 
 export interface ReadsData {
@@ -35,6 +37,15 @@ export interface PreflopData {
   tightOpenerThreeBetTop: number;
   limped: { raiseTop: number; callTop: number };
   bigPot: { allInTop: number; callTop: number };
+  /** Big preflop all-ins: how they are read and when the coach calls one. */
+  allIn: {
+    shoveBb: number;
+    refBb: number;
+    maxWiden: number;
+    commitShare: number;
+    callMargin: number;
+    trials: number;
+  };
 }
 
 export type RuleAction = 'fold' | 'check' | 'call' | 'bet' | 'raise' | 'allIn';

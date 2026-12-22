@@ -15,7 +15,7 @@ import {
   type PostflopRule,
   type RuleAction,
 } from './data';
-import { foldChance, postflopFacts, type PostflopFacts } from './postflop';
+import { equityAgainst, foldChance, postflopFacts, type PostflopFacts } from './postflop';
 import { readOpponent, type OpponentRead } from './reads';
 import { preflopLine, spotKey } from './spot';
 
@@ -146,6 +146,11 @@ function preflopAdvice(ctx: CoachContext, data: CoachData): Advice {
   const chart = findChart(ctx.pack, spotKey(view));
   const base = { referenceOnly: true as const };
 
+  // A big all-in (or a call that puts much of the stack in): call only with enough equity against
+  // the raiser's range for their style and bet size, whatever the chart says.
+  const allIn = allInCall(ctx, data, reads, line, me);
+  if (allIn) return allIn;
+
   if (chart) {
     const freqs = freqsFor(chart, hand);
     let want: ChartAction = mostFrequent(freqs);
@@ -240,6 +245,51 @@ function preflopAdvice(ctx: CoachContext, data: CoachData): Advice {
     ...played,
     reason: { key: ruleId, values: { handTop: pctOf(top), action: played.action } },
     why: { ruleId, source: 'rule', handTop: pctOf(top), reads: summary },
+  };
+}
+
+/** Advice for calling a big preflop all-in or near-all-in raise, or null when this is not one. */
+function allInCall(
+  ctx: CoachContext,
+  data: CoachData,
+  reads: readonly OpponentRead[],
+  line: ReturnType<typeof preflopLine>,
+  me: PlayerView['players'][number],
+): Advice | null {
+  const { view } = ctx;
+  const legal = view.legal!;
+  const a = data.preflop.allIn;
+  const last = line.raises[line.raises.length - 1];
+  if (!last || last.seat === view.seat || !legal.call) return null;
+  const raiser = reads.find((r) => r.seat === last.seat);
+  const toCall = legal.call.amount;
+  const committing = toCall >= a.commitShare * (me.stack + me.committed);
+  if (!raiser || (raiser.preflop !== 'shove' && !committing)) return null;
+  const hole = me.holeCards!;
+  const equity = equityAgainst([hole[0], hole[1]], [raiser.combos], [], a.trials, ctx.rng);
+  const need = toCall / (view.pot + toCall);
+  const want: CoachAction = equity >= need + a.callMargin ? 'call' : 'fold';
+  const played = toPlay(legal, want, 0);
+  return {
+    referenceOnly: true,
+    ...played,
+    reason: {
+      key: 'allInCall',
+      values: {
+        seat: raiser.seat,
+        style: raiser.style,
+        widthPct: pctOf(raiser.preflopWidth),
+        equityPct: Math.round(equity * 100),
+        needPct: Math.round(need * 100),
+        action: played.action,
+      },
+    },
+    why: {
+      ruleId: 'allInCall',
+      source: 'rule',
+      handTop: pctOf(handPercentile(hole)),
+      reads: readSummary(reads),
+    },
   };
 }
 

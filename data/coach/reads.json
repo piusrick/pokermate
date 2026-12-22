@@ -1,5 +1,5 @@
 {
-  "note": "How the coach reads each table style. Widths are shares of all starting hands (0 to 1), strongest first, matching how each bot style plays (data/bots). 'keep' is the share of a player's range they keep when they bet, raise or call after the flop, ranked by made-hand strength on that board. Starter values to tune, not verified strategy. 'foldToBet' is the share of the time this style folds when bet into after the flop; the coach uses it to spot bluffs.",
+  "note": "How the coach reads each table style. Widths are shares of all starting hands (0 to 1), strongest first, matching how each bot style plays (data/bots). 'keep' is the share of a player's range they keep when they bet, raise or call after the flop, ranked by made-hand strength on that board. Starter values to tune, not verified strategy. 'foldToBet' is the share of the time this style folds when bet into after the flop; the coach uses it to spot bluffs. 'shove' is the share of hands this style moves all-in with before the flop when the bet is big (see preflop.json 'allIn').",
   "default": "regular",
   "styles": {
     "nit": {
@@ -20,7 +20,8 @@
         "raise": 0.2,
         "call": 0.6
       },
-      "foldToBet": 0.55
+      "foldToBet": 0.55,
+      "shove": 0.02
     },
     "tag": {
       "open": {
@@ -40,7 +41,8 @@
         "raise": 0.3,
         "call": 0.7
       },
-      "foldToBet": 0.42
+      "foldToBet": 0.42,
+      "shove": 0.03
     },
     "regular": {
       "open": {
@@ -60,7 +62,8 @@
         "raise": 0.3,
         "call": 0.7
       },
-      "foldToBet": 0.42
+      "foldToBet": 0.42,
+      "shove": 0.035
     },
     "lag": {
       "open": {
@@ -80,7 +83,8 @@
         "raise": 0.4,
         "call": 0.75
       },
-      "foldToBet": 0.33
+      "foldToBet": 0.33,
+      "shove": 0.06
     },
     "station": {
       "open": {
@@ -100,7 +104,8 @@
         "raise": 0.25,
         "call": 0.95
       },
-      "foldToBet": 0.12
+      "foldToBet": 0.12,
+      "shove": 0.05
     },
     "maniac": {
       "open": {
@@ -120,7 +125,8 @@
         "raise": 0.7,
         "call": 0.85
       },
-      "foldToBet": 0.28
+      "foldToBet": 0.28,
+      "shove": 0.2
     }
   }
 }

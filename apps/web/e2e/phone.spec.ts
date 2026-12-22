@@ -252,3 +252,29 @@ test('private room on two phones: join, play 5 hands, chip count on its tab', as
     );
   }
 });
+
+test.describe('cards by tapping', () => {
+  test.use({ viewport: UPRIGHT, ...touch });
+
+  test('Spot analyser: pick your cards by tapping, every card button at least 44 px', async ({
+    page,
+  }) => {
+    await page.goto('/drills/spot');
+    await ready(page);
+    const hero = page.getByRole('textbox', { name: 'Your cards', exact: true });
+    await hero.fill('');
+    await page.getByRole('button', { name: 'Pick Your cards' }).tap();
+    const picker = page.getByRole('group', { name: 'Pick Your cards' });
+    await picker.getByRole('radio', { name: 'Clubs' }).tap();
+    await picker.getByRole('button', { name: 'J♣', exact: true }).tap();
+    await picker.getByRole('button', { name: '10♣', exact: true }).tap();
+    await expect(hero).toHaveValue('Jc Tc');
+    const small = await picker
+      .getByRole('button')
+      .evaluateAll((els) => els.filter((e) => e.getBoundingClientRect().height < 44).length);
+    expect(small).toBe(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      UPRIGHT.width,
+    );
+  });
+});

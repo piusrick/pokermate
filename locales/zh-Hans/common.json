@@ -477,7 +477,7 @@
       "looseOpener": "{{name}}（{{style}}）大约用 {{widthPct}}% 的手牌开池，所以虽然范围表弃掉这手牌，它也足够跟注。",
       "tightOpener": "{{name}}（{{style}}）只用大约 {{widthPct}}% 的手牌开池。这手牌宜跟注，不宜 3-bet。",
       "limpedPot": "没有适用于溜入底池的范围表。你的手牌位于起手牌前 {{handTop}}%，所以选择{{actionWord}}。",
-      "bigPot": "面对 4-bet，只有最强的手牌才继续。你的手牌位于前 {{handTop}}%，所以选择{{actionWord}}。",
+      "bigPot": "在加注过的大底池中，只有最强的手牌才继续。你的手牌位于前 {{handTop}}%，所以选择{{actionWord}}。",
       "valueRaise": "面对 {{name}} 可能的手牌，你约有 {{equity}}% 的胜率：加注拿价值。",
       "shortStackShove": "筹码相对底池较浅，你约有 {{equity}}% 的胜率：全下。",
       "callOdds": "跟注需要 {{potOdds}}% 的胜率，你面对 {{name}}（{{style}}）约有 {{equity}}%。",
@@ -487,7 +487,8 @@
       "semiBluff": "你有 {{outs}} 张补牌的听牌：下注可以现在赢下底池，或之后成牌。",
       "cbet": "你翻牌前加注过：小额持续下注保持主动。",
       "checkBehind": "牌力不足以下注（约 {{equity}}%）：过牌。",
-      "bluff": "你的牌摊牌时很少能赢，但 {{name}}（{{style}}）常常弃牌，而且已经示弱：按这个判断，所有人弃牌的机会约为 {{foldPct}}%，高于半池下注获利所需的 {{needPct}}%。这里值得诈唬。"
+      "bluff": "你的牌摊牌时很少能赢，但 {{name}}（{{style}}）常常弃牌，而且已经示弱：按这个判断，所有人弃牌的机会约为 {{foldPct}}%，高于半池下注获利所需的 {{needPct}}%。这里值得诈唬。",
+      "allInCall": "{{name}}（{{style}}）大额全下，这种风格大约只用前 {{widthPct}}% 的手牌这样做。跟注需要 {{needPct}}% 胜率，你对这个范围大约有 {{equityPct}}%，所以选择{{actionWord}}。"
     },
     "ruleName": {
       "chart": "范围表",
@@ -504,7 +505,8 @@
       "semiBluff": "听牌半诈唬",
       "cbet": "持续下注",
       "checkBehind": "过牌",
-      "bluff": "诈唬：对手常弃牌"
+      "bluff": "诈唬：对手常弃牌",
+      "allInCall": "大额全下：对全下范围的胜率"
     },
     "facts": {
       "chart": "范围表",
@@ -534,7 +536,8 @@
       "call": "跟注了加注",
       "bigBlindCall": "大盲防守",
       "limp": "溜入",
-      "blind": "在盲注位未加注"
+      "blind": "在盲注位未加注",
+      "shove": "大额全下"
     }
   },
   "drills": {
@@ -870,7 +873,7 @@
     "raiseSize": "加注到（bb，{{min}} 到 {{max}}）",
     "needsBoard_one": "下注轮已结束：请输入下一张公共牌以继续。",
     "needsBoard_other": "下注轮已结束：请输入公共牌（{{count}} 张）以继续。",
-    "handOver": "这手牌已结束。撤销一个行动或清除后尝试其他打法。",
+    "handOver": "下注已结束。这里不知道其他玩家的手牌，所以不显示赢家。撤销一步或清除，试试另一种打法。",
     "undo": "撤销上一个行动",
     "clear": "清除行动",
     "coachWaiting": "轮到你时，教练会给出建议。"
@@ -1022,6 +1025,18 @@
       "createHint": "开一局，用链接邀请朋友。",
       "joinHint": "使用房主发给你的房间码或链接。",
       "back": "返回"
+    }
+  },
+  "cards": {
+    "pick": "选牌",
+    "done": "完成",
+    "pickFor": "为{{field}}选牌",
+    "suit": "花色",
+    "suits": {
+      "s": "黑桃",
+      "h": "红心",
+      "d": "方块",
+      "c": "梅花"
     }
   }
 }

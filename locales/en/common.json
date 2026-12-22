@@ -477,7 +477,7 @@
       "looseOpener": "{{name}} ({{style}}) opens about {{widthPct}}% of hands, so this hand is good enough to call even though the chart folds it.",
       "tightOpener": "{{name}} ({{style}}) only opens about {{widthPct}}% of hands. Call rather than 3-bet with this hand.",
       "limpedPot": "No chart covers limped pots. Your hand is in the top {{handTop}}% of starting hands, so {{actionWord}}.",
-      "bigPot": "After a 4-bet only the strongest hands continue. Your hand is in the top {{handTop}}%, so {{actionWord}}.",
+      "bigPot": "In a big raised pot only the strongest hands continue. Your hand is in the top {{handTop}}%, so {{actionWord}}.",
       "valueRaise": "You have about {{equity}}% against {{name}}'s likely hands: raise for value.",
       "shortStackShove": "Stacks are short compared with the pot and you have about {{equity}}%: go all-in.",
       "callOdds": "You need {{potOdds}}% to call and have about {{equity}}% against {{name}} ({{style}}).",
@@ -487,7 +487,8 @@
       "semiBluff": "You have a draw with {{outs}} outs: a bet can win the pot now or improve later.",
       "cbet": "You raised before the flop: a small continuation bet keeps the lead.",
       "checkBehind": "Not strong enough to bet (about {{equity}}%): check.",
-      "bluff": "Your hand rarely wins at showdown, but {{name}} ({{style}}) folds a lot and has shown weakness: by this read everyone folds about {{foldPct}}% of the time, more than the {{needPct}}% a half-pot bet needs to show a profit. A bluff is worth it here."
+      "bluff": "Your hand rarely wins at showdown, but {{name}} ({{style}}) folds a lot and has shown weakness: by this read everyone folds about {{foldPct}}% of the time, more than the {{needPct}}% a half-pot bet needs to show a profit. A bluff is worth it here.",
+      "allInCall": "{{name}} ({{style}}) made a big all-in, which for this style is about the top {{widthPct}}% of hands. You need {{needPct}}% to call and have about {{equityPct}}% against that range, so {{actionWord}}."
     },
     "ruleName": {
       "chart": "Range chart",
@@ -504,7 +505,8 @@
       "semiBluff": "Semi-bluff with a draw",
       "cbet": "Continuation bet",
       "checkBehind": "Check",
-      "bluff": "Bluff: they fold often"
+      "bluff": "Bluff: they fold often",
+      "allInCall": "Big all-in: equity against the shover's range"
     },
     "facts": {
       "chart": "Chart",
@@ -534,7 +536,8 @@
       "call": "called a raise",
       "bigBlindCall": "defended the big blind",
       "limp": "limped",
-      "blind": "in the blinds without raising"
+      "blind": "in the blinds without raising",
+      "shove": "moved all-in big"
     }
   },
   "drills": {
@@ -870,7 +873,7 @@
     "raiseSize": "Raise to, in bb ({{min}} to {{max}})",
     "needsBoard_one": "The betting moved on: enter the next board card to continue.",
     "needsBoard_other": "The betting moved on: enter the board ({{count}} cards) to continue.",
-    "handOver": "The hand is over. Undo an action or clear to try another line.",
+    "handOver": "The betting is over. The other players' cards are unknown here, so no winner is shown. Undo an action or clear to try another line.",
     "undo": "Undo last action",
     "clear": "Clear the action",
     "coachWaiting": "The coach suggests a play when it is your turn."
@@ -1022,6 +1025,18 @@
       "createHint": "Host a game and invite friends with a link.",
       "joinHint": "Use the code or link the host sent you.",
       "back": "Back"
+    }
+  },
+  "cards": {
+    "pick": "Pick",
+    "done": "Done",
+    "pickFor": "Pick {{field}}",
+    "suit": "Suit",
+    "suits": {
+      "s": "Spades",
+      "h": "Hearts",
+      "d": "Diamonds",
+      "c": "Clubs"
     }
   }
 }

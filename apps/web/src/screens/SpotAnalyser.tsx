@@ -12,6 +12,7 @@ import { useRangePacks } from '../drills/packs';
 import { buildSpot, positionsFor, SPOT_SIZES, type SpotSize } from '../drills/spot';
 import { BIG_BLIND, HERO_SEAT, MAX_STACK_BB, MIN_STACK_BB } from '../game/setup';
 import { chip, input, primary, quiet, section } from '../settings/ui';
+import { CardField } from '../drills/CardField';
 import { useHandLines } from '../table/handLines';
 import { Card as PlayingCard } from '../table/Card';
 import { SeatNamesContext, useFormatAmount } from '../table/format';
@@ -118,25 +119,21 @@ export function SpotAnalyser() {
           </div>
         </fieldset>
         <div className="grid gap-3 sm:grid-cols-2">
-          <label className="flex flex-col font-semibold text-ink">
-            {t('spot.heroCards')}
-            <input
-              value={heroText}
-              onChange={(e) => setHeroText(e.target.value)}
-              spellCheck={false}
-              className={`${input} mt-1 font-mono`}
-            />
-          </label>
-          <label className="flex flex-col font-semibold text-ink">
-            {t('spot.board')}
-            <input
-              value={boardText}
-              onChange={(e) => setBoardText(e.target.value)}
-              placeholder="Kd 7s 2c"
-              spellCheck={false}
-              className={`${input} mt-1 font-mono`}
-            />
-          </label>
+          <CardField
+            label={t('spot.heroCards')}
+            value={heroText}
+            onChange={setHeroText}
+            max={2}
+            used={readCards(boardText) ?? []}
+          />
+          <CardField
+            label={t('spot.board')}
+            value={boardText}
+            onChange={setBoardText}
+            max={5}
+            used={readCards(heroText) ?? []}
+            placeholder="Kd 7s 2c"
+          />
           <label className="flex flex-col font-semibold text-ink">
             {t('spot.stack', { bb: stackBb, chips: stackBb * BIG_BLIND })}
             <input
@@ -211,7 +208,7 @@ function SpotBody({
   onClear: () => void;
 }) {
   const { t } = useTranslation();
-  const { hand, needsBoard } = spot;
+  const { hand, needsBoard, knownBoard } = spot;
   const pos = positions(hand);
   const names = useMemo(
     () => Object.fromEntries(Object.entries(pos).map(([s, p]) => [s, p])) as Record<number, string>,
@@ -240,7 +237,7 @@ function SpotBody({
                 <PlayingCard key={c} card={c} />
               ))}
           </div>
-          <ActionLog hand={hand} />
+          <ActionLog hand={hand} knownBoard={knownBoard} />
           {needsBoard ? (
             <p role="status" className="mt-3 rounded-xl bg-amber-100 px-3 py-2 text-amber-900">
               {t('spot.needsBoard', { count: hand.board.length })}
@@ -289,9 +286,21 @@ function SpotBody({
   );
 }
 
-function ActionLog({ hand }: { hand: ReturnType<typeof buildSpot>['hand'] }) {
+function ActionLog({
+  hand,
+  knownBoard,
+}: {
+  hand: ReturnType<typeof buildSpot>['hand'];
+  knownBoard: readonly Card[];
+}) {
   const { t } = useTranslation();
-  const lines = useHandLines(hand);
+  // Only what the user entered: the other players' cards are unknown here, so the engine's
+  // made-up run-out, showdown and winner are left out.
+  const lines = useHandLines({
+    ...hand,
+    board: hand.board.slice(0, knownBoard.length),
+    result: null,
+  });
   return (
     <ol
       aria-label={t('spot.actionSoFar')}
