@@ -72,7 +72,9 @@
     "stackChips": "{{chips}} 籌碼（{{bb}}bb）",
     "blinds": "盲注 {{sb}}/{{bb}}",
     "chatter": "荷官與牌桌聊天",
-    "chatterHint": "輪到你時荷官會提示你，機器人也會偶爾聊幾句。"
+    "chatterHint": "輪到你時荷官會提示你，機器人也會偶爾聊幾句。",
+    "startFailed": "牌局無法開始。請重新整理頁面後再試一次。",
+    "starting": "正在開始…"
   },
   "bots": {
     "profiles": {
@@ -125,7 +127,17 @@
     "loading": "載入中…",
     "yourResult": "本手：{{amount}}",
     "error": "發生問題：{{message}}",
-    "wins": "贏得 {{amount}}"
+    "wins": "贏得 {{amount}}",
+    "panels": "牌桌面板",
+    "tabs": {
+      "coach": "教練",
+      "session": "本場",
+      "dealer": "荷官",
+      "log": "牌局紀錄",
+      "players": "玩家",
+      "chips": "籌碼統計",
+      "host": "房主"
+    }
   },
   "log": {
     "smallBlind": "{{name}} 下小盲注 {{amount}}",
@@ -465,7 +477,7 @@
       "looseOpener": "{{name}}（{{style}}）大約用 {{widthPct}}% 的手牌開池，所以雖然範圍表蓋掉這手牌，它也足夠跟注。",
       "tightOpener": "{{name}}（{{style}}）只用大約 {{widthPct}}% 的手牌開池。這手牌宜跟注，不宜 3-bet。",
       "limpedPot": "沒有適用於跛入底池的範圍表。你的手牌位於起手牌前 {{handTop}}%，所以選擇{{actionWord}}。",
-      "bigPot": "面對 4-bet，只有最強的手牌才繼續。你的手牌位於前 {{handTop}}%，所以選擇{{actionWord}}。",
+      "bigPot": "在加注過的大底池中，只有最強的手牌才繼續。你的手牌位於前 {{handTop}}%，所以選擇{{actionWord}}。",
       "valueRaise": "面對 {{name}} 可能的手牌，你約有 {{equity}}% 的勝率：加注拿價值。",
       "shortStackShove": "籌碼相對底池較淺，你約有 {{equity}}% 的勝率：全下。",
       "callOdds": "跟注需要 {{potOdds}}% 的勝率，你面對 {{name}}（{{style}}）約有 {{equity}}%。",
@@ -475,7 +487,8 @@
       "semiBluff": "你有 {{outs}} 張補牌的聽牌：下注可以現在贏下底池，或之後成牌。",
       "cbet": "你翻牌前加注過：小額持續下注保持主動。",
       "checkBehind": "牌力不足以下注（約 {{equity}}%）：過牌。",
-      "bluff": "你的牌攤牌時很少能贏，但 {{name}}（{{style}}）常常棄牌，而且已經示弱：依這個判斷，所有人棄牌的機會約為 {{foldPct}}%，高於半池下注獲利所需的 {{needPct}}%。這裡值得詐唬。"
+      "bluff": "你的牌攤牌時很少能贏，但 {{name}}（{{style}}）常常棄牌，而且已經示弱：依這個判斷，所有人棄牌的機會約為 {{foldPct}}%，高於半池下注獲利所需的 {{needPct}}%。這裡值得詐唬。",
+      "allInCall": "{{name}}（{{style}}）大額全下，這種風格大約只用前 {{widthPct}}% 的手牌這樣做。跟注需要 {{needPct}}% 勝率，你對這個範圍大約有 {{equityPct}}%，所以選擇{{actionWord}}。"
     },
     "ruleName": {
       "chart": "範圍表",
@@ -492,7 +505,8 @@
       "semiBluff": "聽牌半詐唬",
       "cbet": "持續下注",
       "checkBehind": "過牌",
-      "bluff": "詐唬：對手常棄牌"
+      "bluff": "詐唬：對手常棄牌",
+      "allInCall": "大額全下：對全下範圍的勝率"
     },
     "facts": {
       "chart": "範圍表",
@@ -522,7 +536,8 @@
       "call": "跟注了加注",
       "bigBlindCall": "大盲防守",
       "limp": "跛入",
-      "blind": "在盲注位未加注"
+      "blind": "在盲注位未加注",
+      "shove": "大額全下"
     }
   },
   "drills": {
@@ -858,7 +873,7 @@
     "raiseSize": "加注到（bb，{{min}} 到 {{max}}）",
     "needsBoard_one": "下注輪已結束：請輸入下一張公牌以繼續。",
     "needsBoard_other": "下注輪已結束：請輸入公牌（{{count}} 張）以繼續。",
-    "handOver": "這手牌已結束。復原一個行動或清除後嘗試其他打法。",
+    "handOver": "下注已結束。這裡不知道其他玩家的手牌，所以不顯示贏家。復原一步或清除，試試另一種打法。",
     "undo": "復原上一個行動",
     "clear": "清除行動",
     "coachWaiting": "輪到你時，教練會給出建議。"
@@ -1005,6 +1020,23 @@
       "net": "淨結果",
       "netBb": "淨結果（bb）",
       "note": "僅為遊戲籌碼。每手牌結束後更新。不涉及任何欠款。"
+    },
+    "choice": {
+      "createHint": "開一局，用連結邀請朋友。",
+      "joinHint": "使用房主傳給你的房間碼或連結。",
+      "back": "返回"
+    }
+  },
+  "cards": {
+    "pick": "選牌",
+    "done": "完成",
+    "pickFor": "為{{field}}選牌",
+    "suit": "花色",
+    "suits": {
+      "s": "黑桃",
+      "h": "紅心",
+      "d": "方塊",
+      "c": "梅花"
     }
   }
 }

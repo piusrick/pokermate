@@ -1,5 +1,17 @@
 @import 'tailwindcss';
 
+/* Phones (docs/DECISIONS.md 22/12/2026): `phone` is any phone, upright or sideways; `short` is a
+   phone held sideways. Keep in step with PHONE_QUERY in src/table/useCompact.ts. */
+@custom-variant phone {
+  @media (max-width: 639px) {
+    @slot;
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    @slot;
+  }
+}
+@custom-variant short (@media (max-height: 500px) and (orientation: landscape));
+
 @theme {
   /* Clean, fresh look (SPEC: Design direction): light background, one teal-green accent. */
   --color-accent: oklch(0.5 0.1 180);

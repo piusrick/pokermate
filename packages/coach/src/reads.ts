@@ -9,7 +9,7 @@ import { preflopLine } from './spot';
 export interface OpponentRead {
   seat: number;
   style: string;
-  /** Preflop picture: "open", "threeBet", "fourBet", "call", "bigBlindCall", "limp" or "blind" (checked the big blind). */
+  /** Preflop picture: "open", "threeBet", "fourBet", "shove", "call", "bigBlindCall", "limp" or "blind" (checked the big blind). */
   preflop: string;
   /** Share of all starting hands before any postflop narrowing, 0 to 1. */
   preflopWidth: number;
@@ -41,7 +41,18 @@ export function readOpponent(
   let preflop = 'blind';
   let classes: string[];
   let width: number;
-  if (lastRaise >= 2) {
+  const myRaises = line.raises.filter((r) => r.seat === seat);
+  const biggest = myRaises.length > 0 ? myRaises[myRaises.length - 1]!.to : 0;
+  const shoveAt = data.preflop.allIn.shoveBb * view.bigBlind;
+  if (biggest >= shoveAt) {
+    // A huge preflop raise (often all-in) is a much narrower range than an ordinary raise;
+    // shorter shoves are a little wider.
+    const a = data.preflop.allIn;
+    preflop = 'shove';
+    const sizeBb = biggest / view.bigBlind;
+    width = Math.min(1, s.shove * Math.min(a.maxWiden, Math.max(1, a.refBb / sizeBb)));
+    classes = topClasses(width);
+  } else if (lastRaise >= 2) {
     preflop = 'fourBet';
     width = s.fourBet;
     classes = topClasses(width);

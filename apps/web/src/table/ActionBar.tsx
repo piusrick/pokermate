@@ -13,7 +13,7 @@ interface Props {
 }
 
 const big =
-  'min-h-14 min-w-28 rounded-2xl px-5 text-lg font-semibold shadow-sm transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40';
+  'min-h-14 min-w-28 phone:min-w-0 phone:flex-1 phone:px-2 phone:text-base rounded-2xl px-5 text-lg font-semibold shadow-sm transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40';
 
 /** Fold, Check/Call and Bet/Raise, with sizing presets, a slider and an amount box. */
 export function ActionBar({ view, legal, onAct }: Props) {
@@ -79,7 +79,10 @@ export function ActionBar({ view, legal, onAct }: Props) {
         : t('table.raiseTo', { amount: fmt(shownTo) });
 
   return (
-    <div className="relative flex flex-col items-end gap-3" data-testid="action-bar">
+    <div
+      className="relative flex flex-col items-end gap-3 phone:items-stretch phone:gap-2"
+      data-testid="action-bar"
+    >
       {open && range && (
         <div className="absolute right-0 bottom-full z-10 mb-3 w-[min(28rem,90vw)] rounded-2xl bg-panel p-4 shadow-lg ring-1 ring-line">
           <div role="group" aria-label={t('table.slider')} className="flex flex-wrap gap-2">
@@ -122,7 +125,7 @@ export function ActionBar({ view, legal, onAct }: Props) {
           </div>
         </div>
       )}
-      <div className="flex flex-wrap justify-end gap-3">
+      <div className="flex flex-wrap justify-end gap-3 phone:gap-2">
         <button
           type="button"
           onClick={fold}
@@ -154,7 +157,10 @@ export function ActionBar({ view, legal, onAct }: Props) {
           {open ? confirmLabel : isBet ? t('table.bet') : t('table.raise')}
         </button>
       </div>
-      <p className="text-xs text-muted">{t('table.shortcuts')}</p>
+      {/* Keyboard keys mean nothing on a touch screen. */}
+      <p className="text-xs text-muted pointer-coarse:hidden phone:hidden">
+        {t('table.shortcuts')}
+      </p>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 {
-  "note": "Preflop sizes and the rules used when no chart matches the spot. Hand strength is the share of hands at least as strong (data/bots/preflop-order.json): 0.05 means top 5%. Starter values to tune.",
+  "note": "Preflop sizes and the rules used when no chart matches the spot. Hand strength is the share of hands at least as strong (data/bots/preflop-order.json): 0.05 means top 5%. Starter values to tune. 'allIn': a preflop raise of at least shoveBb big blinds is read as a shove (the style's 'shove' width, widened up to maxWiden times for shorter shoves, as refBb divided by the size); facing one, or any call of at least commitShare of your stack, the coach calls only when its equity against that range beats the price by callMargin.",
   "sizes": {
     "openBb": 2.5,
     "smallBlindOpenBb": 3,
@@ -13,6 +13,20 @@
   "looseOpenerCallTop": 0.15,
   "tightOpenerWidth": 0.2,
   "tightOpenerThreeBetTop": 0.05,
-  "limped": { "raiseTop": 0.12, "callTop": 0.3 },
-  "bigPot": { "allInTop": 0.03, "callTop": 0.06 }
+  "limped": {
+    "raiseTop": 0.12,
+    "callTop": 0.3
+  },
+  "bigPot": {
+    "allInTop": 0.03,
+    "callTop": 0.06
+  },
+  "allIn": {
+    "shoveBb": 20,
+    "refBb": 40,
+    "maxWiden": 3,
+    "commitShare": 0.33,
+    "callMargin": 0,
+    "trials": 3000
+  }
 }

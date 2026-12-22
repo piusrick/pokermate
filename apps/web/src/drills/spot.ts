@@ -61,6 +61,8 @@ export interface BuiltSpot {
   actions: Action[];
   /** The hand reached a street whose board has not been entered yet. */
   needsBoard: boolean;
+  /** The board cards the user entered (the engine may have dealt more for an all-in run-out). */
+  knownBoard: Card[];
 }
 
 /** Rebuild the hand from the setup and the actions entered so far. */
@@ -81,5 +83,11 @@ export function buildSpot(setup: SpotSetup, actions: readonly Action[]): BuiltSp
     hand = res.state;
     kept.push(a);
   }
-  return { hand, actions: kept, needsBoard: hand.board.length > setup.board.length };
+  return {
+    hand,
+    actions: kept,
+    // Once the betting is over there is nothing left to enter.
+    needsBoard: hand.status === 'betting' && hand.board.length > setup.board.length,
+    knownBoard: setup.board,
+  };
 }

@@ -40,16 +40,28 @@ export function PlaySetup() {
     });
   });
   const [starting, setStarting] = useState(false);
+  const [startFailed, setStartFailed] = useState(false);
   const coachMode = useCoachSettings((s) => s.mode);
   const setCoachMode = useCoachSettings((s) => s.setMode);
   useEffect(() => {
     if (!useCoachSettings.getState().loaded) void useCoachSettings.getState().load();
+    // Fetch the table screen now, so the first tap on Start game opens it without a wait
+    // (on a phone over Wi-Fi the wait made it look as if the tap had not worked).
+    void import('./TableScreen');
   }, []);
   const update = (patch: Partial<Setup>) => setSetup((s) => normalizeSetup({ ...s, ...patch }));
 
   const start = async () => {
     setStarting(true);
-    await useGame.getState().startSession(setup);
+    setStartFailed(false);
+    try {
+      await useGame.getState().startSession(setup);
+    } catch (e) {
+      console.error(e);
+      setStarting(false);
+      setStartFailed(true);
+      return;
+    }
     void navigate('/play/table');
   };
 
@@ -235,10 +247,16 @@ export function PlaySetup() {
         <button
           type="submit"
           disabled={starting}
+          aria-busy={starting}
           className="min-h-14 w-full rounded-2xl bg-accent text-lg font-semibold text-white hover:bg-accent-deep disabled:opacity-50"
         >
-          {t('setup.start')}
+          {starting ? t('setup.starting') : t('setup.start')}
         </button>
+        {startFailed && (
+          <p role="alert" className="text-sm font-semibold text-red-700">
+            {t('setup.startFailed')}
+          </p>
+        )}
       </form>
     </div>
   );

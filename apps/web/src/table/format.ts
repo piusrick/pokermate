@@ -58,8 +58,20 @@ export function seatPosition(
   tableSize: number,
   radius = { x: 44, y: 40 },
   heroSeat = HERO_SEAT,
+  heroGap = 0,
 ) {
-  const angle = Math.PI / 2 + (2 * Math.PI * (seat - heroSeat)) / tableSize;
+  // Seats go round the oval with the hero at the bottom. heroGap (radians) keeps the two seats
+  // beside the hero at least that far round from it, sharing the rest of the oval evenly, so a
+  // crowded table on a narrow phone does not put a neighbour on top of the hero's seat.
+  const k = (((seat - heroSeat) % tableSize) + tableSize) % tableSize;
+  const even = (2 * Math.PI) / tableSize;
+  const gap = Math.max(even, heroGap);
+  const angle =
+    k === 0
+      ? Math.PI / 2
+      : gap === even || tableSize <= 2
+        ? Math.PI / 2 + even * k
+        : Math.PI / 2 + gap + ((2 * Math.PI - 2 * gap) * (k - 1)) / (tableSize - 2);
   return { left: 50 + radius.x * Math.cos(angle), top: 50 + radius.y * Math.sin(angle) };
 }
 

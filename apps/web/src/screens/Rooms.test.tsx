@@ -109,9 +109,25 @@ describe('Rooms screens', () => {
   });
   afterEach(() => useRoom.getState().reset());
 
+  it('the lobby opens with two choices, Create a room and Join a room, each opening its own form', async () => {
+    renderWithApp(<App />, '/rooms');
+    const create = await screen.findByRole('button', { name: /^Create a room/ });
+    const join = screen.getByRole('button', { name: /^Join a room/ });
+    expect(create.className).not.toBe(join.className); // different colours
+    expect(screen.queryByRole('form')).toBeNull();
+    fireEvent.click(join);
+    expect(screen.getByRole('form', { name: 'Join a room' })).toBeTruthy();
+    expect(screen.queryByRole('form', { name: 'Create a room' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Create a room/ }));
+    expect(screen.getByRole('form', { name: 'Create a room' })).toBeTruthy();
+    expect(screen.queryByRole('form', { name: 'Join a room' })).toBeNull();
+  });
+
   it('the lobby create form checks every field, then shows the code and share link', async () => {
     const server = fakeServer();
     renderWithApp(<App />, '/rooms');
+    fireEvent.click(await screen.findByRole('button', { name: /^Create a room/ }));
     const form = await screen.findByRole('form', { name: 'Create a room' });
     const f = within(form);
     fireEvent.change(f.getByLabelText('Your nickname'), { target: { value: 'Ricky' } });
@@ -282,9 +298,19 @@ describe('Rooms screens', () => {
       expect(text).not.toMatch(/https?:/);
       fakeServer();
       renderWithApp(<App />, '/rooms', language);
-      await screen.findAllByRole('form');
-      expect(document.body.textContent).not.toMatch(money);
-      expect(document.querySelectorAll('a[href^="http"]')).toHaveLength(0);
+      for (const pick of [0, 1]) {
+        const choice = await screen.findByTestId('room-choice');
+        expect(document.body.textContent).not.toMatch(money);
+        fireEvent.click(within(choice).getAllByRole('button')[pick]!);
+        await screen.findByRole('form');
+        expect(document.body.textContent).not.toMatch(money);
+        expect(document.querySelectorAll('a[href^="http"]')).toHaveLength(0);
+        fireEvent.click(
+          screen
+            .getAllByRole('button')
+            .find((b) => b.textContent === resources[language]!.common.rooms.choice.back)!,
+        );
+      }
     },
   );
 });

@@ -90,6 +90,28 @@ describe('spot analyser', () => {
     expect(within(next()).getByText('UTG to act')).toBeTruthy();
   });
 
+  it("when the betting ends it never makes up other players' cards, a board or a winner", () => {
+    renderWithApp(<SpotAnalyser />, '/drills/spot');
+    fireEvent.click(screen.getByRole('button', { name: 'CO' }));
+    const next = () => screen.getByTestId('spot-next');
+    const tap = (name: string | RegExp) =>
+      fireEvent.click(within(next()).getByRole('button', { name }));
+    tap(/^Call/); // UTG limps
+    tap(/^Call/); // HJ limps
+    tap(/^Call/); // you limp
+    tap(/^All-in/); // the button moves all-in
+    for (let i = 0; i < 4; i++) tap('Fold');
+    // The coach now weighs the all-in against the button's likely range.
+    const coach = screen.getByTestId('spot-coach');
+    expect(within(coach).getByTestId('coach-reason').textContent).toMatch(/all-in/);
+    tap(/^Call/);
+    expect(screen.queryByTestId('spot-next')).toBeNull();
+    const log = screen.getByTestId('spot-log').textContent!;
+    expect(log).toContain('You call');
+    expect(log).not.toMatch(/Flop|shows|wins?\b/);
+    expect(screen.getByText(/no winner is shown/)).toBeTruthy();
+  });
+
   it('explains bad card input instead of crashing', () => {
     renderWithApp(<SpotAnalyser />, '/drills/spot');
     fireEvent.change(screen.getByRole('textbox', { name: 'Your cards' }), {

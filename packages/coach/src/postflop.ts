@@ -118,7 +118,7 @@ export function postflopFacts(
 }
 
 /** Monte Carlo equity; if the ranges overlap too much to sample together, use the strongest single read. */
-function equityAgainst(
+export function equityAgainst(
   hole: readonly [Card, Card],
   ranges: Combo[][],
   board: readonly Card[],

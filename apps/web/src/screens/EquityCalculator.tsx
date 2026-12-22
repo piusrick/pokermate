@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { MAX_PLAYERS, type CalcProblem } from '@pokermate/equity';
+import type { Card } from '@pokermate/shared';
 import {
   calcRunner,
   readCards,
@@ -12,6 +13,7 @@ import {
 } from '../drills/equityCalc';
 import { drillDeps } from '../drills/deps';
 import { input, primary, quiet, section } from '../settings/ui';
+import { CardField } from '../drills/CardField';
 
 const TRIALS = [10_000, 50_000, 100_000, 250_000] as const;
 
@@ -90,6 +92,13 @@ export function EquityCalculator() {
         ? t('equity.dead')
         : t('equity.player', { n: p });
 
+  /** Cards typed or picked in every field but one, so the picker cannot pick them twice. */
+  const usedExcept = (field: number | 'board' | 'dead'): Card[] => [
+    ...players.flatMap((p, j) => (j === field ? [] : (readCards(p) ?? []))),
+    ...(field === 'board' ? [] : (readCards(board) ?? [])),
+    ...(field === 'dead' ? [] : (readCards(dead) ?? [])),
+  ];
+
   return (
     <div className="mx-auto max-w-3xl space-y-5 p-6">
       <Link to="/drills" className="text-sm font-medium text-accent-strong underline">
@@ -107,17 +116,16 @@ export function EquityCalculator() {
       >
         {players.map((p, i) => (
           <div key={i} className="flex flex-wrap items-end gap-2">
-            <label className="flex min-w-0 flex-1 flex-col font-semibold text-ink">
-              {t('equity.player', { n: i + 1 })}
-              <input
+            <div className="min-w-0 flex-1">
+              <CardField
+                label={t('equity.player', { n: i + 1 })}
                 value={p}
-                onChange={(e) => setPlayers(players.map((x, j) => (j === i ? e.target.value : x)))}
+                onChange={(v) => setPlayers(players.map((x, j) => (j === i ? v : x)))}
+                max={2}
+                used={usedExcept(i)}
                 placeholder={t('equity.playerPlaceholder')}
-                spellCheck={false}
-                autoCapitalize="off"
-                className={`${input} mt-1 font-mono`}
               />
-            </label>
+            </div>
             {players.length > 2 && (
               <button
                 type="button"
@@ -137,25 +145,21 @@ export function EquityCalculator() {
         )}
         <p className="text-sm text-muted">{t('equity.playerHint')}</p>
         <div className="grid gap-3 sm:grid-cols-3">
-          <label className="flex flex-col font-semibold text-ink">
-            {t('equity.board')}
-            <input
-              value={board}
-              onChange={(e) => setBoard(e.target.value)}
-              placeholder="Kd 7s 2c"
-              spellCheck={false}
-              className={`${input} mt-1 font-mono`}
-            />
-          </label>
-          <label className="flex flex-col font-semibold text-ink">
-            {t('equity.dead')}
-            <input
-              value={dead}
-              onChange={(e) => setDead(e.target.value)}
-              spellCheck={false}
-              className={`${input} mt-1 font-mono`}
-            />
-          </label>
+          <CardField
+            label={t('equity.board')}
+            value={board}
+            onChange={setBoard}
+            max={5}
+            used={usedExcept('board')}
+            placeholder="Kd 7s 2c"
+          />
+          <CardField
+            label={t('equity.dead')}
+            value={dead}
+            onChange={setDead}
+            max={10}
+            used={usedExcept('dead')}
+          />
           <label className="flex flex-col font-semibold text-ink">
             {t('equity.trials')}
             <select
