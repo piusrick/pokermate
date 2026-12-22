@@ -97,11 +97,19 @@ async function roomHandCount(page: Page): Promise<number> {
  */
 async function playUntil(pages: Page[], hands: number, onTurn?: (p: Page) => Promise<boolean>) {
   let moves = 0;
-  const deadline = Date.now() + 240_000;
+  // WebKit in CI plays about one hand every 12 s here, so allow 15 s a hand.
+  const limitMs = hands * 15_000;
+  const deadline = Date.now() + limitMs;
+  let nextCount = 0;
   for (;;) {
-    const counts = await Promise.all(pages.map(roomHandCount));
-    if (counts.every((c) => c >= hands)) return;
-    if (Date.now() > deadline) throw new Error(`Only ${counts.join(', ')} hands after 4 minutes`);
+    // Reading every browser's database is slow, so count hands every 2 s, not on every pass.
+    if (Date.now() >= nextCount) {
+      const counts = await Promise.all(pages.map(roomHandCount));
+      if (counts.every((c) => c >= hands)) return;
+      if (Date.now() > deadline)
+        throw new Error(`Only ${counts.join(', ')} hands after ${limitMs / 1000} s`);
+      nextCount = Date.now() + 2000;
+    }
     for (const page of pages) {
       const bar = page.getByTestId('action-bar');
       if (!(await bar.isVisible())) continue;
@@ -111,7 +119,8 @@ async function playUntil(pages: Page[], hands: number, onTurn?: (p: Page) => Pro
       const button = fold
         ? bar.getByRole('button', { name: /^Fold/ })
         : bar.getByRole('button', { name: /^(Check|Call)/ });
-      await button.click({ timeout: 2000 }).catch(() => undefined);
+      // The bar can go between the check and the click (the hand moved on); try again next pass.
+      await button.click({ timeout: 500 }).catch(() => undefined);
     }
     await pages[0]!.waitForTimeout(50);
   }
@@ -120,7 +129,7 @@ async function playUntil(pages: Page[], hands: number, onTurn?: (p: Page) => Pro
 test('four browsers: share link, host approves, seats, 20 hands; results in bb; hands in History as Room, not in Stats', async ({
   browser,
 }) => {
-  test.setTimeout(360_000);
+  test.setTimeout(480_000);
   const host = await player(browser);
   const code = await createRoom(host, 'Ricky');
   const guests = [await player(browser), await player(browser), await player(browser)];
