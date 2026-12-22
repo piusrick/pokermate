@@ -97,8 +97,8 @@ async function roomHandCount(page: Page): Promise<number> {
  */
 async function playUntil(pages: Page[], hands: number, onTurn?: (p: Page) => Promise<boolean>) {
   let moves = 0;
-  // WebKit in CI plays about one hand every 12 s here, so allow 15 s a hand.
-  const limitMs = hands * 15_000;
+  // WebKit in CI plays about one hand every 14 s here (Chromium every 2 s), so allow 25 s a hand.
+  const limitMs = hands * 25_000;
   const deadline = Date.now() + limitMs;
   let nextCount = 0;
   for (;;) {
@@ -129,7 +129,7 @@ async function playUntil(pages: Page[], hands: number, onTurn?: (p: Page) => Pro
 test('four browsers: share link, host approves, seats, 20 hands; results in bb; hands in History as Room, not in Stats', async ({
   browser,
 }) => {
-  test.setTimeout(480_000);
+  test.setTimeout(720_000);
   const host = await player(browser);
   const code = await createRoom(host, 'Ricky');
   const guests = [await player(browser), await player(browser), await player(browser)];
