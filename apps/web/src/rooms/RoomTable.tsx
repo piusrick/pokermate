@@ -9,6 +9,7 @@ import { HandLog } from '../table/HandLog';
 import { TableView } from '../table/TableView';
 import { HostPanel } from './HostPanel';
 import { Ledger } from './Ledger';
+import { PanelTabs } from '../table/PanelTabs';
 import { useRoom } from './store';
 
 const DISPLAY_KEY = 'pokermate.roomDisplay';
@@ -99,10 +100,10 @@ export function RoomTable() {
     <HeroSeatContext.Provider value={mySeat ?? -1}>
       <SeatNamesContext.Provider value={names}>
         <AmountDisplayContext.Provider value={display}>
-          <div className="flex flex-col gap-4 p-4 lg:flex-row lg:items-start">
+          <div className="flex flex-col gap-4 p-4 lg:flex-row lg:items-start phone:gap-3 phone:p-2 phone:pb-32">
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-3">
-                <h1 className="text-xl font-bold text-ink" data-testid="room-code">
+                <h1 className="text-xl font-bold text-ink short:text-base" data-testid="room-code">
                   {t('rooms.table.code', { code: room.code })}
                 </h1>
                 <button type="button" className={quiet} onClick={() => void copy()}>
@@ -120,7 +121,7 @@ export function RoomTable() {
                   </span>
                 )}
               </div>
-              <p className="mt-1 text-sm text-muted">{t('rooms.table.noCoach')}</p>
+              <p className="mt-1 text-sm text-muted short:hidden">{t('rooms.table.noCoach')}</p>
 
               {view ? (
                 <TableView
@@ -138,7 +139,7 @@ export function RoomTable() {
                 <p
                   role="timer"
                   data-testid="room-timer"
-                  className={`text-center font-semibold ${secondsLeft <= 5 ? 'text-red-700' : 'text-ink'}`}
+                  className={`text-center font-semibold phone:mt-9 ${secondsLeft <= 5 ? 'text-red-700' : 'text-ink'}`}
                 >
                   {t(timer.bank ? 'rooms.table.timeBank' : 'rooms.table.timeLeft', {
                     name: timerName,
@@ -148,7 +149,10 @@ export function RoomTable() {
               )}
 
               {myTurn && view.legal && (
-                <div className="mt-4 flex justify-end">
+                <div
+                  className="mt-4 flex justify-end phone:fixed phone:inset-x-0 phone:bottom-[calc(3.6rem+env(safe-area-inset-bottom))] phone:z-20 phone:mt-0 phone:block phone:bg-panel/95 phone:p-2 phone:shadow-[0_-4px_12px_rgb(0_0_0/0.08)] phone:backdrop-blur short:bottom-2 short:left-auto short:right-2 short:w-72 short:rounded-2xl"
+                  data-testid="action-area"
+                >
                   <ActionBar
                     key={`${view.actions.length}`}
                     view={view}
@@ -238,44 +242,69 @@ export function RoomTable() {
               </div>
             </div>
 
-            <aside className="flex w-full flex-col gap-3 lg:w-80">
-              {isHost && <HostPanel />}
-              <section className={section} aria-labelledby="room-players">
-                <h2 id="room-players" className="mb-2 text-sm font-semibold text-ink">
-                  {t('rooms.table.players')}
-                </h2>
-                <ul className="space-y-1 text-sm" data-testid="room-players">
-                  {players.map((p) => (
-                    <li key={p.playerId} className="flex flex-wrap gap-2 text-ink">
-                      <span className="font-semibold">{p.nickname}</span>
-                      {p.status === 'sittingOut' && p.seat !== null && (
-                        <span className="text-muted">{t('rooms.table.sittingOut')}</span>
-                      )}
-                      {p.status === 'waitingForBigBlind' && (
-                        <span className="text-muted">{t('rooms.table.waitingBb')}</span>
-                      )}
-                      {!p.connected && (
-                        <span className="text-red-700">{t('rooms.table.away')}</span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-              <section className={section} aria-labelledby="room-ledger">
-                <h2 id="room-ledger" className="mb-2 text-sm font-semibold text-ink">
-                  {t('rooms.ledger.title')}
-                </h2>
-                <Ledger
-                  rows={ledger}
-                  bigBlind={view?.bigBlind ?? room.settings.bigBlind}
-                  display={display}
-                  me={me}
-                  testId="room-ledger"
-                />
-                <p className="mt-2 text-xs text-muted">{t('rooms.ledger.note')}</p>
-              </section>
-              {logHand && <HandLog hand={logHand} />}
-            </aside>
+            <PanelTabs
+              className="flex w-full flex-col gap-3 lg:w-80"
+              panels={[
+                ...(isHost
+                  ? [{ id: 'host', labelKey: 'table.tabs.host', node: <HostPanel key="host" /> }]
+                  : []),
+                {
+                  id: 'players',
+                  labelKey: 'table.tabs.players',
+                  node: (
+                    <section key="players" className={section} aria-labelledby="room-players">
+                      <h2 id="room-players" className="mb-2 text-sm font-semibold text-ink">
+                        {t('rooms.table.players')}
+                      </h2>
+                      <ul className="space-y-1 text-sm" data-testid="room-players">
+                        {players.map((p) => (
+                          <li key={p.playerId} className="flex flex-wrap gap-2 text-ink">
+                            <span className="font-semibold">{p.nickname}</span>
+                            {p.status === 'sittingOut' && p.seat !== null && (
+                              <span className="text-muted">{t('rooms.table.sittingOut')}</span>
+                            )}
+                            {p.status === 'waitingForBigBlind' && (
+                              <span className="text-muted">{t('rooms.table.waitingBb')}</span>
+                            )}
+                            {!p.connected && (
+                              <span className="text-red-700">{t('rooms.table.away')}</span>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  ),
+                },
+                {
+                  id: 'chips',
+                  labelKey: 'table.tabs.chips',
+                  node: (
+                    <section key="chips" className={section} aria-labelledby="room-ledger">
+                      <h2 id="room-ledger" className="mb-2 text-sm font-semibold text-ink">
+                        {t('rooms.ledger.title')}
+                      </h2>
+                      <Ledger
+                        rows={ledger}
+                        bigBlind={view?.bigBlind ?? room.settings.bigBlind}
+                        display={display}
+                        me={me}
+                        testId="room-ledger"
+                      />
+                      <p className="mt-2 text-xs text-muted">{t('rooms.ledger.note')}</p>
+                    </section>
+                  ),
+                },
+                ...(logHand
+                  ? [
+                      {
+                        id: 'log',
+                        labelKey: 'table.tabs.log',
+                        node: <HandLog key="log" hand={logHand} />,
+                      },
+                    ]
+                  : []),
+              ]}
+            />
           </div>
         </AmountDisplayContext.Provider>
       </SeatNamesContext.Provider>

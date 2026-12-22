@@ -125,7 +125,17 @@
     "loading": "Loading…",
     "yourResult": "This hand: {{amount}}",
     "error": "Something went wrong: {{message}}",
-    "wins": "Wins {{amount}}"
+    "wins": "Wins {{amount}}",
+    "panels": "Table panels",
+    "tabs": {
+      "coach": "Coach",
+      "session": "Session",
+      "dealer": "Dealer",
+      "log": "Hand log",
+      "players": "Players",
+      "chips": "Chip count",
+      "host": "Host"
+    }
   },
   "log": {
     "smallBlind": "{{name}} posts small blind {{amount}}",

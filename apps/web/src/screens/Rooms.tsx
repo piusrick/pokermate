@@ -132,7 +132,7 @@ export function Rooms() {
         <p className="mt-2 text-sm text-muted">{t('rooms.offline')}</p>
       </header>
       {errorNote}
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <JoinRoom
           key={linkCode}
           initialCode={normaliseCode(linkCode)}

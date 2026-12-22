@@ -17,7 +17,7 @@ const FOUR_COLOUR = {
 
 interface Props {
   card: CardCode | null;
-  size?: 'md' | 'lg';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
   /** Defaults to the Settings choice. */
   fourColour?: boolean;
   dim?: boolean;
@@ -44,12 +44,16 @@ export function Card({
   const box =
     size === 'lg'
       ? 'h-20 w-14 text-2xl sm:h-24 sm:w-16 sm:text-3xl'
-      : 'h-14 w-10 text-lg sm:h-16 sm:w-12 sm:text-xl';
+      : size === 'xs'
+        ? 'h-6 w-4 text-[10px]'
+        : size === 'sm'
+          ? 'h-11 w-8 text-base'
+          : 'h-14 w-10 text-lg sm:h-16 sm:w-12 sm:text-xl';
   if (!card) {
     return (
       <div
         aria-hidden="true"
-        className={`${box} rounded-lg border-2 border-white bg-[repeating-linear-gradient(45deg,var(--color-accent-strong)_0_6px,var(--color-accent)_6px_12px)] shadow-md`}
+        className={`${box} ${size === 'xs' ? 'rounded-sm border' : 'rounded-lg border-2'} border-white bg-[repeating-linear-gradient(45deg,var(--color-accent-strong)_0_6px,var(--color-accent)_6px_12px)] shadow-md`}
       />
     );
   }

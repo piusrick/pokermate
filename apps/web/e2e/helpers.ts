@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page } from '@playwright/test';
 
 /** Start a 6-max game from Play setup with bots acting instantly. */
@@ -209,4 +210,20 @@ export async function cutOff(page: Page) {
       bad.push('(page scrolls sideways)');
     return bad;
   });
+}
+
+/** Serious or critical accessibility issues axe finds on the page (WCAG 2.2 AA). */
+export async function seriousIssues(page: Page) {
+  const result = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze();
+  return result.violations
+    .filter((v) => v.impact === 'serious' || v.impact === 'critical')
+    .map(
+      (v) =>
+        `${v.id}: ${v.nodes
+          .map((n) => n.target.join(' '))
+          .slice(0, 3)
+          .join(' | ')}`,
+    );
 }

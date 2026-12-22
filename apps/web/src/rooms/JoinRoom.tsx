@@ -35,7 +35,7 @@ export function JoinRoom({
       <h2 id="join-title" className="mb-4 text-lg font-semibold text-ink">
         {t('rooms.join.title')}
       </h2>
-      <div className="grid gap-4">
+      <div className="grid grid-cols-1 gap-4">
         <label className="flex flex-col gap-1 text-sm font-medium text-ink">
           {t('rooms.join.code')}
           <input

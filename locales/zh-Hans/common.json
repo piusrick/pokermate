@@ -125,7 +125,17 @@
     "loading": "加载中…",
     "yourResult": "本手：{{amount}}",
     "error": "出了点问题：{{message}}",
-    "wins": "赢得 {{amount}}"
+    "wins": "赢得 {{amount}}",
+    "panels": "牌桌面板",
+    "tabs": {
+      "coach": "教练",
+      "session": "本场",
+      "dealer": "荷官",
+      "log": "牌局记录",
+      "players": "玩家",
+      "chips": "筹码统计",
+      "host": "房主"
+    }
   },
   "log": {
     "smallBlind": "{{name}} 下小盲注 {{amount}}",
