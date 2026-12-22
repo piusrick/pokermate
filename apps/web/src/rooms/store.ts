@@ -32,7 +32,8 @@ export interface RoomState {
   timer: { seat: number; deadline: number; bank: boolean } | null;
   summary: ResultLine[] | null;
   emoji: { playerId: string; code: string; at: number } | null;
-  error: ErrorCode | null;
+  /** A server error, or noServer when the room server could not be reached at all. */
+  error: ErrorCode | 'noServer' | null;
 
   create: (nickname: string, settings: Partial<RoomSettings>, password?: string) => void;
   join: (code: string, nickname: string, password?: string) => void;
@@ -97,7 +98,9 @@ export const useRoom = create<RoomState>()((set, get) => {
     socket?.close();
     hello = first;
     wanted = true;
-    set({ phase: get().phase === 'in' ? 'in' : 'connecting', error: null });
+    // A reconnect keeps the table (or the waiting note) on screen; a first connect shows "Connecting".
+    const { phase } = get();
+    set({ phase: phase === 'in' || phase === 'waiting' ? phase : 'connecting', error: null });
     const s = deps.socket({
       onOpen: () => {
         attempts = 0;
@@ -109,6 +112,12 @@ export const useRoom = create<RoomState>()((set, get) => {
         if (socket !== s) return;
         set({ connected: false });
         socket = null;
+        // Never got in: the room server is not reachable. Back to the lobby with a note.
+        if (get().phase === 'connecting') {
+          wanted = false;
+          set({ phase: 'idle', error: 'noServer' });
+          return;
+        }
         // Dropped while in a room or waiting: come back to the same seat (no new approval).
         const { phase, code } = get();
         if (wanted && code && (phase === 'in' || phase === 'waiting')) {

@@ -940,7 +940,8 @@
       "rebuyOff": "This room has no rebuys.",
       "notNow": "That can't be done right now.",
       "unknownKey": "This browser is not in that room.",
-      "offline": "Can't reach the room server. Trying again…"
+      "offline": "Can't reach the room server. Trying again…",
+      "noServer": "Can't reach the room server. Check that it is running, then try again."
     },
     "table": {
       "code": "Room code {{code}}",

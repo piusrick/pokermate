@@ -154,6 +154,23 @@ describe('Rooms screens', () => {
     expect(localStorage.getItem('pokermate.hostedRooms') ?? '').toContain(CODE);
   });
 
+  it('a room server that cannot be reached returns to the lobby with a note, not "Connecting" for ever', async () => {
+    setRoomDeps({
+      socket: (h) => {
+        queueMicrotask(() => h.onClose());
+        return { send: () => undefined, close: () => undefined };
+      },
+    });
+    renderWithApp(<App />, `/rooms/${CODE}`);
+    const form = within(await screen.findByRole('form', { name: 'Join a room' }));
+    fireEvent.change(form.getByLabelText('Your nickname'), { target: { value: 'Amy' } });
+    fireEvent.click(form.getByRole('checkbox', { name: 'I am 18 or over' }));
+    fireEvent.click(form.getByRole('button', { name: 'Ask to join' }));
+    expect((await screen.findByRole('alert')).textContent).toContain("Can't reach the room server");
+    expect(screen.getByRole('form', { name: 'Join a room' })).toBeTruthy();
+    expect(screen.queryByText('Connecting…')).toBeNull();
+  });
+
   it('opening a share link fills in the code', async () => {
     renderWithApp(<App />, `/rooms/${CODE.toLowerCase()}`);
     const form = await screen.findByRole('form', { name: 'Join a room' });
