@@ -8,6 +8,7 @@ import { AmountDisplayContext, HeroSeatContext, SeatNamesContext } from '../tabl
 import { HandLog } from '../table/HandLog';
 import { TableView } from '../table/TableView';
 import { HostPanel } from './HostPanel';
+import { Ledger } from './Ledger';
 import { useRoom } from './store';
 
 const DISPLAY_KEY = 'pokermate.roomDisplay';
@@ -69,6 +70,13 @@ export function RoomTable() {
   const secondsLeft = timer ? Math.max(0, Math.ceil((timer.deadline - now) / 1000)) : 0;
   const myTurn =
     view?.legal && room.status === 'running' && view.status === 'betting' && view.toAct === mySeat;
+  // Chips in = starting stack plus rebuys; players who have not sat down yet have none.
+  const ledger = players
+    .filter((p) => p.seat !== null)
+    .map((p) => {
+      const chipsIn = (p.rebuys + 1) * room.settings.startingStack;
+      return { ...p, chipsIn, net: p.stack - chipsIn };
+    });
   const logHand = view && {
     ...view,
     players: view.players.map((p) => ({ seat: p.seat, hole: p.holeCards ?? [] })),
@@ -252,6 +260,19 @@ export function RoomTable() {
                     </li>
                   ))}
                 </ul>
+              </section>
+              <section className={section} aria-labelledby="room-ledger">
+                <h2 id="room-ledger" className="mb-2 text-sm font-semibold text-ink">
+                  {t('rooms.ledger.title')}
+                </h2>
+                <Ledger
+                  rows={ledger}
+                  bigBlind={view?.bigBlind ?? room.settings.bigBlind}
+                  display={display}
+                  me={me}
+                  testId="room-ledger"
+                />
+                <p className="mt-2 text-xs text-muted">{t('rooms.ledger.note')}</p>
               </section>
               {logHand && <HandLog hand={logHand} />}
             </aside>

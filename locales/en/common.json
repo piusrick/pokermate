@@ -992,10 +992,19 @@
     },
     "summary": {
       "title": "Results",
-      "intro": "Each player's result in big blinds. Play money only: nothing is owed.",
-      "row": "{{name}}: {{bb}}bb",
+      "intro": "Each player's chips and result. Play money only: nothing is owed.",
       "history": "Your room hands are in History, marked Room."
     },
-    "badge": "Room"
+    "badge": "Room",
+    "ledger": {
+      "title": "Chip count",
+      "player": "Player",
+      "rebuys": "Rebuys",
+      "chipsIn": "Chips in",
+      "stack": "Stack",
+      "net": "Net",
+      "netBb": "Net (bb)",
+      "note": "Play-money chips only. The count updates when each hand ends. Nothing is owed or paid."
+    }
   }
 }

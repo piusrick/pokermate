@@ -75,6 +75,8 @@ export interface RoomPlayerInfo {
   connected: boolean;
   timeBankLeftSec: number;
   rebuyRequested: boolean;
+  /** Rebuys so far (play-money chips; no buy-in amounts are sent). */
+  rebuys: number;
 }
 
 export interface JoinRequestInfo {
@@ -87,6 +89,11 @@ export interface ResultLine {
   nickname: string;
   /** Result in big blinds (docs/SPEC.md: rooms show results in big blinds only). */
   bb: number;
+  rebuys: number;
+  /** Play-money chips: starting stack plus rebuys, the stack at the end, and the difference. */
+  chipsIn: Chips;
+  stack: Chips;
+  net: Chips;
 }
 
 export type ErrorCode =

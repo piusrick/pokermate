@@ -5,14 +5,10 @@ import { normaliseCode } from '@pokermate/protocol';
 import { primary, quiet, section } from '../settings/ui';
 import { CreateRoom } from '../rooms/CreateRoom';
 import { JoinRoom } from '../rooms/JoinRoom';
+import { Ledger } from '../rooms/Ledger';
 import { hostedRooms } from '../rooms/key';
 import { RoomTable } from '../rooms/RoomTable';
 import { resumeActiveRoom, useRoom } from '../rooms/store';
-
-function oneDecimal(bb: number): string {
-  const v = Math.round(bb * 10) / 10;
-  return (v > 0 ? '+' : '') + v.toFixed(1);
-}
 
 /** Private rooms: lobby (create, join, rooms I host), waiting, the room table and the end results. */
 export function Rooms() {
@@ -24,6 +20,7 @@ export function Rooms() {
   const code = useRoom((s) => s.code);
   const summary = useRoom((s) => s.summary);
   const playerId = useRoom((s) => s.playerId);
+  const room = useRoom((s) => s.room);
   const players = useRoom((s) => s.players);
   // Read on each render: the list changes when a room is created or found closed.
   const hosted = hostedRooms();
@@ -98,23 +95,25 @@ export function Rooms() {
     const nameOf = (id: string, fallback: string) =>
       players.find((p) => p.playerId === id)?.nickname ?? fallback;
     return (
-      <div className="mx-auto max-w-xl p-6">
+      <div className="mx-auto max-w-3xl p-6">
         <section className={section} aria-labelledby="summary-title">
           <h1 id="summary-title" className="text-xl font-semibold text-ink">
             {t('rooms.summary.title')}
           </h1>
           <p className="mt-2 text-sm text-muted">{t('rooms.summary.intro')}</p>
-          <ul className="mt-4 divide-y divide-line" data-testid="room-summary">
-            {(summary ?? []).map((r) => (
-              <li
-                key={r.playerId}
-                className={`flex justify-between py-2 ${r.playerId === playerId ? 'font-semibold text-ink' : 'text-ink'}`}
-              >
-                <span>{nameOf(r.playerId, r.nickname)}</span>
-                <span className="tabular-nums">{oneDecimal(r.bb)} bb</span>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-4">
+            <Ledger
+              rows={(summary ?? []).map((r) => ({
+                ...r,
+                nickname: nameOf(r.playerId, r.nickname),
+              }))}
+              bigBlind={room?.settings.bigBlind ?? 300}
+              display="chips"
+              me={playerId}
+              showBb
+              testId="room-summary"
+            />
+          </div>
           <p className="mt-4 text-sm text-muted">{t('rooms.summary.history')}</p>
           <button type="button" className={`${primary} mt-4`} onClick={back}>
             {t('rooms.backToRooms')}

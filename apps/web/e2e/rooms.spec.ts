@@ -126,7 +126,7 @@ async function playUntil(pages: Page[], hands: number, onTurn?: (p: Page) => Pro
   }
 }
 
-test('four browsers: share link, host approves, seats, 20 hands; results in bb; hands in History as Room, not in Stats', async ({
+test('four browsers: share link, host approves, seats, 20 hands; chip count adds up; hands in History as Room, not in Stats', async ({
   browser,
 }) => {
   test.setTimeout(720_000);
@@ -145,16 +145,16 @@ test('four browsers: share link, host approves, seats, 20 hands; results in bb; 
   await host.getByRole('button', { name: 'Yes, end the game' }).click();
   let total = 0;
   for (const p of all) {
-    const rows = p.getByTestId('room-summary').locator('li');
-    await expect(rows).toHaveCount(4);
-    const text = await p.getByTestId('room-summary').innerText();
-    expect(text).not.toMatch(/\$|owe|pay|settle/i);
+    const summary = p.getByTestId('room-summary');
+    await expect(summary.locator('tbody tr')).toHaveCount(4);
+    // The chip count is play money only: no currency, and no "who owes whom".
+    expect(await summary.innerText()).not.toMatch(/\$|owe|pay|settle/i);
     if (p === host)
-      for (const line of await rows.allInnerTexts())
-        total += Number(line.match(/([+-]?\d+\.\d) bb/)![1]);
+      for (const cell of await summary.getByTestId('ledger-net').allInnerTexts())
+        total += Number(cell.replace(/,/g, ''));
   }
-  // Results are rounded to 0.1bb each, so the total is within rounding of zero.
-  expect(Math.abs(total)).toBeLessThanOrEqual(0.3);
+  // Chips only move between players, so the net results add up to zero.
+  expect(total).toBe(0);
 
   await host.getByRole('link', { name: 'History' }).click();
   await expect(host.getByTestId('room-badge').first()).toBeVisible();

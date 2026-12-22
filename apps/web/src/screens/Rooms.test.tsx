@@ -47,6 +47,7 @@ const players = (): RoomPlayerInfo[] =>
     connected: true,
     timeBankLeftSec: 60,
     rebuyRequested: false,
+    rebuys: seat,
   }));
 
 /** A two-player room hand, dealt with the engine, as the server would run it. */
@@ -192,6 +193,51 @@ describe('Rooms screens', () => {
     expect(server.sent[0]).toMatchObject({ t: 'join', code: CODE, nickname: 'Amy' });
     server.push({ t: 'waiting' });
     expect(await screen.findByText('Waiting for the host')).toBeTruthy();
+  });
+
+  it('the room shows a chip count: rebuys, chips in, stack and net for each seated player', async () => {
+    const server = fakeServer();
+    await inRoom(server);
+    const ledger = within(screen.getByTestId('room-ledger'));
+    const rows = ledger.getAllByRole('row').slice(1);
+    expect(rows.map((r) => r.textContent)).toEqual([
+      'Ricky030,00030,0000',
+      'Amy160,00030,000-30,000',
+    ]);
+    fireEvent.click(screen.getByRole('button', { name: 'Big blinds (e.g. 100bb)' }));
+    expect(within(screen.getByTestId('room-ledger')).getAllByRole('row')[2]!.textContent).toBe(
+      'Amy1200bb100bb-100bb',
+    );
+    server.push({
+      t: 'summary',
+      results: [
+        {
+          playerId: 'p0',
+          nickname: 'Ricky',
+          rebuys: 0,
+          chipsIn: 30000,
+          stack: 60000,
+          net: 30000,
+          bb: 100,
+        },
+        {
+          playerId: 'p1',
+          nickname: 'Amy',
+          rebuys: 1,
+          chipsIn: 60000,
+          stack: 30000,
+          net: -30000,
+          bb: -100,
+        },
+      ],
+    });
+    const summary = within(await screen.findByTestId('room-summary'));
+    expect(summary.getAllByRole('row').map((r) => r.textContent)).toEqual([
+      'PlayerRebuysChips inStackNetNet (bb)',
+      'Ricky030,00060,000+30,000+100.0',
+      'Amy160,00030,000-30,000-100.0',
+    ]);
+    expect(screen.getByText(/nothing is owed/)).toBeTruthy();
   });
 
   it('the coach cannot be opened in a room by button, shortcut (C) or settings', async () => {
