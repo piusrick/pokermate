@@ -40,6 +40,7 @@ import {
 import type { StoredHand } from './summary';
 import { addCounts, EMPTY_COUNTS, handCounts, positionOf, type StatCounts } from '@pokermate/stats';
 import { encodeAdvice, heroAdvice } from '../coach/advice';
+import { newId } from '../lib/newId';
 
 export { HERO_SEAT };
 
@@ -55,7 +56,7 @@ export interface GameDeps {
 const defaultDeps = (): GameDeps => ({
   runner: defaultRunner(),
   wait: (ms) => (ms <= 0 ? Promise.resolve() : new Promise((r) => setTimeout(r, ms))),
-  uuid: () => crypto.randomUUID(),
+  uuid: () => newId(),
   now: () => new Date().toISOString(),
   seed: generateSeed,
 });

@@ -72,7 +72,8 @@
     "stackChips": "{{chips}} chips ({{bb}}bb)",
     "blinds": "Blinds {{sb}}/{{bb}}",
     "chatter": "Dealer and table talk",
-    "chatterHint": "A dealer prompts you on your turn and the bots chat now and then."
+    "chatterHint": "A dealer prompts you on your turn and the bots chat now and then.",
+    "startFailed": "The game could not start. Reload the page and try again."
   },
   "bots": {
     "profiles": {

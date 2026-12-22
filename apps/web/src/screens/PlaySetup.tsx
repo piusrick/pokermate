@@ -40,6 +40,7 @@ export function PlaySetup() {
     });
   });
   const [starting, setStarting] = useState(false);
+  const [startFailed, setStartFailed] = useState(false);
   const coachMode = useCoachSettings((s) => s.mode);
   const setCoachMode = useCoachSettings((s) => s.setMode);
   useEffect(() => {
@@ -49,7 +50,15 @@ export function PlaySetup() {
 
   const start = async () => {
     setStarting(true);
-    await useGame.getState().startSession(setup);
+    setStartFailed(false);
+    try {
+      await useGame.getState().startSession(setup);
+    } catch (e) {
+      console.error(e);
+      setStarting(false);
+      setStartFailed(true);
+      return;
+    }
     void navigate('/play/table');
   };
 
@@ -239,6 +248,11 @@ export function PlaySetup() {
         >
           {t('setup.start')}
         </button>
+        {startFailed && (
+          <p role="alert" className="text-sm font-semibold text-red-700">
+            {t('setup.startFailed')}
+          </p>
+        )}
       </form>
     </div>
   );

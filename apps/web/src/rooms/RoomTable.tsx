@@ -10,6 +10,7 @@ import { TableView } from '../table/TableView';
 import { HostPanel } from './HostPanel';
 import { Ledger } from './Ledger';
 import { PanelTabs } from '../table/PanelTabs';
+import { copyText } from '../lib/copyText';
 import { useRoom } from './store';
 
 const DISPLAY_KEY = 'pokermate.roomDisplay';
@@ -84,12 +85,7 @@ export function RoomTable() {
   };
 
   const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(link);
-      setCopied(true);
-    } catch {
-      setCopied(false);
-    }
+    setCopied(await copyText(link));
   };
   const chooseDisplay = (d: AmountDisplay) => {
     setDisplay(d);

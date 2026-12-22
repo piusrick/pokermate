@@ -72,7 +72,8 @@
     "stackChips": "{{chips}} 籌碼（{{bb}}bb）",
     "blinds": "盲注 {{sb}}/{{bb}}",
     "chatter": "荷官與牌桌聊天",
-    "chatterHint": "輪到你時荷官會提示你，機器人也會偶爾聊幾句。"
+    "chatterHint": "輪到你時荷官會提示你，機器人也會偶爾聊幾句。",
+    "startFailed": "牌局無法開始。請重新整理頁面後再試一次。"
   },
   "bots": {
     "profiles": {
