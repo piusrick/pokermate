@@ -64,7 +64,7 @@ export function Seat({
               <Card
                 key={c}
                 card={c}
-                size={compact ? (isHero ? 'md' : 'sm') : isHero ? 'lg' : 'md'}
+                size={compact ? (isHero ? 'md' : 'xs') : isHero ? 'lg' : 'md'}
                 dim={player.folded}
                 deal
               />
@@ -123,13 +123,21 @@ export function Seat({
               ) : (
                 <div className="text-xs text-muted">{t('table.folded')}</div>
               ))}
-            {player.allIn && (
+            {player.allIn && !(compact && won > 0) && (
               <div className="text-xs font-semibold text-red-700">{t('table.allIn')}</div>
             )}
             {thinking && <div className="text-xs text-muted">{t('table.thinking')}</div>}
             {won > 0 && (
               <div className="text-xs font-semibold text-amber-700">
-                {t('table.wins', { amount: fmt(won) })}
+                {compact ? (
+                  // A crowded phone table has no room for "Wins 150,300"; show "+150,300".
+                  <>
+                    <span aria-hidden="true">+{fmt(won)}</span>
+                    <span className="sr-only">{t('table.wins', { amount: fmt(won) })}</span>
+                  </>
+                ) : (
+                  t('table.wins', { amount: fmt(won) })
+                )}
               </div>
             )}
           </div>

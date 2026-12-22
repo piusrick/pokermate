@@ -25,10 +25,12 @@ export function TableView({ view, tableSize, botProfiles, thinking, remark = nul
   const shape =
     compact === 'portrait'
       ? {
-          box: 'relative mx-auto my-2 aspect-[4/5] w-full',
+          // Nine or ten seats need a taller oval so the seats down each side do not touch.
+          box: `relative mx-auto my-2 w-full ${tableSize >= 9 ? 'aspect-[2/3]' : 'aspect-[4/5]'}`,
           felt: 'absolute inset-x-[10%] inset-y-[8%] rounded-[50%] border-[6px]',
-          seat: { x: 37, y: 41 },
+          seat: { x: tableSize >= 9 ? 40 : 37, y: 41 },
           bet: { x: 22, y: 26 },
+          heroGap: (40 * Math.PI) / 180,
         }
       : compact === 'landscape'
         ? {
@@ -36,12 +38,14 @@ export function TableView({ view, tableSize, botProfiles, thinking, remark = nul
             felt: 'absolute inset-x-[12%] inset-y-[10%] rounded-[50%] border-[6px]',
             seat: { x: 42, y: 37 },
             bet: { x: 27, y: 23 },
+            heroGap: 0,
           }
         : {
             box: 'relative mx-auto my-12 aspect-[16/10] w-full max-w-4xl',
             felt: 'absolute inset-[9%] rounded-[50%] border-[10px]',
             seat: undefined,
             bet: { x: 27, y: 22 },
+            heroGap: 0,
           };
   const posOf = positions(view);
   const streetBets = view.players.reduce((a, p) => a + p.committed, 0);
@@ -81,8 +85,8 @@ export function TableView({ view, tableSize, botProfiles, thinking, remark = nul
               0,
             )
           : 0;
-        const pos = seatPosition(p.seat, tableSize, shape.seat, hero);
-        const betPos = seatPosition(p.seat, tableSize, shape.bet, hero);
+        const pos = seatPosition(p.seat, tableSize, shape.seat, hero, shape.heroGap);
+        const betPos = seatPosition(p.seat, tableSize, shape.bet, hero, shape.heroGap);
         const profileId = botProfiles[p.seat];
         return (
           <div key={p.seat}>

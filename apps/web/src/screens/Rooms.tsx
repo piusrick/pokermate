@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
 import { normaliseCode } from '@pokermate/protocol';
@@ -15,6 +15,8 @@ export function Rooms() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { code: linkCode = '' } = useParams();
+  // The lobby opens with two choices; an invite link goes straight to the join form.
+  const [choice, setChoice] = useState<'create' | 'join' | null>(null);
   const phase = useRoom((s) => s.phase);
   const error = useRoom((s) => s.error);
   const code = useRoom((s) => s.code);
@@ -124,6 +126,7 @@ export function Rooms() {
   }
 
   // Lobby.
+  const shown = linkCode ? 'join' : choice;
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-5 p-4 sm:p-6">
       <header>
@@ -132,18 +135,47 @@ export function Rooms() {
         <p className="mt-2 text-sm text-muted">{t('rooms.offline')}</p>
       </header>
       {errorNote}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <JoinRoom
-          key={linkCode}
-          initialCode={normaliseCode(linkCode)}
-          onJoin={(c, name, password) => useRoom.getState().join(c, name, password)}
-        />
-        <CreateRoom
-          onCreate={(name, settings, password) =>
-            useRoom.getState().create(name, settings, password)
-          }
-        />
-      </div>
+      {shown === null ? (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2" data-testid="room-choice">
+          <button
+            type="button"
+            onClick={() => setChoice('create')}
+            className="flex min-h-24 flex-col items-start justify-center gap-1 rounded-2xl bg-accent px-5 py-4 text-left text-white shadow hover:bg-accent-deep"
+          >
+            <span className="text-xl font-bold">{t('rooms.create.title')}</span>
+            <span className="text-sm">{t('rooms.choice.createHint')}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setChoice('join')}
+            className="flex min-h-24 flex-col items-start justify-center gap-1 rounded-2xl bg-amber-100 px-5 py-4 text-left text-amber-900 shadow ring-1 ring-amber-200 hover:bg-amber-200"
+          >
+            <span className="text-xl font-bold">{t('rooms.join.title')}</span>
+            <span className="text-sm">{t('rooms.choice.joinHint')}</span>
+          </button>
+        </div>
+      ) : (
+        <div className="flex flex-col gap-3">
+          {!linkCode && (
+            <button type="button" className={`${quiet} self-start`} onClick={() => setChoice(null)}>
+              {t('rooms.choice.back')}
+            </button>
+          )}
+          {shown === 'join' ? (
+            <JoinRoom
+              key={linkCode}
+              initialCode={normaliseCode(linkCode)}
+              onJoin={(c, name, password) => useRoom.getState().join(c, name, password)}
+            />
+          ) : (
+            <CreateRoom
+              onCreate={(name, settings, password) =>
+                useRoom.getState().create(name, settings, password)
+              }
+            />
+          )}
+        </div>
+      )}
       <section className={section} aria-labelledby="hosted-title">
         <h2 id="hosted-title" className="mb-3 text-lg font-semibold text-ink">
           {t('rooms.hosted.title')}

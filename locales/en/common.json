@@ -73,7 +73,8 @@
     "blinds": "Blinds {{sb}}/{{bb}}",
     "chatter": "Dealer and table talk",
     "chatterHint": "A dealer prompts you on your turn and the bots chat now and then.",
-    "startFailed": "The game could not start. Reload the page and try again."
+    "startFailed": "The game could not start. Reload the page and try again.",
+    "starting": "Starting…"
   },
   "bots": {
     "profiles": {
@@ -1016,6 +1017,11 @@
       "net": "Net",
       "netBb": "Net (bb)",
       "note": "Play-money chips only. The count updates when each hand ends. Nothing is owed or paid."
+    },
+    "choice": {
+      "createHint": "Host a game and invite friends with a link.",
+      "joinHint": "Use the code or link the host sent you.",
+      "back": "Back"
     }
   }
 }

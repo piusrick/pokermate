@@ -45,7 +45,9 @@ export function Card({
     size === 'lg'
       ? 'h-20 w-14 text-2xl sm:h-24 sm:w-16 sm:text-3xl'
       : size === 'xs'
-        ? 'h-6 w-4 text-[10px]'
+        ? card
+          ? 'h-9 w-6 text-sm'
+          : 'h-6 w-4'
         : size === 'sm'
           ? 'h-11 w-8 text-base'
           : 'h-14 w-10 text-lg sm:h-16 sm:w-12 sm:text-xl';

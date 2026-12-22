@@ -131,8 +131,10 @@ for (const [lang, label] of [
 
     const host = await player(browser, lang);
     await host.goto('/rooms');
-    await expect(host.locator('form[aria-labelledby=create-title]')).toBeVisible();
     await check(host, 'lobby');
+    await host.getByTestId('room-choice').getByRole('button').first().click();
+    await expect(host.locator('form[aria-labelledby=create-title]')).toBeVisible();
+    await check(host, 'create form');
     const form = host.locator('form[aria-labelledby=create-title]');
     await form.locator('input').first().fill('Ricky');
     await form.locator('button[type=submit]').click();

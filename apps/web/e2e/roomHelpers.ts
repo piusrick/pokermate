@@ -29,6 +29,7 @@ export function framesOf(page: Page): string[] {
 
 export async function createRoom(host: Page, nickname: string): Promise<string> {
   await host.goto('/rooms');
+  await host.getByRole('button', { name: /^Create a room/ }).click();
   const form = host.locator('form[aria-labelledby=create-title]');
   await form.getByLabel('Your nickname').fill(nickname);
   await form.getByRole('button', { name: 'Create room' }).click();
