@@ -264,7 +264,8 @@ export class Room {
     const p = this.tablePlayer(m);
     if (!p || p.stack > 0) return 'notNow';
     if (this.settings.rebuy === 'off') return 'rebuyOff';
-    if (this.settings.rebuy === 'auto') return this.giveRebuy(m);
+    // Automatic rebuys, and the host's own (the host is the one who approves), need no request.
+    if (this.settings.rebuy === 'auto' || m.playerId === this.hostId) return this.giveRebuy(m);
     m.rebuyRequested = true;
     this.broadcastRoom();
     return null;

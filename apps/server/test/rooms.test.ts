@@ -348,6 +348,34 @@ describe('host controls', () => {
     }
   });
 
+  it("the host's own rebuy needs no approval (the host is the one who approves)", () => {
+    const h = new Harness();
+    const { host, players } = h.table(2, { rebuy: 'hostApproval' });
+    let guard = 0;
+    while (h.room.table.players.every((p) => p.stack > 0) && guard++ < 200) {
+      const legal = h.room.legal();
+      if (!legal) {
+        h.clock.advance(0);
+        continue;
+      }
+      const action = legal.allIn
+        ? { type: 'allIn', to: legal.allIn.to }
+        : { type: 'call', amount: legal.call!.amount };
+      h.actor(players).say({ t: 'act', handId: h.room.hand!.config.meta.id, action });
+    }
+    const hostSeat = h.seatOf(host);
+    const hostBust = h.room.table.players.find((p) => p.seat === hostSeat)!.stack === 0;
+    const bust = hostBust ? host : players.find((p) => p !== host)!;
+    bust.say({ t: 'rebuy' });
+    const stack = h.room.table.players.find((p) => p.seat === h.seatOf(bust))!.stack;
+    // A busted host is topped up at once; a busted guest still waits for the host.
+    expect(stack).toBe(hostBust ? 30_000 : 0);
+    if (!hostBust) {
+      host.say({ t: 'host', cmd: 'approveRebuy', target: bust.playerId! });
+      expect(h.room.table.players.find((p) => p.seat === h.seatOf(bust))!.stack).toBe(30_000);
+    }
+  });
+
   it('ending the game shows everyone the result in big blinds only', () => {
     const h = new Harness();
     const { host, players } = h.table(3);
