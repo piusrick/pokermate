@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "pnpm --filter @pokermate/web dev",
+    "dev:rooms": "pnpm --filter @pokermate/server dev",
     "build": "pnpm -r build",
     "lint": "eslint .",
     "typecheck": "pnpm -r typecheck",

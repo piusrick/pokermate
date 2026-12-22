@@ -38,10 +38,6 @@
     "oddsMistakes_other": "有 {{count}} 道賠率錯題待複習",
     "oddsMistakes_one": "有 {{count}} 道賠率錯題待複習"
   },
-  "comingSoon": {
-    "title": "即將推出",
-    "body": "{{screen}} 將在之後的更新推出。現在可以先在「對局」玩一局。"
-  },
   "setup": {
     "title": "與機器人對局",
     "tableSize": "牌桌人數",
@@ -871,5 +867,144 @@
     "available": "PokerMate 新版本已就緒。",
     "reload": "重新載入",
     "later": "稍後"
+  },
+  "rooms": {
+    "title": "私人房間",
+    "intro": "用遊戲籌碼和朋友對戰。朋友憑房間代碼加入，每個人都要你核准。",
+    "rules": "房間僅限遊戲幣。籌碼沒有價值，房間絕不能用來結算真錢牌局。",
+    "offline": "房間需要連線到房間伺服器。",
+    "connecting": "連線中…",
+    "create": {
+      "title": "建立房間",
+      "nickname": "你的暱稱",
+      "tableSize": "座位數",
+      "smallBlind": "小盲注（籌碼）",
+      "bigBlind": "大盲注（籌碼）",
+      "stack": "起始籌碼",
+      "timer": "行動計時（秒）",
+      "timeBank": "時間庫（秒）",
+      "rebuy": "重新買入",
+      "rebuyOff": "不允許",
+      "rebuyHost": "每次由我核准",
+      "rebuyAuto": "自動",
+      "joinRule": "牌局進行中加入的玩家",
+      "joinWait": "等到大盲位再入局",
+      "joinPost": "補一個大盲注立即入局",
+      "idle": "閒置多少分鐘後關閉",
+      "historyDays": "房間關閉後保留牌局（天）",
+      "password": "房間密碼（選填）",
+      "passwordHint": "房間代碼之外的第二道檢查。",
+      "submit": "建立房間",
+      "problem": "請檢查：{{field}}"
+    },
+    "join": {
+      "title": "加入房間",
+      "code": "房間代碼",
+      "codeHint": "房主給你的 6 位字母和數字。",
+      "nickname": "你的暱稱",
+      "password": "房間密碼（如房主有設定）",
+      "adult": "我已年滿 18 歲",
+      "stored": "房間伺服器會儲存你的暱稱、房間設定和房間牌局，並依房主的選擇在房間關閉後 30 到 90 天刪除。不儲存其他資料。",
+      "submit": "申請加入"
+    },
+    "hosted": {
+      "title": "我建立的房間",
+      "open": "開啟 {{code}}",
+      "none": "還沒有房間。"
+    },
+    "waiting": {
+      "title": "等待房主核准",
+      "body": "房主已收到你的申請。核准後你就會看到牌桌。",
+      "cancel": "取消申請"
+    },
+    "declined": "房主拒絕了你的申請。",
+    "removed": "房主已將你移出房間。",
+    "closed": "這個房間已關閉。",
+    "backToRooms": "返回房間",
+    "errors": {
+      "badMessage": "出錯了，請再試一次。",
+      "tooBig": "出錯了，請再試一次。",
+      "badCode": "沒有開放中的房間使用這個代碼。",
+      "roomClosed": "這個房間已關閉。",
+      "badPassword": "密碼不正確。",
+      "rateLimited": "錯誤次數太多，請等一分鐘。",
+      "badNickname": "請輸入暱稱。",
+      "badSettings": "這些房間設定不允許。",
+      "notInRoom": "你不在這個房間裡。",
+      "notHost": "只有房主可以這樣做。",
+      "seatTaken": "這個座位已有人。",
+      "badSeat": "請先選擇座位。",
+      "notYourTurn": "還沒輪到你。",
+      "oldHand": "這手牌已經結束。",
+      "illegalAction": "現在不能這樣操作。",
+      "rebuyOff": "這個房間不允許重新買入。",
+      "notNow": "現在不能這樣做。",
+      "unknownKey": "這個瀏覽器不在那個房間裡。",
+      "offline": "連不上房間伺服器，正在重試…",
+      "noServer": "無法連線到房間伺服器。請確認它正在執行，然後再試一次。"
+    },
+    "table": {
+      "code": "房間代碼 {{code}}",
+      "copyLink": "複製邀請連結",
+      "copied": "連結已複製",
+      "status": {
+        "waiting": "等待房主開始",
+        "running": "牌局進行中",
+        "paused": "房主已暫停",
+        "ended": "牌局結束"
+      },
+      "pickSeat": "選擇座位",
+      "sitHere": "坐 {{n}} 號座位",
+      "sitOut": "暫時離開",
+      "back": "我回來了",
+      "rebuy": "重新買入",
+      "rebuyAsked": "已申請重新買入",
+      "leave": "離開房間",
+      "timeLeft": "{{name}}：{{s}} 秒",
+      "timeBank": "{{name}}：{{s}} 秒（時間庫）",
+      "noHand": "至少兩位玩家入座後開始下一手牌。",
+      "waitingBb": "等待大盲位",
+      "sittingOut": "暫時離開",
+      "away": "已斷線",
+      "show": "金額顯示為",
+      "players": "玩家",
+      "emoji": "傳送表情",
+      "noCoach": "私人房間中教練已關閉，確保牌局公平。"
+    },
+    "host": {
+      "title": "房主控制",
+      "start": "開始牌局",
+      "pause": "暫停",
+      "resume": "繼續",
+      "end": "結束牌局",
+      "endConfirm": "現在結束牌局？所有人都會看到結果。",
+      "endYes": "確定，結束遊戲",
+      "endNo": "繼續玩",
+      "requests": "加入申請",
+      "noRequests": "沒有人在等待。",
+      "approve": "核准 {{name}}",
+      "decline": "拒絕 {{name}}",
+      "remove": "移出 {{name}}",
+      "approveRebuy": "核准 {{name}} 重新買入",
+      "blinds": "下一手起的盲注",
+      "setBlinds": "修改盲注",
+      "nextBlinds": "下一手：{{sb}}/{{bb}}"
+    },
+    "summary": {
+      "title": "結果",
+      "intro": "每位玩家的籌碼和結果。僅為遊戲幣：不涉及任何欠款。",
+      "history": "你的房間牌局已存入歷史紀錄，標記為「房間」。"
+    },
+    "badge": "房間",
+    "ledger": {
+      "title": "籌碼統計",
+      "player": "玩家",
+      "rebuys": "重買次數",
+      "chipsIn": "投入籌碼",
+      "stack": "目前籌碼",
+      "net": "淨結果",
+      "netBb": "淨結果（bb）",
+      "note": "僅為遊戲籌碼。每手牌結束後更新。不涉及任何欠款。"
+    }
   }
 }

@@ -103,8 +103,10 @@ describe('hand replayer', () => {
     await screen.findByText('Hand replayer');
     expect(screen.queryByRole('button', { name: 'Play from here' })).toBeNull();
     for (let i = 0; i < at; i++) fireEvent.keyDown(window, { key: 'ArrowRight' });
+    // Under a loaded test run the step change can land a moment later.
+    const play = await screen.findByRole('button', { name: 'Play from here' });
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Play from here' }));
+      fireEvent.click(play);
     });
     // Starting the practice hand saves to the database and runs the bots, which can take
     // longer than waitFor's 1-second default when the whole suite runs in parallel.

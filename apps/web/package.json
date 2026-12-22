@@ -15,6 +15,7 @@
     "@pokermate/coach": "workspace:*",
     "@pokermate/engine": "workspace:*",
     "@pokermate/equity": "workspace:*",
+    "@pokermate/protocol": "workspace:*",
     "@pokermate/shared": "workspace:*",
     "@pokermate/stats": "workspace:*",
     "@pokermate/trainer": "workspace:*",

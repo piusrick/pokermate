@@ -1,7 +1,6 @@
 import { lazy } from 'react';
 import { Route, Routes } from 'react-router';
 import { Layout } from './app/Layout';
-import { ComingSoon } from './screens/ComingSoon';
 import { Home } from './screens/Home';
 import { FirstRun } from './screens/FirstRun';
 import { useSettings } from './settings/store';
@@ -31,6 +30,7 @@ const Stats = lazy(() => import('./screens/Stats').then((m) => ({ default: m.Sta
 const TableScreen = lazy(() =>
   import('./screens/TableScreen').then((m) => ({ default: m.TableScreen })),
 );
+const Rooms = lazy(() => import('./screens/Rooms').then((m) => ({ default: m.Rooms })));
 const Settings = lazy(() => import('./screens/Settings').then((m) => ({ default: m.Settings })));
 const About = lazy(() => import('./screens/About').then((m) => ({ default: m.About })));
 
@@ -55,7 +55,8 @@ export function App() {
           <Route path="play" element={<PlaySetup />} />
           <Route path="play/table" element={<TableScreen />} />
           <Route path="play/summary/:id" element={<SessionSummary />} />
-          <Route path="rooms" element={<ComingSoon screenKey="nav.rooms" />} />
+          <Route path="rooms" element={<Rooms />} />
+          <Route path="rooms/:code" element={<Rooms />} />
           <Route path="drills" element={<DrillsHub />} />
           <Route path="drills/preflop" element={<PreflopDrill />} />
           <Route path="drills/odds" element={<OddsDrill />} />

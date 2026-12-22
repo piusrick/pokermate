@@ -264,7 +264,8 @@ export class Room {
     const p = this.tablePlayer(m);
     if (!p || p.stack > 0) return 'notNow';
     if (this.settings.rebuy === 'off') return 'rebuyOff';
-    if (this.settings.rebuy === 'auto') return this.giveRebuy(m);
+    // Automatic rebuys, and the host's own (the host is the one who approves), need no request.
+    if (this.settings.rebuy === 'auto' || m.playerId === this.hostId) return this.giveRebuy(m);
     m.rebuyRequested = true;
     this.broadcastRoom();
     return null;
@@ -547,7 +548,15 @@ export class Room {
       .map((m) => {
         const stack = m.removedWith ?? this.tablePlayer(m)?.stack ?? 0;
         const net = stack - m.buyIns * this.settings.startingStack;
-        return { playerId: m.playerId, nickname: m.nickname, bb: Math.round((net / bb) * 10) / 10 };
+        return {
+          playerId: m.playerId,
+          nickname: m.nickname,
+          bb: Math.round((net / bb) * 10) / 10,
+          rebuys: m.buyIns - 1,
+          chipsIn: m.buyIns * this.settings.startingStack,
+          stack,
+          net,
+        };
       });
     this.broadcastRoom();
     this.broadcast({ t: 'summary', results });
@@ -618,6 +627,7 @@ export class Room {
           connected: m.conns.size > 0,
           timeBankLeftSec: Math.round(m.bankMs / 1000),
           rebuyRequested: m.rebuyRequested,
+          rebuys: Math.max(0, m.buyIns - 1),
         };
       });
   }

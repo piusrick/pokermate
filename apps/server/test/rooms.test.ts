@@ -309,19 +309,24 @@ describe('host controls', () => {
   it('rebuy follows the rule: off, host approval or automatic', () => {
     for (const rule of ['off', 'hostApproval', 'auto'] as const) {
       const h = new Harness();
-      const { host, players } = h.table(2, { rebuy: rule });
-      // Seat 1 shoves and seat 0 calls until someone busts.
+      const { host, players } = h.table(3, { rebuy: rule });
+      // The host folds (or checks); the two guests shove and call until one of them busts.
       let guard = 0;
-      while (h.room.table.players.every((p) => p.stack > 0) && guard++ < 200) {
+      while (h.room.table.players.every((p) => p.stack > 0) && guard++ < 300) {
         const legal = h.room.legal();
         if (!legal) {
           h.clock.advance(0);
           continue;
         }
         const who = h.actor(players);
-        const action = legal.allIn
-          ? { type: 'allIn', to: legal.allIn.to }
-          : { type: 'call', amount: legal.call!.amount };
+        const action =
+          who === host
+            ? legal.canCheck
+              ? { type: 'check' }
+              : { type: 'fold' }
+            : legal.allIn
+              ? { type: 'allIn', to: legal.allIn.to }
+              : { type: 'call', amount: legal.call!.amount };
         who.say({ t: 'act', handId: h.room.hand!.config.meta.id, action });
       }
       const bust = players.find(
@@ -343,21 +348,79 @@ describe('host controls', () => {
       ).toBe(true);
       host.say({ t: 'host', cmd: 'approveRebuy', target: bust!.playerId! });
       expect(h.room.table.players.find((p) => p.seat === h.seatOf(bust!))!.stack).toBe(30_000);
+      // Everyone sees how many rebuys each player has had, and the end results keep the count.
+      const info = (c: typeof host) =>
+        c.last('room')!.players.find((p) => p.playerId === bust!.playerId)!;
+      expect(info(host).rebuys).toBe(1);
+      expect(info(bust!).rebuys).toBe(1);
+      host.say({ t: 'host', cmd: 'end' });
+      expect(host.last('summary')!.results.find((r) => r.playerId === bust!.playerId)!.rebuys).toBe(
+        1,
+      );
       const { onTable, bought } = h.room.chipsAccounted();
       expect(onTable).toBe(bought);
     }
   });
 
-  it('ending the game shows everyone the result in big blinds only', () => {
+  it("the host's own rebuy needs no approval (the host is the one who approves)", () => {
+    const h = new Harness();
+    const { host, players } = h.table(2, { rebuy: 'hostApproval' });
+    let guard = 0;
+    while (h.room.table.players.every((p) => p.stack > 0) && guard++ < 200) {
+      const legal = h.room.legal();
+      if (!legal) {
+        h.clock.advance(0);
+        continue;
+      }
+      const action = legal.allIn
+        ? { type: 'allIn', to: legal.allIn.to }
+        : { type: 'call', amount: legal.call!.amount };
+      h.actor(players).say({ t: 'act', handId: h.room.hand!.config.meta.id, action });
+    }
+    const hostSeat = h.seatOf(host);
+    const hostBust = h.room.table.players.find((p) => p.seat === hostSeat)!.stack === 0;
+    const bust = hostBust ? host : players.find((p) => p !== host)!;
+    bust.say({ t: 'rebuy' });
+    const stack = h.room.table.players.find((p) => p.seat === h.seatOf(bust))!.stack;
+    // A busted host is topped up at once; a busted guest still waits for the host.
+    expect(stack).toBe(hostBust ? 30_000 : 0);
+    if (!hostBust) {
+      host.say({ t: 'host', cmd: 'approveRebuy', target: bust.playerId! });
+      expect(h.room.table.players.find((p) => p.seat === h.seatOf(bust))!.stack).toBe(30_000);
+    }
+  });
+
+  it('ending the game shows everyone the chip ledger: rebuys, chips in, final stack, net in chips and bb', () => {
     const h = new Harness();
     const { host, players } = h.table(3);
     for (let i = 0; i < 5; i++) playHand(h, players);
+    const stacks = new Map(
+      players.map((p) => [
+        p.playerId,
+        h.room.table.players.find((x) => x.seat === h.seatOf(p))!.stack,
+      ]),
+    );
     host.say({ t: 'host', cmd: 'end' });
     for (const p of players) {
       const s = p.last('summary')!;
       expect(s.results).toHaveLength(3);
-      expect(s.results.reduce((a, r) => a + r.bb, 0)).toBeCloseTo(0, 5);
-      expect(Object.keys(s.results[0]!).sort()).toEqual(['bb', 'nickname', 'playerId']);
+      expect(Object.keys(s.results[0]!).sort()).toEqual([
+        'bb',
+        'chipsIn',
+        'net',
+        'nickname',
+        'playerId',
+        'rebuys',
+        'stack',
+      ]);
+      for (const r of s.results) {
+        expect(r.chipsIn).toBe((r.rebuys + 1) * 30_000);
+        expect(r.stack).toBe(stacks.get(r.playerId));
+        expect(r.net).toBe(r.stack - r.chipsIn);
+        expect(r.bb).toBe(Math.round((r.net / 300) * 10) / 10);
+      }
+      // Chips only move between players.
+      expect(s.results.reduce((a, r) => a + r.net, 0)).toBe(0);
     }
   });
 });

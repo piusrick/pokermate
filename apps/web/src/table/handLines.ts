@@ -1,22 +1,27 @@
 import { useTranslation } from 'react-i18next';
+import { useContext } from 'react';
+import type { Card } from '@pokermate/shared';
 import type { HandState } from '@pokermate/engine';
-import { HERO_SEAT } from '../game/setup';
-import { cardText, useFormatAmount, useSeatName } from './format';
+import { cardText, HeroSeatContext, useFormatAmount, useSeatName } from './format';
+
+/** What the hand log needs: a full hand, or what one player saw (their own cards and shown cards). */
+export type LogHand = Pick<HandState, 'posts' | 'actions' | 'board' | 'bigBlind' | 'result'> & {
+  players: readonly { seat: number; hole: readonly Card[] }[];
+};
 
 /** "flush Ah 9h 7h 4h 2h" -> "flush" (the engine's language-neutral hand text). */
 export function handCategoryKey(winningHand: string | undefined): string | null {
   return winningHand ? (winningHand.split(' ')[0] ?? null) : null;
 }
 
-export function useHandLines(hand: HandState): string[] {
+export function useHandLines(hand: LogHand): string[] {
   const { t } = useTranslation();
   const fmt = useFormatAmount(hand.bigBlind);
   const name = useSeatName();
+  const hero = useContext(HeroSeatContext);
   // The hero gets their own wording ("You fold", not "You folds").
   const say = (seat: number, key: string, values: Record<string, string> = {}) =>
-    seat === HERO_SEAT
-      ? t(`log.you.${key}`, values)
-      : t(`log.${key}`, { name: name(seat), ...values });
+    seat === hero ? t(`log.you.${key}`, values) : t(`log.${key}`, { name: name(seat), ...values });
   const lines: string[] = [];
   for (const p of hand.posts) {
     lines.push(say(p.seat, p.kind, { amount: fmt(p.amount) }));

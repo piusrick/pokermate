@@ -23,7 +23,7 @@ Working rules for Claude Code on PokerMate, a play-money No-Limit Hold'em practi
 Needs Node.js 22.12 or later (CI uses Node 26, see `.nvmrc`) and pnpm 12 (`npm install -g pnpm@12`).
 
 - Install: `pnpm install`
-- Dev server: `pnpm dev` (web app at http://localhost:5173)
+- Dev server: `pnpm dev` (web app at http://localhost:5173); for private rooms also run `pnpm dev:rooms` (room server on port 8080, `/ws` is passed on to it)
 - Build: `pnpm build`
 - Lint: `pnpm lint`
 - Type-check: `pnpm typecheck`
@@ -39,16 +39,18 @@ Before saying a task is finished, run `pnpm format:check && pnpm lint && pnpm ty
 
 - `apps/web`: React + Vite app. Translations come from `locales/<lng>/common.json` (`en`, `zh-Hans`, `zh-Hant`).
   - Only the language in use is loaded (`src/i18n.ts`: `loadBundle`, `switchLanguage`); unit tests use every bundle from `src/allLocales.ts`. Mainland terms banned in Traditional Chinese are listed in `data/locales/tw-terms.json`.
-  - `src/app` layout and sidebar; `src/screens` Home, PlaySetup, TableScreen, SessionSummary, History, Replayer, Stats, DrillsHub, PreflopDrill, OddsDrill, RangeEditor, EquityCalculator, SpotAnalyser, Settings, About, FirstRun, ComingSoon (all but Home load on demand); `src/table` table components and keyboard shortcuts.
+  - `src/app` layout and sidebar; `src/screens` Home, PlaySetup, TableScreen, SessionSummary, History, Replayer, Stats, DrillsHub, PreflopDrill, OddsDrill, RangeEditor, EquityCalculator, SpotAnalyser, Settings, About, FirstRun, Rooms (all but Home load on demand); `src/table` table components and keyboard shortcuts.
   - `src/settings` preferences store, theme, sounds (Web Audio), backup/import/reset; `src/sw` service worker registration and the "update available" note (production builds only). The built page has a Content Security Policy (`CSP` in `vite.config.ts`).
   - `src/drills` also has the equity calculator runner (`equityCalc.ts`, worker in `src/workers/equity.worker.ts`), the spot analyser (`spot.ts`) and the odds mistakes queue (`mistakes.ts`).
   - `src/coach` coach panel, advice recording and the coach mode setting; `src/drills` preflop and odds drill logic, the range grid, range packs (`useRangePacks`: the pack the coach uses) and drill deps (`setDrillDeps` in tests).
   - `src/history` filters and export; `src/replayer` replay steps and views; `src/stats` winnings chart, drill accuracy and stats helpers.
+  - `src/rooms` private rooms: `store.ts` (Zustand `useRoom`, one WebSocket that resumes by itself; `setRoomDeps` in tests), `socket.ts`, `key.ts` (browser key, active room, rooms I host in localStorage), `history.ts` (room hands saved as the player's copy, `notRoomHands`), CreateRoom, JoinRoom, HostPanel, RoomTable. `HeroSeatContext` in `src/table/format.ts` puts the player's own seat at the bottom.
   - `src/game/store.ts` Zustand game store (runs the engine and bots, saves after every action); `src/game` also has setup, bet presets and summary maths.
   - `src/db` Dexie database (sessions, hands, settings, current, ranges, drillAttempts, reviewQueue); `src/workers/bot.worker.ts` runs bot decisions.
   - `src/db` schema is version 4 (preferences live in the settings record).
-  - Unit tests use fake-indexeddb (`src/test-setup.ts`) and `freshGame()` / `playHands(n)` from `src/test-utils.tsx`; Playwright tests in `e2e/` (`fixtures.ts` skips the first-run screen unless a test sets `firstRun: true`; `SCREENS` in `helpers.ts` lists every screen). In the cloud container run them with `PW_CHROMIUM_PATH=/opt/pw-browsers/chromium E2E_CHROMIUM_ONLY=1` and stop any old `vite preview` on port 4173 first.
+  - Unit tests use fake-indexeddb (`src/test-setup.ts`) and `freshGame()` / `playHands(n)` from `src/test-utils.tsx`; Playwright tests in `e2e/` (`fixtures.ts` skips the first-run screen unless a test sets `firstRun: true`; `SCREENS` in `helpers.ts` lists every screen). `e2e/rooms.spec.ts` uses a real room server that `playwright.config.ts` starts on port 8099. In the cloud container run them with `PW_CHROMIUM_PATH=/opt/pw-browsers/chromium E2E_CHROMIUM_ONLY=1` and stop any old `vite preview` on port 4173 first.
 - `apps/server`: the room server (Node.js). `Room` (`src/room.ts`) runs one private room with the engine: join requests, seats, dealing from the secure random source, timers and time bank, host controls, results in big blinds. `RoomManager` (`src/manager.ts`) handles create/join/resume, wrong-code limits and idle close; `RoomStore` (`src/store.ts`) is SQLite (rooms, nicknames, hands; daily clean-up and backup); `src/server.ts` serves `/health` and the WebSocket at `/ws`. `pnpm --filter @pokermate/server build` bundles `dist/main.js`. Tests use `test/harness.ts` (fake clock, fake connections, a leak check on every message); the 1,000-hand simulation is `test/sim.slow.test.ts`.
+- `deploy/`: Dockerfile (targets `server` and `web`), Caddyfile, docker-compose.yml, `.env.example`; steps in `docs/DEPLOY.md`.
 - `packages/protocol`: messages between browsers and the room server (`parseClientMsg` checks everything a browser sends), room codes, room settings (`data/rooms/defaults.json`), emoji (`data/rooms/emoji.json`) and `historyForSeat` (a player's copy of a room hand: own cards and shown cards only).
 - `packages/trainer`: 13 x 13 range grid, range text format (`AA,AKs,KQo:0.5,T9s-65s`), range packs (`validatePack`, JSON in and out), preflop deal weighting and grading (25% threshold), drill modes, spaced repetition, range editing (`paintCell`, `applyActionRange`), odds drills (`countOuts`, `oddsQuestion`, `gradeOdds`).
 - `packages/coach`: the virtual coach. `advise({ view, styles, pack, rng })` gives reference advice from the hero's `PlayerView` only: preflop from the range pack, postflop from equity against style-based reads and the ordered rules in `data/coach/*.json`, including bluffs judged by fold chance per style.

@@ -16,13 +16,24 @@ export function bbToChips(value: number, bigBlind = 100): number {
   return Math.round(value * bigBlind);
 }
 
-export function seatName(t: TFunction, seat: number, names?: Record<number, string>): string {
-  if (seat === HERO_SEAT) return t('table.you');
+export function seatName(
+  t: TFunction,
+  seat: number,
+  names?: Record<number, string>,
+  heroSeat = HERO_SEAT,
+): string {
+  if (seat === heroSeat) return t('table.you');
   return names?.[seat] ?? t('bots.name', { n: seat });
 }
 
 /** Seat names for a stored hand shown outside its game (the replayer); overrides the session's names. */
 export const SeatNamesContext = createContext<Record<number, string> | null>(null);
+
+/** Which seat is "you" (seat 0 at the bot table; any seat in a private room). */
+export const HeroSeatContext = createContext<number>(HERO_SEAT);
+
+/** Chips or big blinds, when not taken from the bot game (private rooms). */
+export const AmountDisplayContext = createContext<AmountDisplay | null>(null);
 
 /** Seat names for the current game: "You" for the hero, the bot's name otherwise. */
 export function useSeatName(): (seat: number) => string {
@@ -30,7 +41,8 @@ export function useSeatName(): (seat: number) => string {
   const sessionNames = useGame((s) => s.session?.botNames);
   const override = useContext(SeatNamesContext);
   const names = override ?? sessionNames;
-  return (seat) => seatName(t, seat, names);
+  const hero = useContext(HeroSeatContext);
+  return (seat) => seatName(t, seat, names, hero);
 }
 
 export const SUIT_SYMBOL = { s: '♠', h: '♥', d: '♦', c: '♣' } as const;
@@ -41,8 +53,13 @@ export function cardText(card: Card): string {
 }
 
 /** Where seat `i` sits around the oval, as percentages; the hero is always at the bottom. */
-export function seatPosition(seat: number, tableSize: number, radius = { x: 44, y: 40 }) {
-  const angle = Math.PI / 2 + (2 * Math.PI * (seat - HERO_SEAT)) / tableSize;
+export function seatPosition(
+  seat: number,
+  tableSize: number,
+  radius = { x: 44, y: 40 },
+  heroSeat = HERO_SEAT,
+) {
+  const angle = Math.PI / 2 + (2 * Math.PI * (seat - heroSeat)) / tableSize;
   return { left: 50 + radius.x * Math.cos(angle), top: 50 + radius.y * Math.sin(angle) };
 }
 
@@ -60,7 +77,8 @@ export function formatAmount(
 
 /** The current game's display mode (chips unless the player chose big blinds). */
 export function useAmountDisplay(): AmountDisplay {
-  return useGame((s) => s.session?.setup.amountDisplay ?? 'chips');
+  const game = useGame((s) => s.session?.setup.amountDisplay ?? 'chips');
+  return useContext(AmountDisplayContext) ?? game;
 }
 
 /** A formatter for amounts at this table, following the player's display choice. */

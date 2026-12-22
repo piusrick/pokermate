@@ -38,10 +38,6 @@
     "oddsMistakes_other": "有 {{count}} 道赔率错题待复习",
     "oddsMistakes_one": "有 {{count}} 道赔率错题待复习"
   },
-  "comingSoon": {
-    "title": "即将推出",
-    "body": "{{screen}} 将在之后的更新中推出。现在可以先在“对局”里玩一局。"
-  },
   "setup": {
     "title": "与机器人对局",
     "tableSize": "牌桌人数",
@@ -871,5 +867,144 @@
     "available": "PokerMate 新版本已就绪。",
     "reload": "重新载入",
     "later": "稍后"
+  },
+  "rooms": {
+    "title": "私人房间",
+    "intro": "用游戏筹码和朋友对战。朋友凭房间码加入，每个人都要你批准。",
+    "rules": "房间仅限游戏币。筹码没有价值，房间绝不能用来结算真钱牌局。",
+    "offline": "房间需要连接到房间服务器。",
+    "connecting": "正在连接…",
+    "create": {
+      "title": "创建房间",
+      "nickname": "你的昵称",
+      "tableSize": "座位数",
+      "smallBlind": "小盲注（筹码）",
+      "bigBlind": "大盲注（筹码）",
+      "stack": "起始筹码",
+      "timer": "行动计时（秒）",
+      "timeBank": "时间库（秒）",
+      "rebuy": "重新买入",
+      "rebuyOff": "不允许",
+      "rebuyHost": "每次由我批准",
+      "rebuyAuto": "自动",
+      "joinRule": "牌局进行中加入的玩家",
+      "joinWait": "等到大盲位再入局",
+      "joinPost": "补一个大盲注立即入局",
+      "idle": "闲置多少分钟后关闭",
+      "historyDays": "房间关闭后保留牌局（天）",
+      "password": "房间密码（可选）",
+      "passwordHint": "房间码之外的第二道检查。",
+      "submit": "创建房间",
+      "problem": "请检查：{{field}}"
+    },
+    "join": {
+      "title": "加入房间",
+      "code": "房间码",
+      "codeHint": "房主给你的 6 位字母和数字。",
+      "nickname": "你的昵称",
+      "password": "房间密码（如房主设置了）",
+      "adult": "我已年满 18 岁",
+      "stored": "房间服务器会保存你的昵称、房间设置和房间牌局，并按房主的选择在房间关闭后 30 到 90 天删除。不保存其他资料。",
+      "submit": "申请加入"
+    },
+    "hosted": {
+      "title": "我创建的房间",
+      "open": "打开 {{code}}",
+      "none": "还没有房间。"
+    },
+    "waiting": {
+      "title": "等待房主批准",
+      "body": "房主已收到你的申请。批准后你就会看到牌桌。",
+      "cancel": "取消申请"
+    },
+    "declined": "房主拒绝了你的申请。",
+    "removed": "房主已将你移出房间。",
+    "closed": "这个房间已关闭。",
+    "backToRooms": "返回房间",
+    "errors": {
+      "badMessage": "出错了，请再试一次。",
+      "tooBig": "出错了，请再试一次。",
+      "badCode": "没有开放中的房间使用这个房间码。",
+      "roomClosed": "这个房间已关闭。",
+      "badPassword": "密码不正确。",
+      "rateLimited": "错误次数太多，请等一分钟。",
+      "badNickname": "请输入昵称。",
+      "badSettings": "这些房间设置不允许。",
+      "notInRoom": "你不在这个房间里。",
+      "notHost": "只有房主可以这样做。",
+      "seatTaken": "这个座位已有人。",
+      "badSeat": "请先选择座位。",
+      "notYourTurn": "还没轮到你。",
+      "oldHand": "这手牌已经结束。",
+      "illegalAction": "现在不能这样操作。",
+      "rebuyOff": "这个房间不允许重新买入。",
+      "notNow": "现在不能这样做。",
+      "unknownKey": "这个浏览器不在那个房间里。",
+      "offline": "连不上房间服务器，正在重试…",
+      "noServer": "无法连接房间服务器。请确认它正在运行，然后再试一次。"
+    },
+    "table": {
+      "code": "房间码 {{code}}",
+      "copyLink": "复制邀请链接",
+      "copied": "链接已复制",
+      "status": {
+        "waiting": "等待房主开始",
+        "running": "牌局进行中",
+        "paused": "房主已暂停",
+        "ended": "牌局结束"
+      },
+      "pickSeat": "选择座位",
+      "sitHere": "坐 {{n}} 号座位",
+      "sitOut": "暂时离开",
+      "back": "我回来了",
+      "rebuy": "重新买入",
+      "rebuyAsked": "已申请重新买入",
+      "leave": "离开房间",
+      "timeLeft": "{{name}}：{{s}} 秒",
+      "timeBank": "{{name}}：{{s}} 秒（时间库）",
+      "noHand": "至少两位玩家入座后开始下一手牌。",
+      "waitingBb": "等待大盲位",
+      "sittingOut": "暂时离开",
+      "away": "已断线",
+      "show": "金额显示为",
+      "players": "玩家",
+      "emoji": "发送表情",
+      "noCoach": "私人房间中教练已关闭，确保牌局公平。"
+    },
+    "host": {
+      "title": "房主控制",
+      "start": "开始牌局",
+      "pause": "暂停",
+      "resume": "继续",
+      "end": "结束牌局",
+      "endConfirm": "现在结束牌局？所有人都会看到结果。",
+      "endYes": "确定，结束游戏",
+      "endNo": "继续玩",
+      "requests": "加入申请",
+      "noRequests": "没有人在等待。",
+      "approve": "批准 {{name}}",
+      "decline": "拒绝 {{name}}",
+      "remove": "移出 {{name}}",
+      "approveRebuy": "批准 {{name}} 重新买入",
+      "blinds": "下一手起的盲注",
+      "setBlinds": "修改盲注",
+      "nextBlinds": "下一手：{{sb}}/{{bb}}"
+    },
+    "summary": {
+      "title": "结果",
+      "intro": "每位玩家的筹码和结果。仅为游戏币：不涉及任何欠款。",
+      "history": "你的房间牌局已存入历史记录，标记为“房间”。"
+    },
+    "badge": "房间",
+    "ledger": {
+      "title": "筹码统计",
+      "player": "玩家",
+      "rebuys": "重买次数",
+      "chipsIn": "投入筹码",
+      "stack": "当前筹码",
+      "net": "净结果",
+      "netBb": "净结果（bb）",
+      "note": "仅为游戏筹码。每手牌结束后更新。不涉及任何欠款。"
+    }
   }
 }

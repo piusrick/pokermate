@@ -282,6 +282,14 @@ export function History() {
                           {t('history.practice')}
                         </span>
                       )}
+                      {h.mode === 'room' && (
+                        <span
+                          data-testid="room-badge"
+                          className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-900"
+                        >
+                          {t('rooms.badge')}
+                        </span>
+                      )}
                     </td>
                     <td className="p-3 text-ink">{h.heroPosition ?? '–'}</td>
                     <td

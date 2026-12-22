@@ -1,0 +1,48 @@
+# PokerMate private rooms. Set-up and update steps: docs/DEPLOY.md.
+name: pokermate
+
+x-logs: &logs
+  driver: json-file
+  options:
+    max-size: '10m'
+    max-file: '14'
+
+services:
+  server:
+    build: { context: .., dockerfile: deploy/Dockerfile, target: server }
+    image: pokermate-server
+    restart: unless-stopped
+    environment:
+      TRUST_PROXY: '1'
+    volumes:
+      - room-data:/data
+    logging: *logs
+
+  web:
+    build: { context: .., dockerfile: deploy/Dockerfile, target: web }
+    image: pokermate-web
+    restart: unless-stopped
+    depends_on: [server]
+    env_file: .env
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - caddy-data:/data
+      - caddy-config:/config
+    logging: *logs
+
+  # Only with Cloudflare Tunnel (no ports opened on the router): docker compose --profile tunnel up -d
+  tunnel:
+    profiles: [tunnel]
+    image: cloudflare/cloudflared:2026.12.2
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    env_file: .env
+    depends_on: [web]
+    logging: *logs
+
+volumes:
+  room-data:
+  caddy-data:
+  caddy-config:

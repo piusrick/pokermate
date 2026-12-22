@@ -76,3 +76,25 @@ describe('replay', () => {
     expect(final.result).toEqual(last.result);
   });
 });
+
+describe('replaying a room player copy', () => {
+  it('replays a hand whose other hole cards are unknown (own and shown cards only), action for action', () => {
+    for (let i = 1; i <= 40; i++) {
+      const states = randomHand(i.toString(16).padStart(32, 'c'), 6);
+      const full = handHistory(states.at(-1)!);
+      const shown = new Set(full.showdown?.shown ?? []);
+      const holeCards = Object.fromEntries(
+        Object.entries(full.holeCards).filter(([s]) => Number(s) === 0 || shown.has(Number(s))),
+      );
+      const copy = { ...full, seed: '', burns: [], holeCards };
+      const replayed = replaySteps(copy);
+      expect(replayed).toHaveLength(full.actions.length + 1);
+      const last = replayed.at(-1)!;
+      expect(last.status).toBe('complete');
+      expect(last.board).toEqual(full.board);
+      // Known cards are dealt where they were.
+      for (const [s, cards] of Object.entries(holeCards))
+        expect(last.players.find((p) => p.seat === Number(s))!.hole).toEqual(cards);
+    }
+  });
+});
