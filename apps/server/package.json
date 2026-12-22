@@ -1,0 +1,23 @@
+{
+  "name": "@pokermate/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "start": "node dist/main.js",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@pokermate/engine": "workspace:*",
+    "@pokermate/protocol": "workspace:*",
+    "@pokermate/shared": "workspace:*",
+    "better-sqlite3": "13.2.0",
+    "ws": "8.23.4"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "9.6.0",
+    "@types/ws": "8.18.2",
+    "vite": "8.4.4"
+  }
+}

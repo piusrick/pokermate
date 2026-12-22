@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { cleanNickname } from '@pokermate/shared';
 import { db, SCHEMA_VERSION, type SettingsRecord } from '../db/database';
 import { loadLanguage } from '../language';
 import { MAX_BOT_DELAY_MS, MAX_STACK_BB, MIN_STACK_BB } from '../game/setup';
@@ -34,18 +35,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
   ageConfirmedAt: null,
 };
 
-export const NICKNAME_MAX = 20;
-
-/** Trim, drop control characters and cut to 20 characters; null when nothing is left. */
-export function cleanNickname(raw: string): string | null {
-  const s = raw
-    .replace(/\p{Cc}/gu, ' ')
-    .replace(/\p{Cf}/gu, '')
-    .trim()
-    .replace(/\s+/g, ' ');
-  const chars = [...s].slice(0, NICKNAME_MAX).join('');
-  return chars.length ? chars : null;
-}
+export { cleanNickname, NICKNAME_MAX } from '@pokermate/shared';
 
 const clamp = (x: unknown, lo: number, hi: number, d: number) =>
   typeof x === 'number' && Number.isFinite(x) ? Math.round(Math.min(hi, Math.max(lo, x))) : d;
