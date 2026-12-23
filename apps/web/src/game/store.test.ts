@@ -2,7 +2,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Action } from '@pokermate/shared';
 import { legalActions } from '@pokermate/engine';
 import type { PokerMateDB } from '../db/database';
+import { NO_WINS, winsAfterHand } from '@pokermate/bots';
 import { freshGame } from '../test-utils';
+import { decideNow, type BotRequest } from './botRunner';
 import { defaultSetup, HERO_SEAT, type PlaySetup } from './setup';
 import { setGameDeps, useGame } from './store';
 import { summarise } from './summary';
@@ -247,6 +249,7 @@ describe('play from here', () => {
     expect(g().session!.id).not.toBe(oldSession.id);
     expect(g().session!.botNames).toEqual(oldSession.botNames);
     expect(g().session!.botProfiles).toEqual(oldSession.botProfiles);
+    expect(g().session!.botForm).toEqual(oldSession.botForm);
   });
 });
 
@@ -293,5 +296,62 @@ describe('bots act more like people', () => {
       await g().nextHand();
     }
     expect(tiltSeen).toBe(true);
+  });
+
+  it('each bot draws its form for the session, which survives a reload and reaches its decisions', async () => {
+    const seen: BotRequest[] = [];
+    setGameDeps({
+      runner: { decide: (r) => (seen.push(r), Promise.resolve(decideNow(r))) },
+    });
+    const drawn = new Set<string>();
+    for (let i = 0; i < 6; i++) {
+      await g().startSession(setup());
+      const form = g().session!.botForm!;
+      expect(Object.keys(form)).toEqual(['1', '2', '3', '4', '5']);
+      Object.values(form).forEach((f) => drawn.add(f));
+      await playOut();
+      await g().nextHand();
+      expect(g().session!.botForm).toEqual(form);
+      for (const r of seen) expect(r.mood?.form).toBe(form[r.view.seat]);
+      if (i === 5) {
+        g().reset();
+        expect(await g().resume()).toBe(true);
+        expect(g().session!.botForm).toEqual(form);
+      } else {
+        await playOut();
+        await g().endSession();
+      }
+      seen.length = 0;
+    }
+    expect(drawn).toEqual(new Set(['off', 'normal', 'sharp']));
+  });
+
+  it('a bot on a winning run is more confident until it wears off, and replays do not count', async () => {
+    const seen: BotRequest[] = [];
+    setGameDeps({
+      runner: { decide: (r) => (seen.push(r), Promise.resolve(decideNow(r))) },
+    });
+    await g().startSession(setup());
+    let lifted = false;
+    for (let i = 0; i < 80; i++) {
+      const before = { ...g().botWins };
+      await playOut();
+      const net = g().hand!.result!.netResult;
+      for (const p of g().hand!.players) {
+        if (p.seat === HERO_SEAT) continue;
+        const expected = winsAfterHand(before[p.seat] ?? NO_WINS, net[p.seat] ?? 0, 300);
+        expect(g().botWins[p.seat]).toEqual(expected);
+      }
+      if (seen.some((r) => (r.mood?.confidence ?? 0) > 0)) lifted = true;
+      if (i === 0) {
+        const wins = g().botWins;
+        await g().replayDeal();
+        await playOut();
+        expect(g().botWins).toEqual(wins);
+      }
+      seen.length = 0;
+      await g().nextHand();
+    }
+    expect(lifted).toBe(true);
   });
 });
