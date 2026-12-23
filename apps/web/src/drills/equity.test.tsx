@@ -33,7 +33,9 @@ describe('equity calculator screen', () => {
   });
 
   it('the calculator runs in a worker; the screen stays responsive and the run can be cancelled', async () => {
-    renderWithApp(<EquityCalculator />, '/drills/equity');
+    renderWithApp(<EquityCalculator />, '/equity');
+    fireEvent.change(screen.getByLabelText('Player 1'), { target: { value: 'AsKs' } });
+    fireEvent.change(screen.getByLabelText('Player 2'), { target: { value: 'QQ,JJ,AKo,AQs' } });
     // A three-way preflop problem with ranges is Monte Carlo, in batches.
     fireEvent.click(screen.getByRole('button', { name: 'Add a player' }));
     fireEvent.change(screen.getByLabelText('Player 3'), { target: { value: '22+' } });
@@ -53,10 +55,11 @@ describe('equity calculator screen', () => {
   });
 
   it('hand vs range on the flop runs exact and shows the count and bars', async () => {
-    renderWithApp(<EquityCalculator />, '/drills/equity');
+    renderWithApp(<EquityCalculator />, '/equity');
     fireEvent.change(screen.getByLabelText('Player 1'), { target: { value: 'AhKh' } });
     fireEvent.change(screen.getByLabelText('Player 2'), { target: { value: 'QQ,JJ' } });
-    fireEvent.change(screen.getByLabelText('Board (0, 3, 4 or 5 cards)'), {
+    fireEvent.click(screen.getByRole('button', { name: 'Pick Board' }));
+    fireEvent.change(screen.getByRole('textbox', { name: 'Board' }), {
       target: { value: 'Kd 7s 2c' },
     });
     fireEvent.click(screen.getByRole('button', { name: 'Calculate' }));
@@ -69,7 +72,8 @@ describe('equity calculator screen', () => {
   });
 
   it('invalid input (duplicate card, empty range) is explained, not crashed on', async () => {
-    renderWithApp(<EquityCalculator />, '/drills/equity');
+    renderWithApp(<EquityCalculator />, '/equity');
+    fireEvent.change(screen.getByLabelText('Player 1'), { target: { value: 'AsKs' } });
     fireEvent.change(screen.getByLabelText('Player 2'), { target: { value: 'AsQd' } });
     fireEvent.click(screen.getByRole('button', { name: 'Calculate' }));
     expect((await screen.findByRole('alert')).textContent).toBe('The same card is used twice.');
@@ -82,7 +86,8 @@ describe('equity calculator screen', () => {
     fireEvent.change(screen.getByLabelText('Dead cards'), { target: { value: 'Ah Ad Ac' } });
     fireEvent.click(screen.getByRole('button', { name: 'Calculate' }));
     expect((await screen.findByRole('alert')).textContent).toMatch(/no hands left/);
-    fireEvent.change(screen.getByLabelText('Board (0, 3, 4 or 5 cards)'), {
+    fireEvent.click(screen.getByRole('button', { name: 'Pick Board' }));
+    fireEvent.change(screen.getByRole('textbox', { name: 'Board' }), {
       target: { value: 'Kx' },
     });
     fireEvent.click(screen.getByRole('button', { name: 'Calculate' }));
