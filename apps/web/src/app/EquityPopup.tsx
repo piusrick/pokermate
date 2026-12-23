@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
+import { useActiveRoom } from '../rooms/useActiveRoom';
 import { quiet } from '../settings/ui';
 
 const EquityPanel = lazy(() =>
@@ -13,12 +14,14 @@ const TableCalculator = lazy(() =>
 
 /**
  * The calculator button at the top right of every screen; it opens over the screen, so a hand in
- * progress stays where it is. Left out of private rooms, where it would help one player against
- * the others, and of the calculator's own screen. At the bot table it opens a small window beside
+ * progress stays where it is. Gone from every screen while the player is in a private room, where
+ * it would help one player against the others, and left out of the calculator's own screen. At the bot table it opens a small window beside
  * the hand instead (`TableCalculator`).
  */
 export function EquityPopup() {
   const { pathname } = useLocation();
+  const room = useActiveRoom();
+  if (room) return null;
   if (pathname === '/equity' || pathname === '/rooms' || pathname.startsWith('/rooms/'))
     return null;
   return <PopupButton atTable={pathname === '/play/table'} />;

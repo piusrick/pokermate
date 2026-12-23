@@ -1049,6 +1049,15 @@
       "createHint": "Host a game and invite friends with a link.",
       "joinHint": "Use the code or link the host sent you.",
       "back": "Back"
+    },
+    "blocked": {
+      "title": "Not available during a private room",
+      "body": "The Equity calculator and Spot analyser are closed while you are in a private room, so every player has the same help: none. They open again when you leave the room or the game ends.",
+      "back": "Back to the room"
+    },
+    "stale": {
+      "body": "You are still marked as being in room {{code}}, which cannot be reached.",
+      "forget": "Forget this room"
     }
   },
   "cards": {
