@@ -1,6 +1,6 @@
 import type { Card, HandHistory } from '@pokermate/shared';
 import { createDeck } from './cards';
-import { applyAction, createHand } from './hand';
+import { applyAction, chooseRuns, createHand } from './hand';
 import type { DeckSource, HandConfig, HandState } from './types';
 
 function configOf(h: HandHistory): HandConfig {
@@ -12,13 +12,15 @@ function configOf(h: HandHistory): HandConfig {
     bigBlind: h.bigBlind,
     burns: h.burns.length > 0,
     posts: h.posts.filter((p) => p.kind === 'post').map((p) => p.seat),
+    ...(h.boards ? { runChoice: true } : {}),
     meta: { id: h.id, sessionId: h.sessionId, mode: h.mode, startedAt: h.startedAt },
   };
 }
 
 /**
  * The deck that deals exactly the recorded cards: hole cards two rounds clockwise from the
- * seat left of the button, then (burn,) flop, (burn,) turn, (burn,) river. Unused cards follow.
+ * seat left of the button, then (burn,) flop, (burn,) turn, (burn,) river, then the new cards of
+ * a second and third run. Unused cards follow.
  * A room player's copy of a hand lacks other players' unshown cards; those seats get unused
  * stand-in cards, which only matter for a showdown result the replayer takes from the record.
  */
@@ -27,17 +29,30 @@ function recordedDeck(h: HandHistory): Card[] {
   const order = h.seats
     .map((s) => s.seat)
     .sort((a, b) => ((a - h.buttonSeat - 1 + n) % n) - ((b - h.buttonSeat - 1 + n) % n));
-  const known = new Set<Card>([...Object.values(h.holeCards).flat(), ...h.board, ...h.burns]);
+  const known = new Set<Card>([
+    ...Object.values(h.holeCards).flat(),
+    ...(h.boards ?? [h.board]).flat(),
+    ...h.burns,
+  ]);
   const spare = createDeck().filter((c) => !known.has(c));
   const deck: Card[] = [];
   for (let round = 0; round < 2; round++)
     for (const seat of order) deck.push(h.holeCards[seat]?.[round] ?? spare.shift()!);
-  const sizes = [3, 1, 1];
-  let b = 0;
-  sizes.forEach((size, street) => {
-    const burn = h.burns[street];
-    if (burn) deck.push(burn);
-    for (let i = 0; i < size && b < h.board.length; i++) deck.push(h.board[b++]!);
+  const burns = [...h.burns];
+  const runs = h.boards ?? [h.board];
+  // Cards out before the choice are on every board; a later run deals only the cards after them.
+  const shared = h.board.filter((c) => runs.every((b) => b.includes(c))).length;
+  runs.forEach((board, run) => {
+    for (const [from, to] of [
+      [0, 3],
+      [3, 4],
+      [4, 5],
+    ] as const) {
+      if (run > 0 && from < shared) continue;
+      const burn = burns.shift();
+      if (burn) deck.push(burn);
+      deck.push(...board.slice(from, to));
+    }
   });
   const used = new Set(deck);
   return [...deck, ...createDeck().filter((c) => !used.has(c))];
@@ -56,6 +71,12 @@ export function replaySteps(h: HandHistory): HandState[] {
     if (!r.ok) throw new Error(`Cannot replay action ${a.seq}: ${r.error.message}`);
     s = r.state;
     states.push(s);
+  }
+  // Run more than once: the last action leads straight to the boards, as in every other all-in.
+  if (h.boards && s.status === 'choosing') {
+    const r = chooseRuns(s, h.boards.length);
+    if (!r.ok) throw new Error(`Cannot replay the runs: ${r.error.message}`);
+    states[states.length - 1] = r.state;
   }
   return states;
 }

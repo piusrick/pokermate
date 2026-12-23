@@ -23,6 +23,7 @@ export function handHistory(state: HandState): HandHistory {
     posts: state.posts.map((p) => ({ ...p })),
     holeCards,
     board: [...state.board],
+    ...(state.result.boards ? { boards: state.result.boards.map((b) => [...b]) } : {}),
     burns: [...state.burns],
     actions: state.actions.map((a) => ({ ...a })),
     pots: state.result.pots.map((p) => ({
