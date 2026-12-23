@@ -15,9 +15,18 @@ const FOUR_COLOUR = {
   c: 'text-green-700',
 } as const;
 
+/** Text colour for a suit symbol, in the two- or four-colour deck. */
+export function suitColour(symbol: string, four: boolean): string {
+  const suit = (Object.keys(SUIT_SYMBOL) as (keyof typeof SUIT_SYMBOL)[]).find(
+    (s) => SUIT_SYMBOL[s] === symbol,
+  );
+  return suit ? (four ? FOUR_COLOUR : TWO_COLOUR)[suit] : '';
+}
+
 interface Props {
   card: CardCode | null;
-  size?: 'xs' | 'sm' | 'md' | 'lg';
+  /** `back` is only for the small face-down cards beside a player's picture. */
+  size?: 'xs' | 'back' | 'sm' | 'md' | 'lg';
   /** Defaults to the Settings choice. */
   fourColour?: boolean;
   dim?: boolean;
@@ -48,9 +57,11 @@ export function Card({
         ? card
           ? 'h-9 w-6 text-sm'
           : 'h-6 w-4'
-        : size === 'sm'
-          ? 'h-11 w-8 text-base'
-          : 'h-14 w-10 text-lg sm:h-16 sm:w-12 sm:text-xl';
+        : size === 'back'
+          ? 'h-10 w-7'
+          : size === 'sm'
+            ? 'h-11 w-8 text-base'
+            : 'h-14 w-10 text-lg sm:h-16 sm:w-12 sm:text-xl';
   if (!card) {
     return (
       <div
@@ -68,10 +79,20 @@ export function Card({
       aria-label={text}
       data-card={card}
       style={delay ? { animationDelay: `${delay}ms` } : undefined}
-      className={`${box} ${colour} ${dim ? 'opacity-50' : ''} ${flip ? 'animate-deal' : ''} flex flex-col items-center justify-center rounded-lg border border-slate-300 bg-white font-bold leading-none shadow-md`}
+      className={`${box} ${colour} ${dim ? 'brightness-60' : ''} ${flip ? 'animate-deal' : ''} relative ${size === 'xs' ? 'rounded' : 'rounded-lg'} overflow-hidden bg-linear-to-b from-white to-slate-100 font-bold leading-none shadow-md ring-1 ring-slate-300`}
     >
-      <span>{text.slice(0, -1)}</span>
-      <span aria-hidden="true">{SUIT_SYMBOL[suit]}</span>
+      {/* Rank and suit in the corner, so a half-covered card still reads; one big suit across. */}
+      <span className="absolute top-[6%] left-[8%] flex flex-col items-center tracking-tighter">
+        {text.slice(0, -1)}
+        <span aria-hidden="true" className={size === 'xs' ? '' : 'text-[0.62em]'}>
+          {SUIT_SYMBOL[suit]}
+        </span>
+      </span>
+      {size !== 'xs' && size !== 'sm' && (
+        <span aria-hidden="true" className="absolute right-[7%] bottom-[5%] text-[1.35em]">
+          {SUIT_SYMBOL[suit]}
+        </span>
+      )}
     </div>
   );
 }

@@ -21,3 +21,8 @@ const FALLBACK: AvatarLook = {
 export function lookFor(name: string | undefined): AvatarLook {
   return (name && LOOKS[name]) || FALLBACK;
 }
+
+/** Whether this name has a portrait of its own (the bots do; people in private rooms do not). */
+export function hasLook(name: string | undefined): boolean {
+  return name !== undefined && Object.hasOwn(LOOKS, name);
+}

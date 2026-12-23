@@ -45,7 +45,7 @@ export function Suggestion({ advice, bigBlind }: { advice: Advice; bigBlind: num
   const chart = advice.why.chart;
   return (
     <div data-testid="coach-advice">
-      <p className="text-xl font-bold text-accent-strong" data-testid="coach-suggestion">
+      <p className="text-2xl font-bold text-accent-strong" data-testid="coach-suggestion">
         {t(`coach.suggest.${advice.action}`, {
           amount: advice.amount === null ? '' : fmt(advice.amount),
         })}
