@@ -477,3 +477,19 @@ export const useGame = create<GameState>()((set, get) => {
     },
   };
 });
+
+/**
+ * Start a session and resolve as soon as the first hand is dealt, so the table opens at once and
+ * the player sees the deal and the bots' first actions. (`startSession` itself waits for the bots.)
+ */
+export function dealFirstHand(setup: PlaySetup): Promise<void> {
+  const before = useGame.getState().hand;
+  return new Promise((resolve, reject) => {
+    const stop = useGame.subscribe((s) => {
+      if (!s.hand || s.hand === before) return;
+      stop();
+      resolve();
+    });
+    useGame.getState().startSession(setup).then(resolve, reject).finally(stop);
+  });
+}
