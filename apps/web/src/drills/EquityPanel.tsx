@@ -21,11 +21,11 @@ type Problem =
   | { kind: 'calc'; problem: CalcProblem };
 
 /** The equity calculator's form and result, used on its own screen and in the pop-up. */
-export function EquityPanel() {
+export function EquityPanel({ start }: { start?: { player: string; board: string } }) {
   const { t, i18n } = useTranslation();
   const num = (n: number) => new Intl.NumberFormat(i18n.resolvedLanguage ?? 'en').format(n);
-  const [players, setPlayers] = useState(['', '']);
-  const [board, setBoard] = useState('');
+  const [players, setPlayers] = useState([start?.player ?? '', '']);
+  const [board, setBoard] = useState(start?.board ?? '');
   const [dead, setDead] = useState('');
   const [trials, setTrials] = useState<number>(50_000);
   const [progress, setProgress] = useState<CalcProgress | null>(null);

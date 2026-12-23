@@ -7,19 +7,24 @@ const EquityPanel = lazy(() =>
   import('../drills/EquityPanel').then((m) => ({ default: m.EquityPanel })),
 );
 
+const TableCalculator = lazy(() =>
+  import('../table/TableCalculator').then((m) => ({ default: m.TableCalculator })),
+);
+
 /**
  * The calculator button at the top right of every screen; it opens over the screen, so a hand in
  * progress stays where it is. Left out of private rooms, where it would help one player against
- * the others, and of the calculator's own screen.
+ * the others, and of the calculator's own screen. At the bot table it opens a small window beside
+ * the hand instead (`TableCalculator`).
  */
 export function EquityPopup() {
   const { pathname } = useLocation();
   if (pathname === '/equity' || pathname === '/rooms' || pathname.startsWith('/rooms/'))
     return null;
-  return <PopupButton />;
+  return <PopupButton atTable={pathname === '/play/table'} />;
 }
 
-function PopupButton() {
+function PopupButton({ atTable }: { atTable: boolean }) {
   const { t } = useTranslation();
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
@@ -27,8 +32,8 @@ function PopupButton() {
   const [used, setUsed] = useState(false);
 
   useEffect(() => {
-    if (open) dialog.current?.showModal();
-  }, [open]);
+    if (open && !atTable) dialog.current?.showModal();
+  }, [open, atTable]);
 
   return (
     <div className="flex justify-end px-4 pt-3 phone:px-2 phone:pt-2 short:absolute short:top-0 short:right-0 short:z-20">
@@ -37,7 +42,9 @@ function PopupButton() {
         className={`${quiet} shadow-sm`}
         aria-haspopup="dialog"
         aria-label={t('equity.open')}
+        aria-expanded={open}
         onClick={() => {
+          if (atTable) return setOpen(!open);
           setUsed(true);
           setOpen(true);
         }}
@@ -47,6 +54,11 @@ function PopupButton() {
         </span>
         <span className="ml-2 short:hidden">{t('equity.title')}</span>
       </button>
+      {atTable && open && (
+        <Suspense fallback={null}>
+          <TableCalculator onClose={() => setOpen(false)} />
+        </Suspense>
+      )}
       <dialog
         ref={dialog}
         aria-labelledby="equity-popup-title"
