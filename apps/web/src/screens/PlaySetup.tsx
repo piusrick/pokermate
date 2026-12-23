@@ -47,7 +47,9 @@ export function PlaySetup() {
     if (!useCoachSettings.getState().loaded) void useCoachSettings.getState().load();
     // Fetch the table screen now, so the first tap on Start game opens it without a wait
     // (on a phone over Wi-Fi the wait made it look as if the tap had not worked).
-    void import('./TableScreen');
+    // Only a head start: if it fails (leaving the page cuts it off, or the network drops), opening
+    // the table asks for it again and reports any real problem there.
+    import('./TableScreen').catch(() => undefined);
   }, []);
   const update = (patch: Partial<Setup>) => setSetup((s) => normalizeSetup({ ...s, ...patch }));
 
