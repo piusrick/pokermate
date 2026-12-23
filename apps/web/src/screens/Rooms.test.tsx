@@ -4,6 +4,7 @@ import { applyAction, createHand, handHistory, playerView } from '@pokermate/eng
 import {
   DEFAULT_ROOM_SETTINGS,
   historyForSeat,
+  type ChatMessage,
   type ClientMsg,
   type RoomPlayerInfo,
   type ServerMsg,
@@ -254,6 +255,89 @@ describe('Rooms screens', () => {
       'Amy160,00030,000-30,000-100.0',
     ]);
     expect(screen.getByText(/nothing is owed/)).toBeTruthy();
+  });
+
+  describe('chat', () => {
+    const chat = () => within(screen.getByTestId('room-chat'));
+    const box = () => chat().getByRole('textbox', { name: 'Message' }) as HTMLInputElement;
+    const lines = () =>
+      chat()
+        .queryAllByRole('listitem')
+        .map((li) => li.textContent);
+    const from = (id: number, who: 0 | 1, text: string): ServerMsg => ({
+      t: 'chat',
+      message: { id, playerId: `p${who}`, nickname: ['Ricky', 'Amy'][who]!, text },
+    });
+
+    it('sends what is typed, shows both sides, and puts the message in the speech bubble', async () => {
+      const server = fakeServer();
+      await inRoom(server);
+      expect(chat().getByText('No messages yet. Say hello.')).toBeTruthy();
+      const send = chat().getByRole('button', { name: 'Send' }) as HTMLButtonElement;
+      expect(send.disabled).toBe(true);
+      fireEvent.change(box(), { target: { value: ' good  luck ' } });
+      fireEvent.submit(box().form!);
+      fireEvent.submit(box().form!); // a second press while it is on its way sends nothing more
+      expect(server.sent.filter((m) => m.t === 'chat')).toEqual([{ t: 'chat', text: 'good luck' }]);
+      expect(box().value).toBe(' good  luck '); // kept until the server has it
+      server.push(from(1, 0, 'good luck'));
+      expect(box().value).toBe('');
+      server.push(from(2, 1, 'you too, and a long line that will not fit a bubble'));
+      expect(lines()).toEqual([
+        'Yougood luck',
+        'Amyyou too, and a long line that will not fit a bubble',
+      ]);
+      expect(screen.getByTestId('remark-1').textContent).toBe('you too, and a long li…');
+    });
+
+    it('typing in the chat never plays the hand: Enter sends, F does not fold', async () => {
+      const server = fakeServer();
+      await inRoom(server);
+      expect(screen.getByTestId('action-bar')).toBeTruthy();
+      // Open the raise box, so that Enter outside the chat would confirm the raise.
+      fireEvent.keyDown(window, { key: 'r' });
+      for (const key of ['f', 'c', 'r', 'Enter']) fireEvent.keyDown(box(), { key });
+      expect(server.sent.filter((m) => m.t === 'act')).toEqual([]);
+      fireEvent.keyDown(window, { key: 'Enter' });
+      expect(server.sent.filter((m) => m.t === 'act')).toHaveLength(1);
+    });
+
+    it('a refused message stays in the box with a note', async () => {
+      const server = fakeServer();
+      await inRoom(server);
+      fireEvent.change(box(), { target: { value: 'six' } });
+      fireEvent.submit(box().form!);
+      server.push({ t: 'error', code: 'chatTooFast' });
+      expect(chat().getByRole('alert').textContent).toContain('too quickly');
+      expect(box().value).toBe('six');
+      fireEvent.submit(box().form!);
+      server.push(from(1, 0, 'six'));
+      expect(chat().queryByRole('alert')).toBeNull();
+      expect(box().value).toBe('');
+    });
+
+    it('a web address or HTML in a message stays plain text', async () => {
+      const server = fakeServer();
+      await inRoom(server);
+      server.push(from(1, 1, 'https://example.com <b>hi</b>'));
+      expect(lines()).toEqual(['Amyhttps://example.com <b>hi</b>']);
+      expect(document.querySelectorAll('a[href^="http"], [data-testid=room-chat] b')).toHaveLength(
+        0,
+      );
+    });
+
+    it('earlier chat counts as read on entering; what arrives during a dropped connection does not', async () => {
+      const server = fakeServer();
+      act(() => useRoom.getState().resume(CODE)); // no room screen, so nothing is seen
+      const line = (id: number) => (from(id, 1, `m${id}`) as { message: ChatMessage }).message;
+      server.push({ t: 'joined', playerId: 'p0', code: CODE });
+      server.push({ t: 'chatLog', messages: [line(1), line(2)] });
+      expect(useRoom.getState().chatSeen).toBe(2);
+      server.push({ t: 'joined', playerId: 'p0', code: CODE });
+      server.push({ t: 'chatLog', messages: [line(1), line(2), line(3)] });
+      expect(useRoom.getState().chatSeen).toBe(2);
+      expect(useRoom.getState().chat).toHaveLength(3);
+    });
   });
 
   it('the coach cannot be opened in a room by button, shortcut (C) or settings', async () => {

@@ -7,6 +7,8 @@ export interface Panel {
   /** Locale key for the tab name. */
   labelKey: string;
   node: ReactNode;
+  /** Something new to look at (for example unread messages), shown on the tab. */
+  badge?: { count: number; label: string } | undefined;
 }
 
 /**
@@ -35,6 +37,15 @@ export function PanelTabs({ panels, className = '' }: { panels: Panel[]; classNa
             className="min-h-11 shrink-0 rounded-xl px-3 text-sm font-medium text-ink ring-1 ring-line aria-selected:bg-accent-soft aria-selected:text-accent-strong aria-selected:ring-accent"
           >
             {t(p.labelKey)}
+            {p.badge && p.badge.count > 0 && (
+              <span
+                className="ml-1.5 inline-block min-w-5 rounded-full bg-accent px-1.5 text-center text-xs font-semibold text-white"
+                data-testid={`badge-${p.id}`}
+              >
+                <span aria-hidden="true">{p.badge.count}</span>
+                <span className="sr-only">{p.badge.label}</span>
+              </span>
+            )}
           </button>
         ))}
       </div>
