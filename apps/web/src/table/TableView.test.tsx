@@ -33,7 +33,7 @@ describe('table view', () => {
     // The big blind's unmatched 50 is returned, so the pot won is 100.
     expect(screen.getByText('Wins 100')).toBeTruthy();
     expect(screen.getByTestId('pot').textContent).toBe('Pot 100');
-    expect(screen.getByText('Tight-aggressive')).toBeTruthy();
+    expect(screen.getByTitle('Tight-aggressive')).toBeTruthy();
     expect(screen.getByTestId('position-0').textContent).toBe('BTN');
     expect(screen.getByTestId('position-1').textContent).toBe('BB');
     // Bots get an illustrated avatar; the hero's seat has none.

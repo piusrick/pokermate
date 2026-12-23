@@ -11,17 +11,36 @@ export interface Panel {
 
 /**
  * The panels beside the table. On a phone they become tabs under the table, one shown at a time
- * (the first is open to begin with); on larger screens they are all shown, one under another.
+ * (the first is open to begin with); on larger screens they are all shown, one under another, in a
+ * column no taller than the window. Always in the dark colours, to go with the table.
  */
-export function PanelTabs({ panels, className = '' }: { panels: Panel[]; className?: string }) {
+export function PanelTabs({
+  panels,
+  className = '',
+  top,
+}: {
+  panels: Panel[];
+  className?: string;
+  /** Something above the panels on larger screens. */
+  top?: ReactNode;
+}) {
   const { t } = useTranslation();
   const compact = useCompact();
   const base = useId();
   const [open, setOpen] = useState(panels[0]?.id ?? '');
-  if (!compact) return <aside className={className}>{panels.map((p) => p.node)}</aside>;
+  const look = `dark table-stage flex w-full flex-col rounded-3xl text-ink ${className}`;
+  if (!compact)
+    return (
+      <aside
+        className={`${look} gap-3 p-3 *:shrink-0 xl:sticky xl:top-4 xl:max-h-[calc(100dvh-2rem)] xl:self-start xl:overflow-y-auto`}
+      >
+        {top}
+        {panels.map((p) => p.node)}
+      </aside>
+    );
   const current = panels.find((p) => p.id === open) ?? panels[0];
   return (
-    <aside className={className}>
+    <aside className={`${look} gap-2 p-2`}>
       <div role="tablist" aria-label={t('table.panels')} className="flex gap-1 overflow-x-auto">
         {panels.map((p) => (
           <button

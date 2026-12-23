@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 import { useActiveRoom } from '../rooms/useActiveRoom';
@@ -14,21 +15,39 @@ const TableCalculator = lazy(() =>
 
 /**
  * The calculator button at the top right of every screen; it opens over the screen, so a hand in
- * progress stays where it is. Gone from every screen while the player is in a private room, where
- * it would help one player against the others, and left out of the calculator's own screen. At the bot table it opens a small window beside
- * the hand instead (`TableCalculator`).
+ * progress stays where it is. Left out of the Rooms screens and the calculator's own screen. The
+ * bot table puts the button in its side panel.
  */
 export function EquityPopup() {
   const { pathname } = useLocation();
-  const room = useActiveRoom();
-  if (room) return null;
-  if (pathname === '/equity' || pathname === '/rooms' || pathname.startsWith('/rooms/'))
+  if (
+    pathname === '/equity' ||
+    pathname === '/play/table' ||
+    pathname === '/rooms' ||
+    pathname.startsWith('/rooms/')
+  )
     return null;
-  return <PopupButton atTable={pathname === '/play/table'} />;
+  return <CornerEquityButton />;
 }
 
-function PopupButton({ atTable }: { atTable: boolean }) {
+/** The button at the top right of the screen. */
+export function CornerEquityButton() {
+  return (
+    <div className="flex justify-end px-4 pt-3 phone:px-2 phone:pt-2 short:absolute short:top-0 short:right-0 short:z-20">
+      <EquityButton className="shadow-sm" />
+    </div>
+  );
+}
+
+/**
+ * Opens the calculator. The dialog sits at the end of the page, outside any dark panel. At the bot
+ * table it opens a small window beside the hand instead (`TableCalculator`). Gone from every screen
+ * while the player is in a private room, where it would help one player against the others.
+ */
+export function EquityButton({ className = '' }: { className?: string }) {
   const { t } = useTranslation();
+  const atTable = useLocation().pathname === '/play/table';
+  const room = useActiveRoom();
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   // Loaded on first use, then kept, so the cards entered are still there next time.
@@ -38,11 +57,13 @@ function PopupButton({ atTable }: { atTable: boolean }) {
     if (open && !atTable) dialog.current?.showModal();
   }, [open, atTable]);
 
+  if (room) return null;
+
   return (
-    <div className="flex justify-end px-4 pt-3 phone:px-2 phone:pt-2 short:absolute short:top-0 short:right-0 short:z-20">
+    <>
       <button
         type="button"
-        className={`${quiet} shadow-sm`}
+        className={`${quiet} ${className}`}
         aria-haspopup="dialog"
         aria-label={t('equity.open')}
         aria-expanded={open}
@@ -62,28 +83,31 @@ function PopupButton({ atTable }: { atTable: boolean }) {
           <TableCalculator onClose={() => setOpen(false)} />
         </Suspense>
       )}
-      <dialog
-        ref={dialog}
-        aria-labelledby="equity-popup-title"
-        onClose={() => setOpen(false)}
-        className="m-auto max-h-[92dvh] w-[min(48rem,96vw)] overflow-y-auto rounded-2xl bg-surface p-4 text-ink shadow-xl ring-1 ring-line backdrop:bg-black/50"
-      >
-        {used && (
-          <>
-            <div className="mb-3 flex items-center justify-between gap-3">
-              <h2 id="equity-popup-title" className="text-xl font-bold">
-                {t('equity.title')}
-              </h2>
-              <button type="button" className={quiet} onClick={() => dialog.current?.close()}>
-                {t('equity.close')}
-              </button>
-            </div>
-            <Suspense fallback={<p className="p-4 text-muted">{t('table.loading')}</p>}>
-              <EquityPanel />
-            </Suspense>
-          </>
-        )}
-      </dialog>
-    </div>
+      {createPortal(
+        <dialog
+          ref={dialog}
+          aria-labelledby="equity-popup-title"
+          onClose={() => setOpen(false)}
+          className="m-auto max-h-[92dvh] w-[min(48rem,96vw)] overflow-y-auto rounded-2xl bg-surface p-4 text-ink shadow-xl ring-1 ring-line backdrop:bg-black/50"
+        >
+          {used && (
+            <>
+              <div className="mb-3 flex items-center justify-between gap-3">
+                <h2 id="equity-popup-title" className="text-xl font-bold">
+                  {t('equity.title')}
+                </h2>
+                <button type="button" className={quiet} onClick={() => dialog.current?.close()}>
+                  {t('equity.close')}
+                </button>
+              </div>
+              <Suspense fallback={<p className="p-4 text-muted">{t('table.loading')}</p>}>
+                <EquityPanel />
+              </Suspense>
+            </>
+          )}
+        </dialog>,
+        document.body,
+      )}
+    </>
   );
 }
