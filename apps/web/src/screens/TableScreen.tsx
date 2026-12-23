@@ -13,6 +13,8 @@ import { HandLog } from '../table/HandLog';
 import { useBotRemark, useDealerLine } from '../table/chatter';
 import { useHandLines } from '../table/handLines';
 import { TableView } from '../table/TableView';
+import { CornerEquityButton, EquityButton } from '../app/EquityPopup';
+import { useCompact } from '../table/useCompact';
 import { PanelTabs } from '../table/PanelTabs';
 import { useKeyboardShortcuts } from '../table/useKeyboardShortcuts';
 import { useRangePacks } from '../drills/packs';
@@ -86,6 +88,7 @@ function PlayingTable({
   const game = useGame();
   const fmt = useFormatAmount(hand.bigBlind);
   const complete = hand.status === 'complete';
+  const compact = useCompact();
   const lines = useHandLines(hand);
   const dealerLine = useDealerLine(hand, lines[lines.length - 1]);
   const remark = useBotRemark(hand);
@@ -101,127 +104,131 @@ function PlayingTable({
   useKeyboardShortcuts({ h: () => setRevealedFor(decision) }, heroTurn);
 
   return (
-    <div className="flex flex-col gap-4 p-4 lg:flex-row phone:gap-3 phone:p-2 phone:pb-32 short:pb-2">
-      <div className="flex min-w-0 flex-1 flex-col gap-4 phone:gap-2 short:flex-row short:items-start">
-        {handMeta.isReplay && (
-          <p className="self-start rounded-full bg-amber-100 px-3 py-1 text-sm font-medium text-amber-900">
-            {t('table.replayBadge')}
-          </p>
-        )}
-        <TableView
-          key={handMeta.id ?? hand.seed}
-          view={view}
-          tableSize={session.setup.tableSize}
-          botProfiles={session.botProfiles}
-          thinking={game.botThinking}
-          remark={session.setup.chatter === false ? null : remark}
-          dealer={session.setup.chatter === false ? null : { line: dealerLine }}
-          live
-        />
-        {game.error && (
-          <p role="alert" className="text-red-700">
-            {t('table.error', { message: game.error })}
-          </p>
-        )}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between short:w-60 short:shrink-0 short:pt-11 short:flex-col-reverse short:items-stretch">
-          <div className="flex flex-wrap gap-2 phone:text-sm">
-            <button
-              type="button"
-              className={quiet}
-              aria-pressed={handMeta.flagged}
-              onClick={() => void game.toggleFlag()}
+    <>
+      {compact && <CornerEquityButton />}
+      <div className="flex flex-col gap-4 p-4 xl:flex-row phone:gap-3 phone:p-2 phone:pb-32 short:pb-2">
+        <div className="flex min-w-0 flex-1 flex-col gap-4 phone:gap-2 short:flex-row short:items-start">
+          {handMeta.isReplay && (
+            <p className="self-start rounded-full bg-amber-100 px-3 py-1 text-sm font-medium text-amber-900">
+              {t('table.replayBadge')}
+            </p>
+          )}
+          <TableView
+            key={handMeta.id ?? hand.seed}
+            view={view}
+            tableSize={session.setup.tableSize}
+            botProfiles={session.botProfiles}
+            thinking={game.botThinking}
+            remark={session.setup.chatter === false ? null : remark}
+            dealer={session.setup.chatter === false ? null : { line: dealerLine }}
+            live
+          />
+          {game.error && (
+            <p role="alert" className="text-red-700">
+              {t('table.error', { message: game.error })}
+            </p>
+          )}
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between short:w-60 short:shrink-0 short:pt-11 short:flex-col-reverse short:items-stretch">
+            <div className="flex flex-wrap gap-2 phone:text-sm">
+              <button
+                type="button"
+                className={quiet}
+                aria-pressed={handMeta.flagged}
+                onClick={() => void game.toggleFlag()}
+              >
+                {handMeta.flagged ? `⚑ ${t('table.flagged')}` : t('table.flag')}
+              </button>
+              <button
+                type="button"
+                className={quiet}
+                disabled={heroTurn || complete || game.fastForward}
+                onClick={() => game.setFastForward(true)}
+              >
+                {t('table.fastForward')}
+              </button>
+              <button
+                type="button"
+                className={quiet}
+                onClick={() => {
+                  void game.endSession().then((id) => id && navigate(`/play/summary/${id}`));
+                }}
+              >
+                {t('table.end')}
+              </button>
+            </div>
+            {/* Phones held upright: the action buttons stay fixed above the menu bar, under the thumb. */}
+            <div
+              className="ml-auto sm:shrink-0 phone:fixed phone:inset-x-0 phone:bottom-[calc(3.6rem+env(safe-area-inset-bottom))] phone:z-20 phone:ml-0 phone:bg-panel/95 phone:p-2 phone:shadow-[0_-4px_12px_rgb(0_0_0/0.08)] phone:backdrop-blur short:static short:bg-transparent short:p-0 short:shadow-none"
+              data-testid="action-area"
             >
-              {handMeta.flagged ? `⚑ ${t('table.flagged')}` : t('table.flag')}
-            </button>
-            <button
-              type="button"
-              className={quiet}
-              disabled={heroTurn || complete || game.fastForward}
-              onClick={() => game.setFastForward(true)}
-            >
-              {t('table.fastForward')}
-            </button>
-            <button
-              type="button"
-              className={quiet}
-              onClick={() => {
-                void game.endSession().then((id) => id && navigate(`/play/summary/${id}`));
-              }}
-            >
-              {t('table.end')}
-            </button>
-          </div>
-          {/* Phones held upright: the action buttons stay fixed above the menu bar, under the thumb. */}
-          <div
-            className="ml-auto phone:fixed phone:inset-x-0 phone:bottom-[calc(3.6rem+env(safe-area-inset-bottom))] phone:z-20 phone:ml-0 phone:bg-panel/95 phone:p-2 phone:shadow-[0_-4px_12px_rgb(0_0_0/0.08)] phone:backdrop-blur short:static short:bg-transparent short:p-0 short:shadow-none"
-            data-testid="action-area"
-          >
-            {legal && (
-              <ActionBar
-                key={hand.actions.length}
-                view={view}
-                legal={legal}
-                onAct={(a) => void game.act(a)}
-              />
-            )}
-            {complete && (
-              <div className="flex flex-col items-end gap-2">
-                {heroNet !== undefined && (
-                  <p className="text-lg font-semibold text-ink" data-testid="hand-result">
-                    {t('table.yourResult', {
-                      amount: (heroNet > 0 ? '+' : '') + fmt(heroNet),
-                    })}
-                  </p>
-                )}
-                <div className="flex gap-3">
-                  <button
-                    type="button"
-                    className={quiet}
-                    disabled={!game.lastHandId}
-                    onClick={() => void game.replayDeal()}
-                  >
-                    {t('table.replay')}
-                  </button>
-                  <button
-                    type="button"
-                    autoFocus
-                    aria-keyshortcuts="Enter"
-                    className="min-h-14 rounded-2xl bg-accent px-6 text-lg font-semibold text-white hover:bg-accent-deep"
-                    onClick={() => void game.nextHand()}
-                  >
-                    {t('table.nextHand')}
-                  </button>
+              {legal && (
+                <ActionBar
+                  key={hand.actions.length}
+                  view={view}
+                  legal={legal}
+                  onAct={(a) => void game.act(a)}
+                />
+              )}
+              {complete && (
+                <div className="flex flex-col items-end gap-2">
+                  {heroNet !== undefined && (
+                    <p className="text-lg font-semibold text-ink" data-testid="hand-result">
+                      {t('table.yourResult', {
+                        amount: (heroNet > 0 ? '+' : '') + fmt(heroNet),
+                      })}
+                    </p>
+                  )}
+                  <div className="flex gap-3">
+                    <button
+                      type="button"
+                      className={quiet}
+                      disabled={!game.lastHandId}
+                      onClick={() => void game.replayDeal()}
+                    >
+                      {t('table.replay')}
+                    </button>
+                    <button
+                      type="button"
+                      autoFocus
+                      aria-keyshortcuts="Enter"
+                      className="min-h-14 rounded-2xl bg-accent px-6 text-lg font-semibold text-white hover:bg-accent-deep"
+                      onClick={() => void game.nextHand()}
+                    >
+                      {t('table.nextHand')}
+                    </button>
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
+            </div>
           </div>
         </div>
+        <PanelTabs
+          top={<EquityButton className="w-full" />}
+          className="xl:w-80"
+          panels={[
+            {
+              id: 'coach',
+              labelKey: 'table.tabs.coach',
+              node: (
+                <CoachPanel
+                  key="coach"
+                  hand={hand}
+                  handMeta={handMeta}
+                  botProfiles={session.botProfiles}
+                  revealed={revealedFor === decision}
+                  onReveal={() => setRevealedFor(decision)}
+                />
+              ),
+            },
+            {
+              id: 'session',
+              labelKey: 'table.tabs.session',
+              node: <SessionPanel key="session" bigBlind={hand.bigBlind} />,
+            },
+            { id: 'log', labelKey: 'table.tabs.log', node: <HandLog key="log" hand={hand} /> },
+          ]}
+        />
       </div>
-      <PanelTabs
-        className="flex w-full flex-col gap-3 lg:w-72"
-        panels={[
-          {
-            id: 'coach',
-            labelKey: 'table.tabs.coach',
-            node: (
-              <CoachPanel
-                key="coach"
-                hand={hand}
-                handMeta={handMeta}
-                botProfiles={session.botProfiles}
-                revealed={revealedFor === decision}
-                onReveal={() => setRevealedFor(decision)}
-              />
-            ),
-          },
-          {
-            id: 'session',
-            labelKey: 'table.tabs.session',
-            node: <SessionPanel key="session" bigBlind={hand.bigBlind} />,
-          },
-          { id: 'log', labelKey: 'table.tabs.log', node: <HandLog key="log" hand={hand} /> },
-        ]}
-      />
-    </div>
+    </>
   );
 }
