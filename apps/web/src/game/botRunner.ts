@@ -8,7 +8,7 @@ export interface BotRequest {
   view: PlayerView;
   legal: LegalActions;
   seed: string;
-  /** Tilt and slips for this decision; left out, the bot plays its profile as written. */
+  /** Tilt, slips, form and confidence for this decision; left out, the bot plays its profile as written. */
   mood?: Mood;
 }
 
