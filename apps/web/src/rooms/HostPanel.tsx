@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { quiet, primary, section, input } from '../settings/ui';
+import { useFormatAmount } from '../table/format';
 import { useRoom } from './store';
 
 /** Start, pause, resume and end; join requests; remove players; rebuys; blinds for the next hand. */
@@ -16,6 +17,7 @@ export function HostPanel() {
   const [bb, setBb] = useState(String(room.settings.bigBlind));
   const [confirmEnd, setConfirmEnd] = useState(false);
   const status = room.status;
+  const fmt = useFormatAmount(room.settings.bigBlind);
 
   return (
     <section className={section} aria-labelledby="host-title" data-testid="host-panel">
@@ -97,13 +99,16 @@ export function HostPanel() {
         {others.map((p) => (
           <li key={p.playerId} className="flex flex-wrap items-center gap-2 text-sm">
             <span className="text-ink">{p.nickname}</span>
-            {p.rebuyRequested && (
+            {p.rebuyRequested > 0 && (
               <button
                 type="button"
                 className={primary}
                 onClick={() => host('approveRebuy', p.playerId)}
               >
-                {t('rooms.host.approveRebuy', { name: p.nickname })}
+                {t('rooms.host.approveRebuy', {
+                  name: p.nickname,
+                  chips: fmt(p.rebuyRequested * room.settings.startingStack),
+                })}
               </button>
             )}
             <button type="button" className={quiet} onClick={() => host('remove', p.playerId)}>

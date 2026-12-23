@@ -924,7 +924,7 @@
       "bigBlind": "大盲注（籌碼）",
       "stack": "起始籌碼",
       "timer": "行動計時（秒）",
-      "timeBank": "時間庫（秒）",
+      "timeChips": "每人的時間卡數量",
       "rebuy": "重新買入",
       "rebuyOff": "不允許",
       "rebuyHost": "每次由我核准",
@@ -983,7 +983,8 @@
       "notNow": "現在不能這樣做。",
       "unknownKey": "這個瀏覽器不在那個房間裡。",
       "offline": "連不上房間伺服器，正在重試…",
-      "noServer": "無法連線到房間伺服器。請確認它正在執行，然後再試一次。"
+      "noServer": "無法連線到房間伺服器。請確認它正在執行，然後再試一次。",
+      "rebuyTooBig": "重新買入的籌碼不能超過籌碼最多的玩家。"
     },
     "table": {
       "code": "房間代碼 {{code}}",
@@ -999,11 +1000,9 @@
       "sitHere": "坐 {{n}} 號座位",
       "sitOut": "暫時離開",
       "back": "我回來了",
-      "rebuy": "重新買入",
-      "rebuyAsked": "已申請重新買入",
       "leave": "離開房間",
       "timeLeft": "{{name}}：{{s}} 秒",
-      "timeBank": "{{name}}：{{s}} 秒（時間庫）",
+      "timeChipOn": "{{name}}：{{s}} 秒（已用時間卡）",
       "noHand": "至少兩位玩家入座後開始下一手牌。",
       "waitingBb": "等待大盲位",
       "sittingOut": "暫時離開",
@@ -1011,7 +1010,9 @@
       "show": "金額顯示為",
       "players": "玩家",
       "emoji": "傳送表情",
-      "noCoach": "私人房間中教練已關閉，確保牌局公平。"
+      "noCoach": "私人房間中教練已關閉，確保牌局公平。",
+      "useTimeChip": "時間卡：+{{s}} 秒（剩 {{n}} 張）",
+      "timeChipsLeft": "時間卡：{{n}}"
     },
     "host": {
       "title": "房主控制",
@@ -1027,7 +1028,7 @@
       "approve": "核准 {{name}}",
       "decline": "拒絕 {{name}}",
       "remove": "移出 {{name}}",
-      "approveRebuy": "核准 {{name}} 重新買入",
+      "approveRebuy": "核准 {{name}} 重新買入 {{chips}}",
       "blinds": "下一手起的盲注",
       "setBlinds": "修改盲注",
       "nextBlinds": "下一手：{{sb}}/{{bb}}"
@@ -1065,6 +1066,18 @@
       "pick": "{{name}}：{{pick}}",
       "rule": "所有人選擇相同時立即發牌。否則時間結束前可以更改；時間到後以最少的次數為準，未選擇視為一次。",
       "timeLeft": "剩餘 {{s}} 秒"
+    },
+    "rebuy": {
+      "title": "籌碼已用完：要買入幾份起始籌碼？",
+      "autoTitle": "下次自動重新買入",
+      "count": "起始籌碼份數",
+      "fewer": "減少一份",
+      "more": "增加一份",
+      "buy": "重新買入 {{chips}}",
+      "chips": "= {{chips}}",
+      "asked": "已申請重新買入 {{chips}}，等待房主核准。",
+      "limit": "目前最多 {{chips}}，不能超過籌碼最多的玩家。至少可以買入一份起始籌碼。",
+      "autoHint": "籌碼用完時會自動買入這麼多份起始籌碼；如果超過籌碼最多的玩家，會相應減少。"
     }
   },
   "cards": {
