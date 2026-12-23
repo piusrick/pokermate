@@ -151,7 +151,7 @@ describe('dealing and privacy', () => {
 describe('timers and seats', () => {
   it('a timeout checks when checking is legal, otherwise folds; two in a row sit the player out', () => {
     const h = new Harness({ betweenHandsMs: 0 });
-    const { players } = h.table(3, { actionTimerSec: 30, timeBankSec: 0 });
+    const { players } = h.table(3, { actionTimerSec: 30 });
     const first = h.actor(players);
     const seat = h.seatOf(first)!;
     h.clock.advance(30_000);
@@ -170,7 +170,7 @@ describe('timers and seats', () => {
     }
     // Two timeouts in a row sit a player out.
     const h2 = new Harness();
-    const t = h2.table(3, { timeBankSec: 0 });
+    const t = h2.table(3);
     const victim = h2.actor(t.players);
     const vSeat = h2.seatOf(victim)!;
     h2.clock.advance(30_000);
@@ -187,20 +187,6 @@ describe('timers and seats', () => {
       else passive(h2, t.players);
     }
     expect(h2.room.table.players.find((p) => p.seat === vSeat)!.status).toBe('sittingOut');
-  });
-
-  it('the time bank is used after the action timer and is not refilled', () => {
-    const h = new Harness();
-    const { players } = h.table(3, { actionTimerSec: 30, timeBankSec: 60 });
-    const who = h.actor(players);
-    const n = h.room.hand!.actions.length;
-    h.clock.advance(30_000);
-    expect(h.room.hand!.actions.length).toBe(n); // still thinking, now on the time bank
-    expect(who.last('timer')).toMatchObject({ bank: true });
-    h.clock.advance(20_000);
-    passive(h, players); // acts with 40 s of bank left
-    const left = [...h.room.members.values()].find((m) => m.conns.has(who))!.bankMs;
-    expect(left).toBe(40_000);
   });
 
   it('a sitting-out player is skipped and posts no blinds; on return they wait for the big blind', () => {
@@ -273,7 +259,7 @@ describe('host controls', () => {
 
   it('pause stops the timers, and resume restarts them', () => {
     const h = new Harness();
-    const { host } = h.table(3, { timeBankSec: 0 });
+    const { host } = h.table(3);
     const n = h.room.hand!.actions.length;
     host.say({ t: 'host', cmd: 'pause' });
     h.clock.advance(10 * 60_000);
@@ -347,7 +333,7 @@ describe('host controls', () => {
       }
       expect(
         host.last('room')!.players.find((p) => p.playerId === bust!.playerId)!.rebuyRequested,
-      ).toBe(true);
+      ).toBe(1);
       host.say({ t: 'host', cmd: 'approveRebuy', target: bust!.playerId! });
       expect(h.room.table.players.find((p) => p.seat === h.seatOf(bust!))!.stack).toBe(30_000);
       // Everyone sees how many rebuys each player has had, and the end results keep the count.

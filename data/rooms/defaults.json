@@ -6,19 +6,21 @@
     "bigBlind": 300,
     "startingStack": 30000,
     "actionTimerSec": 30,
-    "timeBankSec": 60,
+    "timeChips": 4,
     "rebuy": "hostApproval",
     "joinRule": "waitForBigBlind",
     "idleCloseMin": 120,
     "historyDays": 30
   },
   "runChoiceSec": 15,
+  "timeChipSec": 30,
+  "maxRebuy": 10,
   "limits": {
     "tableSize": [2, 10],
     "bigBlind": [2, 100000],
     "startingStackBb": [20, 500],
     "actionTimerSec": [10, 120],
-    "timeBankSec": [0, 300],
+    "timeChips": [0, 10],
     "idleCloseMin": [15, 1440],
     "historyDays": [30, 90]
   }

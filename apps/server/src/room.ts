@@ -21,7 +21,9 @@ import {
 import type { Action } from '@pokermate/shared';
 import {
   historyForSeat,
+  MAX_REBUY,
   RUN_CHOICE_SEC,
+  TIME_CHIP_SEC,
   type ClientMsg,
   type ErrorCode,
   type RoomInfo,
@@ -48,8 +50,12 @@ interface Member {
   seat: number | null;
   /** Timeouts in a row; two sit the player out. */
   timeouts: number;
-  bankMs: number;
-  rebuyRequested: boolean;
+  /** Time chips left for the rest of the game. */
+  timeChips: number;
+  /** Starting stacks asked for and waiting for the host (0: none). */
+  rebuyRequested: number;
+  /** Starting stacks to get at the next automatic rebuy. */
+  autoRebuy: number;
   /** Starting stacks received (first seat plus rebuys), for the result in big blinds. */
   buyIns: number;
   /** Chips taken away when removed by the host. */
@@ -96,7 +102,9 @@ export class Room {
   private nextBlinds: { smallBlind: number; bigBlind: number } | null = null;
   private pendingRemove = new Set<string>();
   private timer: unknown = null;
-  private turn: { seat: number; inBank: boolean; bankStart: number } | null = null;
+  private turn: { seat: number; chips: number } | null = null;
+  /** A turn with time chips on it when the host paused: the bought time is kept. */
+  private pausedTurn: { chips: number; leftMs: number } | null = null;
   /** Picks so far while all-in players choose how many times to run it. */
   private runPicks: Map<number, number> | null = null;
   private dealTimer: unknown = null;
@@ -134,8 +142,9 @@ export class Room {
       conns: new Set([conn]),
       seat: null,
       timeouts: 0,
-      bankMs: this.settings.timeBankSec * 1000,
-      rebuyRequested: false,
+      timeChips: this.settings.timeChips,
+      rebuyRequested: 0,
+      autoRebuy: 1,
       buyIns: 0,
       removedWith: null,
       lastEmojiAt: -Infinity,
@@ -179,7 +188,7 @@ export class Room {
         t: 'timer',
         seat: this.turn.seat,
         deadline: this.timerDeadline,
-        bank: this.turn.inBank,
+        chips: this.turn.chips,
       });
     const runs = this.runsMsg();
     if (runs) conn.send(runs);
@@ -219,7 +228,9 @@ export class Room {
         this.maybeDeal();
         return null;
       case 'rebuy':
-        return this.requestRebuy(m);
+        return this.requestRebuy(m, msg.buyIns);
+      case 'timeChip':
+        return this.spendTimeChip(m, msg.handId);
       case 'act':
         return this.act(m, msg.handId, msg.action);
       case 'runs':
@@ -268,28 +279,48 @@ export class Room {
     return null;
   }
 
-  private requestRebuy(m: Member): ErrorCode | null {
+  /**
+   * The most starting stacks one rebuy may be: nobody may buy in for more chips than the chip
+   * leader has. One is always allowed, even when the leader has less than a starting stack.
+   */
+  private maxRebuy(): number {
+    const leader = Math.max(0, ...this.table.players.map((p) => p.stack));
+    return Math.min(MAX_REBUY, Math.max(1, Math.floor(leader / this.settings.startingStack)));
+  }
+
+  private requestRebuy(m: Member, buyIns: number): ErrorCode | null {
     const p = this.tablePlayer(m);
-    if (!p || p.stack > 0) return 'notNow';
+    if (!p) return 'notNow';
     if (this.settings.rebuy === 'off') return 'rebuyOff';
+    if (p.stack > 0) {
+      // Still has chips: with automatic rebuys this sets the size of the next one.
+      if (this.settings.rebuy !== 'auto') return 'notNow';
+      m.autoRebuy = buyIns;
+      this.broadcastRoom();
+      return null;
+    }
+    if (buyIns > this.maxRebuy()) return 'rebuyTooBig';
     // Automatic rebuys, and the host's own (the host is the one who approves), need no request.
-    if (this.settings.rebuy === 'auto' || m.playerId === this.hostId) return this.giveRebuy(m);
-    m.rebuyRequested = true;
+    if (this.settings.rebuy === 'auto' || m.playerId === this.hostId)
+      return this.giveRebuy(m, buyIns);
+    m.rebuyRequested = buyIns;
     this.broadcastRoom();
     return null;
   }
 
-  private giveRebuy(m: Member): ErrorCode | null {
+  /** The chip leader may have lost chips since the request, so the limit is applied again here. */
+  private giveRebuy(m: Member, asked: number): ErrorCode | null {
     if (m.seat === null) return 'notNow';
+    const buyIns = Math.min(asked, this.maxRebuy());
     this.table = {
       ...this.table,
       players: this.table.players.map((p) =>
-        p.seat === m.seat ? { ...p, stack: this.settings.startingStack } : p,
+        p.seat === m.seat ? { ...p, stack: buyIns * this.settings.startingStack } : p,
       ),
     };
     this.table = returnToPlay(this.table, m.seat);
-    m.buyIns++;
-    m.rebuyRequested = false;
+    m.buyIns += buyIns;
+    m.rebuyRequested = 0;
     m.timeouts = 0;
     this.broadcastRoom();
     this.maybeDeal();
@@ -307,6 +338,11 @@ export class Room {
       case 'pause':
         if (this.status !== 'running') return 'notNow';
         this.status = 'paused';
+        if (this.turn?.chips && this.timerDeadline !== null)
+          this.pausedTurn = {
+            chips: this.turn.chips,
+            leftMs: this.timerDeadline - this.o.clock.now(),
+          };
         this.clearTurnTimer();
         this.broadcastRoom();
         return null;
@@ -355,7 +391,7 @@ export class Room {
       case 'approveRebuy': {
         const m = msg.target ? this.members.get(msg.target) : undefined;
         if (!m?.rebuyRequested) return 'badMessage';
-        return this.giveRebuy(m);
+        return this.giveRebuy(m, m.rebuyRequested);
       }
       case 'setBlinds': {
         const b = msg.blinds;
@@ -400,8 +436,6 @@ export class Room {
     if (m.seat === null || hand.toAct !== m.seat) return 'notYourTurn';
     const r = applyAction(hand, action, m.seat);
     if (!r.ok) return 'illegalAction';
-    if (this.turn?.inBank)
-      m.bankMs = Math.max(0, m.bankMs - (this.o.clock.now() - this.turn.bankStart));
     m.timeouts = 0;
     this.hand = r.state;
     this.afterAction();
@@ -531,7 +565,7 @@ export class Room {
     // Players who just busted may rebuy at once when the room allows it.
     for (const m of this.members.values()) {
       const p = this.tablePlayer(m);
-      if (p && p.stack <= 0 && this.settings.rebuy === 'auto') this.giveRebuy(m);
+      if (p && p.stack <= 0 && this.settings.rebuy === 'auto') this.giveRebuy(m, m.autoRebuy);
     }
     this.broadcastRoom();
   }
@@ -544,19 +578,21 @@ export class Room {
     const hand = this.hand!;
     const seat = hand.toAct;
     if (seat === null || this.status !== 'running') return;
-    this.turn = { seat, inBank: false, bankStart: 0 };
-    this.setTimer(this.settings.actionTimerSec * 1000, () => this.onActionTimeout());
+    const kept = this.pausedTurn;
+    this.pausedTurn = null;
+    this.turn = { seat, chips: kept?.chips ?? 0 };
+    this.setTimer(Math.max(this.settings.actionTimerSec * 1000, kept?.leftMs ?? 0));
   }
 
-  private setTimer(ms: number, fn: () => void): void {
+  private setTimer(ms: number): void {
     this.clearTimerOnly();
     this.timerDeadline = this.o.clock.now() + ms;
-    this.timer = this.o.clock.setTimeout(fn, ms);
+    this.timer = this.o.clock.setTimeout(() => this.timeOut(), ms);
     this.broadcast({
       t: 'timer',
       seat: this.turn!.seat,
       deadline: this.timerDeadline,
-      bank: this.turn!.inBank,
+      chips: this.turn!.chips,
     });
   }
 
@@ -575,17 +611,17 @@ export class Room {
     return [...this.members.values()].find((m) => m.seat === seat);
   }
 
-  private onActionTimeout(): void {
-    const m = this.memberAt(this.turn!.seat);
-    if (m && m.bankMs > 0) {
-      this.turn = { ...this.turn!, inBank: true, bankStart: this.o.clock.now() };
-      this.setTimer(m.bankMs, () => {
-        m.bankMs = 0;
-        this.timeOut();
-      });
-      return;
-    }
-    this.timeOut();
+  /** One time chip adds TIME_CHIP_SEC to the player's own turn; more than one may be used on a turn. */
+  private spendTimeChip(m: Member, handId: string): ErrorCode | null {
+    const hand = this.hand;
+    if (!hand || hand.status !== 'betting' || hand.config.meta.id !== handId) return 'oldHand';
+    if (m.seat === null || hand.toAct !== m.seat) return 'notYourTurn';
+    if (!this.turn || this.timerDeadline === null || m.timeChips <= 0) return 'notNow';
+    m.timeChips--;
+    this.turn.chips++;
+    this.setTimer(this.timerDeadline - this.o.clock.now() + TIME_CHIP_SEC * 1000);
+    this.broadcastRoom();
+    return null;
   }
 
   /** Check if possible, otherwise fold; two timeouts in a row sit the player out. */
@@ -677,6 +713,7 @@ export class Room {
       hasPassword: this.password !== null,
       hostPlayerId: this.hostId,
       nextBlinds: this.nextBlinds,
+      maxRebuy: this.maxRebuy(),
     };
   }
 
@@ -698,8 +735,9 @@ export class Room {
                 ? 'waitingForBigBlind'
                 : 'active',
           connected: m.conns.size > 0,
-          timeBankLeftSec: Math.round(m.bankMs / 1000),
-          rebuyRequested: m.rebuyRequested,
+          timeChipsLeft: m.timeChips,
+          rebuyRequested: Math.min(m.rebuyRequested, this.maxRebuy()),
+          autoRebuy: m.autoRebuy,
           rebuys: Math.max(0, m.buyIns - 1),
         };
       });
