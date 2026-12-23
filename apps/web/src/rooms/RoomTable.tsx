@@ -158,7 +158,7 @@ export function RoomTable() {
               )}
 
               {timer && view?.status === 'betting' && (
-                <div className="flex flex-wrap items-center justify-center gap-3 phone:mt-9">
+                <div className="mt-3 flex flex-wrap items-center justify-center gap-3 phone:mt-9">
                   <p
                     role="timer"
                     data-testid="room-timer"
