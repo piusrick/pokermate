@@ -1066,12 +1066,12 @@
     "empty": "No card yet"
   },
   "tableCalc": {
-    "byHand": "Enter by hand",
-    "followHand": "Follow the hand",
+    "byHand": "By hand",
+    "followHand": "Follow",
     "waiting": "You are not in a hand right now. The calculator fills itself in when the next one starts.",
     "youWin": "Your share of the pot on average",
-    "needed": "To call, you need at least {{pct}}.",
-    "against": "Against",
+    "needed": "Call needs {{pct}}",
+    "against": "Against {{names}}",
     "likely": "Likely about {{pct}}% of hands",
     "note": "Opponents' cards are hidden. Their likely hands are read from their actions and playing style, as the coach does."
   }

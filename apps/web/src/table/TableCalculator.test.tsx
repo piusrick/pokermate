@@ -85,14 +85,16 @@ describe('calculator at the table', () => {
     expect(screen.getByRole('img', { name: 'A♥' })).toBeTruthy();
     expect(screen.getByRole('img', { name: 'K♦' })).toBeTruthy();
     await vi.waitFor(() =>
-      expect(parseFloat(screen.getByTestId('table-equity').textContent!)).toBeGreaterThan(60),
+      expect(
+        parseFloat(screen.getByTestId('table-equity').textContent!.replace(/^\D+/, '')),
+      ).toBeGreaterThan(60),
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Enter by hand' }));
+    fireEvent.click(screen.getByRole('button', { name: 'By hand' }));
     const mine = screen.getByRole<HTMLInputElement>('textbox', { name: 'Player 1' });
-    expect(mine.value).toBe('AhAd');
+    expect(mine.value).toBe('Ah Ad');
     fireEvent.keyDown(mine, { key: 'Enter' });
     expect(key).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole('button', { name: 'Follow the hand' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Follow' }));
     fireEvent.click(screen.getByRole('button', { name: 'Close' }));
     expect(close).toHaveBeenCalled();
     window.removeEventListener('keydown', key);

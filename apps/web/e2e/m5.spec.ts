@@ -376,7 +376,7 @@ test('calculator at the table: a small window that follows the hand and blocks n
     await page.getByRole('button', { name: 'Next hand' }).click();
   await page.getByRole('button', { name: 'Open the equity calculator' }).click();
   const calc = page.getByTestId('table-calculator');
-  await expect(calc.getByTestId('table-equity')).toHaveText(/^\d+\.\d%$/, { timeout: 30_000 });
+  await expect(calc.getByTestId('table-equity')).toHaveText(/\d+\.\d%$/, { timeout: 30_000 });
   // It shows the player's own cards.
   const cards = await heroCards(page);
   for (const c of cards) await expect(calc.locator(`[data-card="${c}"]`)).toHaveCount(1);
@@ -387,11 +387,11 @@ test('calculator at the table: a small window that follows the hand and blocks n
     a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y,
   ).toBe(true);
   // Keys typed in its boxes never reach the hand.
-  await calc.getByRole('button', { name: 'Enter by hand' }).click();
+  await calc.getByRole('button', { name: 'By hand' }).click();
   await calc.getByRole('textbox', { name: 'Player 2' }).fill('QQ');
   await page.keyboard.press('f');
   await expect(page.getByTestId('action-bar')).toBeVisible();
-  await calc.getByRole('button', { name: 'Follow the hand' }).click();
+  await calc.getByRole('button', { name: 'Follow' }).click();
   await page.getByTestId('action-bar').getByRole('button', { name: 'Fold' }).click();
   await expect(calc).toContainText('You are not in a hand right now');
   await calc.getByRole('button', { name: 'Close' }).click();

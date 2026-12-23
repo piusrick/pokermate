@@ -22,8 +22,13 @@ export function TableCalculator({ onClose }: { onClose: () => void }) {
   const hand = useGame((s) => s.hand);
   const styles = useGame((s) => s.session?.botProfiles);
   const [manual, setManual] = useState(false);
+  // Where there is no free side panel to sit on, start as a short strip clear of the table.
+  const [details, setDetails] = useState(
+    () =>
+      typeof window.matchMedia !== 'function' || window.matchMedia('(min-width: 1280px)').matches,
+  );
   const { box, style, dragProps } = useDrag();
-  const heroCards = hand?.players.find((p) => p.seat === HERO_SEAT)?.hole.join('') ?? '';
+  const heroCards = hand?.players.find((p) => p.seat === HERO_SEAT)?.hole.join(' ') ?? '';
 
   return createPortal(
     <section
@@ -37,14 +42,14 @@ export function TableCalculator({ onClose }: { onClose: () => void }) {
         if (e.key === 'Escape') onClose();
         if (e.key === 'Escape' || e.target instanceof HTMLInputElement) e.stopPropagation();
       }}
-      className={`fixed bottom-4 left-4 z-20 flex max-h-[min(28rem,70dvh)] flex-col rounded-2xl bg-surface text-ink shadow-xl ring-1 ring-line xl:right-4 xl:left-auto phone:inset-x-2 phone:bottom-[calc(8.6rem+env(safe-area-inset-bottom))] phone:max-h-[32dvh] phone:w-auto short:right-2 short:bottom-2 short:left-auto short:max-h-[45dvh] short:w-60 ${manual ? 'w-[26rem]' : 'w-72'}`}
+      className={`fixed bottom-1 left-1 z-20 flex max-h-[min(28rem,70dvh)] flex-col rounded-2xl bg-surface text-ink shadow-xl ring-1 ring-line xl:right-4 xl:bottom-4 xl:left-auto phone:inset-x-2 phone:bottom-[calc(8.6rem+env(safe-area-inset-bottom))] phone:max-h-[40dvh] phone:w-auto short:right-2 short:bottom-2 short:left-auto short:max-h-[45dvh] short:w-60 ${manual ? 'w-[26rem]' : 'w-50 xl:w-72'}`}
     >
       <div
         {...dragProps}
         className="flex cursor-move touch-none items-center gap-1 border-b border-line py-1 pr-1 pl-3 select-none"
       >
         <h2 id="table-calc-title" className="min-w-0 flex-1 truncate text-sm font-bold">
-          {t('equity.title')}
+          {t('nav.equityShort')}
         </h2>
         <button
           type="button"
@@ -66,7 +71,13 @@ export function TableCalculator({ onClose }: { onClose: () => void }) {
         {manual ? (
           <EquityPanel start={{ player: heroCards, board: hand?.board.join(' ') ?? '' }} />
         ) : hand && styles ? (
-          <LiveEquity key={hand.seed} hand={hand} styles={styles} />
+          <LiveEquity
+            key={hand.seed}
+            hand={hand}
+            styles={styles}
+            details={details}
+            setDetails={setDetails}
+          />
         ) : (
           <p className="text-sm text-muted">{t('tableCalc.waiting')}</p>
         )}
@@ -79,7 +90,17 @@ export function TableCalculator({ onClose }: { onClose: () => void }) {
 const percent = (x: number) => `${(x * 100).toFixed(1)}%`;
 
 /** The player's chance to win right now, worked out again after every action and board card. */
-function LiveEquity({ hand, styles }: { hand: HandState; styles: Record<number, string> }) {
+function LiveEquity({
+  hand,
+  styles,
+  details,
+  setDetails,
+}: {
+  hand: HandState;
+  styles: Record<number, string>;
+  details: boolean;
+  setDetails: (open: boolean) => void;
+}) {
   const { t } = useTranslation();
   const name = useSeatName();
   const [picked, setPicked] = useState<Record<number, boolean>>({});
@@ -116,7 +137,7 @@ function LiveEquity({ hand, styles }: { hand: HandState; styles: Record<number, 
   const equity = result?.job === job ? result.progress.equity : null;
   const needed = neededToCall(view);
   return (
-    <div className="space-y-3 text-sm">
+    <div className="space-y-2 text-sm">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <span className="flex gap-0.5">
           {calc.hero.map((c) => (
@@ -128,10 +149,12 @@ function LiveEquity({ hand, styles }: { hand: HandState; styles: Record<number, 
             <Card key={c} card={c} size="xs" />
           ))}
         </span>
-      </div>
-      <div>
-        <p className="text-muted">{t('tableCalc.youWin')}</p>
-        <p className="text-2xl font-bold text-accent-strong" data-testid="table-equity">
+        <p
+          title={t('tableCalc.youWin')}
+          className="text-2xl font-bold text-accent-strong"
+          data-testid="table-equity"
+        >
+          <span className="text-sm font-semibold text-ink">{t('table.you')} </span>
           {equity ? percent(equity[0]!) : '…'}
         </p>
         {needed !== null && (
@@ -140,8 +163,10 @@ function LiveEquity({ hand, styles }: { hand: HandState; styles: Record<number, 
           </p>
         )}
       </div>
-      <fieldset>
-        <legend className="font-semibold">{t('tableCalc.against')}</legend>
+      <details open={details} onToggle={(e) => setDetails(e.currentTarget.open)}>
+        <summary className="min-h-6 cursor-pointer truncate font-semibold">
+          {t('tableCalc.against', { names: counted.map(name).join(', ') || '–' })}
+        </summary>
         <ul>
           {calc.opponents.map((o) => {
             const at = counted.indexOf(o.seat);
@@ -169,8 +194,8 @@ function LiveEquity({ hand, styles }: { hand: HandState; styles: Record<number, 
             );
           })}
         </ul>
-      </fieldset>
-      <p className="text-xs text-muted">{t('tableCalc.note')}</p>
+        <p className="mt-2 text-xs text-muted">{t('tableCalc.note')}</p>
+      </details>
     </div>
   );
 }
