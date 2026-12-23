@@ -25,7 +25,9 @@
     "drills": "练习",
     "history": "历史",
     "stats": "统计",
-    "settings": "设置"
+    "settings": "设置",
+    "equity": "胜率计算器",
+    "equityShort": "胜率"
   },
   "home": {
     "play6": "开始 6 人桌",
@@ -326,7 +328,9 @@
     "board": "公共牌",
     "pot": "底池",
     "open": "复盘",
-    "practice": "练习"
+    "practice": "练习",
+    "analyse": "分析",
+    "analyseLabel": "分析这手牌"
   },
   "replayer": {
     "title": "手牌复盘",
@@ -813,11 +817,10 @@
     "title": "胜率计算器",
     "intro": "每手牌或每个范围到河牌时获胜的频率。平分按比例计算。",
     "player": "玩家 {{n}}",
-    "playerPlaceholder": "AsKs 或 QQ+,AKs",
     "playerHint": "输入两张牌（AsKs）或一个范围（QQ+,AKs,KQo:0.5）。点数 A K Q J T 9 到 2；花色 s h d c。",
     "addPlayer": "添加玩家",
     "removePlayer": "移除玩家 {{n}}",
-    "board": "公共牌（0、3、4 或 5 张）",
+    "board": "公共牌",
     "dead": "死牌",
     "trials": "非精确时的模拟次数",
     "trialsHint": "小问题会精确计算；大问题使用随机模拟。",
@@ -839,7 +842,9 @@
       "duplicateCard": "同一张牌被使用了两次。",
       "emptyRange": "去掉公共牌和死牌后，某个范围已没有可用手牌。",
       "noDeal": "范围冲突太多，无法发牌。"
-    }
+    },
+    "open": "打开胜率计算器",
+    "close": "关闭"
   },
   "spot": {
     "title": "牌局分析",
@@ -847,12 +852,11 @@
     "setup": "这手牌",
     "position": "你的位置",
     "heroCards": "你的手牌",
-    "board": "公共牌（0、3、4 或 5 张）",
+    "board": "公共牌",
     "stack": "筹码：每人 {{bb}}bb",
     "style": "对手的打法像",
-    "cardsHint": "每张牌两个字符：点数（A K Q J T 9 到 2）加花色（s h d c），例如 Ah Qd。",
     "errors": {
-      "heroCards": "请输入你的两张手牌，例如 Ah Qd。",
+      "heroCards": "请选择你的两张手牌。",
       "board": "公共牌需要 0、3、4 或 5 张。",
       "overlap": "有一张牌同时出现在你的手牌和公共牌中。"
     },
@@ -870,12 +874,32 @@
     "raise": "加注",
     "betSize": "下注大小（bb，{{min}} 到 {{max}}）",
     "raiseSize": "加注到（bb，{{min}} 到 {{max}}）",
-    "needsBoard_one": "下注轮已结束：请输入下一张公共牌以继续。",
-    "needsBoard_other": "下注轮已结束：请输入公共牌（{{count}} 张）以继续。",
     "handOver": "下注已结束。这里不知道其他玩家的手牌，所以不显示赢家。撤销一步或清除，试试另一种打法。",
     "undo": "撤销上一个行动",
     "clear": "清除行动",
-    "coachWaiting": "轮到你时，教练会给出建议。"
+    "coachWaiting": "轮到你时，教练会给出建议。",
+    "stages": {
+      "preflop": "翻牌前",
+      "flop": "翻牌",
+      "turn": "转牌",
+      "river": "河牌"
+    },
+    "stagesLabel": "牌局阶段",
+    "now": "现在：{{stage}}",
+    "notYet": "尚未发出",
+    "ahead": "牌局仍在这个阶段：{{stage}}。变淡的公共牌还不计算在内。请在下方完成这一轮下注，再进入下一阶段。",
+    "adviceFor": "此建议针对的阶段：{{stage}}",
+    "adviceAhead": "教练还没有把变淡的公共牌计算在内。",
+    "needsBoard": {
+      "flop": "翻牌前的下注已结束。请在上方选择 3 张翻牌以继续。",
+      "turn": "翻牌圈的下注已结束。请在上方选择转牌以继续。",
+      "river": "转牌圈的下注已结束。请在上方选择河牌以继续。"
+    },
+    "start": "先选择你的两张手牌。公共牌可以等牌局进行到那一步再选。",
+    "fromHistory": "这手牌来自你的历史记录：位置、筹码和打法风格都已填好。你仍可更改牌或行动，试试另一种打法。",
+    "decisions": "你的决定（每项都显示你当时的行动）",
+    "noDecisions": "这手牌你没有需要做的决定。",
+    "startEmpty": "改为从空白开始"
   },
   "update": {
     "available": "PokerMate 新版本已就绪。",
@@ -1036,6 +1060,8 @@
       "h": "红心",
       "d": "方块",
       "c": "梅花"
-    }
+    },
+    "typeHint": "也可以输入：点数（A K Q J T 9 到 2）加花色（s h d c），例如 Ah Qd。",
+    "empty": "尚未选牌"
   }
 }

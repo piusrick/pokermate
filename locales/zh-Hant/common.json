@@ -25,7 +25,9 @@
     "drills": "練習",
     "history": "歷史",
     "stats": "統計",
-    "settings": "設定"
+    "settings": "設定",
+    "equity": "勝率計算機",
+    "equityShort": "勝率"
   },
   "home": {
     "play6": "開始 6 人桌",
@@ -326,7 +328,9 @@
     "board": "公牌",
     "pot": "底池",
     "open": "複盤",
-    "practice": "練習"
+    "practice": "練習",
+    "analyse": "分析",
+    "analyseLabel": "分析這手牌"
   },
   "replayer": {
     "title": "手牌複盤",
@@ -813,11 +817,10 @@
     "title": "勝率計算機",
     "intro": "每手牌或每個範圍到河牌時獲勝的頻率。平分按比例計算。",
     "player": "玩家 {{n}}",
-    "playerPlaceholder": "AsKs 或 QQ+,AKs",
     "playerHint": "輸入兩張牌（AsKs）或一個範圍（QQ+,AKs,KQo:0.5）。點數 A K Q J T 9 到 2；花色 s h d c。",
     "addPlayer": "新增玩家",
     "removePlayer": "移除玩家 {{n}}",
-    "board": "公牌（0、3、4 或 5 張）",
+    "board": "公牌",
     "dead": "死牌",
     "trials": "非精確時的模擬次數",
     "trialsHint": "小問題會精確計算；大問題使用隨機模擬。",
@@ -839,7 +842,9 @@
       "duplicateCard": "同一張牌被使用了兩次。",
       "emptyRange": "去掉公牌和死牌後，某個範圍已沒有可用手牌。",
       "noDeal": "範圍衝突太多，無法發牌。"
-    }
+    },
+    "open": "開啟勝率計算機",
+    "close": "關閉"
   },
   "spot": {
     "title": "牌局分析",
@@ -847,12 +852,11 @@
     "setup": "這手牌",
     "position": "你的位置",
     "heroCards": "你的手牌",
-    "board": "公牌（0、3、4 或 5 張）",
+    "board": "公牌",
     "stack": "籌碼：每人 {{bb}}bb",
     "style": "對手的打法像",
-    "cardsHint": "每張牌兩個字元：點數（A K Q J T 9 到 2）加花色（s h d c），例如 Ah Qd。",
     "errors": {
-      "heroCards": "請輸入你的兩張手牌，例如 Ah Qd。",
+      "heroCards": "請選擇你的兩張手牌。",
       "board": "公牌需要 0、3、4 或 5 張。",
       "overlap": "有一張牌同時出現在你的手牌和公牌中。"
     },
@@ -870,12 +874,32 @@
     "raise": "加注",
     "betSize": "下注大小（bb，{{min}} 到 {{max}}）",
     "raiseSize": "加注到（bb，{{min}} 到 {{max}}）",
-    "needsBoard_one": "下注輪已結束：請輸入下一張公牌以繼續。",
-    "needsBoard_other": "下注輪已結束：請輸入公牌（{{count}} 張）以繼續。",
     "handOver": "下注已結束。這裡不知道其他玩家的手牌，所以不顯示贏家。復原一步或清除，試試另一種打法。",
     "undo": "復原上一個行動",
     "clear": "清除行動",
-    "coachWaiting": "輪到你時，教練會給出建議。"
+    "coachWaiting": "輪到你時，教練會給出建議。",
+    "stages": {
+      "preflop": "翻牌前",
+      "flop": "翻牌",
+      "turn": "轉牌",
+      "river": "河牌"
+    },
+    "stagesLabel": "牌局階段",
+    "now": "現在：{{stage}}",
+    "notYet": "尚未發出",
+    "ahead": "牌局仍在這個階段：{{stage}}。變淡的公牌還不計算在內。請在下方完成這一輪下注，再進入下一階段。",
+    "adviceFor": "此建議針對的階段：{{stage}}",
+    "adviceAhead": "教練還沒有把變淡的公牌計算在內。",
+    "needsBoard": {
+      "flop": "翻牌前的下注已結束。請在上方選擇 3 張翻牌以繼續。",
+      "turn": "翻牌圈的下注已結束。請在上方選擇轉牌以繼續。",
+      "river": "轉牌圈的下注已結束。請在上方選擇河牌以繼續。"
+    },
+    "start": "先選擇你的兩張手牌。公牌可以等牌局進行到那一步再選。",
+    "fromHistory": "這手牌來自你的歷史記錄：位置、籌碼和打法風格都已填好。你仍可更改牌或行動，試試另一種打法。",
+    "decisions": "你的決定（每項都顯示你當時的行動）",
+    "noDecisions": "這手牌你沒有需要做的決定。",
+    "startEmpty": "改為從空白開始"
   },
   "update": {
     "available": "PokerMate 新版本已就緒。",
@@ -1036,6 +1060,8 @@
       "h": "紅心",
       "d": "方塊",
       "c": "梅花"
-    }
+    },
+    "typeHint": "也可以輸入：點數（A K Q J T 9 到 2）加花色（s h d c），例如 Ah Qd。",
+    "empty": "尚未選牌"
   }
 }

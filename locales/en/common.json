@@ -25,7 +25,9 @@
     "drills": "Drills",
     "history": "History",
     "stats": "Stats",
-    "settings": "Settings"
+    "settings": "Settings",
+    "equity": "Equity calculator",
+    "equityShort": "Equity"
   },
   "home": {
     "play6": "Play 6-max",
@@ -326,7 +328,9 @@
     "board": "Board",
     "pot": "Pot",
     "open": "Replay",
-    "practice": "Practice"
+    "practice": "Practice",
+    "analyse": "Analyse",
+    "analyseLabel": "Analyse this hand"
   },
   "replayer": {
     "title": "Hand replayer",
@@ -813,11 +817,10 @@
     "title": "Equity calculator",
     "intro": "How often each hand or range wins by the river. Ties are split.",
     "player": "Player {{n}}",
-    "playerPlaceholder": "AsKs or QQ+,AKs",
     "playerHint": "Enter two cards (AsKs) or a range (QQ+,AKs,KQo:0.5). Ranks A K Q J T 9 to 2; suits s h d c.",
     "addPlayer": "Add a player",
     "removePlayer": "Remove player {{n}}",
-    "board": "Board (0, 3, 4 or 5 cards)",
+    "board": "Board",
     "dead": "Dead cards",
     "trials": "Trials if not exact",
     "trialsHint": "Small problems are worked out exactly; bigger ones use random trials.",
@@ -839,7 +842,9 @@
       "duplicateCard": "The same card is used twice.",
       "emptyRange": "A range has no hands left once the board and dead cards are removed.",
       "noDeal": "The ranges clash so much that no deal is possible."
-    }
+    },
+    "open": "Open the equity calculator",
+    "close": "Close"
   },
   "spot": {
     "title": "Spot analyser",
@@ -847,12 +852,11 @@
     "setup": "The hand",
     "position": "Your position",
     "heroCards": "Your cards",
-    "board": "Board (0, 3, 4 or 5 cards)",
+    "board": "Board",
     "stack": "Stacks: {{bb}}bb each",
     "style": "Opponents play like",
-    "cardsHint": "Two characters per card: rank (A K Q J T 9 to 2) then suit (s h d c), for example Ah Qd.",
     "errors": {
-      "heroCards": "Enter your two cards, for example Ah Qd.",
+      "heroCards": "Pick your two cards.",
       "board": "The board needs 0, 3, 4 or 5 cards.",
       "overlap": "A card appears in both your hand and the board."
     },
@@ -870,12 +874,32 @@
     "raise": "Raise",
     "betSize": "Bet size in bb ({{min}} to {{max}})",
     "raiseSize": "Raise to, in bb ({{min}} to {{max}})",
-    "needsBoard_one": "The betting moved on: enter the next board card to continue.",
-    "needsBoard_other": "The betting moved on: enter the board ({{count}} cards) to continue.",
     "handOver": "The betting is over. The other players' cards are unknown here, so no winner is shown. Undo an action or clear to try another line.",
     "undo": "Undo last action",
     "clear": "Clear the action",
-    "coachWaiting": "The coach suggests a play when it is your turn."
+    "coachWaiting": "The coach suggests a play when it is your turn.",
+    "stages": {
+      "preflop": "Before the flop",
+      "flop": "Flop",
+      "turn": "Turn",
+      "river": "River"
+    },
+    "stagesLabel": "Stage of the hand",
+    "now": "Now: {{stage}}",
+    "notYet": "Not dealt yet",
+    "ahead": "The hand is still at this stage: {{stage}}. The faded board cards are not counted yet. Finish the betting below to move on.",
+    "adviceFor": "Advice for this stage: {{stage}}",
+    "adviceAhead": "The coach does not count the faded board cards yet.",
+    "needsBoard": {
+      "flop": "Betting before the flop is finished. Pick the 3 flop cards above to continue.",
+      "turn": "Betting on the flop is finished. Pick the turn card above to continue.",
+      "river": "Betting on the turn is finished. Pick the river card above to continue."
+    },
+    "start": "Start by picking your two cards. The board can wait until the hand gets there.",
+    "fromHistory": "This hand comes from your History: positions, stacks and playing styles are already filled in. You can still change the cards or the action to try another line.",
+    "decisions": "Your decisions (what you did is shown on each)",
+    "noDecisions": "You had no decision to make in this hand.",
+    "startEmpty": "Start an empty spot instead"
   },
   "update": {
     "available": "A new version of PokerMate is ready.",
@@ -1036,6 +1060,8 @@
       "h": "Hearts",
       "d": "Diamonds",
       "c": "Clubs"
-    }
+    },
+    "typeHint": "Or type them: rank (A K Q J T 9 to 2) then suit (s h d c), for example Ah Qd.",
+    "empty": "No card yet"
   }
 }

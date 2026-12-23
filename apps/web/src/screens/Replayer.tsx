@@ -151,6 +151,12 @@ export function Replayer() {
                 {t('history.practice')}
               </span>
             )}
+            <Link
+              to={`/drills/spot?hand=${hand.id}`}
+              className="ml-auto inline-flex min-h-11 items-center rounded-xl bg-accent px-4 font-semibold text-white hover:bg-accent-deep"
+            >
+              {t('history.analyseLabel')}
+            </Link>
           </div>
 
           <div className="mt-2 flex flex-col gap-4 lg:flex-row">

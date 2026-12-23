@@ -15,6 +15,8 @@ export function useKeyboardShortcuts(map: ShortcutMap, enabled = true): void {
     if (!enabled) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      // A pop-up is open over the screen: keys belong to it, not to the hand behind it.
+      if (document.querySelector('dialog[open]')) return;
       const key = e.key.toLowerCase();
       const target = e.target as HTMLElement | null;
       const typing =

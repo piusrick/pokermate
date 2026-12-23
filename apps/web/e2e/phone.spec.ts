@@ -194,6 +194,7 @@ test.describe('upright phone', () => {
       ['Play', '/play'],
       ['Rooms', '/rooms'],
       ['Drills', '/drills'],
+      ['Equity', '/equity'],
       ['History', '/history'],
       ['Stats', '/stats'],
       ['Settings', '/settings'],
@@ -266,8 +267,8 @@ test.describe('cards by tapping', () => {
     await page.goto('/drills/spot');
     await ready(page);
     const hero = page.getByRole('textbox', { name: 'Your cards', exact: true });
-    await hero.fill('');
     await page.getByRole('button', { name: 'Pick Your cards' }).tap();
+    await hero.fill('');
     const picker = page.getByRole('group', { name: 'Pick Your cards' });
     await picker.getByRole('radio', { name: 'Clubs' }).tap();
     await picker.getByRole('button', { name: 'J♣', exact: true }).tap();
