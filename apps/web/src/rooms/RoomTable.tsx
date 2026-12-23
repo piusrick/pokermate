@@ -9,6 +9,7 @@ import { HandLog } from '../table/HandLog';
 import { TableView } from '../table/TableView';
 import { HostPanel } from './HostPanel';
 import { Ledger } from './Ledger';
+import { RunChoice } from './RunChoice';
 import { PanelTabs } from '../table/PanelTabs';
 import { copyText } from '../lib/copyText';
 import { useRoom } from './store';
@@ -34,6 +35,8 @@ export function RoomTable() {
   const view = useRoom((s) => s.view);
   const handId = useRoom((s) => s.handId);
   const timer = useRoom((s) => s.timer);
+  const runs = useRoom((s) => s.runs);
+  const pickRuns = useRoom((s) => s.pickRuns);
   const emoji = useRoom((s) => s.emoji);
   const connected = useRoom((s) => s.connected);
   const send = useRoom((s) => s.send);
@@ -43,7 +46,7 @@ export function RoomTable() {
   const [display, setDisplay] = useState<AmountDisplay>(() =>
     localStorage.getItem(DISPLAY_KEY) === 'bb' ? 'bb' : 'chips',
   );
-  const now = useNow(timer !== null || emoji !== null);
+  const now = useNow(timer !== null || runs !== null || emoji !== null);
 
   const mine = players.find((p) => p.playerId === me);
   const names = useMemo(
@@ -146,6 +149,16 @@ export function RoomTable() {
                     s: secondsLeft,
                   })}
                 </p>
+              )}
+
+              {runs && view?.status === 'choosing' && room.status === 'running' && (
+                <RunChoice
+                  view={view}
+                  mySeat={mySeat}
+                  picks={runs.picks}
+                  secondsLeft={Math.max(0, Math.ceil((runs.deadline - now) / 1000))}
+                  onPick={pickRuns}
+                />
               )}
 
               {myTurn && view.legal && (

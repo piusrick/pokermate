@@ -139,7 +139,9 @@
       "players": "Players",
       "chips": "Chip count",
       "host": "Host"
-    }
+    },
+    "board": "Board {{n}}",
+    "boardWinner": "Board {{n}} winner: {{names}}"
   },
   "log": {
     "smallBlind": "{{name}} posts small blind {{amount}}",
@@ -174,7 +176,8 @@
       "wonWith": "You win {{amount}} with {{hand}}"
     },
     "won": "{{name}} wins {{amount}}",
-    "wonWith": "{{name}} wins {{amount}} with {{hand}}"
+    "wonWith": "{{name}} wins {{amount}} with {{hand}}",
+    "board": "Board {{n}}: {{cards}}"
   },
   "hands": {
     "highCard": "high card",
@@ -1049,6 +1052,19 @@
       "createHint": "Host a game and invite friends with a link.",
       "joinHint": "Use the code or link the host sent you.",
       "back": "Back"
+    },
+    "runs": {
+      "title": "All-in: how many times do you want to run it?",
+      "watch": "The all-in players are choosing how many times to run it.",
+      "times": {
+        "1": "Once",
+        "2": "Twice",
+        "3": "Three times"
+      },
+      "none": "choosing…",
+      "pick": "{{name}}: {{pick}}",
+      "rule": "Same pick from everyone: dealt at once. Otherwise you can change your pick until time is up; then the lowest number counts, and no pick means once.",
+      "timeLeft": "{{s}} s left"
     }
   },
   "cards": {

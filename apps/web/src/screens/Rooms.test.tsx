@@ -1,6 +1,14 @@
 import { act, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { applyAction, createHand, handHistory, playerView } from '@pokermate/engine';
+import {
+  applyAction,
+  chooseRuns,
+  createHand,
+  handHistory,
+  legalActions,
+  playerView,
+  type HandState,
+} from '@pokermate/engine';
 import {
   DEFAULT_ROOM_SETTINGS,
   historyForSeat,
@@ -56,6 +64,7 @@ function roomHand() {
     {
       tableSize: 6,
       buttonSeat: 0,
+      runChoice: true,
       smallBlind: 150,
       bigBlind: 300,
       seats: players().map((p) => ({
@@ -99,6 +108,21 @@ async function inRoom(server: ReturnType<typeof fakeServer>) {
   const hand = roomHand();
   server.push({ t: 'view', handId: 'room-hand-1', view: playerView(hand, 0) });
   await screen.findByTestId('room-code');
+}
+
+/** The same hand with both players all-in before the flop. */
+function allInHand(): HandState {
+  let s = roomHand();
+  while (s.status === 'betting') {
+    const { allIn, call } = legalActions(s)!;
+    const r = applyAction(
+      s,
+      allIn ? { type: 'allIn', to: allIn.to } : { type: 'call', amount: call!.amount },
+    );
+    if (!r.ok) throw new Error(r.error.message);
+    s = r.state;
+  }
+  return s;
 }
 
 describe('Rooms screens', () => {
@@ -254,6 +278,55 @@ describe('Rooms screens', () => {
       'Amy160,00030,000-30,000-100.0',
     ]);
     expect(screen.getByText(/nothing is owed/)).toBeTruthy();
+  });
+
+  it('all-in: both players pick how many times to run it, then every board and its winner is shown', async () => {
+    const server = fakeServer();
+    await inRoom(server);
+    const hand = allInHand();
+    const handId = 'room-hand-1';
+    const deadline = Date.now() + 15_000;
+    server.push({ t: 'view', handId, view: playerView(hand, 0) });
+    server.push({ t: 'runs', handId, deadline, picks: {} });
+    const panel = within(screen.getByTestId('run-choice'));
+    expect(screen.getByTestId('run-picks').textContent).toBe('You: choosing…Amy: choosing…');
+    fireEvent.click(panel.getByRole('button', { name: 'Twice' }));
+    expect(server.sent.at(-1)).toEqual({ t: 'runs', handId, runs: 2 });
+    server.push({ t: 'runs', handId, deadline, picks: { 0: 2, 1: 3 } });
+    expect(screen.getByTestId('run-picks').textContent).toBe('You: TwiceAmy: Three times');
+    expect(panel.getByRole('button', { name: 'Twice' }).getAttribute('aria-pressed')).toBe('true');
+
+    const r = chooseRuns(hand, 2);
+    if (!r.ok) throw new Error(r.error.message);
+    server.push({ t: 'view', handId, view: playerView(r.state, 0) });
+    expect(screen.queryByTestId('run-choice')).toBeNull();
+    const { boards, pots } = r.state.result!;
+    for (const [i, board] of boards!.entries()) {
+      const row = screen.getByTestId(`board-${i + 1}`);
+      const shown = [...row.querySelectorAll('[data-card]')].map((e) =>
+        e.getAttribute('data-card'),
+      );
+      expect(shown).toEqual(board);
+      const names = pots[i]!.winners.map((w) => (w === 0 ? 'You' : 'Amy')).join(', ');
+      expect(row.textContent).toContain(`Board ${i + 1} winner: ${names}`);
+    }
+    const log = document.body.textContent;
+    expect(log).toContain('Board 1: ');
+    expect(log).toContain('Board 2: ');
+    expect(log).not.toContain('River: ');
+  });
+
+  it('a player who is not in the all-in watches the choice but cannot pick', async () => {
+    const server = fakeServer();
+    await inRoom(server);
+    const handId = 'room-hand-1';
+    const view = playerView(allInHand(), 0);
+    view.players[0]!.folded = true;
+    server.push({ t: 'view', handId, view });
+    server.push({ t: 'runs', handId, deadline: Date.now() + 15_000, picks: {} });
+    const panel = within(screen.getByTestId('run-choice'));
+    expect(panel.getByText(/are choosing/)).toBeTruthy();
+    expect(panel.queryByRole('button')).toBeNull();
   });
 
   it('the coach cannot be opened in a room by button, shortcut (C) or settings', async () => {

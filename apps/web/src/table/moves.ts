@@ -13,10 +13,10 @@ export interface TableMoves {
 /** Worked out from the view alone, so the bot table and private rooms move the same way. */
 export function tableMoves(view: PlayerView): TableMoves {
   const last = view.actions[view.actions.length - 1];
-  const complete = view.status === 'complete';
+  const closed = view.status !== 'betting';
   const street = last?.street ?? 'preflop';
   const collect = new Set<number>();
-  if (complete || (last && last.street !== view.street)) {
+  if (closed || (last && last.street !== view.street)) {
     if (street === 'preflop') view.posts.forEach((p) => collect.add(p.seat));
     for (const a of view.actions)
       if (a.street === street && a.action.type !== 'fold' && a.action.type !== 'check')
