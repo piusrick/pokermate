@@ -44,7 +44,7 @@ export function DealerLine({
   const { t } = useTranslation();
   const place =
     compact === 'portrait'
-      ? 'top-[11%] max-w-[28%]'
+      ? 'top-[11%] max-w-[27%]'
       : compact
         ? 'top-[14%] max-w-[30%]'
         : narrow

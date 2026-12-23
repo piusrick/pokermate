@@ -23,7 +23,7 @@ interface Props {
   remark?: string | undefined;
   /** Phone layout: smaller cards and box; no picture; the bot's style moves into a tooltip. */
   compact?: boolean;
-  /** Eight or more at the table: the other players' cards are drawn smaller. */
+  /** Eight or more at the table: smaller cards, and shorter names on a phone. */
   crowded?: boolean;
   /** A new hand: when each card leaves the dealer (ms). The way there is --dx/--dy, set outside. */
   dealDelays?: [number, number] | undefined;
@@ -65,6 +65,15 @@ export function Seat({
       card
     );
   const faceSize = compact ? (isHero ? 'md' : 'xs') : isHero ? 'lg' : crowded ? 'sm' : 'md';
+  const dealerButton = (
+    <span
+      title={t('table.dealer')}
+      aria-label={t('table.dealer')}
+      className={`inline-flex size-5 items-center justify-center rounded-full bg-ink text-[10px] font-bold text-panel ${compact ? 'absolute -top-2 -right-2 ring-2 ring-panel' : 'ml-1'}`}
+    >
+      D
+    </span>
+  );
   return (
     <div
       data-testid={`seat-${player.seat}`}
@@ -117,29 +126,25 @@ export function Seat({
       <div
         className={`relative rounded-xl text-center shadow ${compact ? 'px-1.5 py-0.5' : 'px-3 py-1'} ${isTurn ? 'animate-turn bg-amber-100 ring-2 ring-amber-400' : won > 0 ? 'animate-win bg-amber-50 ring-2 ring-amber-300' : 'bg-panel'}`}
       >
+        {/* On a phone the button sits on the corner, so it does not widen the box. */}
+        {isButton && compact && dealerButton}
         <div className={`flex items-center gap-2 ${compact && player.folded ? 'grayscale' : ''}`}>
           {!isHero && !compact && <Avatar name={player.name} />}
           <div>
             <div
               title={compact ? nameOf(player.seat) : undefined}
-              className={`font-semibold text-ink ${compact ? 'max-w-20 truncate text-xs' : 'text-sm'}`}
+              className={`font-semibold text-ink ${compact ? `${crowded ? 'max-w-14' : 'max-w-20'} truncate text-xs` : 'text-sm'}`}
             >
               {nameOf(player.seat)}
-              {isButton && (
-                <span
-                  title={t('table.dealer')}
-                  aria-label={t('table.dealer')}
-                  className="ml-1 inline-flex size-5 items-center justify-center rounded-full bg-ink text-[10px] font-bold text-panel"
-                >
-                  D
-                </span>
-              )}
+              {isButton && !compact && dealerButton}
             </div>
             {position && (
               <div
                 data-testid={`position-${player.seat}`}
                 title={t('positions.help')}
                 className={
+                  // The winner's "+150,300" takes this line on a phone, so the box does not grow.
+                  (compact && won > 0 ? 'sr-only ' : '') +
                   'mx-auto mt-0.5 w-fit rounded-md px-1.5 text-[11px] font-bold tracking-wide ' +
                   (position === 'BTN'
                     ? 'bg-ink text-panel'
@@ -169,7 +174,7 @@ export function Seat({
               ) : (
                 <div className="text-xs text-muted">{t('table.folded')}</div>
               ))}
-            {player.allIn && !(compact && won > 0) && (
+            {player.allIn && !(compact && (won > 0 || player.stack > 0)) && (
               <div className="text-xs font-semibold text-red-700">{t('table.allIn')}</div>
             )}
             {thinking && <div className="text-xs text-muted">{t('table.thinking')}</div>}
