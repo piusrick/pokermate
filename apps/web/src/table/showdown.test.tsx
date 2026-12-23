@@ -22,7 +22,7 @@ const config = {
 };
 const BOARD: Card[] = ['Ah', '8h', 'As', 'Qh', 'Ad'];
 const table = (actions: Action[]) => {
-  const deck = arrangeDeck(config, { 0: ['Jh', '5h'], 1: ['Jd', '4c'], 2: ['2c', '3d'] }, BOARD);
+  const deck = arrangeDeck(config, { 0: ['Jd', '4c'], 1: ['Jh', '5h'], 2: ['2c', '3d'] }, BOARD);
   return actions.reduce(
     (h, a) => {
       const r = applyAction(h, a);
@@ -41,8 +41,8 @@ describe('showdown', () => {
 
   it('names each shown hand and marks the five winning cards', () => {
     const s = showdownHands(playerView(table(toShowdown), 0))!;
-    expect(s.hands[0]!.category).toBe('flush');
-    expect(s.hands[1]!.category).toBe('threeOfAKind');
+    expect(s.hands[1]!.category).toBe('flush');
+    expect(s.hands[0]!.category).toBe('threeOfAKind');
     expect(s.hands[2]).toBeUndefined();
     expect([...s.winning].sort()).toEqual(['5h', '8h', 'Ah', 'Jh', 'Qh']);
   });
@@ -67,8 +67,8 @@ describe('showdown', () => {
         thinking={false}
       />,
     );
-    expect(screen.getByTestId('hand-name-0').textContent).toBe('Flush, A high');
-    expect(screen.getByTestId('hand-name-1').textContent).toBe('Three of a kind, AAA');
+    expect(screen.getByTestId('hand-name-1').textContent).toBe('Flush, A high');
+    expect(screen.getByTestId('hand-name-0').textContent).toBe('Three of a kind, AAA');
     expect(screen.queryByTestId('hand-name-2')).toBeNull();
     const dimmed = [...document.querySelectorAll('[data-card].brightness-60')].map((e) =>
       e.getAttribute('data-card'),

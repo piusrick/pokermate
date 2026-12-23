@@ -129,14 +129,14 @@ export function Seat({
     <div
       data-testid={`seat-${player.seat}`}
       aria-current={isTurn ? 'true' : undefined}
-      title={compact && profileKey ? t(profileKey) : undefined}
+      title={profileKey ? t(profileKey) : undefined}
       className="relative flex flex-col items-center"
     >
       {remark && (
         <p
           key={remark}
           data-testid={`remark-${player.seat}`}
-          className={`animate-pop absolute z-30 w-max ${compact && handName ? '-top-11' : '-top-7'} ${compact ? 'max-w-28' : 'max-w-40'} rounded-xl bg-white px-2 py-1 text-xs text-slate-900 shadow-md`}
+          className={`animate-pop absolute z-30 w-max ${compact && handName ? '-top-11' : '-top-7'} ${compact ? `max-w-28 ${inward === 'right' ? 'left-0' : 'right-0'}` : 'max-w-40'} rounded-xl bg-white px-2 py-1 text-xs text-slate-900 shadow-md`}
         >
           {remark}
         </p>
@@ -151,7 +151,7 @@ export function Seat({
         ) : (
           <>
             <div className={player.folded ? 'brightness-75 grayscale' : ''}>
-              <Avatar name={player.name} size={compact ? 42 : 68} />
+              <Avatar name={player.name} size={compact ? 42 : 64} />
             </div>
             {inHand && !player.folded && (
               <div
@@ -179,7 +179,7 @@ export function Seat({
         className={`relative z-20 -mt-1.5 flex flex-col justify-center rounded-lg bg-[#1c1e22] text-center text-white shadow-lg ring-1 ${
           compact
             ? `px-1 py-0.5 ${crowded ? 'w-16' : 'w-20'}`
-            : `min-h-15 px-1.5 py-1 ${isHero ? 'w-36' : 'w-30'}`
+            : `min-h-15 px-1.5 py-0.5 ${isHero ? 'w-36' : 'w-30'}`
         } ${isTurn ? 'animate-turn ring-2 ring-amber-400' : wins ? 'animate-win ring-2 ring-amber-300' : 'ring-white/15'}`}
       >
         {position && (
@@ -188,7 +188,7 @@ export function Seat({
             title={t('positions.help')}
             className={`absolute ${compact ? '-top-2.5' : '-top-2'} ${inward === 'right' ? '-left-1.5' : '-right-1.5'} rounded px-1 font-bold tracking-wide shadow ${compact ? 'text-[9px]' : 'text-[11px]'} ${
               position === 'SB' || position === 'BB'
-                ? 'bg-amber-200 text-amber-950'
+                ? 'bg-amber-300 text-amber-950'
                 : 'bg-teal-100 text-teal-950'
             }`}
           >
@@ -227,7 +227,7 @@ export function Seat({
           className={
             compact && allInEmpty
               ? 'sr-only'
-              : `font-bold text-amber-100 ${compact ? 'text-[13px] leading-4' : 'text-base leading-5'}`
+              : `font-bold text-yellow-100 ${compact ? 'text-[13px] leading-4' : 'text-base leading-5'}`
           }
           data-testid={`stack-${player.seat}`}
         >

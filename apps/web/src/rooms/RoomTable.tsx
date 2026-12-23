@@ -97,7 +97,7 @@ export function RoomTable() {
     <HeroSeatContext.Provider value={mySeat ?? -1}>
       <SeatNamesContext.Provider value={names}>
         <AmountDisplayContext.Provider value={display}>
-          <div className="flex flex-col gap-4 p-4 lg:flex-row lg:items-start phone:gap-3 phone:p-2 phone:pb-32">
+          <div className="flex flex-col gap-4 p-4 xl:flex-row xl:items-start phone:gap-3 phone:p-2 phone:pb-32">
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-3">
                 <h1 className="text-xl font-bold text-ink short:text-base" data-testid="room-code">
@@ -243,7 +243,7 @@ export function RoomTable() {
             </div>
 
             <PanelTabs
-              className="flex w-full flex-col gap-3 lg:w-80"
+              className="xl:w-88"
               panels={[
                 ...(isHost
                   ? [{ id: 'host', labelKey: 'table.tabs.host', node: <HostPanel key="host" /> }]

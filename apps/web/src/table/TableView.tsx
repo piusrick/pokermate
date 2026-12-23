@@ -89,12 +89,13 @@ export function TableView({
         : {
             stage: dealer ? 'px-4 pt-16 pb-12' : 'px-4 py-12',
             // With eight seats it shrinks on a lower screen, so the action buttons stay in view.
+            // The least heights keep the four or five seats down each side apart in a narrow window.
             box: `w-full ${
               !dealer
                 ? 'aspect-[16/10] max-w-4xl'
                 : tableSize > 8
-                  ? 'aspect-[5/4] max-w-4xl'
-                  : 'aspect-[16/10] max-w-[clamp(48rem,calc((100dvh-21.5rem)*1.6),60rem)]'
+                  ? `aspect-[5/4] max-w-4xl ${tableSize === 10 ? 'min-h-[43rem]' : 'min-h-[32.5rem]'}`
+                  : `aspect-[16/10] ${tableSize === 8 ? 'min-h-[32.5rem]' : ''} max-w-[clamp(48rem,calc((100dvh-18.5rem)*1.6),60rem)]`
             }`,
             surface: 'inset-x-[7%] inset-y-[9%]',
             seat: dealer ? { x: 43, y: 43 } : { x: 44, y: 40 },

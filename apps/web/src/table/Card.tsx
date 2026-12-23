@@ -15,6 +15,14 @@ const FOUR_COLOUR = {
   c: 'text-green-700',
 } as const;
 
+/** Text colour for a suit symbol, in the two- or four-colour deck. */
+export function suitColour(symbol: string, four: boolean): string {
+  const suit = (Object.keys(SUIT_SYMBOL) as (keyof typeof SUIT_SYMBOL)[]).find(
+    (s) => SUIT_SYMBOL[s] === symbol,
+  );
+  return suit ? (four ? FOUR_COLOUR : TWO_COLOUR)[suit] : '';
+}
+
 interface Props {
   card: CardCode | null;
   /** `back` is only for the small face-down cards beside a player's picture. */
