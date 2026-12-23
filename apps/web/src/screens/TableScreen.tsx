@@ -10,7 +10,6 @@ import { useGame } from '../game/store';
 import { HERO_SEAT } from '../game/setup';
 import { ActionBar } from '../table/ActionBar';
 import { HandLog } from '../table/HandLog';
-import { Dealer } from '../table/Dealer';
 import { useBotRemark, useDealerLine } from '../table/chatter';
 import { useHandLines } from '../table/handLines';
 import { TableView } from '../table/TableView';
@@ -110,11 +109,14 @@ function PlayingTable({
           </p>
         )}
         <TableView
+          key={handMeta.id ?? hand.seed}
           view={view}
           tableSize={session.setup.tableSize}
           botProfiles={session.botProfiles}
           thinking={game.botThinking}
           remark={session.setup.chatter === false ? null : remark}
+          dealer={session.setup.chatter === false ? null : { line: dealerLine }}
+          live
         />
         {game.error && (
           <p role="alert" className="text-red-700">
@@ -217,15 +219,6 @@ function PlayingTable({
             labelKey: 'table.tabs.session',
             node: <SessionPanel key="session" bigBlind={hand.bigBlind} />,
           },
-          ...(session.setup.chatter !== false
-            ? [
-                {
-                  id: 'dealer',
-                  labelKey: 'table.tabs.dealer',
-                  node: <Dealer key="dealer" line={dealerLine} />,
-                },
-              ]
-            : []),
           { id: 'log', labelKey: 'table.tabs.log', node: <HandLog key="log" hand={hand} /> },
         ]}
       />

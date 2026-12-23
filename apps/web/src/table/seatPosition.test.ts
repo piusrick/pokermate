@@ -23,4 +23,21 @@ describe('seat positions', () => {
     expect(left.left - 50).toBeCloseTo(50 - spaced.left);
     expect(seatPosition(5, 10, r, 0, gap).top).toBeCloseTo(50 - r.y);
   });
+
+  it('leaves the top of the table free for the dealer at every table size', () => {
+    const r = { x: 44, y: 40 };
+    const gap = (36 * Math.PI) / 180;
+    for (let n = 2; n <= 10; n++) {
+      const spots = Array.from({ length: n }, (_, i) => seatPosition(i, n, r, 0, 0, gap));
+      expect(spots[0]!.top).toBeCloseTo(90);
+      for (const p of spots) expect(p.top < 50 && Math.abs(p.left - 50) < 20).toBe(false);
+      // Clockwise: up the left side, then down the right.
+      const left = spots.slice(1, 1 + Math.ceil((n - 1) / 2));
+      const right = spots.slice(1 + left.length);
+      expect(left.every((p) => p.left < 50)).toBe(true);
+      expect(right.every((p) => p.left > 50)).toBe(true);
+      expect(left.map((p) => p.top)).toEqual(left.map((p) => p.top).sort((a, b) => b - a));
+      expect(right.map((p) => p.top)).toEqual(right.map((p) => p.top).sort((a, b) => a - b));
+    }
+  });
 });

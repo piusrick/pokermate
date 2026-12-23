@@ -108,6 +108,14 @@ html[data-motion='fast'] *::after {
   transition-duration: 75ms !important;
 }
 
+/* Never speed up a movement that repeats: at 90 ms it would flicker. */
+html[data-motion='fast'] .animate-turn::after {
+  animation: none !important;
+}
+html[data-motion='fast'] .dealer-figure {
+  animation: dealer-deal 90ms ease-out !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
@@ -144,4 +152,138 @@ html[data-motion='fast'] *::after {
 
 .animate-pop {
   animation: pop 180ms ease-out both;
+}
+
+/*
+ * Table movements (docs/DECISIONS.md 23/12/2026). Only transform and opacity move, to hold 60
+ * frames per second. --dx and --dy are the distance to the starting (or finishing) point, in
+ * container units of the table. Things that only exist to move (.table-ghost) are invisible at
+ * rest, so with animation off they never appear.
+ */
+.table-ghost {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* A hole card slides from the dealer to its seat. */
+@keyframes fly {
+  from {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(-160deg) scale(0.6);
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-fly {
+  animation: fly 320ms cubic-bezier(0.2, 0.75, 0.3, 1) both;
+}
+
+/* The back of your own card, turning away once it has landed. */
+@keyframes turn-back {
+  from {
+    opacity: 1;
+    transform: perspective(400px) rotateY(0);
+  }
+  99% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: perspective(400px) rotateY(-90deg);
+  }
+}
+.animate-turn-back {
+  animation: turn-back 110ms ease-in both;
+}
+
+/* A bet slides from the player on to the felt. */
+@keyframes bet {
+  from {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.8);
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-bet {
+  animation: bet 280ms cubic-bezier(0.2, 0.75, 0.3, 1) both;
+}
+
+/* Bets into the pot, the pot to a winner, folded cards back to the dealer. */
+@keyframes send {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  75% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--spin, 0deg)) scale(0.8);
+  }
+}
+.animate-send {
+  animation: send 360ms cubic-bezier(0.4, 0, 0.3, 1);
+}
+.animate-pay {
+  animation: send 480ms cubic-bezier(0.4, 0, 0.3, 1);
+}
+
+/* The player to act: a soft glow that breathes. */
+@keyframes glow {
+  from {
+    opacity: 0.15;
+  }
+  to {
+    opacity: 0.85;
+  }
+}
+.animate-turn::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 1rem;
+  box-shadow: 0 0 14px 3px oklch(0.82 0.16 80);
+  opacity: 0;
+  pointer-events: none;
+  animation: glow 900ms ease-in-out infinite alternate;
+}
+
+/* The winner's seat lifts once as the chips arrive. */
+@keyframes win {
+  45% {
+    transform: translateY(-7px) scale(1.06);
+  }
+}
+.animate-win {
+  animation: win 420ms ease-in-out;
+}
+
+/* The dealer leans in to deal, then breathes gently. */
+@keyframes dealer-deal {
+  40% {
+    transform: translateY(4px) rotate(-3deg);
+  }
+}
+@keyframes dealer-idle {
+  to {
+    transform: translateY(1.5px) rotate(0.5deg);
+  }
+}
+.dealer-figure {
+  transform-origin: 50% 100%;
+  animation:
+    dealer-deal 450ms ease-in-out,
+    dealer-idle 2.6s ease-in-out 450ms infinite alternate;
 }

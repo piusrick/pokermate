@@ -43,6 +43,11 @@ async function overlapping(page: Page): Promise<string[]> {
   }
   const board = await page.getByTestId('board').boundingBox();
   if (board && board.width > 0) boxes.push(['board', board]);
+  const dealer = await page.getByTestId('dealer-portrait').boundingBox();
+  // The rail hides the bottom of the picture; leave that part out.
+  if (dealer) boxes.push(['dealer', { ...dealer, height: dealer.height * 0.8 }]);
+  const line = await page.getByTestId('dealer-line').boundingBox();
+  if (line) boxes.push(['dealer-line', line]);
   const found: string[] = [];
   for (let i = 0; i < boxes.length; i++)
     for (let j = i + 1; j < boxes.length; j++)
@@ -110,7 +115,7 @@ test.describe('upright phone', () => {
   });
 
   for (const seats of [2, 6, 9, 10] as const)
-    test(`bot table upright, ${seats} seats: no seat overlaps another seat or the board`, async ({
+    test(`bot table upright, ${seats} seats: no seat overlaps another seat, the dealer or the board`, async ({
       page,
     }) => {
       await page.setViewportSize(seats >= 9 ? SMALL : UPRIGHT);
@@ -161,7 +166,7 @@ test.describe('upright phone', () => {
     await expect(page.getByTestId('hand-result')).toBeVisible();
   });
 
-  test('Coach, Session, Dealer and Hand log tabs: each opens, and the coach gives advice on your turn', async ({
+  test('Coach, Session and Hand log tabs: each opens, and the coach gives advice on your turn', async ({
     page,
   }) => {
     await startGame(page);
@@ -170,7 +175,6 @@ test.describe('upright phone', () => {
     await expect(tabs.getByRole('tab', { name: 'Coach' })).toHaveAttribute('aria-selected', 'true');
     for (const [name, check] of [
       ['Session', () => page.getByText('This session')],
-      ['Dealer', () => page.getByText('Dealer Lin')],
       ['Hand log', () => page.getByRole('region', { name: 'Hand log' })],
       ['Coach', () => page.getByTestId('coach-panel')],
     ] as const) {
