@@ -150,8 +150,8 @@ test('Content Security Policy has no unsafe-eval and no inline scripts; the app 
     await ready(page);
   }
   await page.goto('/equity');
-  await page.getByLabel('Player 1').fill('AsKs');
-  await page.getByLabel('Player 2').fill('QQ,JJ');
+  await page.getByRole('textbox', { name: 'Player 1' }).fill('AsKs');
+  await page.getByRole('textbox', { name: 'Player 2' }).fill('QQ,JJ');
   await page.getByRole('button', { name: 'Calculate' }).click();
   await expect(page.getByTestId('eq-method')).toContainText(/trials|deals/, { timeout: 30_000 });
   expect(violations).toEqual([]);
@@ -375,8 +375,8 @@ test('calculator pop-up at the table: works out equity, and its keys never reach
     await page.getByRole('button', { name: 'Next hand' }).click();
   await page.getByRole('button', { name: 'Open the equity calculator' }).click();
   const popup = page.getByRole('dialog', { name: 'Equity calculator' });
-  await popup.getByLabel('Player 1').fill('AsKs');
-  await popup.getByLabel('Player 2').fill('QQ,JJ');
+  await popup.getByRole('textbox', { name: 'Player 1' }).fill('AsKs');
+  await popup.getByRole('textbox', { name: 'Player 2' }).fill('QQ,JJ');
   await popup.getByRole('button', { name: 'Calculate' }).click();
   await expect(popup.getByTestId('eq-method')).toContainText(/trials|deals/, { timeout: 30_000 });
   await page.keyboard.press('f'); // the table's fold key
