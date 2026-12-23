@@ -1,3 +1,4 @@
+export { CHAT_KEEP, CHAT_MAX, CHAT_RATE, cleanChat, type ChatMessage } from './chat';
 export { CODE_ALPHABET, CODE_LENGTH, generateRoomCode, isRoomCode, normaliseCode } from './codes';
 export { EMOJI, EMOJI_CODES, isEmojiCode } from './emoji';
 export {
