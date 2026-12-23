@@ -117,7 +117,9 @@ html[data-motion='fast'] .dealer-figure {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     transition: none !important;
     animation: none !important;
   }

@@ -153,7 +153,12 @@ export function Seat({
             )}
             {profileKey && !compact && <div className="text-xs text-muted">{t(profileKey)}</div>}
             <div
-              className={`font-bold text-accent-strong ${compact ? 'text-sm' : 'text-base'}`}
+              // On a phone "All-in" takes the place of the empty stack, so the box stays small.
+              className={
+                compact && player.allIn && player.stack === 0
+                  ? 'sr-only'
+                  : `font-bold text-accent-strong ${compact ? 'text-sm' : 'text-base'}`
+              }
               data-testid={`stack-${player.seat}`}
             >
               {t('table.bb', { amount: fmt(player.stack) })}

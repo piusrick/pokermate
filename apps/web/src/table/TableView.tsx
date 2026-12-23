@@ -67,9 +67,9 @@ export function TableView({
     compact === 'portrait'
       ? {
           // Nine or ten seats need a taller oval so the seats down each side do not touch.
-          box: `relative mx-auto mb-2 w-full ${dealer ? 'mt-8' : 'mt-2'} ${dealer && tableSize === 10 ? 'aspect-[3/5]' : tableSize >= 9 ? 'aspect-[2/3]' : 'aspect-[4/5]'}`,
+          box: `relative mx-auto w-full ${dealer && tableSize === 10 ? 'mb-5' : 'mb-2'} ${dealer ? 'mt-8' : 'mt-2'} ${dealer && tableSize === 10 ? 'aspect-[3/5]' : tableSize >= 9 ? 'aspect-[2/3]' : 'aspect-[4/5]'}`,
           felt: 'absolute inset-x-[10%] inset-y-[8%] rounded-[50%] border-[6px]',
-          seat: { x: tableSize >= 9 ? 40 : 37, y: 41 },
+          seat: { x: dealer || tableSize >= 9 ? 40 : 37, y: dealer && tableSize === 10 ? 43 : 41 },
           bet: { x: 22, y: 26 },
           heroGap: (40 * Math.PI) / 180,
         }
@@ -87,7 +87,7 @@ export function TableView({
               : 'relative mx-auto my-12 aspect-[16/10] w-full max-w-4xl',
             felt: 'absolute inset-[9%] rounded-[50%] border-[10px]',
             seat: dealer ? { x: 41, y: 43 } : { x: 44, y: 40 },
-            bet: dealer ? { x: 26, y: 18 } : { x: 27, y: 22 },
+            bet: dealer ? { x: 26, y: 22 } : { x: 27, y: 22 },
             heroGap: 0,
           };
   // Room for the dealer at the top, between the seats on either side.

@@ -16,7 +16,7 @@ import {
   type SeatChoice,
   type TableSize,
 } from '../game/setup';
-import { useGame } from '../game/store';
+import { dealFirstHand } from '../game/store';
 import { useSettings } from '../settings/store';
 
 const DIFFICULTIES: Difficulty[] = ['easy', 'medium', 'hard'];
@@ -55,7 +55,7 @@ export function PlaySetup() {
     setStarting(true);
     setStartFailed(false);
     try {
-      await useGame.getState().startSession(setup);
+      await dealFirstHand(setup);
     } catch (e) {
       console.error(e);
       setStarting(false);

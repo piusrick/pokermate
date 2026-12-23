@@ -29,8 +29,8 @@ export function Home() {
 
   const play6 = async () => {
     // The game (engine, bots and coach) loads on demand, keeping the first screen small.
-    const { useGame } = await import('../game/store');
-    await useGame.getState().startSession(defaultSetup(6));
+    const { dealFirstHand } = await import('../game/store');
+    await dealFirstHand(defaultSetup(6));
     void navigate('/play/table');
   };
 
