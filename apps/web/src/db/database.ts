@@ -1,5 +1,6 @@
 import Dexie, { type Table } from 'dexie';
 import { positionOf } from '@pokermate/stats';
+import type { Form } from '@pokermate/bots';
 import type { HandState, TableState } from '@pokermate/engine';
 import type { PlaySetup } from '../game/setup';
 import type { StoredHand } from '../game/summary';
@@ -18,6 +19,8 @@ export interface SessionRecord {
   botProfiles: Record<number, string>;
   /** Display name for each bot seat (sessions from before names were added have none). */
   botNames?: Record<number, string>;
+  /** Each bot's form today, never shown to the player (older sessions have none: a normal day). */
+  botForm?: Record<number, Form>;
 }
 
 export interface HandMeta {

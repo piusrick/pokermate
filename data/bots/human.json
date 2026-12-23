@@ -1,5 +1,5 @@
 {
-  "description": "How bots behave like people: thinking time, slips and tilt. Starting values to tune.",
+  "description": "How bots behave like people: thinking time, slips, tilt, form today and confidence. Starting values to tune.",
   "thinking": {
     "quick": 0.5,
     "normal": 1,
@@ -24,6 +24,41 @@
       "tag": 0.4,
       "regular": 0.5,
       "station": 0.5,
+      "lag": 0.8,
+      "maniac": 1
+    }
+  },
+  "form": {
+    "chance": { "off": 0.25, "sharp": 0.25 },
+    "off": {
+      "slip": 3,
+      "limp": 0.1,
+      "looseCall": 0.08,
+      "threeBet": 0.6,
+      "cbet": 0.5,
+      "valueBet": 0.1,
+      "callFactor": 0.65
+    },
+    "sharp": {
+      "slip": 0.3,
+      "threeBet": 1.25,
+      "cbet": 1.15,
+      "valueBet": -0.03,
+      "callTowardsFair": 0.5
+    }
+  },
+  "confidence": {
+    "winBb": 5,
+    "run": 2,
+    "endLossBb": 1,
+    "hands": 6,
+    "lift": 0.35,
+    "bluff": 0.1,
+    "byStyle": {
+      "nit": 0.3,
+      "tag": 0.5,
+      "regular": 0.5,
+      "station": 0.4,
       "lag": 0.8,
       "maniac": 1
     }
