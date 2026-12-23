@@ -102,7 +102,7 @@ test('Play 8-max on Home deals a table of eight; the buttons are in view on a la
   await page.waitForURL('**/play/table');
   await expect(page.locator('[data-testid^="seat-"]')).toHaveCount(8);
   await waitForHero(page);
-  const box = (await page.getByTestId('action-area').getByRole('button').first().boundingBox())!;
+  const box = (await page.getByTestId('action-area').getByRole('button').last().boundingBox())!;
   expect(box.y + box.height).toBeLessThanOrEqual(900);
 });
 

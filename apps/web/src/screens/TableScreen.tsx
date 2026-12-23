@@ -153,7 +153,7 @@ function PlayingTable({
           </div>
           {/* Phones held upright: the action buttons stay fixed above the menu bar, under the thumb. */}
           <div
-            className="ml-auto phone:fixed phone:inset-x-0 phone:bottom-[calc(3.6rem+env(safe-area-inset-bottom))] phone:z-20 phone:ml-0 phone:bg-panel/95 phone:p-2 phone:shadow-[0_-4px_12px_rgb(0_0_0/0.08)] phone:backdrop-blur short:static short:bg-transparent short:p-0 short:shadow-none"
+            className="ml-auto sm:shrink-0 phone:fixed phone:inset-x-0 phone:bottom-[calc(3.6rem+env(safe-area-inset-bottom))] phone:z-20 phone:ml-0 phone:bg-panel/95 phone:p-2 phone:shadow-[0_-4px_12px_rgb(0_0_0/0.08)] phone:backdrop-blur short:static short:bg-transparent short:p-0 short:shadow-none"
             data-testid="action-area"
           >
             {legal && (
