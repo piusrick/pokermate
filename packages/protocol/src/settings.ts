@@ -19,6 +19,8 @@ export interface RoomSettings {
 
 export const DEFAULT_ROOM_SETTINGS: RoomSettings = defaults.defaults as RoomSettings;
 export const ROOM_LIMITS = defaults.limits;
+/** Seconds all-in players have to agree how many times to run the board. */
+export const RUN_CHOICE_SEC = defaults.runChoiceSec;
 
 export type SettingsProblem =
   | 'tableSize'

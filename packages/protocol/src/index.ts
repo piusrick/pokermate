@@ -20,6 +20,7 @@ export {
   checkSettings,
   DEFAULT_ROOM_SETTINGS,
   ROOM_LIMITS,
+  RUN_CHOICE_SEC,
   type RebuyRule,
   type RoomJoinRule,
   type RoomSettings,

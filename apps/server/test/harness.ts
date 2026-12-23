@@ -178,6 +178,14 @@ export class Harness {
     return players.find((p) => this.seatOf(p) === seat)!;
   }
 
+  /** Everyone still in an all-in hand picks how many times to run it. */
+  runIt(players: TestConn[], runs: number): void {
+    const hand = this.room.hand!;
+    const live = new Set(hand.players.filter((p) => !p.folded).map((p) => p.seat));
+    for (const p of players)
+      if (live.has(this.seatOf(p) ?? -1)) p.say({ t: 'runs', handId: hand.config.meta.id, runs });
+  }
+
   /**
    * Check every message to this connection: it may never contain another player's hole cards
    * unless they were shown at showdown.
