@@ -87,7 +87,7 @@ export function TableView({
             heroGap: 0,
           }
         : {
-            stage: dealer ? 'px-4 pt-16 pb-12' : 'px-4 py-12',
+            stage: dealer ? 'px-4 pt-19 pb-12' : 'px-4 py-12',
             // With eight seats it shrinks on a lower screen, so the action buttons stay in view.
             // The least heights keep the four or five seats down each side apart in a narrow window.
             box: `w-full ${
