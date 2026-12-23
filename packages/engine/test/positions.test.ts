@@ -34,6 +34,20 @@ describe('position names', () => {
     });
   });
 
+  it('8-max: UTG, UTG+1, LJ, HJ, CO, BTN after the blinds', () => {
+    const eight = positions(hand(8, 7));
+    expect([0, 1, 2, 3, 4, 5, 6, 7].map((s) => eight[s])).toEqual([
+      'SB',
+      'BB',
+      'UTG',
+      'UTG+1',
+      'LJ',
+      'HJ',
+      'CO',
+      'BTN',
+    ]);
+  });
+
   it('9-max and 10-max use UTG+1, UTG+2, MP and LJ', () => {
     expect(Object.values(positions(hand(9, 0)))).toEqual(
       expect.arrayContaining(['UTG', 'UTG+1', 'UTG+2', 'LJ', 'HJ', 'CO', 'BTN', 'SB', 'BB']),

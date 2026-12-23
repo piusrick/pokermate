@@ -281,7 +281,7 @@ describe('first run and About', () => {
     expect(await screen.findByRole('navigation')).toBeTruthy();
     expect(s().nickname).toBe('Ricky');
     expect(s().ageConfirmedAt).toBeTruthy();
-    expect(screen.getByRole('button', { name: '開始 6 人桌' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: '開始 8 人桌' })).toBeTruthy();
   });
 
   it('the app cannot be used until 18+ is confirmed; the confirmation is remembered', async () => {

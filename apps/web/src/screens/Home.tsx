@@ -27,10 +27,10 @@ export function Home() {
     };
   }, []);
 
-  const play6 = async () => {
+  const play8 = async () => {
     // The game (engine, bots and coach) loads on demand, keeping the first screen small.
     const { dealFirstHand } = await import('../game/store');
-    await dealFirstHand(defaultSetup(6));
+    await dealFirstHand(defaultSetup(8));
     void navigate('/play/table');
   };
 
@@ -63,7 +63,7 @@ export function Home() {
           )}
           <button
             type="button"
-            onClick={() => void play6()}
+            onClick={() => void play8()}
             className={
               'min-h-14 w-full rounded-2xl text-lg font-semibold ' +
               (canResume
@@ -71,7 +71,7 @@ export function Home() {
                 : 'bg-accent text-white hover:bg-accent-deep')
             }
           >
-            {t('home.play6')}
+            {t('home.play8')}
           </button>
           <p className="text-sm text-muted">{t('home.playHint')}</p>
           <Link to="/play" className="text-sm font-medium text-accent-strong underline">

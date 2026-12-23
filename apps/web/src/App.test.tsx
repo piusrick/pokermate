@@ -15,7 +15,7 @@ describe('app shell', () => {
     renderWithApp(<App />);
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Welcome to PokerMate');
     expect(screen.getByText('Play money only')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Play 6-max' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Play 8-max' })).toBeTruthy();
   });
 
   it('has a sidebar with every main screen', () => {

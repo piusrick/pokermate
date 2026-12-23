@@ -1,6 +1,14 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './fixtures';
-import { cutOff, ready, SCREENS, seriousIssues, settingSaved, waitForHero } from './helpers';
+import {
+  cutOff,
+  overlapping,
+  ready,
+  SCREENS,
+  seriousIssues,
+  settingSaved,
+  waitForHero,
+} from './helpers';
 import { admit, createRoom, playUntil, player } from './roomHelpers';
 
 /**
@@ -12,7 +20,7 @@ const SMALL = { width: 360, height: 780 };
 const SIDEWAYS = { width: 844, height: 390 };
 const touch = { isMobile: true, hasTouch: true };
 
-async function startGame(page: Page, seats: 2 | 6 | 9 | 10 = 6): Promise<void> {
+async function startGame(page: Page, seats: 2 | 6 | 8 | 9 | 10 = 6): Promise<void> {
   await page.goto('/play');
   const speed = page.getByLabel(/Bot speed/);
   await speed.focus();
@@ -24,35 +32,6 @@ async function startGame(page: Page, seats: 2 | 6 | 9 | 10 = 6): Promise<void> {
   await page.getByRole('button', { name: 'Start game' }).tap();
   await page.waitForURL('**/play/table');
   await expect(page.getByTestId('table')).toHaveAttribute('data-compact', /portrait|landscape/);
-}
-
-type Box = { x: number; y: number; width: number; height: number };
-const overlaps = (a: Box, b: Box) =>
-  a.x < b.x + b.width - 1 &&
-  b.x < a.x + a.width - 1 &&
-  a.y < b.y + b.height - 1 &&
-  b.y < a.y + a.height - 1;
-
-/** Pairs of seat boxes (and the board) that overlap on screen. */
-async function overlapping(page: Page): Promise<string[]> {
-  const seats = page.locator('[data-testid^="seat-"]');
-  const boxes: [string, Box][] = [];
-  for (const s of await seats.all()) {
-    const box = await s.boundingBox();
-    if (box) boxes.push([(await s.getAttribute('data-testid'))!, box]);
-  }
-  const board = await page.getByTestId('board').boundingBox();
-  if (board && board.width > 0) boxes.push(['board', board]);
-  const dealer = await page.getByTestId('dealer-portrait').boundingBox();
-  // The rail hides the bottom of the picture; leave that part out.
-  if (dealer) boxes.push(['dealer', { ...dealer, height: dealer.height * 0.8 }]);
-  const line = await page.getByTestId('dealer-line').boundingBox();
-  if (line) boxes.push(['dealer-line', line]);
-  const found: string[] = [];
-  for (let i = 0; i < boxes.length; i++)
-    for (let j = i + 1; j < boxes.length; j++)
-      if (overlaps(boxes[i]![1], boxes[j]![1])) found.push(`${boxes[i]![0]} / ${boxes[j]![0]}`);
-  return found;
 }
 
 async function inViewport(page: Page, locator: Locator): Promise<boolean> {
@@ -114,11 +93,11 @@ test.describe('upright phone', () => {
     expect(problems).toEqual([]);
   });
 
-  for (const seats of [2, 6, 9, 10] as const)
+  for (const seats of [2, 6, 8, 9, 10] as const)
     test(`bot table upright, ${seats} seats: no seat overlaps another seat, the dealer or the board`, async ({
       page,
     }) => {
-      await page.setViewportSize(seats >= 9 ? SMALL : UPRIGHT);
+      await page.setViewportSize(seats >= 8 ? SMALL : UPRIGHT);
       await startGame(page, seats);
       await reachFlop(page);
       expect(await overlapping(page)).toEqual([]);
@@ -221,22 +200,24 @@ test.describe('upright phone', () => {
 test.describe('sideways phone', () => {
   test.use({ viewport: SIDEWAYS, ...touch });
 
-  test('bot table sideways: the whole table and the action buttons fit without scrolling', async ({
-    page,
-  }) => {
-    await startGame(page);
-    await waitForHero(page);
-    await page.evaluate(() => window.scrollTo(0, 0));
-    expect(await inViewport(page, page.getByTestId('table'))).toBe(true);
-    for (const seat of await page.locator('[data-testid^="seat-"]').all())
-      expect(await inViewport(page, seat), (await seat.getAttribute('data-testid')) ?? '').toBe(
-        true,
+  for (const seats of [6, 8] as const)
+    test(`bot table sideways, ${seats} seats: the whole table and the action buttons fit without scrolling`, async ({
+      page,
+    }) => {
+      await startGame(page, seats);
+      await waitForHero(page);
+      expect(await overlapping(page)).toEqual([]);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      expect(await inViewport(page, page.getByTestId('table'))).toBe(true);
+      for (const seat of await page.locator('[data-testid^="seat-"]').all())
+        expect(await inViewport(page, seat), (await seat.getAttribute('data-testid')) ?? '').toBe(
+          true,
+        );
+      expect(await inViewport(page, page.getByTestId('action-area'))).toBe(true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        SIDEWAYS.width,
       );
-    expect(await inViewport(page, page.getByTestId('action-area'))).toBe(true);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
-      SIDEWAYS.width,
-    );
-  });
+    });
 });
 
 test('private room on two phones: join, play 5 hands, chip count on its tab', async ({

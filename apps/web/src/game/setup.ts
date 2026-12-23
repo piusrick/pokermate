@@ -11,7 +11,7 @@ export const BIG_BLIND = 300;
 
 export type AmountDisplay = 'chips' | 'bb';
 
-export const TABLE_SIZES = [2, 6, 9, 10] as const;
+export const TABLE_SIZES = [2, 6, 8, 9, 10] as const;
 export type TableSize = (typeof TABLE_SIZES)[number];
 export type SeatChoice = (typeof PROFILE_IDS)[number] | 'random';
 

@@ -227,3 +227,32 @@ export async function seriousIssues(page: Page) {
           .join(' | ')}`,
     );
 }
+
+type Box = { x: number; y: number; width: number; height: number };
+const overlaps = (a: Box, b: Box) =>
+  a.x < b.x + b.width - 1 &&
+  b.x < a.x + a.width - 1 &&
+  a.y < b.y + b.height - 1 &&
+  b.y < a.y + a.height - 1;
+
+/** Pairs of seat boxes (and the board) that overlap on screen. */
+export async function overlapping(page: Page): Promise<string[]> {
+  const seats = page.locator('[data-testid^="seat-"]');
+  const boxes: [string, Box][] = [];
+  for (const s of await seats.all()) {
+    const box = await s.boundingBox();
+    if (box) boxes.push([(await s.getAttribute('data-testid'))!, box]);
+  }
+  const board = await page.getByTestId('board').boundingBox();
+  if (board && board.width > 0) boxes.push(['board', board]);
+  const dealer = await page.getByTestId('dealer-portrait').boundingBox();
+  // The rail hides the bottom of the picture; leave that part out.
+  if (dealer) boxes.push(['dealer', { ...dealer, height: dealer.height * 0.8 }]);
+  const line = await page.getByTestId('dealer-line').boundingBox();
+  if (line) boxes.push(['dealer-line', line]);
+  const found: string[] = [];
+  for (let i = 0; i < boxes.length; i++)
+    for (let j = i + 1; j < boxes.length; j++)
+      if (overlaps(boxes[i]![1], boxes[j]![1])) found.push(`${boxes[i]![0]} / ${boxes[j]![0]}`);
+  return found;
+}
