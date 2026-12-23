@@ -66,8 +66,8 @@ export function TableView({
   const shape =
     compact === 'portrait'
       ? {
-          // Nine or ten seats need a taller oval so the seats down each side do not touch.
-          box: `relative mx-auto w-full ${dealer && tableSize === 10 ? 'mb-5' : 'mb-2'} ${dealer ? 'mt-8' : 'mt-2'} ${dealer && tableSize === 10 ? 'aspect-[3/5]' : tableSize >= 9 ? 'aspect-[2/3]' : 'aspect-[4/5]'}`,
+          // Eight or more seats need a taller oval so the seats down each side do not touch.
+          box: `relative mx-auto w-full ${dealer && tableSize === 10 ? 'mb-5' : 'mb-2'} ${dealer ? 'mt-8' : 'mt-2'} ${dealer && tableSize === 10 ? 'aspect-[3/5]' : tableSize >= 8 ? 'aspect-[2/3]' : 'aspect-[4/5]'}`,
           felt: 'absolute inset-x-[10%] inset-y-[8%] rounded-[50%] border-[6px]',
           seat: { x: dealer || tableSize >= 9 ? 40 : 37, y: dealer && tableSize === 10 ? 43 : 41 },
           bet: { x: 22, y: 26 },
@@ -83,7 +83,9 @@ export function TableView({
           }
         : {
             box: dealer
-              ? `relative mx-auto mt-18 mb-16 w-full max-w-4xl ${tableSize >= 8 ? 'aspect-[5/4]' : 'aspect-[16/10]'}`
+              ? // Eight or more seats need a taller table. With eight it shrinks on a lower screen, so the
+                // action buttons under it stay in view.
+                `relative mx-auto w-full ${tableSize >= 8 ? 'aspect-[5/4]' : 'aspect-[16/10]'} ${tableSize === 8 ? 'mt-14 mb-12 max-w-[clamp(50rem,calc((100dvh-21.5rem)*1.25),56rem)]' : 'mt-18 mb-16 max-w-4xl'}`
               : 'relative mx-auto my-12 aspect-[16/10] w-full max-w-4xl',
             felt: 'absolute inset-[9%] rounded-[50%] border-[10px]',
             seat: dealer ? { x: 41, y: 43 } : { x: 44, y: 40 },
@@ -141,7 +143,7 @@ export function TableView({
           </div>
         )}
       </div>
-      {dealer?.line && <DealerLine line={dealer.line} compact={compact} />}
+      {dealer?.line && <DealerLine line={dealer.line} compact={compact} narrow={tableSize >= 8} />}
       {view.players.map((seatView) => {
         // After the hand, show stacks with the pot paid out, and what each winner took.
         const final = view.result?.finalStacks[seatView.seat];

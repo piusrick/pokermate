@@ -1,5 +1,12 @@
 import { expect, test } from './fixtures';
-import { heroCards, oneDecimal, startFastGame, storedHands, waitForHero } from './helpers';
+import {
+  heroCards,
+  oneDecimal,
+  overlapping,
+  startFastGame,
+  storedHands,
+  waitForHero,
+} from './helpers';
 
 test('play 20 hands of 6-max at fastest bot speed with no errors; session summary totals match the stored hands', async ({
   page,
@@ -85,3 +92,32 @@ test('Play setup: leaving while the table screen is still being fetched is not a
   await page.waitForTimeout(300);
   expect(pageErrors.filter((e) => !/Failed to load resource/.test(e))).toEqual([]);
 });
+
+test('Play 8-max on Home deals a table of eight; the buttons are in view on a laptop screen', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Play 8-max' }).click();
+  await page.waitForURL('**/play/table');
+  await expect(page.locator('[data-testid^="seat-"]')).toHaveCount(8);
+  await waitForHero(page);
+  const box = (await page.getByTestId('action-area').getByRole('button').first().boundingBox())!;
+  expect(box.y + box.height).toBeLessThanOrEqual(900);
+});
+
+for (const seats of [8, 9])
+  test(`${seats} seats on a computer: no seat overlaps another seat, the dealer or the board`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto('/play');
+    await page.getByLabel(/Bot speed/).focus();
+    await page.keyboard.press('Home');
+    await page.getByRole('button', { name: `${seats}-max`, exact: true }).click();
+    await page.getByRole('button', { name: 'Start game' }).click();
+    await page.waitForURL('**/play/table');
+    await waitForHero(page);
+    await page.waitForTimeout(1500); // the deal animation
+    expect(await overlapping(page)).toEqual([]);
+  });
