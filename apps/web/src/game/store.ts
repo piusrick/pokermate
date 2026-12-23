@@ -24,7 +24,18 @@ import {
   type HandMeta,
   type SessionRecord,
 } from '../db/database';
-import { isSlip, thinkingTime, thoughtFor, tiltAfterHand, tiltFor } from '@pokermate/bots';
+import {
+  confidenceFor,
+  drawForm,
+  isSlip,
+  NO_WINS,
+  thinkingTime,
+  thoughtFor,
+  tiltAfterHand,
+  tiltFor,
+  winsAfterHand,
+  type Wins,
+} from '@pokermate/bots';
 import { defaultRunner, type BotRunner } from './botRunner';
 import { decisionSeed } from './seeds';
 import {
@@ -83,6 +94,8 @@ export interface GameState {
   botThinking: boolean;
   /** Hands of tilt each bot seat has left after a big loss (data/bots/human.json). */
   botTilt: Record<number, number>;
+  /** Each bot seat's winning run and confidence (data/bots/human.json). */
+  botWins: Record<number, Wins>;
   /** The bot seat taking a long think right now, if any. */
   botTank: number | null;
   error: string | null;
@@ -112,6 +125,7 @@ const initial = {
   fastForward: false,
   botThinking: false,
   botTilt: {} as Record<number, number>,
+  botWins: {} as Record<number, Wins>,
   botTank: null as number | null,
   error: null,
   sessionStats: { hands: 0, net: 0, counts: EMPTY_COUNTS },
@@ -162,14 +176,14 @@ export const useGame = create<GameState>()((set, get) => {
     if (!handMeta.isReplay) {
       nextTable = recordHand(table, { buttonSeat: hand.buttonSeat, netResult: stored.netResult });
       const tilt = { ...get().botTilt };
-      for (const p of hand.players)
-        if (p.seat !== HERO_SEAT)
-          tilt[p.seat] = tiltAfterHand(
-            tilt[p.seat] ?? 0,
-            stored.netResult[p.seat] ?? 0,
-            hand.bigBlind,
-          );
-      set({ botTilt: tilt });
+      const wins = { ...get().botWins };
+      for (const p of hand.players) {
+        if (p.seat === HERO_SEAT) continue;
+        const net = stored.netResult[p.seat] ?? 0;
+        tilt[p.seat] = tiltAfterHand(tilt[p.seat] ?? 0, net, hand.bigBlind);
+        wins[p.seat] = winsAfterHand(wins[p.seat] ?? NO_WINS, net, hand.bigBlind);
+      }
+      set({ botTilt: tilt, botWins: wins });
       lastHandId = stored.id;
       const { hands, net, counts } = get().sessionStats;
       set({
@@ -211,9 +225,12 @@ export const useGame = create<GameState>()((set, get) => {
       const seed = decisionSeed(handMeta.botSeed, hand.actions.length);
       // A second stream from the same seed, so moods and thinking time never change the cards' luck.
       const human = seededRng(decisionSeed(seed, 7919));
+      const form = session.botForm?.[seat] ?? 'normal';
       const mood = {
+        form,
+        confidence: confidenceFor(profileId, get().botWins[seat]?.handsLeft ?? 0),
         tilt: tiltFor(profileId, get().botTilt[seat] ?? 0),
-        slip: isSlip(randomInt(human, 1_000_000) / 1_000_000, session.setup.difficulty),
+        slip: isSlip(randomInt(human, 1_000_000) / 1_000_000, session.setup.difficulty, form),
       };
       let action: Action;
       try {
@@ -277,6 +294,10 @@ export const useGame = create<GameState>()((set, get) => {
       : resolveBots(setup, rng);
     const fresh = pickBotNames(profiles.length, rng);
     const names = profiles.map((_, i) => from?.botNames?.[i + 1] ?? fresh[i]!);
+    // Reopened tables keep their bots' form; sessions from before form existed play a normal day.
+    const form = from
+      ? from.botForm
+      : Object.fromEntries(profiles.map((_, i) => [i + 1, drawForm(rng)]));
     const stack = setup.stackBb * BIG_BLIND;
     const session: SessionRecord = {
       schemaVersion: SCHEMA_VERSION,
@@ -287,6 +308,7 @@ export const useGame = create<GameState>()((set, get) => {
       heroSeat: HERO_SEAT,
       botProfiles: Object.fromEntries(profiles.map((p, i) => [i + 1, p])),
       botNames: Object.fromEntries(names.map((n, i) => [i + 1, n])),
+      ...(form ? { botForm: form } : {}),
     };
     const table = createTable({
       tableSize: setup.tableSize,
