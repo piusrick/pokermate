@@ -310,6 +310,8 @@ describe('Rooms screens', () => {
       const names = pots[i]!.winners.map((w) => (w === 0 ? 'You' : 'Amy')).join(', ');
       expect(row.textContent).toContain(`Board ${i + 1} winner: ${names}`);
     }
+    // No single hand is named or dimmed: each board has its own winner.
+    expect(document.querySelectorAll('[data-card].brightness-60')).toHaveLength(0);
     const log = document.body.textContent;
     expect(log).toContain('Board 1: ');
     expect(log).toContain('Board 2: ');

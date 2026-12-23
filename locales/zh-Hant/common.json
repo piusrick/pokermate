@@ -141,7 +141,30 @@
       "host": "房主"
     },
     "board": "第 {{n}} 次公牌",
-    "boardWinner": "第 {{n}} 次贏家：{{names}}"
+    "boardWinner": "第 {{n}} 次贏家：{{names}}",
+    "handName": {
+      "highCard": "高牌",
+      "onePair": "一對",
+      "twoPair": "兩對",
+      "threeOfAKind": "三條",
+      "straight": "順子",
+      "flush": "同花",
+      "fullHouse": "葫蘆",
+      "fourOfAKind": "鐵支",
+      "straightFlush": "同花順",
+      "royalFlush": "皇家同花順"
+    },
+    "handDetail": {
+      "highCard": "高牌 {{a}}",
+      "onePair": "一對 {{a}}",
+      "twoPair": "兩對 {{a}} 和 {{b}}",
+      "threeOfAKind": "三條 {{a}}",
+      "straight": "順子，{{a}} 高",
+      "flush": "同花，{{a}} 高",
+      "fullHouse": "葫蘆，{{a}} 帶 {{b}}",
+      "fourOfAKind": "鐵支 {{a}}",
+      "straightFlush": "同花順，{{a}} 高"
+    }
   },
   "log": {
     "smallBlind": "{{name}} 下小盲注 {{amount}}",

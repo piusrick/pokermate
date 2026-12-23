@@ -102,15 +102,21 @@ test('Play 8-max on Home deals a table of eight; the buttons are in view on a la
   await page.waitForURL('**/play/table');
   await expect(page.locator('[data-testid^="seat-"]')).toHaveCount(8);
   await waitForHero(page);
-  const box = (await page.getByTestId('action-area').getByRole('button').first().boundingBox())!;
+  const box = (await page.getByTestId('action-area').getByRole('button').last().boundingBox())!;
   expect(box.y + box.height).toBeLessThanOrEqual(900);
 });
 
-for (const seats of [8, 9])
-  test(`${seats} seats on a computer: no seat overlaps another seat, the dealer or the board`, async ({
+for (const [seats, width, height] of [
+  [8, 1366, 768],
+  [8, 1280, 720],
+  [8, 1024, 768],
+  [9, 1366, 768],
+  [10, 1280, 720],
+] as const)
+  test(`${seats} seats on a ${width} px wide computer: no seat overlaps another seat, the dealer or the board`, async ({
     page,
   }) => {
-    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.setViewportSize({ width, height });
     await page.goto('/play');
     await page.getByLabel(/Bot speed/).focus();
     await page.keyboard.press('Home');
