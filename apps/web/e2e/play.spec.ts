@@ -68,3 +68,20 @@ test('keyboard-only: play a full hand using shortcuts', async ({ page, pageError
   await expect(page.getByTestId('hand-result')).toBeHidden();
   expect(pageErrors).toEqual([]);
 });
+
+test('Play setup: leaving while the table screen is still being fetched is not an error', async ({
+  page,
+  pageErrors,
+}) => {
+  // Cut the early fetch off, as a browser does when you move to another page.
+  let cut = 0;
+  await page.route(/\/TableScreen-[^/]+\.js$/, (route) => {
+    cut++;
+    return route.abort();
+  });
+  await page.goto('/play');
+  await expect(page.getByRole('button', { name: 'Start game' })).toBeVisible();
+  await expect.poll(() => cut).toBeGreaterThan(0);
+  await page.waitForTimeout(300);
+  expect(pageErrors.filter((e) => !/Failed to load resource/.test(e))).toEqual([]);
+});

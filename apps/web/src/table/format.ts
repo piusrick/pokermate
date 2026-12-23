@@ -59,11 +59,40 @@ export function seatPosition(
   radius = { x: 44, y: 40 },
   heroSeat = HERO_SEAT,
   heroGap = 0,
+  dealerGap = 0,
+  spread: 'height' | 'angle' = 'height',
 ) {
   // Seats go round the oval with the hero at the bottom. heroGap (radians) keeps the two seats
   // beside the hero at least that far round from it, sharing the rest of the oval evenly, so a
   // crowded table on a narrow phone does not put a neighbour on top of the hero's seat.
   const k = (((seat - heroSeat) % tableSize) + tableSize) % tableSize;
+  if (dealerGap > 0 && k > 0) {
+    // The dealer sits at the top: share the players between the two sides and leave the top free.
+    const onLeft = Math.ceil((tableSize - 1) / 2);
+    const side = k <= onLeft ? onLeft : tableSize - 1 - onLeft;
+    // 1 is the seat next to the hero on either side.
+    const n = k <= onLeft ? k : tableSize - k;
+    // Spread each side by height so that neighbours do not crowd each other, or by angle on a
+    // very flat table, where the ones in the middle also need to step outwards.
+    const first = Math.max(heroGap, dealerGap);
+    const low = Math.cos(first);
+    const high = -Math.cos(dealerGap);
+    // Heads-up, the opponent sits up beside the dealer rather than level with the board.
+    const height =
+      tableSize === 2
+        ? high
+        : side === 1
+          ? 0
+          : side === 2
+            ? (n === 1 ? low : high) * 0.75
+            : low + ((high - low) * (n - 1)) / (side - 1);
+    const round =
+      spread === 'angle' && side > 2
+        ? first + ((Math.PI - dealerGap - first) * (n - 1)) / (side - 1)
+        : Math.acos(height);
+    const a = Math.PI / 2 + (k <= onLeft ? round : -round);
+    return { left: 50 + radius.x * Math.cos(a), top: 50 + radius.y * Math.sin(a) };
+  }
   const even = (2 * Math.PI) / tableSize;
   const gap = Math.max(even, heroGap);
   const angle =

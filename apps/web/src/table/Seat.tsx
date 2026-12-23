@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { PlayerViewSeat } from '@pokermate/engine';
 import { Avatar } from './Avatar';
@@ -22,7 +23,14 @@ interface Props {
   remark?: string | undefined;
   /** Phone layout: smaller cards and box; no picture; the bot's style moves into a tooltip. */
   compact?: boolean;
+  /** Eight or more at the table: smaller cards, and shorter names on a phone. */
+  crowded?: boolean;
+  /** A new hand: when each card leaves the dealer (ms). The way there is --dx/--dy, set outside. */
+  dealDelays?: [number, number] | undefined;
 }
+
+/** Flight time of a hole card; matches `.animate-fly` in styles.css. */
+const FLIGHT_MS = 300;
 
 export function Seat({
   player,
@@ -37,11 +45,35 @@ export function Seat({
   won = 0,
   remark,
   compact = false,
+  crowded = false,
+  dealDelays,
 }: Props) {
   const { t } = useTranslation();
   const fmt = useFormatAmount(bigBlind);
   const nameOf = useSeatName();
   const cards = player.holeCards;
+  const fly = (i: number, card: ReactNode) =>
+    dealDelays ? (
+      <div
+        key={i}
+        className="animate-fly relative"
+        style={{ animationDelay: `${dealDelays[i]}ms` }}
+      >
+        {card}
+      </div>
+    ) : (
+      card
+    );
+  const faceSize = compact ? (isHero ? 'md' : 'xs') : isHero ? 'lg' : crowded ? 'sm' : 'md';
+  const dealerButton = (
+    <span
+      title={t('table.dealer')}
+      aria-label={t('table.dealer')}
+      className={`inline-flex size-5 items-center justify-center rounded-full bg-ink text-[10px] font-bold text-panel ${compact ? 'absolute -top-2 -right-2 ring-2 ring-panel' : 'ml-1'}`}
+    >
+      D
+    </span>
+  );
   return (
     <div
       data-testid={`seat-${player.seat}`}
@@ -53,52 +85,66 @@ export function Seat({
         <p
           key={remark}
           data-testid={`remark-${player.seat}`}
-          className="animate-pop absolute -top-9 z-10 max-w-40 rounded-xl bg-panel px-2 py-1 text-xs text-ink shadow-md ring-1 ring-line"
+          className={`animate-pop absolute -top-9 z-10 w-max ${compact ? 'max-w-28' : 'max-w-40'} rounded-xl bg-panel px-2 py-1 text-xs text-ink shadow-md ring-1 ring-line`}
         >
           {remark}
         </p>
       )}
       <div className="flex gap-1">
         {cards
-          ? cards.map((c) => (
-              <Card
-                key={c}
-                card={c}
-                size={compact ? (isHero ? 'md' : 'xs') : isHero ? 'lg' : 'md'}
-                dim={player.folded}
-                deal
-              />
-            ))
+          ? cards.map((c, i) => {
+              // Your own cards arrive face down and turn over; cards shown at showdown just turn.
+              const landed = isHero && dealDelays ? dealDelays[i]! + FLIGHT_MS : null;
+              const face = (
+                <Card
+                  key={c}
+                  card={c}
+                  size={faceSize}
+                  dim={player.folded}
+                  deal
+                  delayMs={landed === null ? 0 : landed + 110}
+                />
+              );
+              if (landed === null) return face;
+              return fly(
+                i,
+                <>
+                  {face}
+                  <div
+                    className="animate-turn-back table-ghost absolute inset-0"
+                    style={{ animationDelay: `${landed}ms` }}
+                  >
+                    <Card card={null} size={faceSize} />
+                  </div>
+                </>,
+              );
+            })
           : inHand && !player.folded
-            ? [0, 1].map((i) => <Card key={i} card={null} size={compact ? 'xs' : 'md'} />)
+            ? [0, 1].map((i) => fly(i, <Card key={i} card={null} size={faceSize} />))
             : null}
       </div>
       <div
-        className={`rounded-xl text-center shadow ${compact ? 'px-1.5 py-0.5' : 'px-3 py-1'} ${isTurn ? 'bg-amber-100 ring-2 ring-amber-400' : won > 0 ? 'bg-amber-50 ring-2 ring-amber-300' : 'bg-panel'}`}
+        className={`relative rounded-xl text-center shadow ${compact ? 'px-1.5 py-0.5' : 'px-3 py-1'} ${isTurn ? 'animate-turn bg-amber-100 ring-2 ring-amber-400' : won > 0 ? 'animate-win bg-amber-50 ring-2 ring-amber-300' : 'bg-panel'}`}
       >
+        {/* On a phone the button sits on the corner, so it does not widen the box. */}
+        {isButton && compact && dealerButton}
         <div className={`flex items-center gap-2 ${compact && player.folded ? 'grayscale' : ''}`}>
           {!isHero && !compact && <Avatar name={player.name} />}
           <div>
             <div
               title={compact ? nameOf(player.seat) : undefined}
-              className={`font-semibold text-ink ${compact ? 'max-w-20 truncate text-xs' : 'text-sm'}`}
+              className={`font-semibold text-ink ${compact ? `${crowded ? 'max-w-14' : 'max-w-20'} truncate text-xs` : 'text-sm'}`}
             >
               {nameOf(player.seat)}
-              {isButton && (
-                <span
-                  title={t('table.dealer')}
-                  aria-label={t('table.dealer')}
-                  className="ml-1 inline-flex size-5 items-center justify-center rounded-full bg-ink text-[10px] font-bold text-panel"
-                >
-                  D
-                </span>
-              )}
+              {isButton && !compact && dealerButton}
             </div>
             {position && (
               <div
                 data-testid={`position-${player.seat}`}
                 title={t('positions.help')}
                 className={
+                  // The winner's "+150,300" takes this line on a phone, so the box does not grow.
+                  (compact && won > 0 ? 'sr-only ' : '') +
                   'mx-auto mt-0.5 w-fit rounded-md px-1.5 text-[11px] font-bold tracking-wide ' +
                   (position === 'BTN'
                     ? 'bg-ink text-panel'
@@ -112,7 +158,12 @@ export function Seat({
             )}
             {profileKey && !compact && <div className="text-xs text-muted">{t(profileKey)}</div>}
             <div
-              className={`font-bold text-accent-strong ${compact ? 'text-sm' : 'text-base'}`}
+              // On a phone "All-in" takes the place of the empty stack, so the box stays small.
+              className={
+                compact && player.allIn && player.stack === 0
+                  ? 'sr-only'
+                  : `font-bold text-accent-strong ${compact ? 'text-sm' : 'text-base'}`
+              }
               data-testid={`stack-${player.seat}`}
             >
               {t('table.bb', { amount: fmt(player.stack) })}
@@ -123,7 +174,7 @@ export function Seat({
               ) : (
                 <div className="text-xs text-muted">{t('table.folded')}</div>
               ))}
-            {player.allIn && !(compact && won > 0) && (
+            {player.allIn && !(compact && (won > 0 || player.stack > 0)) && (
               <div className="text-xs font-semibold text-red-700">{t('table.allIn')}</div>
             )}
             {thinking && <div className="text-xs text-muted">{t('table.thinking')}</div>}

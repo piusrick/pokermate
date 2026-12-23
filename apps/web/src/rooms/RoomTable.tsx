@@ -32,6 +32,7 @@ export function RoomTable() {
   const players = useRoom((s) => s.players);
   const me = useRoom((s) => s.playerId);
   const view = useRoom((s) => s.view);
+  const handId = useRoom((s) => s.handId);
   const timer = useRoom((s) => s.timer);
   const emoji = useRoom((s) => s.emoji);
   const connected = useRoom((s) => s.connected);
@@ -121,11 +122,14 @@ export function RoomTable() {
 
               {view ? (
                 <TableView
+                  key={handId}
                   view={view}
                   tableSize={room.settings.tableSize}
                   botProfiles={{}}
                   thinking={false}
                   remark={remark}
+                  dealer={{}}
+                  live
                 />
               ) : (
                 <p className="my-12 text-center text-muted">{t('rooms.table.noHand')}</p>

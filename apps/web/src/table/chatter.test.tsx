@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { cleanup, screen } from '@testing-library/react';
-import { applyAction, createHand, type HandState } from '@pokermate/engine';
+import { applyAction, createHand, playerView, type HandState } from '@pokermate/engine';
 import type { Action } from '@pokermate/shared';
 import chatter from '../../../../data/table/chatter.json';
 import botNames from '../../../../data/table/bot-names.json';
@@ -9,7 +9,7 @@ import { seededRng } from '@pokermate/engine';
 import { freshGame, renderWithApp } from '../test-utils';
 import { useGame } from '../game/store';
 import { defaultSetup } from '../game/setup';
-import { Dealer } from './Dealer';
+import { TableView } from './TableView';
 import {
   hashUnit,
   remarkKey,
@@ -35,7 +35,15 @@ const step = (s: HandState, a: Action) => {
 };
 
 function DealerFor({ hand }: { hand: HandState }) {
-  return <Dealer line={useDealerLine(hand, undefined)} />;
+  return (
+    <TableView
+      view={playerView(hand, 0)}
+      tableSize={3}
+      botProfiles={{}}
+      thinking={false}
+      dealer={{ line: useDealerLine(hand, undefined) }}
+    />
+  );
 }
 
 describe('table talk', () => {
