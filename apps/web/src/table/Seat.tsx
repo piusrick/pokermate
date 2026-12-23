@@ -136,7 +136,7 @@ export function Seat({
         <p
           key={remark}
           data-testid={`remark-${player.seat}`}
-          className={`animate-pop absolute z-30 w-max ${compact && handName ? '-top-11' : '-top-7'} ${compact ? `max-w-28 ${inward === 'right' ? 'left-0' : 'right-0'}` : 'max-w-40'} rounded-xl bg-white px-2 py-1 text-xs text-slate-900 shadow-md`}
+          className={`animate-pop absolute z-30 w-max bottom-full ${compact && handName ? 'mb-5' : 'mb-1'} ${compact ? `max-w-28 ${inward === 'right' ? 'left-0' : 'right-0'}` : 'max-w-40'} rounded-xl bg-white px-2 py-1 text-xs text-slate-900 shadow-md`}
         >
           {remark}
         </p>
