@@ -140,6 +140,29 @@
       "chips": "Chip count",
       "host": "Host",
       "chat": "Chat"
+    },
+    "handName": {
+      "highCard": "High card",
+      "onePair": "Pair",
+      "twoPair": "Two pair",
+      "threeOfAKind": "Three of a kind",
+      "straight": "Straight",
+      "flush": "Flush",
+      "fullHouse": "Full house",
+      "fourOfAKind": "Four of a kind",
+      "straightFlush": "Straight flush",
+      "royalFlush": "Royal flush"
+    },
+    "handDetail": {
+      "highCard": "High card, {{a}}",
+      "onePair": "Pair, {{a}}",
+      "twoPair": "Two pair, {{a}} and {{b}}",
+      "threeOfAKind": "Three of a kind, {{a}}",
+      "straight": "Straight, {{a}} high",
+      "flush": "Flush, {{a}} high",
+      "fullHouse": "Full house, {{a}} over {{b}}",
+      "fourOfAKind": "Four of a kind, {{a}}",
+      "straightFlush": "Straight flush, {{a}} high"
     }
   },
   "log": {

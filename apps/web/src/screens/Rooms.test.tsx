@@ -287,7 +287,7 @@ describe('Rooms screens', () => {
         'Yougood luck',
         'Amyyou too, and a long line that will not fit a bubble',
       ]);
-      expect(screen.getByTestId('remark-1').textContent).toBe('you too, and a long li…');
+      expect(screen.getByTestId('remark-1').textContent).toBe('you too, and a long…');
     });
 
     it('typing in the chat never plays the hand: Enter sends, F does not fold', async () => {

@@ -1,4 +1,4 @@
-import { lookFor, type AvatarLook } from './avatarLooks';
+import { hasLook, lookFor, type AvatarLook } from './avatarLooks';
 
 function Hair({ look, layer }: { look: AvatarLook; layer: 'back' | 'front' }) {
   const c = look.hairColour;
@@ -36,6 +36,7 @@ function Hair({ look, layer }: { look: AvatarLook; layer: 'back' | 'front' }) {
 /** A small illustrated portrait for a bot seat, drawn inline (no image files). Decorative. */
 export function Avatar({ name, size = 40 }: { name: string | undefined; size?: number }) {
   const look = lookFor(name);
+  const known = hasLook(name);
   return (
     <svg
       viewBox="0 0 48 48"
@@ -44,8 +45,26 @@ export function Avatar({ name, size = 40 }: { name: string | undefined; size?: n
       aria-hidden="true"
       focusable="false"
       data-testid="avatar"
-      className="shrink-0 rounded-full bg-accent-soft ring-2 ring-white"
+      className="shrink-0 rounded-full bg-[radial-gradient(circle_at_50%_30%,#4b5563,#1f2329)] shadow-lg ring-3 ring-[#0f1114]"
     >
+      {known ? <Portrait look={look} /> : <Silhouette />}
+    </svg>
+  );
+}
+
+/** People in private rooms have no drawn portrait. */
+function Silhouette() {
+  return (
+    <g fill="#8b95a3">
+      <circle cx="24" cy="19" r="9" />
+      <path d="M7 48c1-12 8-17 17-17s16 5 17 17z" />
+    </g>
+  );
+}
+
+function Portrait({ look }: { look: AvatarLook }) {
+  return (
+    <>
       <Hair look={look} layer="back" />
       <path d="M6 48c1-9 8-13 18-13s17 4 18 13z" fill={look.shirt} />
       <rect x="20" y="28" width="8" height="8" rx="3" fill={look.skin} />
@@ -76,6 +95,6 @@ export function Avatar({ name, size = 40 }: { name: string | undefined; size?: n
         fill="none"
         strokeLinecap="round"
       />
-    </svg>
+    </>
   );
 }

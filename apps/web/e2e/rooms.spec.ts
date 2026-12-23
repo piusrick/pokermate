@@ -96,6 +96,9 @@ test('chat: both players read it, it survives a reload, and typing never plays t
   const log = (p: Page) => p.getByRole('log', { name: 'Chat' });
   await say(host, 'Welcome Amy');
   await expect(log(guest)).toContainText('RickyWelcome Amy');
+  // On a laptop screen the host can type without scrolling past the host controls.
+  await host.setViewportSize({ width: 1366, height: 768 });
+  await expect(host.getByRole('button', { name: 'Send' })).toBeInViewport({ ratio: 1 });
   await host.getByRole('button', { name: 'Start game' }).click();
   await anyTurn([host, guest]);
   const actor = (await host.getByTestId('action-bar').isVisible()) ? host : guest;

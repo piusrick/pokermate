@@ -74,7 +74,7 @@ export function RoomTable() {
       ? [{ ...emoji, text: EMOJI.find((e) => e.code === emoji.code)?.glyph ?? '' }]
       : []),
     ...(said && now - said.at < 6000
-      ? [{ ...said, text: bubbleText(said.text, compact ? 14 : 22) }]
+      ? [{ ...said, text: bubbleText(said.text, compact ? 13 : 19) }]
       : []),
   ].sort((a, b) => b.at - a.at);
   const bubble = bubbles[0];
@@ -100,6 +100,15 @@ export function RoomTable() {
     players: view.players.map((p) => ({ seat: p.seat, hole: p.holeCards ?? [] })),
   };
 
+  // At the top on computers, so the host need not scroll past the host controls to type; a tab
+  // after Players on phones.
+  const chatPanel = {
+    id: 'chat',
+    labelKey: 'table.tabs.chat',
+    badge: { count: unread, label: t('rooms.chat.unread', { count: unread }) },
+    node: <RoomChat key="chat" />,
+  };
+
   const copy = async () => {
     setCopied(await copyText(link));
   };
@@ -112,7 +121,7 @@ export function RoomTable() {
     <HeroSeatContext.Provider value={mySeat ?? -1}>
       <SeatNamesContext.Provider value={names}>
         <AmountDisplayContext.Provider value={display}>
-          <div className="flex flex-col gap-4 p-4 lg:flex-row lg:items-start phone:gap-3 phone:p-2 phone:pb-32">
+          <div className="flex flex-col gap-4 p-4 xl:flex-row xl:items-start phone:gap-3 phone:p-2 phone:pb-32">
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-3">
                 <h1 className="text-xl font-bold text-ink short:text-base" data-testid="room-code">
@@ -258,8 +267,9 @@ export function RoomTable() {
             </div>
 
             <PanelTabs
-              className="flex w-full flex-col gap-3 lg:w-80"
+              className="xl:w-88"
               panels={[
+                ...(compact ? [] : [chatPanel]),
                 ...(isHost
                   ? [{ id: 'host', labelKey: 'table.tabs.host', node: <HostPanel key="host" /> }]
                   : []),
@@ -290,12 +300,7 @@ export function RoomTable() {
                     </section>
                   ),
                 },
-                {
-                  id: 'chat',
-                  labelKey: 'table.tabs.chat',
-                  badge: { count: unread, label: t('rooms.chat.unread', { count: unread }) },
-                  node: <RoomChat key="chat" />,
-                },
+                ...(compact ? [chatPanel] : []),
                 {
                   id: 'chips',
                   labelKey: 'table.tabs.chips',

@@ -156,6 +156,13 @@ html[data-motion='fast'] .dealer-figure {
   animation: pop 180ms ease-out both;
 }
 
+/* The dark room round the table; the same in both themes. */
+.table-stage {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 35%, #4a5568 0%, transparent 100%),
+    linear-gradient(160deg, #2b3340, #20242e 55%, #2d2230);
+}
+
 /*
  * Table movements (docs/DECISIONS.md 23/12/2026). Only transform and opacity move, to hold 60
  * frames per second. --dx and --dy are the distance to the starting (or finishing) point, in
