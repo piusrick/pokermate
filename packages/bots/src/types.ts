@@ -54,6 +54,6 @@ export interface BotProfile {
 export interface Bot {
   id: string;
   profile: BotProfile;
-  /** `mood` (optional) adds tilt and slips; without it the bot plays its profile as written. */
+  /** `mood` (optional) adds tilt, slips, form and confidence; without it the bot plays its profile as written. */
   decide(view: PlayerView, legal: LegalActions, rng: Rng, mood?: Mood): Action;
 }
