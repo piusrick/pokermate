@@ -195,16 +195,6 @@ export function Seat({
             {t(`positions.${position}`)}
           </span>
         )}
-        {isButton && (
-          <span
-            title={t('table.dealer')}
-            aria-label={t('table.dealer')}
-            role="img"
-            className={`absolute -top-2.5 ${inward === 'right' ? '-right-2' : '-left-2'} inline-flex items-center justify-center rounded-full bg-white font-bold text-slate-900 shadow-md ring-2 ring-slate-400 ${compact ? 'size-4 text-[9px]' : 'size-6 text-xs'}`}
-          >
-            D
-          </span>
-        )}
         <div
           title={name}
           // On a phone the winner's "+150,300" takes the name's line, so the plate does not grow.
@@ -216,6 +206,17 @@ export function Seat({
         >
           {name}
         </div>
+        {/* Not next to the position badge: Safari would read the two as one word, "BTND". */}
+        {isButton && (
+          <span
+            title={t('table.dealer')}
+            aria-label={t('table.dealer')}
+            role="img"
+            className={`absolute -top-2.5 ${inward === 'right' ? '-right-2' : '-left-2'} inline-flex items-center justify-center rounded-full bg-white font-bold text-slate-900 shadow-md ring-2 ring-slate-400 ${compact ? 'size-4 text-[9px]' : 'size-6 text-xs'}`}
+          >
+            D
+          </span>
+        )}
         {compact && wins && (
           <div className="text-[11px] leading-4 font-bold text-amber-300">
             <span aria-hidden="true">+{fmt(won)}</span>

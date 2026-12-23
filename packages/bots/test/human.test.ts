@@ -3,13 +3,19 @@ import { createHand, legalActions, playerView, seededRng, type HandState } from 
 import {
   applyMood,
   CALM,
+  confidenceFor,
+  drawForm,
   getProfile,
   HUMAN,
   isSlip,
+  NO_WINS,
   thinkingTime,
   thoughtFor,
   tiltAfterHand,
   tiltFor,
+  winsAfterHand,
+  validateProfile,
+  PROFILE_IDS,
 } from '../src/index';
 import { measurePreflop } from './simulate';
 
@@ -108,5 +114,123 @@ describe('human touches', () => {
     expect(thinkingTime('normal', 800, seededRng('a'.repeat(32)))).toEqual(
       thinkingTime('normal', 800, seededRng('a'.repeat(32))),
     );
+  });
+});
+
+describe('form today', () => {
+  it('about half the bots have a normal day, and the rest split between sharp and off', () => {
+    const count = { off: 0, normal: 0, sharp: 0 };
+    const rng = seededRng(SEED);
+    for (let i = 0; i < 4000; i++) count[drawForm(rng)]++;
+    expect(count.normal / 4000).toBeCloseTo(0.5, 1);
+    expect(count.off / 4000).toBeCloseTo(0.25, 1);
+    expect(count.sharp / 4000).toBeCloseTo(0.25, 1);
+    // Same seed, same form.
+    expect(drawForm(seededRng(SEED))).toBe(drawForm(seededRng(SEED)));
+  });
+
+  it('a normal day leaves the profile exactly as written', () => {
+    const tag = getProfile('tag');
+    expect(applyMood(tag, { ...CALM, form: 'normal', confidence: 0 })).toBe(tag);
+  });
+
+  it('an off day: more limps and loose calls, fewer 3-bets, c-bets and value bets', () => {
+    const tag = getProfile('tag');
+    const off = applyMood(tag, { ...CALM, form: 'off' });
+    expect(off.preflop.limp).toBeGreaterThan(tag.preflop.limp);
+    expect(off.preflop.vsRaise.call).toBeGreaterThan(tag.preflop.vsRaise.call);
+    expect(off.preflop.vsRaise.threeBet).toBeLessThan(tag.preflop.vsRaise.threeBet);
+    expect(off.postflop.cbet).toBeLessThan(tag.postflop.cbet);
+    expect(off.postflop.valueBet).toBeGreaterThan(tag.postflop.valueBet);
+    expect(off.postflop.callFactor).toBeLessThan(tag.postflop.callFactor);
+  });
+
+  it('a sharp day: more 3-bets, c-bets and value bets, and calls closer to the right price', () => {
+    for (const id of PROFILE_IDS) {
+      const p = getProfile(id);
+      const sharp = applyMood(p, { ...CALM, form: 'sharp' });
+      expect(sharp.preflop.vsRaise.threeBet).toBeGreaterThan(p.preflop.vsRaise.threeBet);
+      expect(sharp.postflop.cbet).toBeGreaterThan(p.postflop.cbet);
+      expect(sharp.postflop.valueBet).toBeLessThan(p.postflop.valueBet);
+      expect(Math.abs(sharp.postflop.callFactor - 1)).toBeLessThanOrEqual(
+        Math.abs(p.postflop.callFactor - 1),
+      );
+    }
+  });
+
+  it('bots slip more on an off day and less on a sharp day, at every difficulty', () => {
+    const rate = (d: 'easy' | 'medium' | 'hard', form: 'off' | 'normal' | 'sharp') => {
+      let n = 0;
+      for (let i = 0; i < 10_000; i++) if (isSlip(i / 10_000, d, form)) n++;
+      return n;
+    };
+    for (const d of ['easy', 'medium', 'hard'] as const) {
+      expect(rate(d, 'off')).toBeGreaterThan(rate(d, 'normal'));
+      expect(rate(d, 'normal')).toBeGreaterThan(rate(d, 'sharp'));
+    }
+  });
+
+  it('an off day can be spotted from play: more hands entered, fewer of them raised (3,000 hands)', () => {
+    const normal = measurePreflop('tag', 3000, SEED);
+    const off = measurePreflop('tag', 3000, SEED, 'medium', { ...CALM, form: 'off' });
+    expect(off.vpip).toBeGreaterThan(normal.vpip + 2);
+    expect(off.pfr / off.vpip).toBeLessThan(normal.pfr / normal.vpip - 0.1);
+  });
+});
+
+describe('confidence after a winning run', () => {
+  const bb = 300;
+
+  it('winning two pots of 5bb or more in a row lifts confidence for 6 hands, which then wears off', () => {
+    let w = winsAfterHand(NO_WINS, 10 * bb, bb);
+    expect(confidenceFor('maniac', w.handsLeft)).toBe(0);
+    w = winsAfterHand(w, 5 * bb, bb);
+    expect(w.handsLeft).toBe(6);
+    expect(confidenceFor('maniac', w.handsLeft)).toBe(1);
+    expect(confidenceFor('nit', w.handsLeft)).toBeLessThan(confidenceFor('lag', w.handsLeft));
+    for (let i = 0; i < 6; i++) w = winsAfterHand(w, 0, bb);
+    expect(w.handsLeft).toBe(0);
+    expect(confidenceFor('maniac', w.handsLeft)).toBe(0);
+  });
+
+  it('folding or losing a blind keeps the run alive; a real loss ends it; a small steal does not count', () => {
+    const one = winsAfterHand(NO_WINS, 10 * bb, bb);
+    expect(winsAfterHand(winsAfterHand(one, 0, bb), 5 * bb, bb).handsLeft).toBe(6);
+    expect(winsAfterHand(winsAfterHand(one, -bb, bb), 5 * bb, bb).handsLeft).toBe(6);
+    expect(winsAfterHand(winsAfterHand(one, -4 * bb, bb), 5 * bb, bb).handsLeft).toBe(0);
+    expect(winsAfterHand(one, 1.5 * bb, bb).handsLeft).toBe(0);
+  });
+
+  it('a loss big enough to tilt a bot ends its confidence at once', () => {
+    const lifted = winsAfterHand(winsAfterHand(NO_WINS, 10 * bb, bb), 10 * bb, bb);
+    expect(winsAfterHand(lifted, -40 * bb, bb)).toEqual(NO_WINS);
+  });
+
+  it('a confident bot raises, bets and bluffs more, but does not call more loosely as a tilted one does', () => {
+    const tag = getProfile('tag');
+    const up = applyMood(tag, { ...CALM, confidence: 1 });
+    expect(up.preflop.open.late).toBeGreaterThan(tag.preflop.open.late);
+    expect(up.preflop.vsRaise.threeBet).toBeGreaterThan(tag.preflop.vsRaise.threeBet);
+    expect(up.postflop.cbet).toBeGreaterThan(tag.postflop.cbet);
+    expect(up.postflop.bluff).toBeGreaterThan(tag.postflop.bluff);
+    expect(up.postflop.callFactor).toBe(tag.postflop.callFactor);
+    expect(up.preflop.vsRaise.call).toBe(tag.preflop.vsRaise.call);
+  });
+
+  it('a confident bot raises more hands than the same bot calm (3,000 hands)', () => {
+    const calm = measurePreflop('tag', 3000, SEED);
+    const up = measurePreflop('tag', 3000, SEED, 'medium', { ...CALM, confidence: 1 });
+    expect(up.pfr).toBeGreaterThan(calm.pfr + 2);
+  });
+
+  it('every mix of moods still gives a playable profile', () => {
+    for (const id of PROFILE_IDS)
+      for (const form of ['off', 'normal', 'sharp'] as const)
+        for (const tilt of [0, 1])
+          for (const confidence of [0, 1])
+            for (const slip of [false, true])
+              expect(() =>
+                validateProfile(applyMood(getProfile(id), { form, tilt, confidence, slip })),
+              ).not.toThrow();
   });
 });
