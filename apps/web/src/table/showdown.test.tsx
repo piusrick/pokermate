@@ -68,7 +68,7 @@ describe('showdown', () => {
       />,
     );
     expect(screen.getByTestId('hand-name-1').textContent).toBe('Flush, A high');
-    expect(screen.getByTestId('hand-name-0').textContent).toBe('Three of a kind, AAA');
+    expect(screen.getByTestId('hand-name-0').textContent).toBe('Three of a kind, A');
     expect(screen.queryByTestId('hand-name-2')).toBeNull();
     const dimmed = [...document.querySelectorAll('[data-card].brightness-60')].map((e) =>
       e.getAttribute('data-card'),

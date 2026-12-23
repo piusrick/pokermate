@@ -154,9 +154,9 @@
     },
     "handDetail": {
       "highCard": "High card, {{a}}",
-      "onePair": "Pair, {{a}}{{a}}",
+      "onePair": "Pair, {{a}}",
       "twoPair": "Two pair, {{a}} and {{b}}",
-      "threeOfAKind": "Three of a kind, {{a}}{{a}}{{a}}",
+      "threeOfAKind": "Three of a kind, {{a}}",
       "straight": "Straight, {{a}} high",
       "flush": "Flush, {{a}} high",
       "fullHouse": "Full house, {{a}} over {{b}}",
