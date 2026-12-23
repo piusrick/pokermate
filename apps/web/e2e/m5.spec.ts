@@ -149,7 +149,9 @@ test('Content Security Policy has no unsafe-eval and no inline scripts; the app 
     await page.goto(path);
     await ready(page);
   }
-  await page.goto('/drills/equity');
+  await page.goto('/equity');
+  await page.getByLabel('Player 1').fill('AsKs');
+  await page.getByLabel('Player 2').fill('QQ,JJ');
   await page.getByRole('button', { name: 'Calculate' }).click();
   await expect(page.getByTestId('eq-method')).toContainText(/trials|deals/, { timeout: 30_000 });
   expect(violations).toEqual([]);
@@ -288,6 +290,7 @@ test('replace the starter pack by import, and the coach uses the new charts', as
   const coachSays = async () => {
     await page.goto('/drills/spot');
     await page.getByRole('button', { name: 'CO', exact: true }).click();
+    await page.getByRole('button', { name: 'Pick Your cards' }).click();
     await page.getByRole('textbox', { name: 'Your cards' }).fill('Ah Qd');
     const next = page.getByTestId('spot-next');
     await next.getByRole('button', { name: 'Fold' }).click();
@@ -362,4 +365,36 @@ test('flag a hand, open it in the replayer, step to the river, add a note, reloa
   await page.reload();
   await expect(page.getByLabel('Notes')).toHaveValue('Should have raised the turn');
   expect(pageErrors).toEqual([]);
+});
+
+test('calculator pop-up at the table: works out equity, and its keys never reach the hand', async ({
+  page,
+}) => {
+  await startFastGame(page);
+  while ((await waitForHero(page)) === 'done')
+    await page.getByRole('button', { name: 'Next hand' }).click();
+  await page.getByRole('button', { name: 'Open the equity calculator' }).click();
+  const popup = page.getByRole('dialog', { name: 'Equity calculator' });
+  await popup.getByLabel('Player 1').fill('AsKs');
+  await popup.getByLabel('Player 2').fill('QQ,JJ');
+  await popup.getByRole('button', { name: 'Calculate' }).click();
+  await expect(popup.getByTestId('eq-method')).toContainText(/trials|deals/, { timeout: 30_000 });
+  await page.keyboard.press('f'); // the table's fold key
+  await page.keyboard.press('Escape');
+  await expect(popup).toBeHidden();
+  await expect(page.getByTestId('action-bar')).toBeVisible();
+  await page.keyboard.press('f');
+  await expect(page.getByRole('region', { name: 'Hand log' })).toContainText('You fold');
+});
+
+test('Analyse this hand: a played hand opens in the Spot analyser with the coach ready', async ({
+  page,
+}) => {
+  await playHands(page, 1);
+  await page.goto('/history');
+  await page.getByRole('link', { name: 'Analyse this hand' }).click();
+  await expect(page).toHaveURL(/\/drills\/spot\?hand=/);
+  await expect(page.getByTestId('slots-hero').locator('[data-card]')).toHaveCount(2);
+  await page.getByRole('link', { name: 'Start an empty spot instead' }).click();
+  await expect(page.getByTestId('slots-hero').locator('[data-card]')).toHaveCount(0);
 });

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { App } from './App';
 import { LANGUAGE_STORAGE_KEY } from './language';
 import { freshGame, renderWithApp } from './test-utils';
@@ -21,10 +21,34 @@ describe('app shell', () => {
   it('has a sidebar with every main screen', () => {
     renderWithApp(<App />);
     const nav = screen.getByRole('navigation', { name: 'Main menu' });
-    expect(nav.querySelectorAll('a').length).toBe(7);
-    for (const name of ['Home', 'Play', 'Rooms', 'Drills', 'History', 'Stats', 'Settings']) {
+    expect(nav.querySelectorAll('a').length).toBe(8);
+    for (const name of [
+      'Home',
+      'Play',
+      'Rooms',
+      'Drills',
+      'Equity calculator',
+      'History',
+      'Stats',
+      'Settings',
+    ]) {
       expect(screen.getByRole('link', { name: new RegExp(name) })).toBeTruthy();
     }
+  });
+
+  it('the calculator button opens a pop-up over the screen; private rooms do not have it', async () => {
+    const { unmount } = renderWithApp(<App />, '/settings');
+    fireEvent.click(await screen.findByRole('button', { name: 'Open the equity calculator' }));
+    const popup = within(screen.getByRole('dialog', { name: 'Equity calculator' }));
+    fireEvent.change(await popup.findByLabelText('Player 1'), { target: { value: 'AhAd' } });
+    fireEvent.click(popup.getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Open the equity calculator' }));
+    expect(screen.getByLabelText<HTMLInputElement>('Player 1').value).toBe('AhAd');
+    unmount();
+    renderWithApp(<App />, '/rooms');
+    await screen.findByRole('heading', { level: 1, name: 'Private rooms' });
+    expect(screen.queryByRole('button', { name: 'Open the equity calculator' })).toBeNull();
   });
 
   it('opens the private rooms lobby', async () => {

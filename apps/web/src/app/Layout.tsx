@@ -2,12 +2,14 @@ import { Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink, Outlet } from 'react-router';
 import { Logo } from '../components/Logo';
+import { EquityPopup } from './EquityPopup';
 
 const NAV_ITEMS = [
   { to: '/', key: 'nav.home', icon: '⌂' },
   { to: '/play', key: 'nav.play', icon: '♠' },
   { to: '/rooms', key: 'nav.rooms', icon: '◫' },
   { to: '/drills', key: 'nav.drills', icon: '◎' },
+  { to: '/equity', key: 'nav.equity', shortKey: 'nav.equityShort', icon: '%' },
   { to: '/history', key: 'nav.history', icon: '☰' },
   { to: '/stats', key: 'nav.stats', icon: '▥' },
   { to: '/settings', key: 'nav.settings', icon: '⚙' },
@@ -37,11 +39,19 @@ export function Layout() {
             <span aria-hidden="true" className="w-5 text-center phone:text-lg">
               {item.icon}
             </span>
-            {t(item.key)}
+            {'shortKey' in item ? (
+              <>
+                <span className="phone:hidden">{t(item.key)}</span>
+                <span className="hidden phone:inline">{t(item.shortKey)}</span>
+              </>
+            ) : (
+              t(item.key)
+            )}
           </NavLink>
         ))}
       </nav>
-      <main className="min-w-0 flex-1 phone:pb-[calc(4.5rem+env(safe-area-inset-bottom))] short:pb-0">
+      <main className="relative min-w-0 flex-1 phone:pb-[calc(4.5rem+env(safe-area-inset-bottom))] short:pb-0">
+        <EquityPopup />
         <Suspense fallback={<p className="p-8 text-center text-muted">{t('table.loading')}</p>}>
           <Outlet />
         </Suspense>
