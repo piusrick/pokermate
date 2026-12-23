@@ -52,6 +52,9 @@ export function cardText(card: Card): string {
   return `${rank}${SUIT_SYMBOL[card[1] as keyof typeof SUIT_SYMBOL]}`;
 }
 
+/** How far (radians) the middle two of four seats on one side of a flat table move apart. */
+const MIDDLE_NUDGE = (5 * Math.PI) / 180;
+
 /** Where seat `i` sits around the oval, as percentages; the hero is always at the bottom. */
 export function seatPosition(
   seat: number,
@@ -86,10 +89,12 @@ export function seatPosition(
           : side === 2
             ? (n === 1 ? low : high) * 0.75
             : low + ((high - low) * (n - 1)) / (side - 1);
+    const step = (Math.PI - dealerGap - first) / (side - 1);
+    // Four down one side: the middle two sit at almost the same distance out, so they need more
+    // height between them; the outer two already stand further in.
+    const apart = side === 4 ? (n === 2 ? -MIDDLE_NUDGE : n === 3 ? MIDDLE_NUDGE : 0) : 0;
     const round =
-      spread === 'angle' && side > 2
-        ? first + ((Math.PI - dealerGap - first) * (n - 1)) / (side - 1)
-        : Math.acos(height);
+      spread === 'angle' && side > 2 ? first + step * (n - 1) + apart : Math.acos(height);
     const a = Math.PI / 2 + (k <= onLeft ? round : -round);
     return { left: 50 + radius.x * Math.cos(a), top: 50 + radius.y * Math.sin(a) };
   }

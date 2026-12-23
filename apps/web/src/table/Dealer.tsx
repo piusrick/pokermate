@@ -31,14 +31,25 @@ export function DealerFigure({ compact, gesture }: { compact: Compact; gesture: 
 }
 
 /** What the dealer says, in a bubble on the felt just below them. */
-export function DealerLine({ line, compact }: { line: string; compact: Compact }) {
+export function DealerLine({
+  line,
+  compact,
+  narrow,
+}: {
+  line: string;
+  compact: Compact;
+  /** A crowded table: the seats beside the dealer leave less room. */
+  narrow: boolean;
+}) {
   const { t } = useTranslation();
   const place =
     compact === 'portrait'
       ? 'top-[11%] max-w-[28%]'
       : compact
-        ? 'top-[14%] max-w-[40%]'
-        : 'top-[13%] max-w-[29%]';
+        ? 'top-[14%] max-w-[30%]'
+        : narrow
+          ? 'top-[13%] max-w-[23%]'
+          : 'top-[13%] max-w-[29%]';
   return (
     <section
       aria-label={t('dealer.title')}
