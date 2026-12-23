@@ -127,7 +127,7 @@ export function DrillsHub() {
           <h2 className="text-lg font-semibold text-ink">{t('drills.hub.equity')}</h2>
           <p className="mt-1 text-sm text-muted">{t('drills.hub.equityBody')}</p>
           <Link
-            to="/drills/equity"
+            to="/equity"
             className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-accent px-5 font-semibold text-white hover:bg-accent-deep"
           >
             {t('drills.hub.openEquity')}

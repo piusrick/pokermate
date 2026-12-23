@@ -307,7 +307,14 @@ export function History() {
                     <td className={`p-3 text-right font-semibold whitespace-nowrap ${tone}`}>
                       {formatResult(net, h.bigBlind, lang)}
                     </td>
-                    <td className="p-3 text-right">
+                    <td className="p-3 text-right whitespace-nowrap">
+                      <Link
+                        to={`/drills/spot?hand=${h.id}`}
+                        aria-label={t('history.analyseLabel')}
+                        className="inline-flex min-h-11 items-center rounded-xl px-3 font-medium text-accent-strong hover:bg-accent-soft"
+                      >
+                        {t('history.analyse')}
+                      </Link>
                       <Link
                         to={`/history/${h.id}`}
                         className="inline-flex min-h-11 items-center rounded-xl px-3 font-medium text-accent-strong hover:bg-accent-soft"

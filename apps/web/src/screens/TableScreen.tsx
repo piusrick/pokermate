@@ -121,7 +121,7 @@ function PlayingTable({
             {t('table.error', { message: game.error })}
           </p>
         )}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between short:w-60 short:shrink-0 short:flex-col-reverse short:items-stretch">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between short:w-60 short:shrink-0 short:pt-11 short:flex-col-reverse short:items-stretch">
           <div className="flex flex-wrap gap-2 phone:text-sm">
             <button
               type="button"
