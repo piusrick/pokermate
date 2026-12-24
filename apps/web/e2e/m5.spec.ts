@@ -4,6 +4,7 @@ import { expect, test } from './fixtures';
 import {
   allowedWords,
   cutOff,
+  heroCards,
   playHands,
   rawKeyPattern,
   ready,
@@ -367,24 +368,34 @@ test('flag a hand, open it in the replayer, step to the river, add a note, reloa
   expect(pageErrors).toEqual([]);
 });
 
-test('calculator pop-up at the table: works out equity, and its keys never reach the hand', async ({
+test('calculator at the table: a small window that follows the hand and blocks no action button', async ({
   page,
 }) => {
   await startFastGame(page);
   while ((await waitForHero(page)) === 'done')
     await page.getByRole('button', { name: 'Next hand' }).click();
   await page.getByRole('button', { name: 'Open the equity calculator' }).click();
-  const popup = page.getByRole('dialog', { name: 'Equity calculator' });
-  await popup.getByRole('textbox', { name: 'Player 1' }).fill('AsKs');
-  await popup.getByRole('textbox', { name: 'Player 2' }).fill('QQ,JJ');
-  await popup.getByRole('button', { name: 'Calculate' }).click();
-  await expect(popup.getByTestId('eq-method')).toContainText(/trials|deals/, { timeout: 30_000 });
-  await page.keyboard.press('f'); // the table's fold key
-  await page.keyboard.press('Escape');
-  await expect(popup).toBeHidden();
-  await expect(page.getByTestId('action-bar')).toBeVisible();
+  const calc = page.getByTestId('table-calculator');
+  await expect(calc.getByTestId('table-equity')).toHaveText(/\d+\.\d%$/, { timeout: 30_000 });
+  // It shows the player's own cards.
+  const cards = await heroCards(page);
+  for (const c of cards) await expect(calc.locator(`[data-card="${c}"]`)).toHaveCount(1);
+  // The action buttons are clear of it, and still work with it open.
+  const a = (await calc.boundingBox())!;
+  const b = (await page.getByTestId('action-bar').boundingBox())!;
+  expect(
+    a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y,
+  ).toBe(true);
+  // Keys typed in its boxes never reach the hand.
+  await calc.getByRole('button', { name: 'By hand' }).click();
+  await calc.getByRole('textbox', { name: 'Player 2' }).fill('QQ');
   await page.keyboard.press('f');
-  await expect(page.getByRole('region', { name: 'Hand log' })).toContainText('You fold');
+  await expect(page.getByTestId('action-bar')).toBeVisible();
+  await calc.getByRole('button', { name: 'Follow' }).click();
+  await page.getByTestId('action-bar').getByRole('button', { name: 'Fold' }).click();
+  await expect(calc).toContainText('You are not in a hand right now');
+  await calc.getByRole('button', { name: 'Close' }).click();
+  await expect(calc).toHaveCount(0);
 });
 
 test('Analyse this hand: a played hand opens in the Spot analyser with the coach ready', async ({

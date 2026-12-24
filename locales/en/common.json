@@ -1072,6 +1072,15 @@
       "createHint": "Host a game and invite friends with a link.",
       "joinHint": "Use the code or link the host sent you.",
       "back": "Back"
+    },
+    "blocked": {
+      "title": "Not available during a private room",
+      "body": "The Equity calculator and Spot analyser are closed while you are in a private room, so every player has the same help: none. They open again when you leave the room or the game ends.",
+      "back": "Back to the room"
+    },
+    "stale": {
+      "body": "You are still marked as being in room {{code}}, which cannot be reached.",
+      "forget": "Forget this room"
     }
   },
   "cards": {
@@ -1087,5 +1096,15 @@
     },
     "typeHint": "Or type them: rank (A K Q J T 9 to 2) then suit (s h d c), for example Ah Qd.",
     "empty": "No card yet"
+  },
+  "tableCalc": {
+    "byHand": "By hand",
+    "followHand": "Follow",
+    "waiting": "You are not in a hand right now. The calculator fills itself in when the next one starts.",
+    "youWin": "Your share of the pot on average",
+    "needed": "Call needs {{pct}}",
+    "against": "Against {{names}}",
+    "likely": "Likely about {{pct}}% of hands",
+    "note": "Opponents' cards are hidden. Their likely hands are read from their actions and playing style, as the coach does."
   }
 }

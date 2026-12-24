@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from 'react-router';
 import { Layout } from './app/Layout';
 import { Home } from './screens/Home';
 import { FirstRun } from './screens/FirstRun';
+import { NotInRoom } from './rooms/NotInRoom';
 import { useSettings } from './settings/store';
 import { UpdateNote } from './sw/UpdateNote';
 
@@ -61,9 +62,23 @@ export function App() {
           <Route path="drills/preflop" element={<PreflopDrill />} />
           <Route path="drills/odds" element={<OddsDrill />} />
           <Route path="drills/ranges" element={<RangeEditor />} />
-          <Route path="equity" element={<EquityCalculator />} />
+          <Route
+            path="equity"
+            element={
+              <NotInRoom>
+                <EquityCalculator />
+              </NotInRoom>
+            }
+          />
           <Route path="drills/equity" element={<Navigate to="/equity" replace />} />
-          <Route path="drills/spot" element={<SpotAnalyser />} />
+          <Route
+            path="drills/spot"
+            element={
+              <NotInRoom>
+                <SpotAnalyser />
+              </NotInRoom>
+            }
+          />
           <Route path="history" element={<History />} />
           <Route path="history/:id" element={<Replayer />} />
           <Route path="stats" element={<Stats />} />
