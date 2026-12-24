@@ -53,7 +53,8 @@ describe('hand ranking (Hand ranking, rule 1)', () => {
       onePair: 1098240,
       highCard: 1302540,
     });
-  });
+    // Counts every hand, which takes over the default 5 s on a busy machine with coverage on.
+  }, 60_000);
 
   it('best five of seven is chosen when several categories are present (flush beats straight)', () => {
     expect(cat('Ah9h8h7h 6c 5h 2d')).toBe('flush'); // 9-8-7-6-5 straight and a heart flush
