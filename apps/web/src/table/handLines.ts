@@ -63,11 +63,15 @@ export function useHandEntries(hand: LogHand): HandEntry[] {
       text: say(a.seat, act.type, { amount: fmt(amount) }),
     });
   }
-  // Board cards dealt after the last action (e.g. run-outs when players are all-in).
-  for (const s of ['flop', 'turn', 'river'] as const) {
-    const order = ['preflop', 'flop', 'turn', 'river'];
-    if (hand.board.length >= boardAt[s] && order.indexOf(s) > order.indexOf(street)) startStreet(s);
-  }
+  // Board cards dealt after the last action (e.g. run-outs when players are all-in). A hand run
+  // more than once lists each full board with its winners instead.
+  const boards = hand.result?.boards;
+  if (!boards)
+    for (const s of ['flop', 'turn', 'river'] as const) {
+      const order = ['preflop', 'flop', 'turn', 'river'];
+      if (hand.board.length >= boardAt[s] && order.indexOf(s) > order.indexOf(street))
+        startStreet(s);
+    }
   const r = hand.result;
   if (r) {
     if (r.returned) {
@@ -77,7 +81,11 @@ export function useHandEntries(hand: LogHand): HandEntry[] {
       const p = hand.players.find((x) => x.seat === seat);
       if (p) result(say(seat, 'shows', { cards: p.hole.map(cardText).join(' ') }));
     }
-    for (const pot of r.pots) {
+    r.pots.forEach((pot, i) => {
+      if (boards && pot.run !== undefined && pot.run !== r.pots[i - 1]?.run) {
+        const cards = boards[pot.run]!.map(cardText).join(' ');
+        result(t('log.board', { n: pot.run + 1, cards }));
+      }
       const share = Math.floor(pot.amount / pot.winners.length);
       const key = handCategoryKey(pot.winningHand);
       for (const w of pot.winners) {
@@ -87,7 +95,7 @@ export function useHandEntries(hand: LogHand): HandEntry[] {
             : say(w, 'won', { amount: fmt(share) }),
         );
       }
-    }
+    });
   }
   return entries;
 }

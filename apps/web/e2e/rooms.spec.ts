@@ -3,12 +3,14 @@ import { expect, test } from './fixtures';
 import { allowedWords, cutOff, rawKeyPattern, screenText } from './helpers';
 import {
   admit,
+  allInAll,
   anyTurn,
   askToJoin,
   createRoom,
   faceUpHoleCards,
   framesOf,
   playUntil,
+  roomHandCount,
   player,
 } from './roomHelpers';
 
@@ -93,6 +95,42 @@ test('a player who drops and reloads mid-hand keeps the seat and the same cards'
     return false;
   });
   expect(checked).toBe(true);
+});
+
+test('all-in before the flop: both players agree to run it three times and see three boards; it replays from History', async ({
+  browser,
+}) => {
+  test.setTimeout(120_000);
+  const host = await player(browser);
+  const code = await createRoom(host, 'Ricky');
+  const guest = await player(browser);
+  await admit(host, guest, code, 'Amy', 2);
+  await host.getByRole('button', { name: 'Start game' }).click();
+  await anyTurn([host, guest]);
+  await allInAll([host, guest]);
+
+  // Sitting out stops the next deal, so the boards stay on screen to be checked.
+  await guest.getByRole('button', { name: 'Sit out' }).click();
+  await host.getByRole('button', { name: 'Three times' }).click();
+  await expect(guest.getByTestId('run-picks')).toContainText('Ricky: Three times');
+  await guest.getByRole('button', { name: 'Twice' }).click();
+  await expect(host.getByTestId('run-picks')).toContainText('Amy: Twice');
+  // They differ, so nothing is dealt yet; the guest comes round to three.
+  await expect(host.getByTestId('boards')).toHaveCount(0);
+  await guest.getByRole('button', { name: 'Three times' }).click();
+  for (const p of [host, guest]) {
+    await expect(p.getByTestId('boards').locator('li')).toHaveCount(3);
+    await expect(p.getByTestId('board-3').locator('[data-card]')).toHaveCount(5);
+    await expect(p.getByTestId('run-choice')).toHaveCount(0);
+  }
+  await expect.poll(() => roomHandCount(host)).toBe(1);
+  await host.getByRole('link', { name: 'History' }).click();
+  await host
+    .getByRole('link', { name: /Replay/ })
+    .first()
+    .click();
+  await host.getByRole('button', { name: 'Go to end' }).click();
+  await expect(host.getByTestId('boards').locator('li')).toHaveCount(3);
 });
 
 test('a declined player never sees the table or any cards', async ({ browser }) => {

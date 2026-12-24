@@ -5,6 +5,7 @@ import { getProfile } from '@pokermate/bots';
 import { Card } from './Card';
 import { Chips } from './Chips';
 import { DealerFigure, DealerLine } from './Dealer';
+import { RunBoards } from './RunBoards';
 import { Seat } from './Seat';
 import { HeroSeatContext, seatPosition, useFormatAmount } from './format';
 import { boardDelay, dealDelays, tableMoves } from './moves';
@@ -121,6 +122,9 @@ export function TableView({
   const middlePot = view.result
     ? view.result.pots.reduce((a, p) => a + p.amount, 0)
     : view.pot - streetBets;
+  // Three boards fill the middle, so the pot (already shown as each winner's share) makes way.
+  // An upright phone's tall table has room for both.
+  const crowdedMiddle = view.result?.boards?.length === 3 && compact !== 'portrait';
   return (
     <div className={`table-stage rounded-3xl ${shape.stage}`} data-testid="table-stage">
       <div
@@ -130,22 +134,28 @@ export function TableView({
       >
         {dealer && <DealerFigure compact={compact} gesture={`${view.board.length}`} />}
         <TableSurface compact={compact} inset={shape.surface} />
-        <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2">
-          <div className="flex gap-1" data-testid="board">
-            {view.board.map((c, i) => (
-              // At a showdown the cards of the winning hand stand up a little; the rest are dimmed.
-              <div key={c} className={showdown?.winning.has(c) ? '-translate-y-1.5' : ''}>
-                <Card
-                  card={c}
-                  size={compact ? 'sm' : 'lg'}
-                  dim={showdown !== null && !showdown.winning.has(c)}
-                  deal
-                  delayMs={boardDelay(view, i)}
-                />
-              </div>
-            ))}
-          </div>
-          {middlePot > 0 && (
+        <div
+          className={`absolute left-1/2 ${crowdedMiddle ? (compact ? 'top-[41%]' : 'top-[46%]') : 'top-1/2'} flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2`}
+        >
+          {view.result?.boards ? (
+            <RunBoards view={view} compact={compact} />
+          ) : (
+            <div className="flex gap-1" data-testid="board">
+              {view.board.map((c, i) => (
+                // At a showdown the cards of the winning hand stand up a little; the rest are dimmed.
+                <div key={c} className={showdown?.winning.has(c) ? '-translate-y-1.5' : ''}>
+                  <Card
+                    card={c}
+                    size={compact ? 'sm' : 'lg'}
+                    dim={showdown !== null && !showdown.winning.has(c)}
+                    deal
+                    delayMs={boardDelay(view, i)}
+                  />
+                </div>
+              ))}
+            </div>
+          )}
+          {middlePot > 0 && !crowdedMiddle && (
             <div
               key={live ? middlePot : 'pot'}
               className="animate-pop flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1 text-sm font-semibold text-white"
@@ -188,7 +198,7 @@ export function TableView({
                   isTurn={view.status === 'betting' && view.toAct === p.seat}
                   isHero={p.seat === hero}
                   profileKey={profileId ? getProfile(profileId).nameKey : undefined}
-                  inHand={view.status === 'betting'}
+                  inHand={view.status !== 'complete'}
                   thinking={thinking && view.toAct === p.seat}
                   won={won}
                   handName={

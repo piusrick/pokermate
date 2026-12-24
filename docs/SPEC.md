@@ -190,6 +190,7 @@ Friends play each other at a shared table with play-money chips only. A room cod
 - **Must:** host controls: start, pause, resume and end the game; remove a player; approve rebuys; change blinds between hands.
 - **Must:** choose a seat, sit out and come back. A player joining mid-game waits for the big blind, or posts one to play at once (host setting).
 - **Must:** action timer with a time bank. On timeout the player checks if possible, otherwise folds; two timeouts in a row sit the player out.
+- **Must:** when players are all-in with board cards still to come, everyone still in the hand picks how many times to run it: once, twice or three times (15 seconds). Picks are open and can be changed. The same pick from everyone is dealt at once; when time is up the lowest number counts, and no pick means once. Each board decides an equal part of every pot, odd chips going to the earlier boards. Hole cards stay hidden until the boards are dealt.
 - **Must:** after a dropped connection, the player returns to the same seat with the same cards, without asking for approval again.
 - **Must:** the server deals and runs every hand. Each browser receives only its own hole cards until showdown.
 - **Must:** a player’s room hand history holds their own cards and any cards shown at showdown, never other players’ mucked cards.
@@ -304,7 +305,7 @@ The engine follows standard No-Limit Hold’em cash-game rules. Every rule below
 **Pots and showdown**
 
 1. Build side pots from each player’s total contribution, from the smallest all-in upwards. Each pot lists the players eligible to win it.
-2. When all remaining players are all-in, deal the rest of the board without further action. **Could:** “run it twice”.
+2. When all remaining players are all-in, deal the rest of the board without further action. In private rooms the players still in the hand first choose to run it once, twice or three times (see F11); at bot tables it is always once.
 3. Showdown order: the last aggressor on the final street shows first; if there was no bet on that street, the first active player left of the button shows first.
 4. Bots muck losing hands at the table, but every card is saved in the history and visible in the replayer.
 5. Split pots are divided equally. An odd chip goes to the first winning player left of the button; record this convention in `DECISIONS.md`.
@@ -541,11 +542,13 @@ type ClientMsg =
   | { t: 'join'; code: string; nickname: string; password?: string }
   | { t: 'sit'; seat: number } | { t: 'sitOut' } | { t: 'back' }
   | { t: 'act'; handId: string; action: Action }
+  | { t: 'runs'; handId: string; runs: 1|2|3 }   // all-in: how many times to run it
   | { t: 'host'; cmd: 'start'|'pause'|'resume'|'end'|'remove'|'approveJoin'|'approveRebuy'|'setBlinds'; target?: string; value?: number }
   | { t: 'emoji'; code: string };
 type ServerMsg =
   | { t: 'room'; room: Room; players: RoomPlayer[] }
   | { t: 'view'; view: PlayerView }      // only this player's hole cards
+  | { t: 'runs'; handId: string; deadline: number; picks: Record<number, number> }
   | { t: 'result'; handId: string; pots: PotResult[]; shown: Record<number, [Card, Card]> }
   | { t: 'error'; code: string; message: string };
 ```

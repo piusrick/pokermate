@@ -140,6 +140,8 @@
       "chips": "筹码统计",
       "host": "房主"
     },
+    "board": "第 {{n}} 次公共牌",
+    "boardWinner": "第 {{n}} 次赢家：{{names}}",
     "handName": {
       "highCard": "高牌",
       "onePair": "一对",
@@ -197,7 +199,8 @@
       "returned": "退还 {{amount}} 给你",
       "won": "你赢得 {{amount}}",
       "wonWith": "你以{{hand}}赢得 {{amount}}"
-    }
+    },
+    "board": "第 {{n}} 次公共牌：{{cards}}"
   },
   "hands": {
     "highCard": "高牌",
@@ -1072,6 +1075,19 @@
       "createHint": "开一局，用链接邀请朋友。",
       "joinHint": "使用房主发给你的房间码或链接。",
       "back": "返回"
+    },
+    "runs": {
+      "title": "全下：剩余的公共牌发几次？",
+      "watch": "全下的玩家正在选择剩余的公共牌发几次。",
+      "times": {
+        "1": "一次",
+        "2": "两次",
+        "3": "三次"
+      },
+      "none": "选择中…",
+      "pick": "{{name}}：{{pick}}",
+      "rule": "所有人选择相同时立即发牌。否则时间结束前可以更改；时间到后以最少的次数为准，未选择视为一次。",
+      "timeLeft": "剩余 {{s}} 秒"
     },
     "blocked": {
       "title": "私人房间进行期间不可用",

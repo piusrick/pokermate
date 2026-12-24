@@ -25,6 +25,14 @@ describe('ten players, 1,000 hands', () => {
         continue;
       }
       for (const p of players) expect(h.inSync(p)).toBe(true);
+      if (hand.status === 'choosing') {
+        const runs = 1 + (rng.nextUint32() % 3);
+        h.runIt(players, runs);
+        expect(h.room.hand!.result!.boards?.length ?? 1).toBe(runs);
+        const { onTable, bought } = h.room.chipsAccounted();
+        expect(onTable).toBe(bought);
+        continue;
+      }
       const who = h.actor(players);
       // The browser picks from what its own view says is legal.
       const legal = who.last('view')!.view.legal!;

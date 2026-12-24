@@ -11,7 +11,7 @@ export {
   type HandCategory,
   type HandDescription,
 } from './evaluator';
-export { applyAction, createHand, legalActions, timeoutAction } from './hand';
+export { applyAction, chooseRuns, createHand, legalActions, MAX_RUNS, timeoutAction } from './hand';
 export { handHistory } from './history';
 export { positions } from './positions';
 export { replaySource, replaySteps, replayTo } from './replay';

@@ -69,6 +69,8 @@ export interface PotResult {
   eligibleSeats: number[];
   winners: number[];
   winningHand?: string;
+  /** Which board decides this part of the pot (0, 1 or 2); only when the hand was run more than once. */
+  run?: number;
 }
 
 export interface ShowdownRecord {
@@ -96,6 +98,8 @@ export interface HandHistory {
   posts: PostRecord[];
   holeCards: Record<number, [Card, Card]>; // bot hands: all seats; a room player's copy: own + shown only
   board: Card[];
+  /** Every full board when the hand was run two or three times (the first equals `board`). */
+  boards?: Card[][];
   burns: Card[];
   actions: ActionRecord[];
   pots: PotResult[];

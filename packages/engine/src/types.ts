@@ -34,6 +34,11 @@ export interface HandConfig {
   burns?: boolean;
   /** Seats that post a big blind to play at once (new or returning players). */
   posts?: number[];
+  /**
+   * Stop when betting is over with board cards still to come, so the players can choose how many
+   * times to run it (`chooseRuns`). Private rooms only. Defaults to false.
+   */
+  runChoice?: boolean;
   meta?: HandMeta;
 }
 
@@ -57,6 +62,8 @@ export interface PlayerState {
 
 export interface HandResult {
   pots: PotResult[];
+  /** Every full board when the hand was run two or three times. */
+  boards?: Card[][];
   returned: { seat: number; amount: Chips } | null;
   showdown: ShowdownRecord | null;
   finalStacks: Record<number, Chips>;
@@ -79,7 +86,8 @@ export interface HandState {
   street: Street;
   board: Card[];
   burns: Card[];
-  status: 'betting' | 'complete';
+  /** `choosing`: all-in with cards to come, waiting for the number of runs. */
+  status: 'betting' | 'choosing' | 'complete';
   toAct: number | null;
   /** Highest total bet on this street. */
   currentBet: Chips;

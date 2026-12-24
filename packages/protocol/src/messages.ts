@@ -1,6 +1,6 @@
 import type { Action, Chips, HandHistory } from '@pokermate/shared';
 import { cleanNickname } from '@pokermate/shared';
-import type { PlayerView } from '@pokermate/engine';
+import { MAX_RUNS, type PlayerView } from '@pokermate/engine';
 import { isRoomCode, normaliseCode } from './codes';
 import { isEmojiCode } from './emoji';
 import type { RoomSettings } from './settings';
@@ -43,6 +43,8 @@ export type ClientMsg =
   | { t: 'back' }
   | { t: 'rebuy' }
   | { t: 'act'; handId: string; action: Action }
+  /** All-in with cards to come: how many times I want to run it (1 to 3). */
+  | { t: 'runs'; handId: string; runs: number }
   | {
       t: 'host';
       cmd: HostCommand;
@@ -125,6 +127,8 @@ export type ServerMsg =
   | { t: 'room'; room: RoomInfo; players: RoomPlayerInfo[]; requests: JoinRequestInfo[] }
   | { t: 'view'; handId: string; view: PlayerView }
   | { t: 'timer'; seat: number; deadline: number; bank: boolean }
+  /** All-in players are choosing how many times to run it; picks so far, by seat. */
+  | { t: 'runs'; handId: string; deadline: number; picks: Record<number, number> }
   | { t: 'hand'; history: HandHistory }
   | { t: 'summary'; results: ResultLine[] }
   | { t: 'emoji'; playerId: string; code: string }
@@ -208,6 +212,10 @@ export function parseClientMsg(text: string): ClientMsg | { error: 'badMessage' 
       const action = parseAction(v.action);
       return action && isId(v.handId) ? { t: 'act', handId: v.handId, action } : bad;
     }
+    case 'runs':
+      return isId(v.handId) && isInt(v.runs) && v.runs >= 1 && v.runs <= MAX_RUNS
+        ? { t: 'runs', handId: v.handId, runs: v.runs }
+        : bad;
     case 'host': {
       if (!HOST_COMMANDS.includes(v.cmd as HostCommand)) return bad;
       const msg: Extract<ClientMsg, { t: 'host' }> = { t: 'host', cmd: v.cmd as HostCommand };

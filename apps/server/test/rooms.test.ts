@@ -15,6 +15,7 @@ function playHand(h: Harness, players: TestConn[]): void {
   const id = h.room.hand!.config.meta.id;
   while (h.room.hand?.config.meta.id === id && h.room.hand.status === 'betting')
     passive(h, players);
+  if (h.room.hand?.status === 'choosing') h.runIt(players, 1);
   h.clock.advance(0);
 }
 
@@ -315,6 +316,7 @@ describe('host controls', () => {
       while (h.room.table.players.every((p) => p.stack > 0) && guard++ < 300) {
         const legal = h.room.legal();
         if (!legal) {
+          if (h.room.hand!.status === 'choosing') h.runIt(players, 1);
           h.clock.advance(0);
           continue;
         }
@@ -369,6 +371,7 @@ describe('host controls', () => {
     while (h.room.table.players.every((p) => p.stack > 0) && guard++ < 200) {
       const legal = h.room.legal();
       if (!legal) {
+        if (h.room.hand!.status === 'choosing') h.runIt(players, 1);
         h.clock.advance(0);
         continue;
       }

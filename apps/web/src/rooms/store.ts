@@ -30,6 +30,8 @@ export interface RoomState {
   handId: string | null;
   view: PlayerView | null;
   timer: { seat: number; deadline: number; bank: boolean } | null;
+  /** All-in players are choosing how many times to run it: picks so far, by seat. */
+  runs: { deadline: number; picks: Record<number, number> } | null;
   summary: ResultLine[] | null;
   emoji: { playerId: string; code: string; at: number } | null;
   /** A server error, or noServer when the room server could not be reached at all. */
@@ -45,6 +47,8 @@ export interface RoomState {
     blinds?: { smallBlind: number; bigBlind: number },
   ) => void;
   send: (msg: ClientMsg) => void;
+  /** All-in: how many times I want to run it. */
+  pickRuns: (runs: number) => void;
   leave: () => void;
   clearError: () => void;
   reset: () => void;
@@ -82,6 +86,7 @@ const initial = {
   handId: null,
   view: null,
   timer: null,
+  runs: null,
   summary: null,
   emoji: null,
   error: null,
@@ -148,14 +153,18 @@ export const useRoom = create<RoomState>()((set, get) => {
         return;
       case 'room':
         set({ room: msg.room, players: msg.players, requests: msg.requests });
-        if (msg.room.status === 'ended') set({ timer: null });
+        if (msg.room.status === 'ended') set({ timer: null, runs: null });
         return;
       case 'view':
         set({ view: msg.view, handId: msg.handId });
-        if (msg.view.status === 'complete') set({ timer: null });
+        if (msg.view.status !== 'betting') set({ timer: null });
+        if (msg.view.status !== 'choosing') set({ runs: null });
         return;
       case 'timer':
         set({ timer: { seat: msg.seat, deadline: msg.deadline, bank: msg.bank } });
+        return;
+      case 'runs':
+        set({ runs: { deadline: msg.deadline, picks: msg.picks } });
         return;
       case 'hand': {
         const id = get().playerId;
@@ -218,6 +227,10 @@ export const useRoom = create<RoomState>()((set, get) => {
     act(action) {
       const { handId } = get();
       if (handId) socket?.send({ t: 'act', handId, action });
+    },
+    pickRuns(runs) {
+      const { handId } = get();
+      if (handId) socket?.send({ t: 'runs', handId, runs });
     },
     host(cmd, target, blinds) {
       socket?.send({
