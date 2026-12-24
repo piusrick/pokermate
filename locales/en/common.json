@@ -948,7 +948,7 @@
       "bigBlind": "Big blind (chips)",
       "stack": "Starting stack (chips)",
       "timer": "Action timer (seconds)",
-      "timeBank": "Time bank (seconds)",
+      "timeChips": "Time chips per player",
       "rebuy": "Rebuys",
       "rebuyOff": "None",
       "rebuyHost": "I approve each",
@@ -1008,7 +1008,8 @@
       "unknownKey": "This browser is not in that room.",
       "offline": "Can't reach the room server. Trying again…",
       "noServer": "Can't reach the room server. Check that it is running, then try again.",
-      "chatTooFast": "You're sending messages too quickly. Please wait a few seconds."
+      "chatTooFast": "You're sending messages too quickly. Please wait a few seconds.",
+      "rebuyTooBig": "The rebuy can be at most as many chips as the chip leader has."
     },
     "table": {
       "code": "Room code {{code}}",
@@ -1024,11 +1025,9 @@
       "sitHere": "Sit in seat {{n}}",
       "sitOut": "Sit out",
       "back": "I'm back",
-      "rebuy": "Rebuy",
-      "rebuyAsked": "Rebuy requested",
       "leave": "Leave room",
       "timeLeft": "{{name}}: {{s}} s",
-      "timeBank": "{{name}}: {{s}} s (time bank)",
+      "timeChipOn": "{{name}}: {{s}} s (time chip used)",
       "noHand": "The next hand starts when at least two players are seated.",
       "waitingBb": "Waiting for the big blind",
       "sittingOut": "Sitting out",
@@ -1036,7 +1035,9 @@
       "show": "Show amounts as",
       "players": "Players",
       "emoji": "Send a reaction",
-      "noCoach": "The coach is off in private rooms, so games stay fair."
+      "noCoach": "The coach is off in private rooms, so games stay fair.",
+      "useTimeChip": "Time chip: +{{s}} s ({{n}} left)",
+      "timeChipsLeft": "Time chips: {{n}}"
     },
     "host": {
       "title": "Host controls",
@@ -1052,7 +1053,7 @@
       "approve": "Approve {{name}}",
       "decline": "Decline {{name}}",
       "remove": "Remove {{name}}",
-      "approveRebuy": "Approve rebuy for {{name}}",
+      "approveRebuy": "Approve rebuy for {{name}}: {{chips}}",
       "blinds": "Blinds from the next hand",
       "setBlinds": "Change blinds",
       "nextBlinds": "Next hand: {{sb}}/{{bb}}"
@@ -1099,6 +1100,18 @@
       "pick": "{{name}}: {{pick}}",
       "rule": "Same pick from everyone: dealt at once. Otherwise you can change your pick until time is up; then the lowest number counts, and no pick means once.",
       "timeLeft": "{{s}} s left"
+    },
+    "rebuy": {
+      "title": "Out of chips: how many starting stacks do you want?",
+      "autoTitle": "Your next automatic rebuy",
+      "count": "Starting stacks",
+      "fewer": "One fewer",
+      "more": "One more",
+      "buy": "Rebuy {{chips}}",
+      "chips": "= {{chips}}",
+      "asked": "Rebuy requested: {{chips}}. Waiting for the host.",
+      "limit": "Up to {{chips}} now, so nobody buys in for more than the chip leader has. One starting stack is always allowed.",
+      "autoHint": "If you run out of chips you get this many starting stacks, cut down if that would be more than the chip leader has."
     },
     "blocked": {
       "title": "Not available during a private room",

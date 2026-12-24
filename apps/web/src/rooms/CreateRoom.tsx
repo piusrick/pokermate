@@ -16,7 +16,7 @@ const PROBLEM_FIELD: Record<string, string> = {
   blinds: 'rooms.create.bigBlind',
   startingStack: 'rooms.create.stack',
   actionTimerSec: 'rooms.create.timer',
-  timeBankSec: 'rooms.create.timeBank',
+  timeChips: 'rooms.create.timeChips',
   rebuy: 'rooms.create.rebuy',
   joinRule: 'rooms.create.joinRule',
   idleCloseMin: 'rooms.create.idle',
@@ -78,7 +78,7 @@ export function CreateRoom({
         {field('rooms.create.smallBlind', 'smallBlind', 1)}
         {field('rooms.create.bigBlind', 'bigBlind', 2)}
         {field('rooms.create.timer', 'actionTimerSec', 10, 120)}
-        {field('rooms.create.timeBank', 'timeBankSec', 0, 300)}
+        {field('rooms.create.timeChips', 'timeChips', 0, 10)}
         {field('rooms.create.idle', 'idleCloseMin', 15, 1440)}
         {field('rooms.create.historyDays', 'historyDays', 30, 90)}
       </div>

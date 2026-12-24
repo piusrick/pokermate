@@ -167,6 +167,56 @@ test('all-in before the flop: both players agree to run it three times and see t
   await expect(host.getByTestId('boards').locator('li')).toHaveCount(3);
 });
 
+test('a time chip adds 30 seconds; a player out of chips rebuys two starting stacks, level with the chip leader', async ({
+  browser,
+}) => {
+  test.setTimeout(240_000);
+  const host = await player(browser);
+  const code = await createRoom(host, 'Ricky');
+  const guest = await player(browser);
+  await admit(host, guest, code, 'Amy', 2);
+  const all = [host, guest];
+  await host.getByRole('button', { name: 'Start game' }).click();
+
+  await anyTurn(all);
+  const first = (await host.getByTestId('action-bar').isVisible()) ? host : guest;
+  await first.getByRole('button', { name: 'Time chip: +30 s (4 left)' }).click();
+  for (const p of all) {
+    await expect(p.getByTestId('room-timer')).toHaveText(/: [345]\d s \(time chip used\)/);
+    await expect(p.getByTestId('room-players')).toContainText('Time chips: 3');
+  }
+
+  // All-in until one of them is out of chips (a split pot plays another hand).
+  let bust: Page | null = null;
+  while (!bust) {
+    await allInAll(all);
+    for (const p of all)
+      await p.getByTestId('run-choice').getByRole('button', { name: 'Once' }).click();
+    await expect(host.getByTestId('run-choice')).toHaveCount(0);
+    await expect
+      .poll(async () => {
+        for (const p of all) if (await p.getByTestId('rebuy').isVisible()) return true;
+        for (const p of all) if (await p.getByTestId('action-bar').isVisible()) return true;
+        return false;
+      })
+      .toBe(true);
+    for (const p of all) if (await p.getByTestId('rebuy').isVisible()) bust = p;
+  }
+  const box = bust.getByTestId('rebuy');
+  await box.getByRole('button', { name: 'One more' }).click();
+  await expect(box.getByRole('button', { name: 'One more' })).toBeDisabled();
+  await box.getByRole('button', { name: 'Rebuy 60,000' }).click();
+  // The host's own rebuy needs no approval.
+  if (bust === guest)
+    await host.getByRole('button', { name: 'Approve rebuy for Amy: 60,000' }).click();
+  await anyTurn(all);
+  for (const p of all) {
+    const ledger = p.getByTestId('room-ledger');
+    const texts = await ledger.getByTestId('ledger-rebuys').allInnerTexts();
+    expect(texts.map((x) => x.trim()).sort()).toEqual(['0', '2']);
+  }
+});
+
 test('a declined player never sees the table or any cards', async ({ browser }) => {
   const host = await player(browser);
   const code = await createRoom(host, 'Ricky');

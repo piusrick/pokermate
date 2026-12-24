@@ -31,7 +31,7 @@ export interface RoomState {
   requests: JoinRequestInfo[];
   handId: string | null;
   view: PlayerView | null;
-  timer: { seat: number; deadline: number; bank: boolean } | null;
+  timer: { seat: number; deadline: number; chips: number } | null;
   /** All-in players are choosing how many times to run it: picks so far, by seat. */
   runs: { deadline: number; picks: Record<number, number> } | null;
   summary: ResultLine[] | null;
@@ -180,7 +180,7 @@ export const useRoom = create<RoomState>()((set, get) => {
         if (msg.view.status !== 'choosing') set({ runs: null });
         return;
       case 'timer':
-        set({ timer: { seat: msg.seat, deadline: msg.deadline, bank: msg.bank } });
+        set({ timer: { seat: msg.seat, deadline: msg.deadline, chips: msg.chips } });
         return;
       case 'runs':
         set({ runs: { deadline: msg.deadline, picks: msg.picks } });
