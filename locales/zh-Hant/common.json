@@ -141,6 +141,8 @@
       "host": "房主",
       "chat": "聊天"
     },
+    "board": "第 {{n}} 次公牌",
+    "boardWinner": "第 {{n}} 次贏家：{{names}}",
     "handName": {
       "highCard": "高牌",
       "onePair": "一對",
@@ -198,7 +200,8 @@
       "returned": "退還 {{amount}} 給你",
       "won": "你贏得 {{amount}}",
       "wonWith": "你以{{hand}}贏得 {{amount}}"
-    }
+    },
+    "board": "第 {{n}} 次公牌：{{cards}}"
   },
   "hands": {
     "highCard": "高牌",
@@ -1083,6 +1086,19 @@
       "note": "房間裡的所有人都看得到。房間關閉後訊息即消失。",
       "unread_one": "{{count}} 則新訊息",
       "unread_other": "{{count}} 則新訊息"
+    },
+    "runs": {
+      "title": "全下：剩餘的公牌發幾次？",
+      "watch": "全下的玩家正在選擇剩餘的公牌發幾次。",
+      "times": {
+        "1": "一次",
+        "2": "兩次",
+        "3": "三次"
+      },
+      "none": "選擇中…",
+      "pick": "{{name}}：{{pick}}",
+      "rule": "所有人選擇相同時立即發牌。否則時間結束前可以更改；時間到後以最少的次數為準，未選擇視為一次。",
+      "timeLeft": "剩餘 {{s}} 秒"
     },
     "blocked": {
       "title": "私人房間進行期間無法使用",

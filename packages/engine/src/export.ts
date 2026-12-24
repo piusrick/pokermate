@@ -1,4 +1,4 @@
-import type { Card, HandHistory, Street } from '@pokermate/shared';
+import type { Card, HandHistory, PotResult, Street } from '@pokermate/shared';
 import { describeHand } from './evaluator';
 
 export interface TextExportOptions {
@@ -18,6 +18,8 @@ const CATEGORY_TEXT: Record<string, string> = {
   fourOfAKind: 'four of a kind',
   straightFlush: 'a straight flush',
 };
+
+const ORDINAL = ['FIRST', 'SECOND', 'THIRD'];
 
 const cards = (c: readonly Card[]) => `[${c.join(' ')}]`;
 
@@ -71,10 +73,10 @@ export function toPokerStarsText(h: HandHistory, options: TextExportOptions = {}
     turn: 4,
     river: 5,
   };
-  const header = (street: 'flop' | 'turn' | 'river') => {
-    const shown = h.board.slice(0, boardAt[street]);
-    if (street === 'flop') return `*** FLOP *** ${cards(shown)}`;
-    return `*** ${street.toUpperCase()} *** ${cards(shown.slice(0, -1))} [${shown.at(-1)}]`;
+  const header = (street: 'flop' | 'turn' | 'river', board = h.board, run = '') => {
+    const shown = board.slice(0, boardAt[street]);
+    if (street === 'flop') return `*** ${run}FLOP *** ${cards(shown)}`;
+    return `*** ${run}${street.toUpperCase()} *** ${cards(shown.slice(0, -1))} [${shown.at(-1)}]`;
   };
   let street: Street = 'preflop';
   const nextStreet = (s: 'flop' | 'turn' | 'river') => {
@@ -121,46 +123,68 @@ export function toPokerStarsText(h: HandHistory, options: TextExportOptions = {}
     lines.push(`${who}: ${text}`);
   }
   // Board cards dealt after the betting finished (all-in run-outs).
-  for (const s of ['flop', 'turn', 'river'] as const) {
-    const order = ['preflop', 'flop', 'turn', 'river'];
-    if (h.board.length >= boardAt[s] && order.indexOf(s) > order.indexOf(street)) nextStreet(s);
-  }
+  if (!h.boards)
+    for (const s of ['flop', 'turn', 'river'] as const) {
+      const order = ['preflop', 'flop', 'turn', 'river'];
+      if (h.board.length >= boardAt[s] && order.indexOf(s) > order.indexOf(street)) nextStreet(s);
+    }
 
   if (h.returned)
     lines.push(`Uncalled bet (${h.returned.amount}) returned to ${name(h.returned.seat)}`);
-  if (h.showdown) {
-    lines.push('*** SHOW DOWN ***');
+  const showDown = (board: readonly Card[]) => {
+    if (!h.showdown) return;
     for (const seat of h.showdown.order) {
       const hole = h.holeCards[seat];
       if (h.showdown.shown.includes(seat) && hole) {
-        const desc = describeHand([...hole, ...h.board]);
+        const desc = describeHand([...hole, ...board]);
         lines.push(`${name(seat)}: shows ${cards(hole)} (${CATEGORY_TEXT[desc.category]})`);
       } else {
         lines.push(`${name(seat)}: mucks hand`);
       }
     }
-  }
+  };
 
   // Pay each pot; odd chips go to the first winner left of the button.
   const fromButton = (s: number) => (s - h.buttonSeat - 1 + h.tableSize) % h.tableSize;
   const won = new Map<number, number>();
-  h.pots.forEach((pot, i) => {
+  const pay = (pot: PotResult, i: number, pots: PotResult[]) => {
     const winners = [...pot.winners].sort((a, b) => fromButton(a) - fromButton(b));
     const share = Math.floor(pot.amount / winners.length);
     let odd = pot.amount - share * winners.length;
-    const potName = h.pots.length === 1 ? 'pot' : i === 0 ? 'main pot' : `side pot-${i}`;
+    const potName = pots.length === 1 ? 'pot' : i === 0 ? 'main pot' : `side pot-${i}`;
     for (const w of winners) {
       const amount = share + (odd > 0 ? 1 : 0);
       if (odd > 0) odd--;
       won.set(w, (won.get(w) ?? 0) + amount);
       lines.push(`${name(w)} collected ${amount} from ${potName}`);
     }
-  });
+  };
+  if (h.boards) {
+    const from = ({ preflop: 0, flop: 3, turn: 4 } as Record<string, number>)[street] ?? 0;
+    h.boards.forEach((board, run) => {
+      for (const s of ['flop', 'turn', 'river'] as const)
+        if (boardAt[s] > from) lines.push(header(s, board, `${ORDINAL[run]} `));
+    });
+    h.boards.forEach((board, run) => {
+      lines.push(`*** ${ORDINAL[run]} SHOW DOWN ***`);
+      showDown(board);
+      h.pots.filter((p) => p.run === run).forEach(pay);
+    });
+  } else {
+    if (h.showdown) {
+      lines.push('*** SHOW DOWN ***');
+      showDown(h.board);
+    }
+    h.pots.forEach(pay);
+  }
 
   const total = h.pots.reduce((a, p) => a + p.amount, 0);
   lines.push('*** SUMMARY ***');
   lines.push(`Total pot ${total} | Rake 0`);
-  if (h.board.length > 0) lines.push(`Board ${cards(h.board)}`);
+  if (h.boards) {
+    lines.push(`Hand was run ${h.boards.length === 2 ? 'twice' : 'three times'}`);
+    h.boards.forEach((b, run) => lines.push(`${ORDINAL[run]} Board ${cards(b)}`));
+  } else if (h.board.length > 0) lines.push(`Board ${cards(h.board)}`);
   const foldedOn = new Map<number, Street>();
   for (const a of h.actions) if (a.action.type === 'fold') foldedOn.set(a.seat, a.street);
   const streetName: Record<string, string> = {

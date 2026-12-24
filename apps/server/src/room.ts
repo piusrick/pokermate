@@ -1,6 +1,7 @@
 import {
   addPlayer,
   applyAction,
+  chooseRuns,
   createHand,
   createTable,
   handHistory,
@@ -23,6 +24,7 @@ import {
   CHAT_RATE,
   historyForSeat,
   type ChatMessage,
+  RUN_CHOICE_SEC,
   type ClientMsg,
   type ErrorCode,
   type RoomInfo,
@@ -103,6 +105,8 @@ export class Room {
   private pendingRemove = new Set<string>();
   private timer: unknown = null;
   private turn: { seat: number; inBank: boolean; bankStart: number } | null = null;
+  /** Picks so far while all-in players choose how many times to run it. */
+  private runPicks: Map<number, number> | null = null;
   private dealTimer: unknown = null;
   private readonly o: RoomOptions;
 
@@ -188,6 +192,8 @@ export class Room {
         deadline: this.timerDeadline,
         bank: this.turn.inBank,
       });
+    const runs = this.runsMsg();
+    if (runs) conn.send(runs);
   }
 
   detach(conn: Conn): void {
@@ -227,6 +233,8 @@ export class Room {
         return this.requestRebuy(m);
       case 'act':
         return this.act(m, msg.handId, msg.action);
+      case 'runs':
+        return this.pickRuns(m, msg.handId, msg.runs);
       case 'host':
         if (m.playerId !== this.hostId) return 'notHost';
         return this.hostCommand(msg);
@@ -331,6 +339,7 @@ export class Room {
         this.status = 'running';
         this.broadcastRoom();
         if (this.hand?.status === 'betting') this.startTurn();
+        else if (this.hand?.status === 'choosing') this.startRunChoice();
         else this.maybeDeal();
         return null;
       case 'end':
@@ -387,7 +396,8 @@ export class Room {
 
   private inCurrentHand(m: Member): boolean {
     return (
-      this.hand?.status === 'betting' &&
+      this.hand !== null &&
+      this.hand.status !== 'complete' &&
       m.seat !== null &&
       this.hand.players.some((p) => p.seat === m.seat)
     );
@@ -426,14 +436,73 @@ export class Room {
   private afterAction(): void {
     this.clearTurnTimer();
     this.broadcastViews();
+    this.goOn();
+  }
+
+  /** After a deal, an action or a run choice: whatever comes next in this hand. */
+  private goOn(): void {
     if (this.hand!.status === 'complete') this.finishHand();
+    else if (this.hand!.status === 'choosing') this.startRunChoice();
     else this.startTurn();
+  }
+
+  // ---- running it more than once -----------------------------------------------------------
+
+  /**
+   * All-in with cards to come: everyone still in the hand picks once, twice or three times. The
+   * picks are open and can be changed until time is up, so players can agree. The same pick from
+   * everyone is dealt at once; when time is up the lowest number counts, and no pick means once.
+   */
+  private startRunChoice(): void {
+    if (this.status !== 'running') return;
+    this.runPicks ??= new Map();
+    this.clearTimerOnly();
+    const ms = RUN_CHOICE_SEC * 1000;
+    this.timerDeadline = this.o.clock.now() + ms;
+    this.timer = this.o.clock.setTimeout(() => this.settleRuns(), ms);
+    this.broadcast(this.runsMsg()!);
+  }
+
+  private runsMsg(): Extract<ServerMsg, { t: 'runs' }> | null {
+    if (!this.runPicks || !this.hand || this.timerDeadline === null) return null;
+    return {
+      t: 'runs',
+      handId: this.hand.config.meta.id,
+      deadline: this.timerDeadline,
+      picks: Object.fromEntries(this.runPicks),
+    };
+  }
+
+  /** The seats that choose: everyone who has not folded. */
+  private choosers(): number[] {
+    return this.hand!.players.filter((p) => !p.folded).map((p) => p.seat);
+  }
+
+  private pickRuns(m: Member, handId: string, runs: number): ErrorCode | null {
+    const hand = this.hand;
+    if (!hand || hand.status !== 'choosing' || hand.config.meta.id !== handId) return 'oldHand';
+    if (this.status !== 'running' || !this.runPicks) return 'notNow';
+    if (m.seat === null || !this.choosers().includes(m.seat)) return 'notYourTurn';
+    this.runPicks.set(m.seat, runs);
+    this.broadcast(this.runsMsg()!);
+    const picks = this.choosers().map((s) => this.runPicks!.get(s));
+    if (picks.every((p) => p === runs)) this.settleRuns();
+    return null;
+  }
+
+  private settleRuns(): void {
+    const runs = Math.min(...this.choosers().map((s) => this.runPicks?.get(s) ?? 1));
+    this.runPicks = null;
+    const r = chooseRuns(this.hand!, runs);
+    if (!r.ok) throw new Error(r.error.message);
+    this.hand = r.state;
+    this.afterAction();
   }
 
   /** Deal the next hand if the game is running and at least two players can play. */
   maybeDeal(): void {
     if (this.status !== 'running' || this.dealTimer !== null) return;
-    if (this.hand && this.hand.status === 'betting') return;
+    if (this.hand && this.hand.status !== 'complete') return;
     if (this.nextBlinds) {
       this.table = { ...this.table, ...this.nextBlinds };
       this.nextBlinds = null;
@@ -444,6 +513,7 @@ export class Room {
     this.hand = createHand(
       {
         ...next.config,
+        runChoice: true,
         meta: {
           id: this.o.newId(),
           sessionId: this.id,
@@ -455,8 +525,7 @@ export class Room {
     );
     this.broadcastRoom();
     this.broadcastViews();
-    if (this.hand.status === 'complete') this.finishHand();
-    else this.startTurn();
+    this.goOn();
   }
 
   private finishHand(): void {
@@ -473,6 +542,13 @@ export class Room {
       buttonSeat: hand.buttonSeat,
       netResult: hand.result!.netResult,
     });
+    // Two or three boards take longer to read than one. Set before any automatic rebuy,
+    // which would otherwise deal the next hand at once.
+    const pause = (this.o.betweenHandsMs ?? 3000) * (hand.result!.boards?.length ?? 1);
+    this.dealTimer = this.o.clock.setTimeout(() => {
+      this.dealTimer = null;
+      this.maybeDeal();
+    }, pause);
     for (const id of [...this.pendingRemove]) {
       const m = this.members.get(id);
       if (m) this.removeNow(m);
@@ -483,10 +559,6 @@ export class Room {
       if (p && p.stack <= 0 && this.settings.rebuy === 'auto') this.giveRebuy(m);
     }
     this.broadcastRoom();
-    this.dealTimer = this.o.clock.setTimeout(() => {
-      this.dealTimer = null;
-      this.maybeDeal();
-    }, this.o.betweenHandsMs ?? 3000);
   }
 
   // ---- timers ------------------------------------------------------------------------------
@@ -565,6 +637,7 @@ export class Room {
     this.clearTurnTimer();
     if (this.dealTimer !== null) this.o.clock.clearTimeout(this.dealTimer);
     this.dealTimer = null;
+    this.runPicks = null;
     this.hand = null;
     this.status = 'ended';
     const bb = this.table.bigBlind;

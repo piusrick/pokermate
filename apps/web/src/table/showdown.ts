@@ -11,12 +11,13 @@ export interface ShownHand {
 /**
  * At a showdown: the hand each player showed, and the cards that make the winning hand. Built only
  * from the player's own view, so it can never name a hand that was not shown. Null when the hand
- * is still running or ended without a showdown.
+ * is still running or ended without a showdown, and when it was run more than once: each board has
+ * its own winner then, shown beside it by RunBoards.
  */
 export function showdownHands(
   view: PlayerView,
 ): { hands: Record<number, ShownHand>; winning: Set<Card> } | null {
-  if (!view.result?.showdown || view.board.length < 5) return null;
+  if (!view.result?.showdown || view.result.boards || view.board.length < 5) return null;
   const hands: Record<number, ShownHand> = {};
   for (const p of view.players) {
     if (p.folded || !p.holeCards) continue;

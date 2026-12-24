@@ -141,6 +141,8 @@
       "host": "Host",
       "chat": "Chat"
     },
+    "board": "Board {{n}}",
+    "boardWinner": "Board {{n}} winner: {{names}}",
     "handName": {
       "highCard": "High card",
       "onePair": "Pair",
@@ -198,7 +200,8 @@
       "wonWith": "You win {{amount}} with {{hand}}"
     },
     "won": "{{name}} wins {{amount}}",
-    "wonWith": "{{name}} wins {{amount}} with {{hand}}"
+    "wonWith": "{{name}} wins {{amount}} with {{hand}}",
+    "board": "Board {{n}}: {{cards}}"
   },
   "hands": {
     "highCard": "high card",
@@ -1083,6 +1086,19 @@
       "note": "Everyone in the room can read this. Messages are gone when the room closes.",
       "unread_one": "{{count}} new message",
       "unread_other": "{{count}} new messages"
+    },
+    "runs": {
+      "title": "All-in: how many times do you want to run it?",
+      "watch": "The all-in players are choosing how many times to run it.",
+      "times": {
+        "1": "Once",
+        "2": "Twice",
+        "3": "Three times"
+      },
+      "none": "choosing…",
+      "pick": "{{name}}: {{pick}}",
+      "rule": "Same pick from everyone: dealt at once. Otherwise you can change your pick until time is up; then the lowest number counts, and no pick means once.",
+      "timeLeft": "{{s}} s left"
     },
     "blocked": {
       "title": "Not available during a private room",

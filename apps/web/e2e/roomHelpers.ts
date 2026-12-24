@@ -134,3 +134,26 @@ export async function playUntil(
     await pages[0]!.waitForTimeout(50);
   }
 }
+
+/** Everyone goes all-in (or calls all-in) until the table asks how many times to run it. */
+export async function allInAll(pages: Page[]): Promise<void> {
+  const deadline = Date.now() + 30_000;
+  while (!(await pages[0]!.getByTestId('run-choice').isVisible())) {
+    if (Date.now() > deadline) throw new Error('The run choice never came up');
+    for (const page of pages) {
+      const bar = page.getByTestId('action-bar');
+      if (!(await bar.isVisible())) continue;
+      const raise = bar.getByRole('button', { name: 'Raise', exact: true });
+      if (await raise.isEnabled()) {
+        await raise.click();
+        await bar
+          .getByRole('group')
+          .getByRole('button', { name: /All-in$/ })
+          .click();
+        await bar.getByRole('button', { name: /^All-in [\d,]+$/ }).click();
+      } else await bar.getByRole('button', { name: /^(Call|All-in)/ }).click();
+      await expect(bar).toHaveCount(0);
+    }
+    await pages[0]!.waitForTimeout(50);
+  }
+}

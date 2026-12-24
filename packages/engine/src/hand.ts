@@ -136,6 +136,7 @@ export function createHand(config: HandConfig, source: DeckSource): HandState {
       bigBlind,
       burns: config.burns ?? false,
       posts: [...(config.posts ?? [])],
+      runChoice: config.runChoice ?? false,
       meta: config.meta ?? { id: '', sessionId: '', mode: 'bots', startedAt: '' },
     },
     seed,
@@ -240,7 +241,7 @@ const fail = (code: EngineErrorCode, message: string): ActionResult => ({
  */
 export function applyAction(state: HandState, action: Action, seat?: number): ActionResult {
   if (state.status !== 'betting' || state.toAct === null)
-    return fail('HAND_COMPLETE', 'The hand is over');
+    return fail('HAND_COMPLETE', 'The betting is over');
   if (seat !== undefined && seat !== state.toAct) {
     return fail('OUT_OF_TURN', `Seat ${seat} acted out of turn; seat ${state.toAct} is to act`);
   }
@@ -334,6 +335,9 @@ export function applyAction(state: HandState, action: Action, seat?: number): Ac
   return { ok: true, state: next };
 }
 
+/** The most times one hand can be run. */
+export const MAX_RUNS = 3;
+
 const STREET_AFTER = { preflop: 'flop', flop: 'turn', turn: 'river' } as const;
 
 /** Close the betting round and deal on until someone must act or the hand ends. */
@@ -343,12 +347,17 @@ function endRound(state: HandState): void {
       finish(state);
       return;
     }
-    state.street = STREET_AFTER[state.street];
     for (const p of state.players) {
       p.committed = 0;
       p.actedAt = null;
     }
     state.currentBet = 0;
+    if (state.config.runChoice && state.players.filter(ableToAct).length < 2) {
+      state.status = 'choosing';
+      state.toAct = null;
+      return;
+    }
+    state.street = STREET_AFTER[state.street];
     state.lastRaiseSize = state.bigBlind;
     if (state.config.burns) state.burns.push(state.deck[state.next++]!);
     const count = state.street === 'flop' ? 3 : 1;
@@ -362,8 +371,31 @@ function endRound(state: HandState): void {
   }
 }
 
-/** Return the uncalled bet, build the pots, award them and record the showdown. */
-function finish(state: HandState): void {
+/**
+ * Deal the rest of an all-in hand once, twice or three times. The runs share the board so far and
+ * the deck, so no card appears twice, and each run decides an equal part of every pot.
+ */
+export function chooseRuns(state: HandState, runs: number): ActionResult {
+  if (state.status !== 'choosing') return fail('ILLEGAL_ACTION', 'There is no run to choose now');
+  if (!isInt(runs) || runs < 1 || runs > MAX_RUNS)
+    return fail('INVALID_AMOUNT', `A hand is run 1 to ${MAX_RUNS} times`);
+  const next = cloneState(state);
+  const boards = Array.from({ length: runs }, () => {
+    const board = [...state.board];
+    while (board.length < 5) {
+      if (next.config.burns) next.burns.push(next.deck[next.next++]!);
+      const count = board.length === 0 ? 3 : 1;
+      for (let i = 0; i < count; i++) board.push(next.deck[next.next++]!);
+    }
+    return board;
+  });
+  next.board = [...boards[0]!];
+  finish(next, boards);
+  return { ok: true, state: next };
+}
+
+/** Return the uncalled bet, build the pots, award them on each board and record the showdown. */
+function finish(state: HandState, boards: Card[][] = [state.board]): void {
   state.status = 'complete';
   state.toAct = null;
   const n = state.config.tableSize;
@@ -392,7 +424,6 @@ function finish(state: HandState): void {
     pots.push({ amount, eligibleSeats: [winner], winners: [winner] });
     winnings.set(winner, amount);
   } else {
-    const scores = new Map(live.map((p) => [p.seat, evaluateCards([...p.hole, ...state.board])]));
     const levels = [...new Set(live.map((p) => contrib.get(p.seat)!))].sort((a, b) => a - b);
     let prev = 0;
     const raw: { amount: Chips; eligible: number[] }[] = [];
@@ -413,23 +444,30 @@ function finish(state: HandState): void {
     for (const c of contrib.values()) extra += Math.max(0, c - prev);
     if (extra > 0) raw[raw.length - 1]!.amount += extra;
 
-    for (const { amount, eligible } of raw) {
-      const best = Math.max(...eligible.map((s) => scores.get(s)!));
-      const winners = eligible.filter((s) => scores.get(s) === best);
-      const share = Math.floor(amount / winners.length);
-      let odd = amount - share * winners.length;
-      for (const w of [...winners].sort(fromButton)) {
-        winnings.set(w, winnings.get(w)! + share + (odd > 0 ? 1 : 0));
-        if (odd > 0) odd--;
+    boards.forEach((board, run) => {
+      const scores = new Map(live.map((p) => [p.seat, evaluateCards([...p.hole, ...board])]));
+      for (const { amount: whole, eligible } of raw) {
+        // Each board decides an equal part of the pot; odd chips go to the earlier boards.
+        const amount = Math.floor(whole / boards.length) + (run < whole % boards.length ? 1 : 0);
+        if (amount === 0) continue;
+        const best = Math.max(...eligible.map((s) => scores.get(s)!));
+        const winners = eligible.filter((s) => scores.get(s) === best);
+        const share = Math.floor(amount / winners.length);
+        let odd = amount - share * winners.length;
+        for (const w of [...winners].sort(fromButton)) {
+          winnings.set(w, winnings.get(w)! + share + (odd > 0 ? 1 : 0));
+          if (odd > 0) odd--;
+        }
+        const first = find(state, winners[0]!);
+        pots.push({
+          amount,
+          eligibleSeats: [...eligible],
+          winners,
+          winningHand: describeHand([...first.hole, ...board]).text,
+          ...(boards.length > 1 ? { run } : {}),
+        });
       }
-      const first = find(state, winners[0]!);
-      pots.push({
-        amount,
-        eligibleSeats: eligible,
-        winners,
-        winningHand: describeHand([...first.hole, ...state.board]).text,
-      });
-    }
+    });
 
     // Showdown order: last aggressor of the final betting round, else first live player left of the button.
     const order = live.map((p) => p.seat).sort(fromButton);
@@ -451,7 +489,14 @@ function finish(state: HandState): void {
     finalStacks[p.seat] = p.stack + back + winnings.get(p.seat)!;
     netResult[p.seat] = finalStacks[p.seat]! - p.startStack;
   }
-  state.result = { pots, returned, showdown, finalStacks, netResult };
+  state.result = {
+    pots,
+    ...(boards.length > 1 ? { boards } : {}),
+    returned,
+    showdown,
+    finalStacks,
+    netResult,
+  };
 }
 
 /** On timeout: check if checking is legal, otherwise fold. */

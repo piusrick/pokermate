@@ -12,6 +12,7 @@
     "idleCloseMin": 120,
     "historyDays": 30
   },
+  "runChoiceSec": 15,
   "limits": {
     "tableSize": [2, 10],
     "bigBlind": [2, 100000],

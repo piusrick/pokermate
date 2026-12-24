@@ -11,6 +11,7 @@ import { HostPanel } from './HostPanel';
 import { Ledger } from './Ledger';
 import { RoomChat } from './RoomChat';
 import { bubbleText } from './bubble';
+import { RunChoice } from './RunChoice';
 import { PanelTabs } from '../table/PanelTabs';
 import { useCompact } from '../table/useCompact';
 import { copyText } from '../lib/copyText';
@@ -37,6 +38,8 @@ export function RoomTable() {
   const view = useRoom((s) => s.view);
   const handId = useRoom((s) => s.handId);
   const timer = useRoom((s) => s.timer);
+  const runs = useRoom((s) => s.runs);
+  const pickRuns = useRoom((s) => s.pickRuns);
   const emoji = useRoom((s) => s.emoji);
   const said = useRoom((s) => s.said);
   // Your own messages are never unread.
@@ -52,7 +55,7 @@ export function RoomTable() {
   const [display, setDisplay] = useState<AmountDisplay>(() =>
     localStorage.getItem(DISPLAY_KEY) === 'bb' ? 'bb' : 'chips',
   );
-  const now = useNow(timer !== null || emoji !== null || said !== null);
+  const now = useNow(timer !== null || runs !== null || emoji !== null || said !== null);
 
   const mine = players.find((p) => p.playerId === me);
   const names = useMemo(
@@ -170,6 +173,16 @@ export function RoomTable() {
                     s: secondsLeft,
                   })}
                 </p>
+              )}
+
+              {runs && view?.status === 'choosing' && room.status === 'running' && (
+                <RunChoice
+                  view={view}
+                  mySeat={mySeat}
+                  picks={runs.picks}
+                  secondsLeft={Math.max(0, Math.ceil((runs.deadline - now) / 1000))}
+                  onPick={pickRuns}
+                />
               )}
 
               {myTurn && view.legal && (
