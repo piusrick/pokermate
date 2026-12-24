@@ -20,7 +20,10 @@ import {
 } from '@pokermate/engine';
 import type { Action } from '@pokermate/shared';
 import {
+  CHAT_KEEP,
+  CHAT_RATE,
   historyForSeat,
+  type ChatMessage,
   MAX_REBUY,
   RUN_CHOICE_SEC,
   TIME_CHIP_SEC,
@@ -61,6 +64,8 @@ interface Member {
   /** Chips taken away when removed by the host. */
   removedWith: number | null;
   lastEmojiAt: number;
+  /** When this player's latest chat messages were sent, for the limit in CHAT_RATE. */
+  chatTimes: number[];
 }
 
 interface JoinRequest {
@@ -100,6 +105,9 @@ export class Room {
   readonly members = new Map<string, Member>();
   readonly requests = new Map<string, JoinRequest>();
   private nextBlinds: { smallBlind: number; bigBlind: number } | null = null;
+  /** The latest chat, in memory only: never stored, and gone when the room closes. */
+  private chatLog: ChatMessage[] = [];
+  private chatCount = 0;
   private pendingRemove = new Set<string>();
   private timer: unknown = null;
   private turn: { seat: number; chips: number } | null = null;
@@ -148,10 +156,12 @@ export class Room {
       buyIns: 0,
       removedWith: null,
       lastEmojiAt: -Infinity,
+      chatTimes: [],
     };
     this.members.set(playerId, m);
     this.o.store.savePlayer(this.id, playerId, nickname);
     conn.send({ t: 'joined', playerId, code: this.code });
+    conn.send({ t: 'chatLog', messages: this.chatLog });
     return m;
   }
 
@@ -181,6 +191,7 @@ export class Room {
   reattach(member: Member, conn: Conn): void {
     member.conns.add(conn);
     conn.send({ t: 'joined', playerId: member.playerId, code: this.code });
+    conn.send({ t: 'chatLog', messages: this.chatLog });
     this.broadcastRoom();
     if (this.hand) this.sendView(member);
     if (this.turn && this.timerDeadline !== null)
@@ -243,6 +254,8 @@ export class Room {
         m.lastEmojiAt = this.o.clock.now();
         this.broadcast({ t: 'emoji', playerId: m.playerId, code: msg.code });
         return null;
+      case 'chat':
+        return this.chat(m, msg.text);
       case 'history':
         m.conns.forEach((c) =>
           c.send({ t: 'history', hands: this.o.store.handsForPlayer(this.id, m.playerId) }),
@@ -256,6 +269,17 @@ export class Room {
       default:
         return 'badMessage';
     }
+  }
+
+  private chat(m: Member, text: string): ErrorCode | null {
+    const now = this.o.clock.now();
+    m.chatTimes = m.chatTimes.filter((at) => now - at < CHAT_RATE.windowMs);
+    if (m.chatTimes.length >= CHAT_RATE.count) return 'chatTooFast';
+    m.chatTimes.push(now);
+    const message = { id: ++this.chatCount, playerId: m.playerId, nickname: m.nickname, text };
+    this.chatLog = [...this.chatLog, message].slice(-CHAT_KEEP);
+    this.broadcast({ t: 'chat', message });
+    return null;
   }
 
   private tablePlayer(m: Member) {
@@ -382,6 +406,7 @@ export class Room {
           for (const c of rest) {
             m.conns.add(c);
             c.send({ t: 'joined', playerId: m.playerId, code: this.code });
+            c.send({ t: 'chatLog', messages: this.chatLog });
           }
           if (this.hand) this.sendView(m);
         }

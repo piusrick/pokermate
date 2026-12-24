@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { seededRng } from '@pokermate/engine';
 import {
+  CHAT_MAX,
   CODE_ALPHABET,
   checkSettings,
   DEFAULT_ROOM_SETTINGS,
@@ -30,6 +31,7 @@ describe('protocol', () => {
       { t: 'host', cmd: 'setBlinds', blinds: { smallBlind: 200, bigBlind: 400 } },
       { t: 'host', cmd: 'approveJoin', target: 'r1' },
       { t: 'emoji', code: EMOJI_CODES[0] },
+      { t: 'chat', text: 'Nice hand!' },
       { t: 'history' },
       { t: 'leave' },
     ];
@@ -95,6 +97,18 @@ describe('protocol', () => {
     expect(parseClientMsg(JSON.stringify({ t: 'emoji', code: 'moneyBag' }))).toEqual({
       error: 'badMessage',
     });
+  });
+
+  it('chat is one line of plain text, cleaned and limited to 200 characters', () => {
+    const chat = (text: unknown) => parseClientMsg(JSON.stringify({ t: 'chat', text }));
+    expect(chat('  well\n\nplayed\u0007 \u202eAmy ')).toEqual({
+      t: 'chat',
+      text: 'well played Amy',
+    });
+    expect(chat('打得好 👨‍👩‍👧')).toEqual({ t: 'chat', text: '打得好 👨‍👩‍👧' });
+    expect(chat('😀'.repeat(CHAT_MAX + 20))).toEqual({ t: 'chat', text: '😀'.repeat(CHAT_MAX) });
+    for (const blank of ['', '  \n ', '\u200b', '\u200d', 5, null, { a: 1 }])
+      expect(chat(blank)).toEqual({ error: 'badMessage' });
   });
 
   it('room codes are 6 characters with no look-alikes, and 10,000 codes do not repeat', () => {

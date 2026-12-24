@@ -138,7 +138,8 @@
       "log": "Hand log",
       "players": "Players",
       "chips": "Chip count",
-      "host": "Host"
+      "host": "Host",
+      "chat": "Chat"
     },
     "board": "Board {{n}}",
     "boardWinner": "Board {{n}} winner: {{names}}",
@@ -969,7 +970,7 @@
       "nickname": "Your nickname",
       "password": "Room password, if the host set one",
       "adult": "I am 18 or over",
-      "stored": "The room server stores your nickname, the room settings and the room's hands. They are deleted 30 to 90 days after the room closes, as the host chose. Nothing else is kept.",
+      "stored": "The room server stores your nickname, the room settings and the room's hands. They are deleted 30 to 90 days after the room closes, as the host chose. Chat messages are never saved: they are gone when the room closes. Nothing else is kept.",
       "submit": "Ask to join"
     },
     "hosted": {
@@ -1007,6 +1008,7 @@
       "unknownKey": "This browser is not in that room.",
       "offline": "Can't reach the room server. Trying again…",
       "noServer": "Can't reach the room server. Check that it is running, then try again.",
+      "chatTooFast": "You're sending messages too quickly. Please wait a few seconds.",
       "rebuyTooBig": "The rebuy can be at most as many chips as the chip leader has."
     },
     "table": {
@@ -1076,6 +1078,15 @@
       "createHint": "Host a game and invite friends with a link.",
       "joinHint": "Use the code or link the host sent you.",
       "back": "Back"
+    },
+    "chat": {
+      "title": "Chat",
+      "empty": "No messages yet. Say hello.",
+      "label": "Message",
+      "send": "Send",
+      "note": "Everyone in the room can read this. Messages are gone when the room closes.",
+      "unread_one": "{{count}} new message",
+      "unread_other": "{{count}} new messages"
     },
     "runs": {
       "title": "All-in: how many times do you want to run it?",

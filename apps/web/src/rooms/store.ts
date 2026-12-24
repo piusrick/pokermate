@@ -1,7 +1,9 @@
 import { create } from 'zustand';
 import type { Action, HandHistory } from '@pokermate/shared';
 import type { PlayerView } from '@pokermate/engine';
+import { CHAT_KEEP, cleanChat } from '@pokermate/protocol';
 import type {
+  ChatMessage,
   ClientMsg,
   ErrorCode,
   HostCommand,
@@ -34,6 +36,15 @@ export interface RoomState {
   runs: { deadline: number; picks: Record<number, number> } | null;
   summary: ResultLine[] | null;
   emoji: { playerId: string; code: string; at: number } | null;
+  /** The room's latest chat, oldest first. */
+  chat: ChatMessage[];
+  /** The newest message this player has had on screen; null until the room's chat arrives. */
+  chatSeen: number | null;
+  /** The message to show in the sender's speech bubble at the table. */
+  said: { playerId: string; text: string; at: number } | null;
+  /** What is typed in the chat box. Kept until the server has the message, so nothing is lost. */
+  chatDraft: string;
+  chatSending: boolean;
   /** A server error, or noServer when the room server could not be reached at all. */
   error: ErrorCode | 'noServer' | null;
 
@@ -47,6 +58,9 @@ export interface RoomState {
     blinds?: { smallBlind: number; bigBlind: number },
   ) => void;
   send: (msg: ClientMsg) => void;
+  setChatDraft: (text: string) => void;
+  sendChat: () => void;
+  markChatSeen: () => void;
   /** All-in: how many times I want to run it. */
   pickRuns: (runs: number) => void;
   leave: () => void;
@@ -89,6 +103,11 @@ const initial = {
   runs: null,
   summary: null,
   emoji: null,
+  chat: [] as ChatMessage[],
+  chatSeen: null,
+  said: null,
+  chatDraft: '',
+  chatSending: false,
   error: null,
 };
 
@@ -115,7 +134,7 @@ export const useRoom = create<RoomState>()((set, get) => {
       onMessage: (msg) => receive(msg),
       onClose: () => {
         if (socket !== s) return;
-        set({ connected: false });
+        set({ connected: false, chatSending: false });
         socket = null;
         // Never got in: the room server is not reachable. Back to the lobby with a note.
         if (get().phase === 'connecting') {
@@ -178,6 +197,25 @@ export const useRoom = create<RoomState>()((set, get) => {
       case 'emoji':
         set({ emoji: { playerId: msg.playerId, code: msg.code, at: deps.now() } });
         return;
+      case 'chat': {
+        const { message } = msg;
+        const { chat, chatDraft, playerId, error } = get();
+        set({
+          chat: [...chat, message].slice(-CHAT_KEEP),
+          said: { playerId: message.playerId, text: message.text, at: deps.now() },
+          ...(message.playerId === playerId && {
+            chatSending: false,
+            chatDraft: cleanChat(chatDraft) === message.text ? '' : chatDraft,
+            error: error === 'chatTooFast' ? null : error,
+          }),
+        });
+        return;
+      }
+      case 'chatLog':
+        // On entering the room the earlier chat counts as read; after a dropped connection, only
+        // what this player had already seen does.
+        set({ chat: msg.messages, chatSeen: get().chatSeen ?? msg.messages.at(-1)?.id ?? 0 });
+        return;
       case 'history':
         for (const h of msg.hands) {
           const id = get().playerId;
@@ -193,7 +231,7 @@ export const useRoom = create<RoomState>()((set, get) => {
           if (msg.code === 'roomClosed' && code) forgetHostedRoom(code);
           set({ phase: 'idle' });
         }
-        set({ error: msg.code });
+        set({ error: msg.code, chatSending: false });
         return;
     }
   }
@@ -242,6 +280,20 @@ export const useRoom = create<RoomState>()((set, get) => {
     },
     send(msg) {
       socket?.send(msg);
+    },
+    setChatDraft(text) {
+      set({ chatDraft: text });
+    },
+    sendChat() {
+      const { chatDraft, chatSending, connected } = get();
+      const text = cleanChat(chatDraft);
+      if (!text || chatSending || !connected) return;
+      set({ chatSending: true });
+      socket?.send({ t: 'chat', text });
+    },
+    markChatSeen() {
+      const last = get().chat.at(-1)?.id;
+      if (last !== undefined && last !== get().chatSeen) set({ chatSeen: last });
     },
     leave() {
       wanted = false;

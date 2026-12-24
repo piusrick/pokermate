@@ -47,6 +47,7 @@ describe('room server over the network', () => {
     const c = await open(server.port);
     c.ws.send(JSON.stringify({ t: 'create', key: 'k'.repeat(40), nickname: 'Host', settings: {} }));
     expect(await c.next()).toMatchObject({ t: 'joined' });
+    expect(await c.next()).toEqual({ t: 'chatLog', messages: [] });
     expect(await c.next()).toMatchObject({ t: 'room', room: { status: 'waiting' } });
     c.ws.send('nonsense');
     expect(await c.next()).toEqual({ t: 'error', code: 'badMessage' });

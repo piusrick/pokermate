@@ -9,6 +9,8 @@ import { HandLog } from '../table/HandLog';
 import { TableView } from '../table/TableView';
 import { HostPanel } from './HostPanel';
 import { Ledger } from './Ledger';
+import { RoomChat } from './RoomChat';
+import { bubbleText } from './bubble';
 import { RebuyPicker } from './RebuyPicker';
 import { RunChoice } from './RunChoice';
 import { PanelTabs } from '../table/PanelTabs';
@@ -40,18 +42,23 @@ export function RoomTable() {
   const runs = useRoom((s) => s.runs);
   const pickRuns = useRoom((s) => s.pickRuns);
   const emoji = useRoom((s) => s.emoji);
+  const said = useRoom((s) => s.said);
+  // Your own messages are never unread.
+  const unread = useRoom(
+    (s) => s.chat.filter((m) => m.id > (s.chatSeen ?? 0) && m.playerId !== s.playerId).length,
+  );
+  const compact = useCompact();
   const connected = useRoom((s) => s.connected);
   const send = useRoom((s) => s.send);
   const act = useRoom((s) => s.act);
   const leave = useRoom((s) => s.leave);
-  const compact = useCompact();
   const [copied, setCopied] = useState(false);
   /** The deadline a time chip was last used on. */
   const [chipAt, setChipAt] = useState<number | null>(null);
   const [display, setDisplay] = useState<AmountDisplay>(() =>
     localStorage.getItem(DISPLAY_KEY) === 'bb' ? 'bb' : 'chips',
   );
-  const now = useNow(timer !== null || runs !== null || emoji !== null);
+  const now = useNow(timer !== null || runs !== null || emoji !== null || said !== null);
 
   const mine = players.find((p) => p.playerId === me);
   const names = useMemo(
@@ -67,12 +74,18 @@ export function RoomTable() {
     (s) => !taken.has(s),
   );
   const link = `${location.origin}/rooms/${room.code}`;
-  const emojiFrom = emoji && now - emoji.at < 3000 ? emoji : null;
-  const emojiSeat = emojiFrom ? players.find((p) => p.playerId === emojiFrom.playerId)?.seat : null;
-  const remark =
-    emojiFrom && emojiSeat !== null && emojiSeat !== undefined
-      ? { seat: emojiSeat, text: EMOJI.find((e) => e.code === emojiFrom.code)?.glyph ?? '' }
-      : null;
+  // The newest reaction or chat message shows for a few seconds in its sender's speech bubble.
+  const bubbles = [
+    ...(emoji && now - emoji.at < 3000
+      ? [{ ...emoji, text: EMOJI.find((e) => e.code === emoji.code)?.glyph ?? '' }]
+      : []),
+    ...(said && now - said.at < 6000
+      ? [{ ...said, text: bubbleText(said.text, compact ? 13 : 19) }]
+      : []),
+  ].sort((a, b) => b.at - a.at);
+  const bubble = bubbles[0];
+  const bubbleSeat = players.find((p) => p.playerId === bubble?.playerId)?.seat ?? null;
+  const remark = bubble && bubbleSeat !== null ? { seat: bubbleSeat, text: bubble.text } : null;
   const timerName = timer
     ? timer.seat === mySeat
       ? t('table.you')
@@ -105,6 +118,15 @@ export function RoomTable() {
   const logHand = view && {
     ...view,
     players: view.players.map((p) => ({ seat: p.seat, hole: p.holeCards ?? [] })),
+  };
+
+  // At the top on computers, so the host need not scroll past the host controls to type; a tab
+  // after Players on phones.
+  const chatPanel = {
+    id: 'chat',
+    labelKey: 'table.tabs.chat',
+    badge: { count: unread, label: t('rooms.chat.unread', { count: unread }) },
+    node: <RoomChat key="chat" />,
   };
 
   const copy = async () => {
@@ -291,6 +313,7 @@ export function RoomTable() {
             <PanelTabs
               className="xl:w-88"
               panels={[
+                ...(compact ? [] : [chatPanel]),
                 ...(isHost
                   ? [{ id: 'host', labelKey: 'table.tabs.host', node: <HostPanel key="host" /> }]
                   : []),
@@ -326,6 +349,7 @@ export function RoomTable() {
                     </section>
                   ),
                 },
+                ...(compact ? [chatPanel] : []),
                 {
                   id: 'chips',
                   labelKey: 'table.tabs.chips',

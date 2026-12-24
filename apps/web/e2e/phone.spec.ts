@@ -239,6 +239,36 @@ test('private room on two phones: join, play 5 hands, chip count on its tab', as
   }
 });
 
+test('room chat on a phone: a tab with an unread count, clear of the action buttons', async ({
+  browser,
+}) => {
+  test.setTimeout(120_000);
+  const host = await player(browser, undefined, { viewport: UPRIGHT, ...touch });
+  const code = await createRoom(host, 'Ricky');
+  const guest = await player(browser, undefined, { viewport: SIDEWAYS, ...touch });
+  await admit(host, guest, code, 'Amy', 2);
+  await host.getByTestId('host-start').tap();
+  await guest.getByRole('tab', { name: 'Chat' }).tap();
+  for (const text of ['Hi Ricky', '晚上好，祝你好運']) {
+    await guest.getByRole('textbox', { name: 'Message' }).fill(text);
+    await guest.getByRole('button', { name: 'Send' }).tap();
+    await expect(guest.getByRole('log', { name: 'Chat' })).toContainText(text);
+  }
+  await expect(host.getByTestId('badge-chat')).toContainText('2 new messages');
+  await host.getByRole('tab', { name: 'Chat' }).tap();
+  await expect(host.getByTestId('badge-chat')).toHaveCount(0);
+  await expect(host.getByRole('log', { name: 'Chat' })).toContainText('晚上好，祝你好運');
+  for (const p of [host, guest]) {
+    const send = p.getByRole('button', { name: 'Send' });
+    await p.getByRole('textbox', { name: 'Message' }).fill('ok');
+    await send.click({ trial: true }); // nothing covers it
+    expect(await seriousIssues(p)).toEqual([]);
+    expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      p.viewportSize()!.width,
+    );
+  }
+});
+
 test.describe('cards by tapping', () => {
   test.use({ viewport: UPRIGHT, ...touch });
 

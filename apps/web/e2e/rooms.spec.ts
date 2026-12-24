@@ -97,6 +97,40 @@ test('a player who drops and reloads mid-hand keeps the seat and the same cards'
   expect(checked).toBe(true);
 });
 
+test('chat: both players read it, it survives a reload, and typing never plays the hand', async ({
+  browser,
+}) => {
+  test.setTimeout(120_000);
+  const host = await player(browser);
+  const code = await createRoom(host, 'Ricky');
+  const guest = await player(browser);
+  await admit(host, guest, code, 'Amy', 2);
+  const say = async (p: Page, text: string) => {
+    const box = p.getByRole('textbox', { name: 'Message' });
+    await box.fill(text);
+    await box.press('Enter');
+    await expect(box).toHaveValue('');
+  };
+  const log = (p: Page) => p.getByRole('log', { name: 'Chat' });
+  await say(host, 'Welcome Amy');
+  await expect(log(guest)).toContainText('RickyWelcome Amy');
+  // On a laptop screen the host can type without scrolling past the host controls.
+  await host.setViewportSize({ width: 1366, height: 768 });
+  await expect(host.getByRole('button', { name: 'Send' })).toBeInViewport({ ratio: 1 });
+  await host.getByRole('button', { name: 'Start game' }).click();
+  await anyTurn([host, guest]);
+  const actor = (await host.getByTestId('action-bar').isVisible()) ? host : guest;
+  const other = actor === host ? guest : host;
+  await actor.getByRole('textbox', { name: 'Message' }).pressSequentially('off for coffee');
+  await actor.keyboard.press('Enter');
+  await expect(log(other)).toContainText('off for coffee');
+  await expect(other.locator('[data-testid^="remark-"]')).toHaveText('off for coffee');
+  await expect(actor.getByTestId('action-bar')).toBeVisible(); // still their turn
+  await guest.reload();
+  await expect(log(guest)).toContainText('Welcome Amy');
+  await expect(log(guest)).toContainText('off for coffee');
+});
+
 test('all-in before the flop: both players agree to run it three times and see three boards; it replays from History', async ({
   browser,
 }) => {

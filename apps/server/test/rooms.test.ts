@@ -414,6 +414,85 @@ describe('host controls', () => {
   });
 });
 
+describe('chat', () => {
+  const texts = (c: TestConn) =>
+    c.all('chat').map((m) => `${m.message.nickname}: ${m.message.text}`);
+
+  it('a message reaches everyone in the room, with the name the server knows', () => {
+    const h = new Harness();
+    const { players } = h.table(3);
+    players[1]!.say({ t: 'chat', text: ' hello  all ', nickname: 'Host', playerId: 'someone' });
+    for (const p of players) expect(texts(p)).toEqual(['P1: hello all']);
+    expect(players[0]!.last('chat')!.message.playerId).toBe(players[1]!.playerId);
+  });
+
+  it('someone still waiting for approval can neither read nor send chat', () => {
+    const h = new Harness();
+    const { host, code } = h.create();
+    const c = h.conn('10.0.0.9');
+    c.say({ t: 'join', key: newKey(), code, nickname: 'Amy' });
+    host.say({ t: 'chat', text: 'who is Amy?' });
+    c.say({ t: 'chat', text: 'let me in' });
+    expect(c.msgs).toEqual([{ t: 'waiting' }, { t: 'error', code: 'notInRoom' }]);
+    expect(texts(host)).toEqual(['Host: who is Amy?']);
+  });
+
+  it('a removed player gets no more chat and cannot send any', () => {
+    const h = new Harness();
+    const { host, code } = h.create();
+    const { conn } = h.admit(host, code, 'Amy');
+    host.say({ t: 'host', cmd: 'remove', target: conn.playerId });
+    host.say({ t: 'chat', text: 'bye' });
+    conn.say({ t: 'chat', text: 'hey' });
+    expect(texts(conn)).toEqual([]);
+    expect(texts(host)).toEqual(['Host: bye']);
+  });
+
+  it('more than 5 messages in 5 seconds are refused, for that player only', () => {
+    const h = new Harness();
+    const { players } = h.table(2);
+    const [a, b] = players as [TestConn, TestConn];
+    for (let i = 1; i <= 6; i++) a.say({ t: 'chat', text: `m${i}` });
+    expect(texts(b)).toHaveLength(5);
+    expect(a.last('error')).toEqual({ t: 'error', code: 'chatTooFast' });
+    b.say({ t: 'chat', text: 'slow down' });
+    expect(texts(a).at(-1)).toBe('P1: slow down');
+    h.clock.advance(5000);
+    a.say({ t: 'chat', text: 'sorry' });
+    expect(texts(b).at(-1)).toBe('Host: sorry');
+  });
+
+  it('coming back, or being approved later, shows the last 50 messages', () => {
+    const h = new Harness();
+    const { host, code, hostKey } = h.create();
+    for (let i = 1; i <= 60; i++) {
+      host.say({ t: 'chat', text: `m${i}` });
+      h.clock.advance(1000);
+    }
+    const again = h.conn();
+    again.say({ t: 'resume', key: hostKey, code });
+    const { conn } = h.admit(host, code, 'Amy');
+    for (const c of [again, conn]) {
+      const log = c.last('chatLog')!.messages.map((m) => m.text);
+      expect(log).toHaveLength(50);
+      expect([log[0], log.at(-1)]).toEqual(['m11', 'm60']);
+    }
+  });
+
+  it('chat is never written to the database', () => {
+    const h = new Harness();
+    const { players } = h.table(2);
+    players[1]!.say({ t: 'chat', text: 'secret-words' });
+    playHand(h, players);
+    expect(h.store.countHands()).toBe(1);
+    // The whole database file: nicknames are in it, chat is not.
+    const { db } = h.store as unknown as { db: { serialize(): Buffer } };
+    const file = db.serialize().toString('latin1');
+    expect(file).toContain('Host');
+    expect(file).not.toContain('secret-words');
+  });
+});
+
 describe('room life', () => {
   it('a room closes after the idle time and its code stops working', () => {
     const h = new Harness();

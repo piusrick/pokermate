@@ -1,6 +1,7 @@
 import type { Action, Chips, HandHistory } from '@pokermate/shared';
 import { cleanNickname } from '@pokermate/shared';
 import { MAX_RUNS, type PlayerView } from '@pokermate/engine';
+import { cleanChat, type ChatMessage } from './chat';
 import { isRoomCode, normaliseCode } from './codes';
 import { isEmojiCode } from './emoji';
 import { MAX_REBUY, type RoomSettings } from './settings';
@@ -58,6 +59,7 @@ export type ClientMsg =
       blinds?: { smallBlind: number; bigBlind: number };
     }
   | { t: 'emoji'; code: string }
+  | { t: 'chat'; text: string }
   | { t: 'history' }
   | { t: 'leave' };
 
@@ -128,7 +130,8 @@ export type ErrorCode =
   | 'rebuyOff'
   | 'rebuyTooBig'
   | 'notNow'
-  | 'unknownKey';
+  | 'unknownKey'
+  | 'chatTooFast';
 
 export type ServerMsg =
   | { t: 'joined'; playerId: string; code: string }
@@ -145,6 +148,8 @@ export type ServerMsg =
   | { t: 'hand'; history: HandHistory }
   | { t: 'summary'; results: ResultLine[] }
   | { t: 'emoji'; playerId: string; code: string }
+  | { t: 'chat'; message: ChatMessage }
+  | { t: 'chatLog'; messages: ChatMessage[] }
   | { t: 'history'; hands: HandHistory[] }
   | { t: 'error'; code: ErrorCode };
 
@@ -250,6 +255,10 @@ export function parseClientMsg(text: string): ClientMsg | { error: 'badMessage' 
     }
     case 'emoji':
       return isEmojiCode(v.code) ? { t: 'emoji', code: v.code } : bad;
+    case 'chat': {
+      const text = typeof v.text === 'string' ? cleanChat(v.text) : null;
+      return text ? { t: 'chat', text } : bad;
+    }
     default:
       return bad;
   }

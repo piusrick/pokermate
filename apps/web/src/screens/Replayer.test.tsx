@@ -96,6 +96,19 @@ describe('hand replayer', () => {
     );
   });
 
+  it('an arrow key pressed the moment the hand appears is not lost', async () => {
+    const { river } = await pick();
+    renderWithApp(<App />, `/history/${river.id}`);
+    // Runs straight after the replayer is drawn, before React's later effects.
+    const seen = new MutationObserver(() => {
+      if (!screen.queryByText('Hand replayer')) return;
+      seen.disconnect();
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
+    });
+    seen.observe(document.body, { childList: true, subtree: true });
+    await screen.findByText(`Step 1 of ${river.actions.length}`);
+  });
+
   it('"Play from here" starts a practice hand at the chosen decision with the same cards', async () => {
     const { heroActs } = await pick();
     const at = heroActs.actions.findIndex((a) => a.seat === HERO_SEAT);
@@ -103,7 +116,6 @@ describe('hand replayer', () => {
     await screen.findByText('Hand replayer');
     expect(screen.queryByRole('button', { name: 'Play from here' })).toBeNull();
     for (let i = 0; i < at; i++) fireEvent.keyDown(window, { key: 'ArrowRight' });
-    // Under a loaded test run the step change can land a moment later.
     const play = await screen.findByRole('button', { name: 'Play from here' });
     await act(async () => {
       fireEvent.click(play);
