@@ -23,14 +23,31 @@ export function roomKey(): string {
   return key;
 }
 
+// Used only where the browser blocks storage.
+let unsaved: string | null = null;
+const listeners = new Set<() => void>();
+
 /** The room this browser is in, so a reload goes straight back to it. */
 export function activeRoom(): string | null {
-  return storage()?.getItem(ACTIVE_STORAGE) ?? null;
+  const s = storage();
+  return s ? s.getItem(ACTIVE_STORAGE) : unsaved;
 }
 
 export function setActiveRoom(code: string | null): void {
+  unsaved = code;
   if (code) storage()?.setItem(ACTIVE_STORAGE, code);
   else storage()?.removeItem(ACTIVE_STORAGE);
+  listeners.forEach((f) => f());
+}
+
+/** Hear when this browser joins or leaves a room, in this tab or another one. */
+export function onActiveRoom(change: () => void): () => void {
+  listeners.add(change);
+  window.addEventListener('storage', change);
+  return () => {
+    listeners.delete(change);
+    window.removeEventListener('storage', change);
+  };
 }
 
 export interface HostedRoom {

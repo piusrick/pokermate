@@ -56,6 +56,22 @@ test('four browsers: share link, host approves, seats, 20 hands; chip count adds
   await expect(host.getByText('No hands to count yet.')).toBeVisible();
 });
 
+test('no calculator or Spot analyser while in a room, in any tab; both open again after leaving', async ({
+  browser,
+}) => {
+  const host = await player(browser);
+  await createRoom(host, 'Ricky');
+  await host.getByRole('link', { name: 'Equity calculator' }).click();
+  await expect(host.getByTestId('room-blocked')).toBeVisible();
+  const tab = await host.context().newPage();
+  await tab.goto('/drills/spot');
+  await expect(tab.getByTestId('room-blocked')).toBeVisible();
+  await expect(tab.getByRole('button', { name: 'Open the equity calculator' })).toHaveCount(0);
+  await host.getByRole('link', { name: 'Back to the room' }).click();
+  await host.getByRole('button', { name: 'Leave room' }).click();
+  await expect(tab.getByRole('heading', { level: 1, name: 'Spot analyser' })).toBeVisible();
+});
+
 test('a player who drops and reloads mid-hand keeps the seat and the same cards', async ({
   browser,
 }) => {
