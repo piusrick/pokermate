@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router';
 import { replaySteps } from '@pokermate/engine';
@@ -42,8 +42,9 @@ export function Replayer() {
   const states = useMemo(() => (hand && hand !== 'missing' ? replaySteps(hand) : []), [hand]);
   const last = Math.max(0, states.length - 1);
 
-  // Arrow keys step through the hand (not while typing a tag or note).
-  useEffect(() => {
+  // Arrow keys step through the hand (not while typing a tag or note). A layout effect, so that a
+  // key pressed as soon as the hand is on screen counts.
+  useLayoutEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement | null;
       if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT'))
