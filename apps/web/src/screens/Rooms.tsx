@@ -6,7 +6,8 @@ import { primary, quiet, section } from '../settings/ui';
 import { CreateRoom } from '../rooms/CreateRoom';
 import { JoinRoom } from '../rooms/JoinRoom';
 import { Ledger } from '../rooms/Ledger';
-import { hostedRooms } from '../rooms/key';
+import { hostedRooms, setActiveRoom } from '../rooms/key';
+import { useActiveRoom } from '../rooms/useActiveRoom';
 import { RoomTable } from '../rooms/RoomTable';
 import { resumeActiveRoom, useRoom } from '../rooms/store';
 
@@ -24,6 +25,7 @@ export function Rooms() {
   const playerId = useRoom((s) => s.playerId);
   const room = useRoom((s) => s.room);
   const players = useRoom((s) => s.players);
+  const active = useActiveRoom();
   // Read on each render: the list changes when a room is created or found closed.
   const hosted = hostedRooms();
 
@@ -135,6 +137,17 @@ export function Rooms() {
         <p className="mt-2 text-sm text-muted">{t('rooms.offline')}</p>
       </header>
       {errorNote}
+      {/* The room server cannot be reached: without this the calculator would stay locked. */}
+      {active && error === 'noServer' && (
+        <div className={`${section} flex flex-wrap items-center gap-3`}>
+          <p className="min-w-0 flex-1 text-sm text-ink">
+            {t('rooms.stale.body', { code: active })}
+          </p>
+          <button type="button" className={quiet} onClick={() => setActiveRoom(null)}>
+            {t('rooms.stale.forget')}
+          </button>
+        </div>
+      )}
       {shown === null ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2" data-testid="room-choice">
           <button

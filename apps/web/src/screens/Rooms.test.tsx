@@ -189,6 +189,20 @@ describe('Rooms screens', () => {
     expect(screen.queryByText('Connecting…')).toBeNull();
   });
 
+  it('a saved room that cannot be reached can be forgotten, so the calculator is not locked for ever', async () => {
+    localStorage.setItem('pokermate.activeRoom', CODE);
+    setRoomDeps({
+      socket: (h) => {
+        queueMicrotask(() => h.onClose());
+        return { send: () => undefined, close: () => undefined };
+      },
+    });
+    renderWithApp(<App />, '/rooms');
+    fireEvent.click(await screen.findByRole('button', { name: 'Forget this room' }));
+    expect(screen.queryByRole('button', { name: 'Forget this room' })).toBeNull();
+    expect(localStorage.getItem('pokermate.activeRoom')).toBeNull();
+  });
+
   it('opening a share link fills in the code', async () => {
     renderWithApp(<App />, `/rooms/${CODE.toLowerCase()}`);
     const form = await screen.findByRole('form', { name: 'Join a room' });
