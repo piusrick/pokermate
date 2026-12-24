@@ -24,6 +24,8 @@ describe('protocol', () => {
       { t: 'sitOut' },
       { t: 'back' },
       { t: 'rebuy' },
+      { t: 'rebuy', buyIns: 3 },
+      { t: 'timeChip', handId: 'h-1' },
       { t: 'act', handId: 'h-1', action: { type: 'call', amount: 300 } },
       { t: 'host', cmd: 'setBlinds', blinds: { smallBlind: 200, bigBlind: 400 } },
       { t: 'host', cmd: 'approveJoin', target: 'r1' },
@@ -37,6 +39,10 @@ describe('protocol', () => {
     ).toMatchObject({ code: 'ABCDEF' });
     for (const m of [
       { t: 'deal' },
+      { t: 'rebuy', buyIns: 0 },
+      { t: 'rebuy', buyIns: 1.5 },
+      { t: 'rebuy', buyIns: 11 },
+      { t: 'timeChip' },
       { t: 'host', cmd: 'giveChips' },
       { t: 'join', key: 'short', code: 'ABCDEF', nickname: 'A' },
       { t: 'sit', seat: 'two' },
@@ -110,7 +116,7 @@ describe('protocol', () => {
     expect(checkSettings({})).toEqual({ ok: true, settings: DEFAULT_ROOM_SETTINGS });
     expect(DEFAULT_ROOM_SETTINGS).toMatchObject({
       actionTimerSec: 30,
-      timeBankSec: 60,
+      timeChips: 4,
       rebuy: 'hostApproval',
       joinRule: 'waitForBigBlind',
       idleCloseMin: 120,
@@ -125,6 +131,7 @@ describe('protocol', () => {
       problem: 'blinds',
     });
     expect(checkSettings({ startingStack: 1000 })).toEqual({ ok: false, problem: 'startingStack' });
+    expect(checkSettings({ timeChips: 11 })).toEqual({ ok: false, problem: 'timeChips' });
     expect(checkSettings({ rebuy: 'buy' })).toEqual({ ok: false, problem: 'rebuy' });
     expect(checkSettings(null).ok).toBe(false);
   });

@@ -53,8 +53,9 @@ const players = (): RoomPlayerInfo[] =>
     stack: 30000,
     status: 'active',
     connected: true,
-    timeBankLeftSec: 60,
-    rebuyRequested: false,
+    timeChipsLeft: 4,
+    rebuyRequested: 0,
+    autoRebuy: 1,
     rebuys: seat,
   }));
 
@@ -87,27 +88,39 @@ function roomHand() {
 
 /** Join as Ricky (p0, the host) and show a hand in progress. */
 async function inRoom(server: ReturnType<typeof fakeServer>) {
+  await openRoom(server);
+  const hand = roomHand();
+  server.push({ t: 'view', handId: 'room-hand-1', view: playerView(hand, 0) });
+  await screen.findByTestId('room-code');
+}
+
+const roomMsg = (
+  list: RoomPlayerInfo[],
+  room: Partial<Extract<ServerMsg, { t: 'room' }>['room']> = {},
+): ServerMsg => ({
+  t: 'room',
+  room: {
+    code: CODE,
+    status: 'running',
+    settings: DEFAULT_ROOM_SETTINGS,
+    hasPassword: false,
+    hostPlayerId: 'p0',
+    nextBlinds: null,
+    maxRebuy: 1,
+    ...room,
+  },
+  players: list,
+  requests: [],
+});
+
+/** Join as Ricky (p0, the host), before any hand. */
+async function openRoom(server: ReturnType<typeof fakeServer>) {
   renderWithApp(<App />, `/rooms/${CODE}`);
   await screen.findByRole('heading', { name: 'Private rooms' });
   act(() => useRoom.getState().resume(CODE));
   await act(() => Promise.resolve());
   server.push({ t: 'joined', playerId: 'p0', code: CODE });
-  server.push({
-    t: 'room',
-    room: {
-      code: CODE,
-      status: 'running',
-      settings: DEFAULT_ROOM_SETTINGS,
-      hasPassword: false,
-      hostPlayerId: 'p0',
-      nextBlinds: null,
-    },
-    players: players(),
-    requests: [],
-  });
-  const hand = roomHand();
-  server.push({ t: 'view', handId: 'room-hand-1', view: playerView(hand, 0) });
-  await screen.findByTestId('room-code');
+  server.push(roomMsg(players()));
 }
 
 /** The same hand with both players all-in before the flop. */
@@ -160,7 +173,7 @@ describe('Rooms screens', () => {
       ['Starting stack (chips)', '0'],
       ['Big blind (chips)', '100'],
       ['Action timer (seconds)', '5'],
-      ['Time bank (seconds)', '9999'],
+      ['Time chips per player', '11'],
       ['Close after this many idle minutes', '0'],
       ['Keep room hands for (days after the room closes)', '10'],
     ];
@@ -186,6 +199,7 @@ describe('Rooms screens', () => {
         hasPassword: false,
         hostPlayerId: 'p0',
         nextBlinds: null,
+        maxRebuy: 1,
       },
       players: players().slice(0, 1),
       requests: [],
@@ -292,6 +306,76 @@ describe('Rooms screens', () => {
       'Amy160,00030,000-30,000-100.0',
     ]);
     expect(screen.getByText(/nothing is owed/)).toBeTruthy();
+  });
+
+  it('out of chips: pick how many starting stacks, up to the chip leader, then ask the host', async () => {
+    const server = fakeServer();
+    await inRoom(server);
+    expect(screen.queryByTestId('rebuy')).toBeNull();
+    const [me, amy] = players() as [RoomPlayerInfo, RoomPlayerInfo];
+    const bust = { ...me, stack: 0 };
+    const guest = { hostPlayerId: 'p1', maxRebuy: 3 };
+    server.push(roomMsg([bust, { ...amy, stack: 95_000 }], guest));
+    const box = within(screen.getByTestId('rebuy'));
+    const more = box.getByRole<HTMLButtonElement>('button', { name: 'One more' });
+    expect(box.getByRole<HTMLButtonElement>('button', { name: 'One fewer' }).disabled).toBe(true);
+    fireEvent.click(more);
+    fireEvent.click(more);
+    expect(more.disabled).toBe(true);
+    // The chip leader loses a pot while the picker is open: the amount comes down too.
+    server.push(roomMsg([bust, { ...amy, stack: 65_000 }], { ...guest, maxRebuy: 2 }));
+    fireEvent.click(box.getByRole('button', { name: 'Rebuy 60,000' }));
+    expect(server.sent.at(-1)).toEqual({ t: 'rebuy', buyIns: 2 });
+    server.push(roomMsg([{ ...bust, rebuyRequested: 2 }, amy], { ...guest, maxRebuy: 2 }));
+    expect(screen.getByTestId('rebuy-asked').textContent).toContain('60,000');
+    expect(screen.queryByTestId('rebuy')).toBeNull();
+  });
+
+  it('the host sees how many chips a rebuy request is for', async () => {
+    const server = fakeServer();
+    await inRoom(server);
+    const [me, amy] = players() as [RoomPlayerInfo, RoomPlayerInfo];
+    server.push(roomMsg([me, { ...amy, stack: 0, rebuyRequested: 2 }]));
+    fireEvent.click(screen.getByRole('button', { name: 'Approve rebuy for Amy: 60,000' }));
+    expect(server.sent.at(-1)).toMatchObject({ t: 'host', cmd: 'approveRebuy', target: 'p1' });
+  });
+
+  it('automatic rebuys: the size of the next one can be set while still holding chips', async () => {
+    const server = fakeServer();
+    await inRoom(server);
+    const auto = { settings: { ...DEFAULT_ROOM_SETTINGS, rebuy: 'auto' as const } };
+    server.push(roomMsg(players(), auto));
+    const box = within(screen.getByTestId('auto-rebuy'));
+    fireEvent.click(box.getByRole('button', { name: 'One more' }));
+    expect(server.sent.at(-1)).toEqual({ t: 'rebuy', buyIns: 2 });
+  });
+
+  it('time chips: on my turn one tap spends one, and the longer time is shown', async () => {
+    const server = fakeServer();
+    await inRoom(server);
+    const handId = 'room-hand-1';
+    const deadline = Date.now() + 20_000;
+    expect(screen.getByTestId('room-players').textContent).toContain('Time chips: 4');
+    // Another player's turn: no button.
+    server.push({ t: 'timer', seat: 1, deadline, chips: 0 });
+    server.push({ t: 'view', handId, view: { ...playerView(roomHand(), 1), legal: null } });
+    expect(screen.queryByRole('button', { name: /^Time chip/ })).toBeNull();
+    server.push({ t: 'view', handId, view: playerView(roomHand(), 0) });
+    server.push({ t: 'timer', seat: 0, deadline, chips: 0 });
+    const use = () => screen.getByRole<HTMLButtonElement>('button', { name: /^Time chip: \+30 s/ });
+    fireEvent.click(use());
+    fireEvent.click(use()); // a double tap spends one
+    expect(server.sent.filter((m) => m.t === 'timeChip')).toEqual([{ t: 'timeChip', handId }]);
+    const [me, amy] = players() as [RoomPlayerInfo, RoomPlayerInfo];
+    server.push({ t: 'timer', seat: 0, deadline: deadline + 30_000, chips: 1 });
+    server.push(roomMsg([{ ...me, timeChipsLeft: 3 }, amy]));
+    expect(screen.getByTestId('room-timer').textContent).toMatch(
+      /^You: (49|50|51) s \(time chip used/,
+    );
+    expect(use().disabled).toBe(false);
+    expect(use().textContent).toContain('3 left');
+    server.push(roomMsg([{ ...me, timeChipsLeft: 0 }, amy]));
+    expect(screen.queryByRole('button', { name: /^Time chip/ })).toBeNull();
   });
 
   it('all-in: both players pick how many times to run it, then every board and its winner is shown', async () => {

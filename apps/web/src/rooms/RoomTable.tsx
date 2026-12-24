@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { EMOJI } from '@pokermate/protocol';
+import { EMOJI, TIME_CHIP_SEC } from '@pokermate/protocol';
 import type { AmountDisplay } from '../game/setup';
 import { chip, quiet, section } from '../settings/ui';
 import { ActionBar } from '../table/ActionBar';
@@ -9,8 +9,10 @@ import { HandLog } from '../table/HandLog';
 import { TableView } from '../table/TableView';
 import { HostPanel } from './HostPanel';
 import { Ledger } from './Ledger';
+import { RebuyPicker } from './RebuyPicker';
 import { RunChoice } from './RunChoice';
 import { PanelTabs } from '../table/PanelTabs';
+import { useCompact } from '../table/useCompact';
 import { copyText } from '../lib/copyText';
 import { useRoom } from './store';
 
@@ -42,7 +44,10 @@ export function RoomTable() {
   const send = useRoom((s) => s.send);
   const act = useRoom((s) => s.act);
   const leave = useRoom((s) => s.leave);
+  const compact = useCompact();
   const [copied, setCopied] = useState(false);
+  /** The deadline a time chip was last used on. */
+  const [chipAt, setChipAt] = useState<number | null>(null);
   const [display, setDisplay] = useState<AmountDisplay>(() =>
     localStorage.getItem(DISPLAY_KEY) === 'bb' ? 'bb' : 'chips',
   );
@@ -83,6 +88,20 @@ export function RoomTable() {
       const chipsIn = (p.rebuys + 1) * room.settings.startingStack;
       return { ...p, chipsIn, net: p.stack - chipsIn };
     });
+  const timeChip = myTurn && timer && mine && mine.timeChipsLeft > 0 && (
+    <button
+      type="button"
+      className={quiet}
+      // Off until the longer time arrives, so a double tap spends one chip.
+      disabled={chipAt === timer.deadline}
+      onClick={() => {
+        setChipAt(timer.deadline);
+        send({ t: 'timeChip', handId: handId! });
+      }}
+    >
+      {t('rooms.table.useTimeChip', { s: TIME_CHIP_SEC, n: mine.timeChipsLeft })}
+    </button>
+  );
   const logHand = view && {
     ...view,
     players: view.players.map((p) => ({ seat: p.seat, hole: p.holeCards ?? [] })),
@@ -139,16 +158,19 @@ export function RoomTable() {
               )}
 
               {timer && view?.status === 'betting' && (
-                <p
-                  role="timer"
-                  data-testid="room-timer"
-                  className={`text-center font-semibold phone:mt-9 ${secondsLeft <= 5 ? 'text-red-700' : 'text-ink'}`}
-                >
-                  {t(timer.bank ? 'rooms.table.timeBank' : 'rooms.table.timeLeft', {
-                    name: timerName,
-                    s: secondsLeft,
-                  })}
-                </p>
+                <div className="mt-3 flex flex-wrap items-center justify-center gap-3 phone:mt-9">
+                  <p
+                    role="timer"
+                    data-testid="room-timer"
+                    className={`text-center font-semibold ${secondsLeft <= 5 ? 'text-red-700' : 'text-ink'}`}
+                  >
+                    {t(timer.chips > 0 ? 'rooms.table.timeChipOn' : 'rooms.table.timeLeft', {
+                      name: timerName,
+                      s: secondsLeft,
+                    })}
+                  </p>
+                  {!compact && timeChip}
+                </div>
               )}
 
               {runs && view?.status === 'choosing' && room.status === 'running' && (
@@ -166,6 +188,18 @@ export function RoomTable() {
                   className="mt-4 flex justify-end phone:fixed phone:inset-x-0 phone:bottom-[calc(3.6rem+env(safe-area-inset-bottom))] phone:z-20 phone:mt-0 phone:block phone:bg-panel/95 phone:p-2 phone:shadow-[0_-4px_12px_rgb(0_0_0/0.08)] phone:backdrop-blur short:bottom-2 short:left-auto short:right-2 short:w-72 short:rounded-2xl"
                   data-testid="action-area"
                 >
+                  {/* On a phone the table's own timer can be under these fixed buttons. */}
+                  {compact && timeChip && (
+                    <div className="mb-2 flex items-center justify-between gap-2 text-sm">
+                      <span
+                        aria-hidden="true"
+                        className={`font-semibold ${secondsLeft <= 5 ? 'text-red-700' : 'text-ink'}`}
+                      >
+                        {t('rooms.runs.timeLeft', { s: secondsLeft })}
+                      </span>
+                      {timeChip}
+                    </div>
+                  )}
                   <ActionBar
                     key={`${view.actions.length}`}
                     view={view}
@@ -195,6 +229,15 @@ export function RoomTable() {
                 </section>
               )}
 
+              {mine && mySeat !== null && room.status !== 'ended' && (
+                <RebuyPicker
+                  room={room}
+                  mine={mine}
+                  bigBlind={room.settings.bigBlind}
+                  onRebuy={(buyIns) => send({ t: 'rebuy', buyIns })}
+                />
+              )}
+
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 {mine && mySeat !== null && mine.status !== 'sittingOut' && (
                   <button type="button" className={quiet} onClick={() => send({ t: 'sitOut' })}>
@@ -204,16 +247,6 @@ export function RoomTable() {
                 {mine && mySeat !== null && mine.status === 'sittingOut' && mine.stack > 0 && (
                   <button type="button" className={quiet} onClick={() => send({ t: 'back' })}>
                     {t('rooms.table.back')}
-                  </button>
-                )}
-                {mine && mySeat !== null && mine.stack <= 0 && room.settings.rebuy !== 'off' && (
-                  <button
-                    type="button"
-                    className={quiet}
-                    disabled={mine.rebuyRequested}
-                    onClick={() => send({ t: 'rebuy' })}
-                  >
-                    {mine.rebuyRequested ? t('rooms.table.rebuyAsked') : t('rooms.table.rebuy')}
                   </button>
                 )}
                 <button type="button" className={quiet} onClick={leave}>
@@ -281,6 +314,11 @@ export function RoomTable() {
                             )}
                             {!p.connected && (
                               <span className="text-red-700">{t('rooms.table.away')}</span>
+                            )}
+                            {p.seat !== null && room.settings.timeChips > 0 && (
+                              <span className="text-muted">
+                                {t('rooms.table.timeChipsLeft', { n: p.timeChipsLeft })}
+                              </span>
                             )}
                           </li>
                         ))}

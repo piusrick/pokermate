@@ -10,7 +10,8 @@ export interface RoomSettings {
   bigBlind: number;
   startingStack: number;
   actionTimerSec: number;
-  timeBankSec: number;
+  /** Time chips each player gets for the whole game (0: none). */
+  timeChips: number;
   rebuy: RebuyRule;
   joinRule: RoomJoinRule;
   idleCloseMin: number;
@@ -21,13 +22,17 @@ export const DEFAULT_ROOM_SETTINGS: RoomSettings = defaults.defaults as RoomSett
 export const ROOM_LIMITS = defaults.limits;
 /** Seconds all-in players have to agree how many times to run the board. */
 export const RUN_CHOICE_SEC = defaults.runChoiceSec;
+/** Seconds one time chip adds to the player's turn. */
+export const TIME_CHIP_SEC = defaults.timeChipSec;
+/** Most buy-ins a player may ask for at once; the chip leader's stack usually sets a lower limit. */
+export const MAX_REBUY = defaults.maxRebuy;
 
 export type SettingsProblem =
   | 'tableSize'
   | 'blinds'
   | 'startingStack'
   | 'actionTimerSec'
-  | 'timeBankSec'
+  | 'timeChips'
   | 'rebuy'
   | 'joinRule'
   | 'idleCloseMin'
@@ -50,7 +55,7 @@ export function checkSettings(
   if (!int(s.startingStack, [lo * s.bigBlind, hi * s.bigBlind]))
     return { ok: false, problem: 'startingStack' };
   if (!int(s.actionTimerSec, L.actionTimerSec)) return { ok: false, problem: 'actionTimerSec' };
-  if (!int(s.timeBankSec, L.timeBankSec)) return { ok: false, problem: 'timeBankSec' };
+  if (!int(s.timeChips, L.timeChips)) return { ok: false, problem: 'timeChips' };
   if (!['off', 'hostApproval', 'auto'].includes(s.rebuy)) return { ok: false, problem: 'rebuy' };
   if (!['waitForBigBlind', 'postBigBlind'].includes(s.joinRule))
     return { ok: false, problem: 'joinRule' };
@@ -62,7 +67,7 @@ export function checkSettings(
     bigBlind: s.bigBlind,
     startingStack: s.startingStack,
     actionTimerSec: s.actionTimerSec,
-    timeBankSec: s.timeBankSec,
+    timeChips: s.timeChips,
     rebuy: s.rebuy,
     joinRule: s.joinRule,
     idleCloseMin: s.idleCloseMin,

@@ -3,7 +3,7 @@ import { cleanNickname } from '@pokermate/shared';
 import { MAX_RUNS, type PlayerView } from '@pokermate/engine';
 import { isRoomCode, normaliseCode } from './codes';
 import { isEmojiCode } from './emoji';
-import type { RoomSettings } from './settings';
+import { MAX_REBUY, type RoomSettings } from './settings';
 
 /** Largest message a browser may send, in bytes. */
 export const MAX_MESSAGE_BYTES = 4096;
@@ -41,7 +41,13 @@ export type ClientMsg =
   | { t: 'sit'; seat: number }
   | { t: 'sitOut' }
   | { t: 'back' }
-  | { t: 'rebuy' }
+  /**
+   * Out of chips: how many starting stacks to buy. With automatic rebuys and chips left, how many
+   * to get next time.
+   */
+  | { t: 'rebuy'; buyIns: number }
+  /** Spend one time chip on my turn. */
+  | { t: 'timeChip'; handId: string }
   | { t: 'act'; handId: string; action: Action }
   /** All-in with cards to come: how many times I want to run it (1 to 3). */
   | { t: 'runs'; handId: string; runs: number }
@@ -66,6 +72,8 @@ export interface RoomInfo {
   hostPlayerId: string;
   /** Blinds that apply from the next hand, after a change by the host. */
   nextBlinds: { smallBlind: Chips; bigBlind: Chips } | null;
+  /** Most starting stacks a rebuy may be now: never more chips than the chip leader, at least one. */
+  maxRebuy: number;
 }
 
 export interface RoomPlayerInfo {
@@ -75,9 +83,12 @@ export interface RoomPlayerInfo {
   stack: Chips;
   status: 'active' | 'sittingOut' | 'waitingForBigBlind';
   connected: boolean;
-  timeBankLeftSec: number;
-  rebuyRequested: boolean;
-  /** Rebuys so far (play-money chips; no buy-in amounts are sent). */
+  timeChipsLeft: number;
+  /** Starting stacks asked for and waiting for the host (0: none). */
+  rebuyRequested: number;
+  /** Starting stacks to get at the next automatic rebuy. */
+  autoRebuy: number;
+  /** Starting stacks bought after the first one. */
   rebuys: number;
 }
 
@@ -115,6 +126,7 @@ export type ErrorCode =
   | 'oldHand'
   | 'illegalAction'
   | 'rebuyOff'
+  | 'rebuyTooBig'
   | 'notNow'
   | 'unknownKey';
 
@@ -126,7 +138,8 @@ export type ServerMsg =
   | { t: 'closed' }
   | { t: 'room'; room: RoomInfo; players: RoomPlayerInfo[]; requests: JoinRequestInfo[] }
   | { t: 'view'; handId: string; view: PlayerView }
-  | { t: 'timer'; seat: number; deadline: number; bank: boolean }
+  /** Whose turn it is, until when, and how many time chips they have used on this turn. */
+  | { t: 'timer'; seat: number; deadline: number; chips: number }
   /** All-in players are choosing how many times to run it; picks so far, by seat. */
   | { t: 'runs'; handId: string; deadline: number; picks: Record<number, number> }
   | { t: 'hand'; history: HandHistory }
@@ -204,10 +217,15 @@ export function parseClientMsg(text: string): ClientMsg | { error: 'badMessage' 
       return isInt(v.seat) ? { t: 'sit', seat: v.seat } : bad;
     case 'sitOut':
     case 'back':
-    case 'rebuy':
     case 'history':
     case 'leave':
       return { t: v.t };
+    case 'rebuy': {
+      const buyIns = v.buyIns ?? 1;
+      return isInt(buyIns) && buyIns >= 1 && buyIns <= MAX_REBUY ? { t: 'rebuy', buyIns } : bad;
+    }
+    case 'timeChip':
+      return isId(v.handId) ? { t: 'timeChip', handId: v.handId } : bad;
     case 'act': {
       const action = parseAction(v.action);
       return action && isId(v.handId) ? { t: 'act', handId: v.handId, action } : bad;

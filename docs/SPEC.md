@@ -183,13 +183,14 @@ The coach gives reference advice during training. It is rule-based, runs inside 
 
 Friends play each other at a shared table with play-money chips only. A room code is the only way in.
 
-- **Must:** a host creates a room and sets table size (2 to 10), blinds, starting stack, action timer (default 30 seconds), rebuy rule, and how long room hands are kept (30 days by default, up to 90).
+- **Must:** a host creates a room and sets table size (2 to 10), blinds, starting stack, action timer (default 30 seconds), time chips per player (default 4), rebuy rule, and how long room hands are kept (30 days by default, up to 90).
 - **Must:** the server generates a random 6-character room code (letters and digits, skipping look-alikes such as 0/O and 1/I) and a share link.
 - **Must:** friends request to join with the code and a nickname; no email or sign-up. **Should:** an optional room password as a second check.
 - **Must:** every join request needs the host’s approval. The host sees the nickname and approves or declines; until then the requester sees only a waiting screen, never the table.
 - **Must:** host controls: start, pause, resume and end the game; remove a player; approve rebuys; change blinds between hands.
 - **Must:** choose a seat, sit out and come back. A player joining mid-game waits for the big blind, or posts one to play at once (host setting).
-- **Must:** action timer with a time bank. On timeout the player checks if possible, otherwise folds; two timeouts in a row sit the player out.
+- **Must:** a player who runs out of chips may rebuy one or more starting stacks at once, but never for more chips than the chip leader has. One starting stack is always allowed.
+- **Must:** action timer with time chips. Each player has 4 for the whole game (host setting); using one on your own turn adds 30 seconds. On timeout the player checks if possible, otherwise folds; two timeouts in a row sit the player out.
 - **Must:** when players are all-in with board cards still to come, everyone still in the hand picks how many times to run it: once, twice or three times (15 seconds). Picks are open and can be changed. The same pick from everyone is dealt at once; when time is up the lowest number counts, and no pick means once. Each board decides an equal part of every pot, odd chips going to the earlier boards. Hole cards stay hidden until the boards are dealt.
 - **Must:** after a dropped connection, the player returns to the same seat with the same cards, without asking for approval again.
 - **Must:** the server deals and runs every hand. Each browser receives only its own hole cards until showdown.
@@ -530,18 +531,19 @@ interface DrillAttempt { id: string; drill: 'preflop'|'outs'|'potOdds'|'equity'|
 
 // Private rooms (server side)
 interface RoomSettings { tableSize: number; smallBlind: Chips; bigBlind: Chips; startingStack: Chips;
-  actionTimerSec: number; timeBankSec: number; rebuy: 'off'|'hostApproval'|'auto';
+  actionTimerSec: number; timeChips: number; rebuy: 'off'|'hostApproval'|'auto';
   idleCloseMin: number; historyDays: number; } // every join needs host approval; historyDays 30 by default, max 90
 interface Room { id: string; code: string; hostPlayerId: string; settings: RoomSettings;
   status: 'waiting'|'running'|'paused'|'closed'; createdAt: string; lastActiveAt: string; }
 interface RoomPlayer { playerId: string; nickname: string; seat: number | null; stack: Chips;
-  status: 'active'|'sittingOut'|'disconnected'; timeBankLeftSec: number; }
+  status: 'active'|'sittingOut'|'disconnected'; timeChipsLeft: number; rebuyRequested: number; }
 
 // Messages (packages/protocol)
 type ClientMsg =
   | { t: 'join'; code: string; nickname: string; password?: string }
   | { t: 'sit'; seat: number } | { t: 'sitOut' } | { t: 'back' }
   | { t: 'act'; handId: string; action: Action }
+  | { t: 'rebuy'; buyIns: number } | { t: 'timeChip'; handId: string }
   | { t: 'runs'; handId: string; runs: 1|2|3 }   // all-in: how many times to run it
   | { t: 'host'; cmd: 'start'|'pause'|'resume'|'end'|'remove'|'approveJoin'|'approveRebuy'|'setBlinds'; target?: string; value?: number }
   | { t: 'emoji'; code: string };
