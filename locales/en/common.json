@@ -38,7 +38,9 @@
     "mistakes_one": "{{count}} drill mistake to review",
     "mistakes_other": "{{count}} drill mistakes to review",
     "oddsMistakes_one": "{{count}} odds mistake to review",
-    "oddsMistakes_other": "{{count}} odds mistakes to review"
+    "oddsMistakes_other": "{{count}} odds mistakes to review",
+    "postflopMistakes_one": "{{count}} postflop mistake to review",
+    "postflopMistakes_other": "{{count}} postflop mistakes to review"
   },
   "setup": {
     "title": "Play against bots",
@@ -577,6 +579,48 @@
       "title": "Preflop trainer",
       "body": "You're dealt a hand for a spot. Pick fold, call or raise and see the range chart."
     },
+    "postflop": {
+      "title": "Postflop trainer",
+      "body": "You're dealt a flop, turn or river decision. Pick your play, then see what the coach would do and why.",
+      "note": "Answers follow the coach's rules and its read of each player's style, not a solver. Reference only.",
+      "source": "Spots from",
+      "sources": {
+        "dealt": "Fresh deals",
+        "own": "My own hands",
+        "set": "Set spots"
+      },
+      "sourceHints": {
+        "dealt": "New hands against a random mix of players.",
+        "own": "Decisions from your bot games where you chose differently from the coach.",
+        "set": "A fixed collection of textbook spots, each with a written explanation."
+      },
+      "badFile": "The set spots file could not be read: {{error}}",
+      "topic": "Topic",
+      "topics": {
+        "all": "All topics",
+        "facingBet": "Facing a bet",
+        "value": "Ahead, no bet yet",
+        "draws": "Draws",
+        "bluffs": "Weak hand, no bet yet",
+        "cbet": "You raised before the flop"
+      },
+      "street": "Street",
+      "allStreets": "All streets",
+      "where": "{{street}}: you're in the {{pos}}",
+      "pot": "Pot",
+      "toCall": "To call",
+      "yourStack": "Your stack",
+      "against": "Still in the hand",
+      "opponent": "{{pos}} ({{style}}), {{stack}} behind",
+      "inaccurate": "≈ Inaccurate: right idea, but the size is off",
+      "close": "Close spot: this is just as good: {{action}}",
+      "played": "At the table you chose: {{action}}",
+      "coachDiffers": "The coach's own rules would play this differently. The set answer counts here.",
+      "dealing": "Dealing a spot…",
+      "failed": "The spots could not be dealt. Change the settings or try again.",
+      "noOwn": "No hands to practise yet. Play some hands against the bots first; decisions where you differ from the coach will appear here.",
+      "stop": "Finish"
+    },
     "pack": "Range pack",
     "starterNote": "Starter ranges for practice, not solver output. Edit them in the range editor.",
     "spots": "Spots",
@@ -684,7 +728,8 @@
       "openEquity": "Open calculator",
       "spot": "Spot analyser",
       "spotBody": "Enter your cards, the board and the action so far, and see what the coach would do and why.",
-      "openSpot": "Analyse a spot"
+      "openSpot": "Analyse a spot",
+      "openPostflop": "Open postflop trainer"
     }
   },
   "odds": {

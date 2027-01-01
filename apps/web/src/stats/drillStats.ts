@@ -1,7 +1,15 @@
 import type { DrillAttempt } from '../db/database';
 import { localDay } from '../history/filters';
 
-export const DRILL_KINDS = ['preflop', 'outs', 'potOdds', 'equity', 'rule24', 'combos'] as const;
+export const DRILL_KINDS = [
+  'preflop',
+  'postflop',
+  'outs',
+  'potOdds',
+  'equity',
+  'rule24',
+  'combos',
+] as const;
 export type DrillKind = (typeof DRILL_KINDS)[number];
 
 export interface AccuracyRow {

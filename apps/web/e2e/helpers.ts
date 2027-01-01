@@ -101,6 +101,7 @@ export const SCREENS = [
   '/rooms',
   '/drills',
   '/drills/preflop',
+  '/drills/postflop',
   '/drills/odds',
   '/drills/ranges',
   '/equity',

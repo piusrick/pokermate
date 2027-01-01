@@ -11,7 +11,7 @@ export function Home() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [canResume, setCanResume] = useState(false);
-  const [mistakes, setMistakes] = useState({ preflop: 0, odds: 0 });
+  const [mistakes, setMistakes] = useState({ preflop: 0, postflop: 0, odds: 0 });
 
   useEffect(() => {
     let live = true;
@@ -90,6 +90,15 @@ export function Home() {
               className="text-sm font-medium text-accent-strong underline"
             >
               {t('home.mistakes', { count: mistakes.preflop })}
+            </Link>
+          )}
+          {mistakes.postflop > 0 && (
+            <Link
+              to="/drills/postflop?mode=mistakes"
+              data-testid="home-postflop-mistakes"
+              className="text-sm font-medium text-accent-strong underline"
+            >
+              {t('home.postflopMistakes', { count: mistakes.postflop })}
             </Link>
           )}
           {mistakes.odds > 0 && (

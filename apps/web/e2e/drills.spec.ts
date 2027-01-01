@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
-import { startFastGame, waitForHero } from './helpers';
+import { cutOff, seriousIssues, startFastGame, waitForHero } from './helpers';
 
 /** Every stored drill answer, read from IndexedDB in the page. */
 async function attempts(page: Page) {
@@ -153,3 +153,37 @@ test('odds drills: answer one of each type', async ({ page, pageErrors }) => {
   await expect(page.getByTestId('drill-card-odds')).toContainText('5');
   expect(pageErrors).toEqual([]);
 });
+
+for (const device of ['computer', 'phone'] as const)
+  test(`Quick 20 postflop from start to score, on a ${device}`, async ({ page, pageErrors }) => {
+    test.setTimeout(120_000);
+    if (device === 'phone') await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/drills');
+    await page.getByRole('link', { name: 'Open postflop trainer' }).click();
+    await page.getByRole('button', { name: 'Start' }).click();
+    for (let i = 0; i < 20; i++) {
+      await expect(page.getByText(`Question ${i + 1} of 20`)).toBeVisible();
+      await expect(page.getByTestId('coach-advice')).toHaveCount(0);
+      const buttons = page.getByRole('group', { name: 'Your action' }).getByRole('button');
+      if (i === 0) {
+        expect(await cutOff(page)).toEqual([]);
+        expect(await seriousIssues(page)).toEqual([]);
+      }
+      await (i % 2 ? buttons.last() : buttons.first()).click();
+      await expect(page.getByTestId('drill-feedback')).toBeVisible();
+      await expect(page.getByTestId('coach-reason')).toBeVisible();
+      if (i === 0) {
+        expect(await cutOff(page)).toEqual([]);
+        expect(await seriousIssues(page)).toEqual([]);
+      }
+      await page.getByRole('button', { name: /^(Next|See results)/ }).click();
+    }
+    await expect(page.getByTestId('drill-result')).toBeVisible();
+    const stored = await attempts(page);
+    expect(stored).toHaveLength(20);
+    const right = stored.filter((a) => a.correct === true).length;
+    await expect(page.getByTestId('drill-accuracy')).toHaveText(
+      `${Math.round((right / 20) * 1000) / 10}%`,
+    );
+    expect(pageErrors).toEqual([]);
+  });

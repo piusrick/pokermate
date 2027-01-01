@@ -1,7 +1,9 @@
 import Dexie, { type Table } from 'dexie';
 import { positionOf } from '@pokermate/stats';
 import type { Form } from '@pokermate/bots';
+import type { PostflopSpot, PostflopStreet, PostflopTopic } from '@pokermate/coach';
 import type { HandState, TableState } from '@pokermate/engine';
+import type { Action } from '@pokermate/shared';
 import type { PlaySetup } from '../game/setup';
 import type { StoredHand } from '../game/summary';
 import type { ChartAction, RangePack, ReviewItem } from '@pokermate/trainer';
@@ -64,8 +66,11 @@ export interface DrillAttempt {
   drill: 'preflop' | 'outs' | 'potOdds' | 'equity' | 'rule24' | 'combos' | 'postflop';
   /** Which question: for the preflop trainer, "chartId|handClass". */
   promptRef: string;
-  /** The action chosen (preflop) or the number entered (odds drills); null when time ran out. */
-  answer: ChartAction | number | null;
+  /**
+   * The action chosen (preflop), the number entered (odds drills) or the action and its street
+   * total, e.g. "bet:900" (postflop); null when time ran out.
+   */
+  answer: ChartAction | number | `${Action['type']}:${number}` | null;
   correct: boolean | 'inaccurate';
   /** The same as `correct` as text, because IndexedDB cannot index true/false. */
   result: 'right' | 'wrong' | 'inaccurate';
@@ -77,6 +82,10 @@ export interface DrillAttempt {
   packId?: string;
   chartId?: string;
   heroPos?: string;
+  /** Postflop trainer: the street, what the spot was about and where it came from. */
+  street?: PostflopStreet;
+  topics?: PostflopTopic[];
+  source?: PostflopSpot['source'];
   /** The coach mode during the answer, and whether the hint was shown first. */
   coachMode?: string;
   hinted?: boolean;
