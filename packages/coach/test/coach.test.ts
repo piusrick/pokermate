@@ -195,6 +195,9 @@ describe('virtual coach', () => {
     expect(outsAndDraws(['9s', '8s'], ['Jc', '7d', '2h', 'Kc', '4s']).outs).toBe(0);
     // A pair on the board is not an out: it gives everyone the same pair.
     expect(outsAndDraws(['Ah', 'Kd'], ['Qc', '7s', '2c']).outs).toBe(6);
+    // Pairing the board is no help to a pocket pair (only the last two nines) or to top pair.
+    expect(outsAndDraws(['9d', '9c'], ['Ah', 'Qs', '6d', '3c']).outs).toBe(2);
+    expect(outsAndDraws(['Ah', 'Qd'], ['Qs', '8c', '3d']).outs).toBe(5);
     const view = viewAfter(BB, [r(750), f, f, f, f, c(450), k, b(600)], { [BB]: 'AhKh' }, 'Qh7h2c');
     const facts = advise({ view, styles: styles('tag'), pack, rng: rng() })!.why.facts!;
     expect(facts).toMatchObject({

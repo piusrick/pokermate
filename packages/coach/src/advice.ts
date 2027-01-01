@@ -324,9 +324,15 @@ export function ruleMatches(
   return true;
 }
 
-function postflopAdvice(ctx: CoachContext, data: CoachData): Advice {
+interface PostflopSetup {
+  reads: OpponentRead[];
+  facts: PostflopFacts;
+  preflopAggressor: boolean;
+}
+
+/** Everything the postflop rules look at, worked out once per decision. */
+function postflopSetup(ctx: CoachContext, data: CoachData): PostflopSetup {
   const { view } = ctx;
-  const legal = view.legal!;
   const reads = readsFor(ctx, data);
   const facts = postflopFacts(view, reads, data.postflop.trials, ctx.rng);
   facts.foldChance = foldChance(
@@ -335,8 +341,15 @@ function postflopAdvice(ctx: CoachContext, data: CoachData): Advice {
     (style) => styleRead(data, style).foldToBet,
     data.postflop.foldModel,
   );
-  const line = preflopLine(view);
-  const preflopAggressor = line.raises.at(-1)?.seat === view.seat;
+  const preflopAggressor = preflopLine(view).raises.at(-1)?.seat === view.seat;
+  return { reads, facts, preflopAggressor };
+}
+
+/** The first rule that fits, turned into a suggestion. */
+function applyRules(ctx: CoachContext, data: CoachData, setup: PostflopSetup): Advice {
+  const { view } = ctx;
+  const legal = view.legal!;
+  const { reads, facts, preflopAggressor } = setup;
   const rule =
     data.postflop.rules.find((r) => ruleMatches(r, facts, { preflopAggressor })) ??
     ({ id: 'checkBehind', when: {}, do: 'check' } satisfies PostflopRule);
@@ -379,5 +392,40 @@ export function advise(ctx: CoachContext): Advice | null {
   const { view } = ctx;
   if (view.status !== 'betting' || view.toAct !== view.seat || !view.legal) return null;
   const data = ctx.data ?? DEFAULT_DATA;
-  return view.board.length === 0 ? preflopAdvice(ctx, data) : postflopAdvice(ctx, data);
+  return view.board.length === 0
+    ? preflopAdvice(ctx, data)
+    : applyRules(ctx, data, postflopSetup(ctx, data));
+}
+
+export interface PostflopPlays {
+  /** The coach's suggestion at its best estimate of your equity. */
+  advice: Advice;
+  /**
+   * Every play the coach would suggest if your equity were up to `band` higher or lower, the
+   * suggestion first. More than one means the spot is close and any of them is fine.
+   */
+  accepted: Advice[];
+  preflopAggressor: boolean;
+}
+
+/** The coach's postflop suggestion and, in a close spot, the other plays that are just as good. */
+export function postflopPlays(ctx: CoachContext, band: number): PostflopPlays | null {
+  const { view } = ctx;
+  if (view.status !== 'betting' || view.toAct !== view.seat || !view.legal || !view.board.length)
+    return null;
+  const data = ctx.data ?? DEFAULT_DATA;
+  const setup = postflopSetup(ctx, data);
+  const at = (shift: number) =>
+    applyRules(ctx, data, {
+      ...setup,
+      facts: { ...setup.facts, equity: Math.min(1, Math.max(0, setup.facts.equity + shift)) },
+    });
+  const accepted = [at(0)];
+  // Every rule line inside the band changes the answer somewhere between its ends.
+  const STEPS = 6;
+  for (let i = -STEPS; i <= STEPS; i++) {
+    const a = at((band * i) / STEPS);
+    if (!accepted.some((x) => x.action === a.action && x.amount === a.amount)) accepted.push(a);
+  }
+  return { advice: accepted[0]!, accepted, preflopAggressor: setup.preflopAggressor };
 }

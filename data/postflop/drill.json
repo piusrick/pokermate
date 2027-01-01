@@ -1,0 +1,12 @@
+{
+  "note": "Postflop trainer settings. 'band': a spot is close, and every play inside it is right, when the coach's answer would change with your equity this much higher or lower. 'sizeTolerance': a bet or raise this far from the coach's size (as a share of it) still counts as right. 'trials': samples used for grading. 'bluffMaxEquity': the Bluffs topic covers hands with at most this equity and no bet to face. 'stacksBb': starting stacks a fresh deal picks from.",
+  "band": 0.03,
+  "sizeTolerance": 0.25,
+  "trials": 6000,
+  "bluffMaxEquity": 0.35,
+  "tableSize": 6,
+  "smallBlind": 150,
+  "bigBlind": 300,
+  "stacksBb": [50, 100, 100, 100, 150],
+  "maxHands": 3000
+}
