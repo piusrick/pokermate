@@ -1,4 +1,4 @@
-import type { Action, Card, Position } from '@pokermate/shared';
+import type { Action, Card, PlayKind, Position } from '@pokermate/shared';
 import {
   applyAction,
   arrangeDeck,
@@ -151,7 +151,7 @@ const streetTotal = (a: Action): number =>
   a.type === 'bet' ? a.amount : a.type === 'raise' || a.type === 'allIn' ? a.to : 0;
 
 /** Fold, check, call, or bet/raise. An all-in that does not raise the bet is a call. */
-function kindOf(a: Action, currentBet: number): 'fold' | 'check' | 'call' | 'raise' {
+export function kindOf(a: Action, currentBet: number): PlayKind {
   if (a.type === 'fold' || a.type === 'check' || a.type === 'call') return a.type;
   return streetTotal(a) <= currentBet ? 'call' : 'raise';
 }

@@ -18,6 +18,7 @@ describe('leak finder', () => {
     const bad = (patch: object) => validateTargets({ ...targetsJson, ...patch });
     expect(bad({ schemaVersion: 2 })).toEqual({ ok: false, error: 'schemaVersion must be 1' });
     expect(bad({ minHands: 0 })).toMatchObject({ ok: false });
+    expect(bad({ minChances: 0 })).toMatchObject({ ok: false });
     expect(bad({ targets: [{ stat: 'luck', position: 'all', min: 1, max: 2 }] })).toEqual({
       ok: false,
       error: 'Target 1: unknown stat "luck"',
@@ -43,6 +44,7 @@ describe('leak finder', () => {
   const file: TargetsFile = {
     schemaVersion: 1,
     minHands: 5,
+    minChances: 1,
     targets: [
       { stat: 'vpip', position: 'UTG', min: 12, max: 16 },
       { stat: 'pfr', position: 'UTG', min: 100, max: 100 },
@@ -53,7 +55,13 @@ describe('leak finder', () => {
 
   it('a stat outside its target range is flagged with the position, value and range', () => {
     const checks = findLeaks(report(opens(6)), file);
-    expect(checks[0]).toEqual({ target: file.targets[0], hands: 6, value: 100, status: 'high' });
+    expect(checks[0]).toEqual({
+      target: file.targets[0],
+      hands: 6,
+      chances: 6,
+      value: 100,
+      status: 'high',
+    });
     expect(checks[1]!.status).toBe('ok');
   });
 
@@ -63,6 +71,28 @@ describe('leak finder', () => {
     // No hands at all at the button, and no chance to 3-bet yet.
     expect(checks[2]).toMatchObject({ hands: 0, value: null, status: 'tooFew' });
     expect(findLeaks(report(opens(6)), file)[3]).toMatchObject({ value: null, status: 'tooFew' });
+  });
+});
+
+describe('target checks and real chances', () => {
+  it('target checks need 20 chances, not just 50 hands', () => {
+    // 60 hands where UTG opens; in `n` of them the big blind 3-bets and UTG folds.
+    const hands = (n: number): PlayerHand[] =>
+      Array.from({ length: 60 }, (_, i) => ({
+        seat: UTG,
+        history: play(i < n ? [r(750), f, f, f, f, r(2400), f] : [r(750), f, f, f, f, f]),
+      }));
+    const file = {
+      ...(targetsJson as unknown as TargetsFile),
+      targets: [{ stat: 'foldToThreeBet' as const, position: 'all' as const, min: 40, max: 65 }],
+    };
+    expect(findLeaks(report(hands(3)), file)[0]).toMatchObject({
+      hands: 60,
+      chances: 3,
+      value: 100,
+      status: 'tooFew',
+    });
+    expect(findLeaks(report(hands(20)), file)[0]).toMatchObject({ chances: 20, status: 'high' });
   });
 });
 

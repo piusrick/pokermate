@@ -1,5 +1,5 @@
 import type { Position } from '@pokermate/shared';
-import { statLine, type StatLine, type StatsReport } from './totals';
+import { statLine, type StatLine, type StatsReport, type Totals } from './totals';
 
 /** The stats a target can be set for (percentages in StatLine). */
 export const TARGET_STATS = [
@@ -43,6 +43,8 @@ export interface TargetsFile {
   note?: string;
   /** No flag for a position with fewer hands than this. */
   minHands: number;
+  /** No flag for a stat with fewer chances than this. */
+  minChances: number;
   targets: Target[];
 }
 
@@ -55,6 +57,8 @@ export function validateTargets(
   if (f.schemaVersion !== 1) return { ok: false, error: 'schemaVersion must be 1' };
   if (typeof f.minHands !== 'number' || !Number.isInteger(f.minHands) || f.minHands < 1)
     return { ok: false, error: 'minHands must be a whole number of at least 1' };
+  if (typeof f.minChances !== 'number' || !Number.isInteger(f.minChances) || f.minChances < 1)
+    return { ok: false, error: 'minChances must be a whole number of at least 1' };
   if (!Array.isArray(f.targets)) return { ok: false, error: 'targets must be a list' };
   const seen = new Set<string>();
   for (const [i, t] of f.targets.entries()) {
@@ -78,11 +82,27 @@ export function validateTargets(
 export interface LeakCheck {
   target: Target;
   hands: number;
+  /** How often the player could have done it. */
+  chances: number;
   /** Null when there was no chance to do it yet. */
   value: number | null;
-  /** low / high: outside the target; ok: inside; tooFew: under minHands (sample shown instead). */
+  /** low / high: outside the target; ok: inside; tooFew: under minHands or minChances (sample shown instead). */
   status: 'low' | 'high' | 'ok' | 'tooFew';
 }
+
+/** What each stat is a share of. */
+const CHANCES: Record<TargetStat, keyof Totals> = {
+  vpip: 'hands',
+  pfr: 'hands',
+  threeBet: 'threeBetChances',
+  foldToThreeBet: 'foldToThreeBetChances',
+  steal: 'stealChances',
+  cbet: 'cbetChances',
+  foldToCbet: 'foldToCbetChances',
+  checkRaise: 'checkRaiseChances',
+  wentToShowdown: 'sawFlop',
+  wonAtShowdown: 'wentToShowdown',
+};
 
 /** Compare a stats report with the targets, position by position. */
 export function findLeaks(r: StatsReport, file: TargetsFile): LeakCheck[] {
@@ -90,12 +110,13 @@ export function findLeaks(r: StatsReport, file: TargetsFile): LeakCheck[] {
     const totals = target.position === 'all' ? r.all : r.byPosition[target.position];
     const line: StatLine | null = totals ? statLine(totals) : null;
     const hands = line?.hands ?? 0;
+    const chances = totals ? totals[CHANCES[target.stat]] : 0;
     const value = line ? line[target.stat] : null;
     let status: LeakCheck['status'];
-    if (hands < file.minHands || value === null) status = 'tooFew';
+    if (hands < file.minHands || chances < file.minChances || value === null) status = 'tooFew';
     else if (value < target.min) status = 'low';
     else if (value > target.max) status = 'high';
     else status = 'ok';
-    return { target, hands, value, status };
+    return { target, hands, chances, value, status };
   });
 }
