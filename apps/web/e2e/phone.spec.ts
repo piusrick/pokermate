@@ -294,3 +294,16 @@ test.describe('cards by tapping', () => {
     );
   });
 });
+
+test.describe('narrow sideways phone', () => {
+  // Smaller phones held sideways are narrower than the width where computers get the side menu.
+  test.use({ viewport: { width: 750, height: 342 }, ...touch });
+
+  test('the screen sits beside the menu, not under it', async ({ page }) => {
+    await page.goto('/play');
+    await ready(page);
+    const main = (await page.locator('main').boundingBox())!;
+    expect(main.y).toBe(0);
+    expect(main.x).toBeGreaterThan(0);
+  });
+});

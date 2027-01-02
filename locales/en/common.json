@@ -732,6 +732,29 @@
       "openPostflop": "Open postflop trainer"
     }
   },
+  "preflopTable": {
+    "title": "Preflop table",
+    "body": "Look up which hands to play from each seat before the flop.",
+    "open": "Open preflop table",
+    "button": "Open the preflop table",
+    "situation": "What happened before you?",
+    "situations": {
+      "open": "Nobody has raised",
+      "vsOpen": "Someone raised",
+      "vs3bet": "You raised, then got re-raised"
+    },
+    "seat": "Your seat",
+    "opener": "Who raised",
+    "hand": "Your hand",
+    "pick": "Tap a hand in the table to see how to play it.",
+    "plays": "{{action}} {{pct}}%",
+    "help": "s = same suit, o = different suits. Pairs run down the middle.",
+    "pack": "From “{{name}}”, the same tables the coach uses. Made for 6 players with 100bb each, and for practice only. The coach can differ at the table, because it also looks at player styles and big raises.",
+    "edit": "Change these tables",
+    "noTable": "These tables do not cover this spot, such as after a limp or several raises. The coach still gives advice for it. You can look up another situation here.",
+    "nearest": "You are in {{real}}. The closest seat in these tables is {{near}}.",
+    "empty": "This range pack has no tables."
+  },
   "odds": {
     "title": "Odds and equity drills",
     "pick": "Drill",
@@ -1160,7 +1183,7 @@
     },
     "blocked": {
       "title": "Not available during a private room",
-      "body": "The Equity calculator and Spot analyser are closed while you are in a private room, so every player has the same help: none. They open again when you leave the room or the game ends.",
+      "body": "The Equity calculator, Spot analyser and Preflop table are closed while you are in a private room, so every player has the same help: none. They open again when you leave the room or the game ends.",
       "back": "Back to the room"
     },
     "stale": {

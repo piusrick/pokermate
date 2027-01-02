@@ -31,7 +31,7 @@ export function EquityPopup() {
 }
 
 /** The button at the top right of the screen. */
-export function CornerEquityButton() {
+function CornerEquityButton() {
   return (
     <div className="flex justify-end px-4 pt-3 phone:px-2 phone:pt-2 short:absolute short:top-0 short:right-0 short:z-20">
       <EquityButton className="shadow-sm" />

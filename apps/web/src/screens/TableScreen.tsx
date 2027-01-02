@@ -13,8 +13,9 @@ import { HandLog } from '../table/HandLog';
 import { useBotRemark, useDealerLine } from '../table/chatter';
 import { useHandLines } from '../table/handLines';
 import { TableView } from '../table/TableView';
-import { CornerEquityButton, EquityButton } from '../app/EquityPopup';
+import { EquityButton } from '../app/EquityPopup';
 import { useCompact } from '../table/useCompact';
+import { PreflopTableButton } from '../table/PreflopTableButton';
 import { PanelTabs } from '../table/PanelTabs';
 import { useKeyboardShortcuts } from '../table/useKeyboardShortcuts';
 import { useRangePacks } from '../drills/packs';
@@ -105,7 +106,12 @@ function PlayingTable({
 
   return (
     <>
-      {compact && <CornerEquityButton />}
+      {compact && (
+        <div className="flex justify-end gap-2 px-2 pt-2 short:absolute short:top-0 short:right-0 short:z-20">
+          <PreflopTableButton hand={hand} className="shadow-sm" />
+          <EquityButton className="shadow-sm" />
+        </div>
+      )}
       <div className="flex flex-col gap-4 p-4 xl:flex-row phone:gap-3 phone:p-2 phone:pb-32 short:pb-2">
         <div className="flex min-w-0 flex-1 flex-col gap-4 phone:gap-2 short:flex-row short:items-start">
           {handMeta.isReplay && (
@@ -203,7 +209,12 @@ function PlayingTable({
           </div>
         </div>
         <PanelTabs
-          top={<EquityButton className="w-full" />}
+          top={
+            <>
+              <EquityButton className="w-full" />
+              <PreflopTableButton hand={hand} className="w-full" />
+            </>
+          }
           className="xl:w-80"
           panels={[
             {
