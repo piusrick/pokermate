@@ -18,6 +18,7 @@ import { toPlayerHands } from '../stats/hands';
 import { WinningsChart } from '../stats/WinningsChart';
 import { DrillAccuracy } from '../stats/DrillAccuracy';
 import { LeakFinder } from '../stats/LeakFinder';
+import { MyLeaks } from '../stats/MyLeaks';
 
 const POSITION_ORDER: Position[] = [
   'UTG',
@@ -104,6 +105,7 @@ export function Stats() {
   return (
     <div className="mx-auto max-w-5xl p-4 sm:p-6">
       <h1 className="text-2xl font-bold text-ink">{t('stats.title')}</h1>
+      <MyLeaks hands={data.hands} />
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <div role="group" aria-label={t('stats.scope')} className="flex gap-2">

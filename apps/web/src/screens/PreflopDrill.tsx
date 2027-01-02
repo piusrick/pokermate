@@ -27,11 +27,11 @@ import {
   reviewQuestion,
   saveAnswer,
   SPOT_GROUPS,
-  spotText,
   type Question,
   type SpotGroup,
 } from '../drills/preflop';
 import { RangeGrid } from '../drills/RangeGrid';
+import { useSpotText } from '../drills/useSpotText';
 import { Card } from '../table/Card';
 import { useKeyboardShortcuts } from '../table/useKeyboardShortcuts';
 
@@ -51,33 +51,23 @@ const chip = (on: boolean) =>
     on ? 'bg-accent text-white ring-accent' : 'bg-panel text-ink ring-line hover:bg-accent-soft'
   }`;
 
-function useSpotText() {
-  const { t } = useTranslation();
-  return (q: Question) => {
-    const s = spotText(q.chart);
-    return t(s.key, {
-      ...s.values,
-      pos: t(`positions.${s.values.pos}`),
-      opener: s.values.opener ? t(`positions.${s.values.opener}`) : '',
-    });
-  };
-}
-
 function Setup({
   packs,
   due,
   initialMode,
+  initialGroup,
   onStart,
 }: {
   packs: RangePack[];
   due: number;
   initialMode: DrillMode;
+  initialGroup: SpotGroup;
   onStart: (s: Settings) => void;
 }) {
   const { t } = useTranslation();
   const [s, setS] = useState<Settings>({
     packId: packs[0]!.id,
-    group: 'all',
+    group: initialGroup,
     mode: initialMode,
     seconds: 10,
     borderline: 1,
@@ -240,6 +230,7 @@ export function PreflopDrill() {
   const initialMode = (MODES as string[]).includes(params.get('mode') ?? '')
     ? (params.get('mode') as DrillMode)
     : 'quick20';
+  const initialGroup = SPOT_GROUPS.find((g) => g === params.get('group')) ?? 'all';
   const spot = useSpotText();
   const loadCoach = useCoachSettings((s) => s.load);
   const coachMode = useCoachSettings((s) => s.mode);
@@ -382,7 +373,13 @@ export function PreflopDrill() {
         {settings && !question ? (
           <p className="text-muted">{t('drills.noQuestions')}</p>
         ) : (
-          <Setup packs={packs} due={due.length} initialMode={initialMode} onStart={start} />
+          <Setup
+            packs={packs}
+            due={due.length}
+            initialMode={initialMode}
+            initialGroup={initialGroup}
+            onStart={start}
+          />
         )}
       </div>
     );
@@ -479,7 +476,7 @@ export function PreflopDrill() {
         <div className="space-y-4">
           <div className="rounded-2xl bg-panel/90 p-5 ring-1 ring-line">
             <p className="text-lg font-semibold text-ink" data-testid="drill-spot">
-              {spot(question)}
+              {spot(question.chart)}
             </p>
             <div
               className="mt-3 flex gap-2"

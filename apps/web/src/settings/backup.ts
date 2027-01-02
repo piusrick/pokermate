@@ -100,12 +100,16 @@ export function checkBackup(text: string): BackupCheck {
   return { ok: true, backup: b as Backup };
 }
 
+/** Rebuilt from the hands when needed, so it is cleared with them but never written to a backup. */
+const CACHE_TABLE = 'handReviews';
+
 /** Replace everything on this device with a checked backup, in one transaction. */
 export async function importBackup(backup: Backup, d: PokerMateDB = db()): Promise<void> {
   await d.transaction(
     'rw',
-    BACKUP_TABLES.map((t) => d.table(t)),
+    [...BACKUP_TABLES, CACHE_TABLE].map((t) => d.table(t)),
     async () => {
+      await d.table(CACHE_TABLE).clear();
       for (const t of BACKUP_TABLES) {
         await d.table(t).clear();
         await d.table(t).bulkPut(backup.tables[t]);
@@ -126,8 +130,9 @@ export async function resetAllData(typed: string, d: PokerMateDB = db()): Promis
   if (!resetConfirmed(typed)) return false;
   await d.transaction(
     'rw',
-    BACKUP_TABLES.map((t) => d.table(t)),
+    [...BACKUP_TABLES, CACHE_TABLE].map((t) => d.table(t)),
     async () => {
+      await d.table(CACHE_TABLE).clear();
       for (const t of BACKUP_TABLES) await d.table(t).clear();
     },
   );

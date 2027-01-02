@@ -3,12 +3,14 @@ import { positionOf } from '@pokermate/stats';
 import type { Form } from '@pokermate/bots';
 import type { PostflopSpot, PostflopStreet, PostflopTopic } from '@pokermate/coach';
 import type { HandState, TableState } from '@pokermate/engine';
-import type { Action } from '@pokermate/shared';
+import type { Action, ReviewedDecision } from '@pokermate/shared';
 import type { PlaySetup } from '../game/setup';
 import type { StoredHand } from '../game/summary';
 import type { ChartAction, RangePack, ReviewItem } from '@pokermate/trainer';
 
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
+
+export type CoachModeName = 'off' | 'onRequest' | 'always' | 'review';
 
 export interface SessionRecord {
   schemaVersion: number;
@@ -33,6 +35,8 @@ export interface HandMeta {
   practiceKind?: 'replay' | 'playFromHere';
   /** The coach's suggestion at each hero decision, by action seq (see coach/advice.ts encodeAdvice). */
   coachAdvice?: Record<number, string>;
+  /** The coach mode at each hero decision, by action seq (added with My leaks). */
+  coachModes?: Record<number, CoachModeName>;
 }
 
 /** The game in progress, saved after every action so a refresh resumes the same hand. */
@@ -53,7 +57,7 @@ export interface SettingsRecord {
   schemaVersion: number;
   language: string;
   /** Virtual coach mode (M4); "always" when not set. */
-  coachMode?: 'off' | 'onRequest' | 'always' | 'review';
+  coachMode?: CoachModeName;
   /** Range pack the coach and the equity drill use (M4); the starter pack when not set. */
   coachPackId?: string;
   /** Settings screen choices (M5, database version 4); see settings/store.ts. */
@@ -96,6 +100,15 @@ export interface RangePackRecord extends RangePack {
   updatedAt: string;
 }
 
+/** A stored hand's decisions compared with the coach. Only a cache: it can always be rebuilt. */
+export interface HandReview {
+  /** The hand's id. */
+  id: string;
+  /** The ranges and rules it was judged by; a hand is judged again when they change. */
+  basis: string;
+  decisions: ReviewedDecision[];
+}
+
 export class PokerMateDB extends Dexie {
   sessions!: Table<SessionRecord, string>;
   hands!: Table<StoredHand, string>;
@@ -104,6 +117,7 @@ export class PokerMateDB extends Dexie {
   ranges!: Table<RangePackRecord, string>;
   drillAttempts!: Table<DrillAttempt, string>;
   reviewQueue!: Table<ReviewItem, string>;
+  handReviews!: Table<HandReview, string>;
 
   constructor(name = 'pokermate') {
     super(name);
@@ -134,6 +148,8 @@ export class PokerMateDB extends Dexie {
     });
     // Version 4 (M5): settings gain `preferences` (no new index); hands and drills are untouched.
     this.version(4).stores({});
+    // Version 5 (My leaks): each hand's decisions against the coach, worked out once.
+    this.version(5).stores({ handReviews: 'id' });
   }
 }
 

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useNavigate, useParams } from 'react-router';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { replaySteps } from '@pokermate/engine';
 import { db } from '../db/database';
 import { useGame } from '../game/store';
@@ -15,6 +15,9 @@ export function Replayer() {
   const { t, i18n } = useTranslation();
   const lang = i18n.resolvedLanguage ?? 'en';
   const { id = '' } = useParams();
+  const [params] = useSearchParams();
+  // My leaks opens a hand at the decision it is about.
+  const startAt = Number(params.get('step')) || 0;
   const navigate = useNavigate();
   const [hand, setHand] = useState<StoredHand | null | 'missing'>(null);
   const [step, setStep] = useState(0);
@@ -32,12 +35,12 @@ export function Replayer() {
         if (!live) return;
         setHand(h ?? 'missing');
         setNotes(h?.notes ?? '');
-        setStep(0);
+        setStep(h ? Math.min(h.actions.length, Math.max(0, Math.floor(startAt))) : 0);
       });
     return () => {
       live = false;
     };
-  }, [id]);
+  }, [id, startAt]);
 
   const states = useMemo(() => (hand && hand !== 'missing' ? replaySteps(hand) : []), [hand]);
   const last = Math.max(0, states.length - 1);
