@@ -18,7 +18,7 @@ const NAV_ITEMS = [
 export function Layout() {
   const { t } = useTranslation();
   return (
-    <div className="flex min-h-screen flex-col bg-gradient-to-br from-surface via-accent-soft/40 to-mint font-sans text-ink md:flex-row">
+    <div className="flex min-h-screen flex-col bg-gradient-to-br from-surface via-accent-soft/40 to-mint font-sans text-ink md:flex-row short:flex-row">
       <nav
         aria-label={t('nav.label')}
         className="flex shrink-0 gap-1 overflow-x-auto border-b border-line bg-panel/80 p-2 md:w-52 md:flex-col md:border-r md:border-b-0 md:p-3 phone:fixed phone:inset-x-0 phone:bottom-0 phone:z-30 phone:gap-0 phone:border-t phone:border-b-0 phone:bg-panel/95 phone:p-1 phone:pb-[max(0.25rem,env(safe-area-inset-bottom))] phone:backdrop-blur short:sticky short:top-0 short:h-dvh short:w-16 short:flex-col short:border-t-0 short:border-r short:pb-1 short:pl-[max(0.25rem,env(safe-area-inset-left))]"
