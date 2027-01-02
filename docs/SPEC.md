@@ -150,7 +150,8 @@ The pot-odds answer is the call amount divided by the final pot if hero calls:
 - **Must:** per session and lifetime, split by position: hands, net bb, bb/100, VPIP, PFR, 3-bet %, fold to 3-bet %, flop c-bet %, fold to flop c-bet %, went to showdown %, won at showdown %, aggression factor.
 - **Must:** drill accuracy by drill type, position and spot.
 - **Must:** charts: cumulative bb won over hands; drill accuracy over time.
-- **Should:** leak finder: compare each stat with a target range from an editable config file and flag gaps (e.g. “UTG VPIP 24%, target 12% to 16%”). Starter targets are placeholders for the owner to set.
+- **Should:** leak finder: compare each stat with a target range from an editable config file and flag gaps (e.g. “UTG VPIP 24%, target 12% to 16%”). Starter targets are placeholders for the owner to set. A stat is only flagged after 20 real chances.
+- **Added (owner’s decision, 01/01/2027):** My leaks: the player’s own repeated mistakes, found by comparing each stored bot-game decision with the coach. It shows how often, an estimated cost for calls and folds, the worst hands, a trend and a matching drill. Close spots, room hands and practice hands are left out.
 - **Should:** all-in adjusted results (luck-adjusted bb won).
 
 ### F8 Equity calculator
