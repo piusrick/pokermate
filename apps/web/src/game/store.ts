@@ -51,6 +51,7 @@ import {
 import type { StoredHand } from './summary';
 import { addCounts, EMPTY_COUNTS, handCounts, positionOf, type StatCounts } from '@pokermate/stats';
 import { encodeAdvice, heroAdvice } from '../coach/advice';
+import { useCoachSettings } from '../coach/settings';
 import { newId } from '../lib/newId';
 
 export { HERO_SEAT };
@@ -163,6 +164,7 @@ export const useGame = create<GameState>()((set, get) => {
       heroPosition: positionOf(history, HERO_SEAT),
       ...(meta.isReplay ? { practiceKind: meta.practiceKind ?? 'replay' } : {}),
       ...(meta.coachAdvice ? { coachAdvice: meta.coachAdvice } : {}),
+      ...(meta.coachModes ? { coachModes: meta.coachModes } : {}),
     };
   }
 
@@ -415,7 +417,11 @@ export const useGame = create<GameState>()((set, get) => {
       const seq = r.state.actions.at(-1)?.seq;
       const meta =
         advice && handMeta && seq !== undefined
-          ? { ...handMeta, coachAdvice: { ...handMeta.coachAdvice, [seq]: encodeAdvice(advice) } }
+          ? {
+              ...handMeta,
+              coachAdvice: { ...handMeta.coachAdvice, [seq]: encodeAdvice(advice) },
+              coachModes: { ...handMeta.coachModes, [seq]: useCoachSettings.getState().mode },
+            }
           : handMeta;
       set({ hand: r.state, handMeta: meta, error: null });
       if (r.state.status === 'complete') await finishHand();

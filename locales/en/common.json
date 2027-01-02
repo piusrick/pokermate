@@ -465,7 +465,103 @@
       "low": "Below target",
       "ok": "On target",
       "tooFew": "{{hands}} of {{min}} hands needed",
-      "badFile": "The targets file could not be read: {{error}}"
+      "badFile": "The targets file could not be read: {{error}}",
+      "tooFewChances": "{{chances}} of {{min}} chances needed"
+    },
+    "myLeaks": {
+      "title": "My leaks",
+      "intro": "Mistakes you repeat, found by comparing each of your decisions with the coach. Winning or losing the hand makes no difference.",
+      "checking": "Checking your hands: {{n}} of {{total}}",
+      "failed": "Your hands could not be checked. Open this page again to try once more.",
+      "badFile": "The leak types file could not be read: {{error}}",
+      "summary": "{{hands}} hands, {{decisions}} decisions judged, {{mistakes}} mistakes.",
+      "count": "{{mistakes}} of {{chances}} times.",
+      "countCost": "{{mistakes}} of {{chances}} times, about {{cost}} lost.",
+      "bb": "{{n}}bb",
+      "nameCount": "{{name}} {{n}}",
+      "street": "Street",
+      "trend": "Last {{n}} hands",
+      "better": "Improving: {{before}}% before, {{now}}% now",
+      "worse": "Getting worse: {{before}}% before, {{now}}% now",
+      "same": "About the same: {{before}}% before, {{now}}% now",
+      "noTrend": "Not enough hands to compare yet",
+      "worst": "Look at these hands first:",
+      "hand": "Hand {{n}}",
+      "handCost": "Hand {{n}} ({{cost}})",
+      "practise": "Practise this",
+      "none": "No repeated mistakes found so far. Keep playing and check again.",
+      "waitingTitle": "Too early to say",
+      "needed_one": "(needs {{count}} more chance)",
+      "needed_other": "(needs {{count}} more chances)",
+      "drillTitle": "From your drills",
+      "drillWrong": "({{wrong}} of {{answered}} wrong)",
+      "coachShown": "The coach shows its answer before you act, so your leaks look smaller than they are. For a true test, let it review you afterwards.",
+      "shownCount": "{{shown}} of {{total}} recorded decisions were made with the answer showing.",
+      "switch": "Use Review after my action",
+      "switched": "Done. The coach now waits until you have acted.",
+      "note": "Reference only: a leak is a repeated difference from the coach's rules, not proof of a mistake. Close spots are not counted. Costs are estimates from your winning chance and the pot odds, for calls and folds only.",
+      "types": {
+        "looseOpen": {
+          "title": "You play hands the chart folds when nobody has raised",
+          "tip": "Fold more weak hands before the flop, above all from early seats."
+        },
+        "missedOpen": {
+          "title": "You fold or limp hands the chart raises",
+          "tip": "When nobody has raised, come in with a raise or not at all."
+        },
+        "looseCallPreflop": {
+          "title": "You play on against a raise with hands worth folding",
+          "tip": "A raise means strength. Ask whether your hand beats what they raise with."
+        },
+        "overfoldPreflop": {
+          "title": "You fold to a raise with hands good enough to call",
+          "tip": "Check the price: from the big blind you are often getting good odds."
+        },
+        "missedThreeBet": {
+          "title": "You don't re-raise hands strong enough for it",
+          "tip": "Build the pot with your best hands instead of only calling."
+        },
+        "looseVsReraise": {
+          "title": "You play on against a re-raise with hands worth folding",
+          "tip": "A re-raise is usually a very strong hand. Letting yours go is often right."
+        },
+        "overfoldVsReraise": {
+          "title": "You fold to a re-raise with hands strong enough to play",
+          "tip": "Your best hands should carry on against a re-raise."
+        },
+        "looseCallEarly": {
+          "title": "You play on against flop and turn bets without the odds",
+          "tip": "Compare your winning chance with the price before you call."
+        },
+        "looseCallRiver": {
+          "title": "You call river bets without the odds",
+          "tip": "No cards are left to come, so ask which worse hands would bet here."
+        },
+        "overfoldPostflop": {
+          "title": "You fold to bets when calling is worth it",
+          "tip": "You don't need to be ahead every time, only often enough for the price."
+        },
+        "missedRaise": {
+          "title": "You don't raise a bet with your strongest hands",
+          "tip": "Raise when well ahead, so worse hands pay more."
+        },
+        "missedValue": {
+          "title": "You check when you should bet for value",
+          "tip": "When you are probably ahead, bet so worse hands can call."
+        },
+        "missedCbet": {
+          "title": "You check the flop after raising when a small bet is better",
+          "tip": "You showed strength before the flop. A small bet often ends the hand."
+        },
+        "missedBluff": {
+          "title": "You miss good chances to bluff",
+          "tip": "Look for players who fold often and have shown weakness, or a strong draw."
+        },
+        "badBet": {
+          "title": "You bet when checking is better",
+          "tip": "Ask whether worse hands will call or better hands will fold. If neither, check."
+        }
+      }
     }
   },
   "coach": {

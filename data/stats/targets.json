@@ -1,7 +1,8 @@
 {
   "schemaVersion": 1,
-  "note": "PLACEHOLDER targets for the leak finder, to be set by the owner. Percentages; min and max are inclusive. A position is only checked once it has at least minHands hands.",
+  "note": "PLACEHOLDER targets for the leak finder, to be set by the owner. Percentages; min and max are inclusive. A position is only checked once it has at least minHands hands, and a stat once there were at least minChances chances to do it.",
   "minHands": 50,
+  "minChances": 20,
   "targets": [
     { "stat": "vpip", "position": "all", "min": 18, "max": 28 },
     { "stat": "pfr", "position": "all", "min": 14, "max": 22 },

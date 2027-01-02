@@ -74,3 +74,38 @@ export function drillReport(attempts: readonly DrillAttempt[]): DrillReport {
     byDay: [...days.keys()].sort().map((d) => row(d, days.get(d)!)),
   };
 }
+
+export interface WeakSpot extends AccuracyRow {
+  drill: 'preflop' | 'postflop';
+  wrong: number;
+}
+
+/** A chart or topic needs this many answers, and this many wrong, before it is listed. */
+const WEAK_MIN_ANSWERS = 10;
+const WEAK_MIN_WRONG = 3;
+/** Only the latest answers count, so a spot leaves the list once it is learnt. */
+const WEAK_WINDOW = 50;
+
+/** The preflop charts and postflop topics missed most, worst first. Attempts are oldest first. */
+export function weakSpots(attempts: readonly DrillAttempt[], top = 3): WeakSpot[] {
+  const lists = new Map<string, { drill: WeakSpot['drill']; key: string; list: DrillAttempt[] }>();
+  const add = (drill: WeakSpot['drill'], key: string, a: DrillAttempt) => {
+    const id = `${drill}|${key}`;
+    const e = lists.get(id) ?? { drill, key, list: [] };
+    e.list.push(a);
+    lists.set(id, e);
+  };
+  for (const a of attempts) {
+    if (a.drill === 'preflop' && a.chartId) add('preflop', a.chartId, a);
+    if (a.drill === 'postflop') for (const topic of a.topics ?? []) add('postflop', topic, a);
+  }
+  return [...lists.values()]
+    .map(({ drill, key, list }) => {
+      const recent = list.slice(-WEAK_WINDOW);
+      const wrong = recent.filter((a) => a.result === 'wrong').length;
+      return { ...row(key, recent), drill, wrong };
+    })
+    .filter((r) => r.answered >= WEAK_MIN_ANSWERS && r.wrong >= WEAK_MIN_WRONG)
+    .sort((a, b) => b.wrong / b.answered - a.wrong / a.answered || b.wrong - a.wrong)
+    .slice(0, top);
+}

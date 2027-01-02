@@ -1,7 +1,9 @@
+import type { ReviewedHand } from '@pokermate/stats';
+import { reviewAll, runReviewJob, type ReviewJob } from '../stats/review';
 import { describe, expect, it } from 'vitest';
 import Dexie from 'dexie';
-import { PokerMateDB } from './database';
-import { freshGame } from '../test-utils';
+import { PokerMateDB, setDatabase } from './database';
+import { freshGame, playHands } from '../test-utils';
 import { useGame } from '../game/store';
 import { defaultSetup, HERO_SEAT } from '../game/setup';
 import { legalActions } from '@pokermate/engine';
@@ -157,9 +159,60 @@ describe('database', () => {
     expect(await v4.drillAttempts.toArray()).toEqual([attempt]);
     expect(await v4.reviewQueue.toArray()).toEqual([review]);
     expect(await v4.ranges.toArray()).toEqual([pack]);
-    expect(v4.verno).toBe(4);
+    expect(v4.verno).toBeGreaterThanOrEqual(4);
     // Settings saved before version 4 read as the defaults.
     expect(fromRecord(await v4.settings.get('settings'))).toEqual(DEFAULT_PREFERENCES);
     v4.close();
+  });
+
+  it('the database upgrade keeps every hand; old hands are analysed once', async () => {
+    freshGame();
+    const hands = await playHands(4);
+    const name = `upgrade5-${Math.random()}`;
+    const v4 = new Dexie(name);
+    v4.version(4).stores({
+      sessions: 'id, startedAt',
+      hands: 'id, sessionId, startedAt, flaggedKey, *tags, heroPosition',
+      settings: 'id',
+      current: 'id',
+      ranges: 'id',
+      drillAttempts: 'id, drill, at, result, runId',
+      reviewQueue: 'id, dueAt, drill',
+    });
+    // Hands from before My leaks have no coach mode.
+    const old = hands.map(({ coachModes: _m, ...h }) => (void _m, h));
+    await v4.table('hands').bulkPut(old);
+    v4.close();
+
+    const v5 = new PokerMateDB(name);
+    setDatabase(v5);
+    expect(await v5.hands.orderBy('startedAt').toArray()).toEqual(old);
+    expect(await v5.handReviews.count()).toBe(0);
+    const judged: string[] = [];
+    const runner = {
+      run: (job: ReviewJob) => {
+        judged.push(...job.hands.map((h) => h.id));
+        return Promise.resolve(runReviewJob(job));
+      },
+      stop: () => undefined,
+    };
+    const run = async (pack = STARTER_PACK) => {
+      let last: ReviewedHand[] = [];
+      await reviewAll(old, pack, runner, (done) => {
+        last = done;
+        return true;
+      });
+      return last;
+    };
+    const first = await run();
+    expect(first.map((h) => h.id)).toEqual(old.map((h) => h.id));
+    expect([...judged].sort()).toEqual(old.map((h) => h.id).sort());
+    // A second visit reads the saved results.
+    expect(await run()).toEqual(first);
+    expect(judged).toHaveLength(4);
+    // Edited ranges mean a new look at every hand.
+    await run({ ...STARTER_PACK, charts: STARTER_PACK.charts.slice(1) });
+    expect(judged).toHaveLength(8);
+    v5.close();
   });
 });

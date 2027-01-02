@@ -58,7 +58,9 @@ export function LeakFinder({ report }: { report: StatsReport }) {
                 }
               >
                 {r.status === 'tooFew'
-                  ? t('stats.leaks.tooFew', { hands: r.hands, min: file.minHands })
+                  ? r.hands < file.minHands
+                    ? t('stats.leaks.tooFew', { hands: r.hands, min: file.minHands })
+                    : t('stats.leaks.tooFewChances', { chances: r.chances, min: file.minChances })
                   : t(`stats.leaks.${r.status}`)}
               </span>
             </li>

@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "note": "Kinds of leak for My leaks (Stats). Each decision goes to the first type whose 'when' fits; decisions that fit none are not judged. 'facing': none, open (one raise), reraise, bet (after the flop). 'coach': the coach's own action. 'mistakes': what the player did instead; a play the coach also accepts is never a mistake. 'cost': show big blinds lost (calls and folds only). 'drill': where Practise this goes. A leak is shown after 'minChances' chances and 'minMistakes' mistakes, if at least the 'minRate' share of the chances went wrong. 'trendHands': hands in each half of the trend. Names and advice are in locales under stats.myLeaks.types. Starter values to tune.",
+  "minChances": 10,
+  "minMistakes": 3,
+  "minRate": 0.1,
+  "trendHands": 200,
+  "top": 3,
+  "worstHands": 5,
+  "types": [
+    {
+      "id": "looseOpen",
+      "when": { "streets": ["preflop"], "facing": ["none"], "coach": ["fold"] },
+      "mistakes": ["call", "raise"],
+      "cost": false,
+      "drill": "/drills/preflop?group=open"
+    },
+    {
+      "id": "missedOpen",
+      "when": { "streets": ["preflop"], "facing": ["none"], "coach": ["raise"] },
+      "mistakes": ["fold", "check", "call"],
+      "cost": false,
+      "drill": "/drills/preflop?group=open"
+    },
+    {
+      "id": "looseCallPreflop",
+      "when": { "streets": ["preflop"], "facing": ["open"], "coach": ["fold"] },
+      "mistakes": ["call", "raise"],
+      "cost": true,
+      "drill": "/drills/preflop?group=vsOpen"
+    },
+    {
+      "id": "overfoldPreflop",
+      "when": { "streets": ["preflop"], "facing": ["open"], "coach": ["call"] },
+      "mistakes": ["fold"],
+      "cost": true,
+      "drill": "/drills/preflop?group=vsOpen"
+    },
+    {
+      "id": "missedThreeBet",
+      "when": { "streets": ["preflop"], "facing": ["open"], "coach": ["raise"] },
+      "mistakes": ["fold", "call"],
+      "cost": false,
+      "drill": "/drills/preflop?group=vsOpen"
+    },
+    {
+      "id": "looseVsReraise",
+      "when": { "streets": ["preflop"], "facing": ["reraise"], "coach": ["fold"] },
+      "mistakes": ["call", "raise"],
+      "cost": true,
+      "drill": "/drills/preflop?group=vs3bet"
+    },
+    {
+      "id": "overfoldVsReraise",
+      "when": { "streets": ["preflop"], "facing": ["reraise"], "coach": ["call", "raise"] },
+      "mistakes": ["fold"],
+      "cost": true,
+      "drill": "/drills/preflop?group=vs3bet"
+    },
+    {
+      "id": "looseCallEarly",
+      "when": { "streets": ["flop", "turn"], "facing": ["bet"], "coach": ["fold"] },
+      "mistakes": ["call", "raise"],
+      "cost": true,
+      "drill": "/drills/postflop?topic=facingBet"
+    },
+    {
+      "id": "looseCallRiver",
+      "when": { "streets": ["river"], "facing": ["bet"], "coach": ["fold"] },
+      "mistakes": ["call", "raise"],
+      "cost": true,
+      "drill": "/drills/postflop?topic=facingBet&street=river"
+    },
+    {
+      "id": "overfoldPostflop",
+      "when": { "streets": ["flop", "turn", "river"], "facing": ["bet"], "coach": ["call"] },
+      "mistakes": ["fold"],
+      "cost": true,
+      "drill": "/drills/postflop?topic=facingBet"
+    },
+    {
+      "id": "missedRaise",
+      "when": { "streets": ["flop", "turn", "river"], "facing": ["bet"], "coach": ["raise"] },
+      "mistakes": ["fold", "call"],
+      "cost": false,
+      "drill": "/drills/postflop?topic=facingBet"
+    },
+    {
+      "id": "missedValue",
+      "when": {
+        "streets": ["flop", "turn", "river"],
+        "facing": ["none"],
+        "coach": ["raise"],
+        "rules": ["valueBet"]
+      },
+      "mistakes": ["check"],
+      "cost": false,
+      "drill": "/drills/postflop?topic=value"
+    },
+    {
+      "id": "missedCbet",
+      "when": {
+        "streets": ["flop"],
+        "facing": ["none"],
+        "coach": ["raise"],
+        "rules": ["cbet"]
+      },
+      "mistakes": ["check"],
+      "cost": false,
+      "drill": "/drills/postflop?topic=cbet"
+    },
+    {
+      "id": "missedBluff",
+      "when": { "streets": ["flop", "turn", "river"], "facing": ["none"], "coach": ["raise"] },
+      "mistakes": ["check"],
+      "cost": false,
+      "drill": "/drills/postflop?topic=bluffs"
+    },
+    {
+      "id": "badBet",
+      "when": { "streets": ["flop", "turn", "river"], "facing": ["none"], "coach": ["check"] },
+      "mistakes": ["raise"],
+      "cost": false,
+      "drill": "/drills/postflop?topic=bluffs"
+    }
+  ]
+}

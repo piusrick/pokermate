@@ -1,4 +1,5 @@
 import type { HandHistory, Position } from '@pokermate/shared';
+import type { CoachModeName } from '../db/database';
 import { round1 } from '@pokermate/stats';
 
 export interface StoredHand extends HandHistory {
@@ -11,6 +12,8 @@ export interface StoredHand extends HandHistory {
   heroPosition: Position | null;
   /** How a practice hand was made: "Replay this deal" or "Play from here". */
   practiceKind?: 'replay' | 'playFromHere';
+  /** The coach mode at each hero decision, by action seq (hands from before My leaks have none). */
+  coachModes?: Record<number, CoachModeName>;
 }
 
 export interface SessionSummary {

@@ -465,7 +465,103 @@
       "low": "低於目標",
       "ok": "符合目標",
       "tooFew": "需要 {{min}} 手，目前 {{hands}} 手",
-      "badFile": "無法讀取目標檔案：{{error}}"
+      "badFile": "無法讀取目標檔案：{{error}}",
+      "tooFewChances": "需要 {{min}} 次機會，目前 {{chances}} 次"
+    },
+    "myLeaks": {
+      "title": "我的漏洞",
+      "intro": "把你的每個決定與教練比較，找出你反覆犯的錯誤。這手牌是贏是輸都沒有影響。",
+      "checking": "正在檢查你的牌局：{{n}} / {{total}}",
+      "failed": "無法檢查你的牌局。請重新開啟此頁面再試一次。",
+      "badFile": "無法讀取漏洞類型檔案：{{error}}",
+      "summary": "{{hands}} 手牌，評判了 {{decisions}} 個決定，{{mistakes}} 個錯誤。",
+      "count": "{{chances}} 次中有 {{mistakes}} 次。",
+      "countCost": "{{chances}} 次中有 {{mistakes}} 次，約損失 {{cost}}。",
+      "bb": "{{n}}bb",
+      "nameCount": "{{name}} {{n}}",
+      "street": "階段",
+      "trend": "最近 {{n}} 手",
+      "better": "正在進步：之前 {{before}}%，現在 {{now}}%",
+      "worse": "有所退步：之前 {{before}}%，現在 {{now}}%",
+      "same": "大致相同：之前 {{before}}%，現在 {{now}}%",
+      "noTrend": "手數還不夠，暫時無法比較",
+      "worst": "先看這幾手牌：",
+      "hand": "第 {{n}} 手",
+      "handCost": "第 {{n}} 手（{{cost}}）",
+      "practise": "練習這一項",
+      "none": "目前沒有發現反覆出現的錯誤。繼續打牌，之後再來看看。",
+      "waitingTitle": "現在下結論還太早",
+      "needed_one": "（還需要 {{count}} 次機會）",
+      "needed_other": "（還需要 {{count}} 次機會）",
+      "drillTitle": "來自你的訓練",
+      "drillWrong": "（{{answered}} 題中錯 {{wrong}} 題）",
+      "coachShown": "教練會在你行動前顯示答案，所以你的漏洞看起來比實際小。想要真實的檢驗，請讓教練在你行動後再講評。",
+      "shownCount": "有記錄的 {{total}} 個決定中，{{shown}} 個是在看得到答案時做出的。",
+      "switch": "改用「行動後講評」",
+      "switched": "已變更。教練現在會等你行動後再講評。",
+      "note": "僅供參考：漏洞是指你反覆與教練的規則不同，並不證明你打錯了。接近的局面不計算在內。損失是根據你的勝率和底池賠率估算的，只適用於跟注和棄牌。",
+      "types": {
+        "looseOpen": {
+          "title": "無人加注時，你玩了範圍表建議棄掉的牌",
+          "tip": "翻牌前多棄掉弱牌，尤其是在靠前的位置。"
+        },
+        "missedOpen": {
+          "title": "你棄掉或跛入了範圍表建議加注的牌",
+          "tip": "無人加注時，要麼加注入池，要麼棄牌。"
+        },
+        "looseCallPreflop": {
+          "title": "面對加注，你用該棄的牌繼續",
+          "tip": "加注代表實力。想想你的牌能否勝過對手加注的範圍。"
+        },
+        "overfoldPreflop": {
+          "title": "面對加注，你棄掉了足夠跟注的牌",
+          "tip": "看看價格：在大盲位，賠率往往很划算。"
+        },
+        "missedThreeBet": {
+          "title": "你沒有用足夠強的牌再加注",
+          "tip": "用最好的牌做大底池，不要只是跟注。"
+        },
+        "looseVsReraise": {
+          "title": "面對再加注，你用該棄的牌繼續",
+          "tip": "再加注通常是很強的牌。放棄手裡的牌往往是對的。"
+        },
+        "overfoldVsReraise": {
+          "title": "面對再加注，你棄掉了足夠強的牌",
+          "tip": "最強的那些牌面對再加注應該繼續。"
+        },
+        "looseCallEarly": {
+          "title": "在翻牌和轉牌，你沒有足夠賠率仍繼續",
+          "tip": "跟注前，先把勝率和價格比一比。"
+        },
+        "looseCallRiver": {
+          "title": "你沒有足夠賠率仍跟注河牌下注",
+          "tip": "後面不再發牌了，想想有哪些更差的牌會在這裡下注。"
+        },
+        "overfoldPostflop": {
+          "title": "跟注划算時，你卻對下注棄牌",
+          "tip": "不必每次都領先，只要按價格算贏得夠多就行。"
+        },
+        "missedRaise": {
+          "title": "拿到最強的牌時，你沒有對下注加注",
+          "tip": "大幅領先時就加注，讓更差的牌多付錢。"
+        },
+        "missedValue": {
+          "title": "該下注拿價值時，你卻過牌",
+          "tip": "很可能領先時就下注，讓更差的牌跟注。"
+        },
+        "missedCbet": {
+          "title": "你翻牌前加注過，翻牌卻過牌，而小注更好",
+          "tip": "你在翻牌前表現了實力，一個小注往往就能結束牌局。"
+        },
+        "missedBluff": {
+          "title": "你錯過了詐唬的好機會",
+          "tip": "留意經常棄牌又示弱的玩家，或者你有強聽牌的時候。"
+        },
+        "badBet": {
+          "title": "過牌更好時，你卻下注",
+          "tip": "想想更差的牌會不會跟注，更好的牌會不會棄牌。都不會就過牌。"
+        }
+      }
     }
   },
   "coach": {
