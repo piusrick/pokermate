@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { freqsFor, gridClasses, type ChartAction, type RangeChart } from '@pokermate/trainer';
 
@@ -24,16 +24,40 @@ function fill(freqs: Partial<Record<ChartAction, number>>): string {
   return stops.length ? `linear-gradient(to right, ${stops.join(', ')})` : ACTION_COLOURS.fold;
 }
 
+/** Arrow keys move the focus around the grid's buttons. */
+function moveFocus(e: KeyboardEvent<HTMLButtonElement>, hand: string) {
+  const step = {
+    ArrowLeft: [0, -1],
+    ArrowRight: [0, 1],
+    ArrowUp: [-1, 0],
+    ArrowDown: [1, 0],
+  }[e.key];
+  if (!step) return;
+  e.preventDefault();
+  const grid = gridClasses();
+  const r = grid.findIndex((x) => x.includes(hand));
+  const c = grid[r]!.indexOf(hand);
+  const next = grid[r + step[0]!]?.[c + step[1]!];
+  if (next)
+    e.currentTarget
+      .closest('table')
+      ?.querySelector<HTMLButtonElement>(`[data-hand="${next}"] button`)
+      ?.focus();
+}
+
 /** The 13 x 13 starting-hand grid of a chart, with one hand highlighted. */
 export function RangeGrid({
   chart,
   highlight,
   onPaint,
+  onPick,
 }: {
   chart: RangeChart;
-  highlight?: string;
+  highlight?: string | undefined;
   /** Editing: called for each cell clicked or dragged over. */
   onPaint?: (hand: string) => void;
+  /** Looking up: called for the cell clicked. */
+  onPick?: (hand: string) => void;
 }) {
   const { t } = useTranslation();
   const painting = useRef(false);
@@ -62,7 +86,7 @@ export function RangeGrid({
                   <td
                     key={hand}
                     title={`${hand}: ${describe(hand)}`}
-                    aria-label={onPaint ? undefined : `${hand}: ${describe(hand)}`}
+                    aria-label={onPaint || onPick ? undefined : `${hand}: ${describe(hand)}`}
                     data-hand={hand}
                     data-highlight={mine || undefined}
                     className={`h-6 rounded-sm text-center font-medium sm:h-7 ${
@@ -87,25 +111,21 @@ export function RangeGrid({
                             onPaint(hand);
                             return;
                           }
-                          // Arrow keys move around the grid.
-                          const step = {
-                            ArrowLeft: [0, -1],
-                            ArrowRight: [0, 1],
-                            ArrowUp: [-1, 0],
-                            ArrowDown: [1, 0],
-                          }[e.key];
-                          if (!step) return;
-                          e.preventDefault();
-                          const grid = gridClasses();
-                          const r = grid.findIndex((x) => x.includes(hand));
-                          const c = grid[r]!.indexOf(hand);
-                          const next = grid[r + step[0]!]?.[c + step[1]!];
-                          if (next)
-                            e.currentTarget
-                              .closest('table')
-                              ?.querySelector<HTMLButtonElement>(`[data-hand="${next}"] button`)
-                              ?.focus();
+                          moveFocus(e, hand);
                         }}
+                      >
+                        {hand}
+                      </button>
+                    ) : onPick ? (
+                      // One stop for the Tab key; the arrow keys do the rest.
+                      <button
+                        type="button"
+                        className="block size-full cursor-pointer"
+                        aria-label={`${hand}: ${describe(hand)}`}
+                        aria-pressed={mine}
+                        tabIndex={hand === (highlight ?? 'AA') ? 0 : -1}
+                        onClick={() => onPick(hand)}
+                        onKeyDown={(e) => moveFocus(e, hand)}
                       >
                         {hand}
                       </button>

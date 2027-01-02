@@ -8,6 +8,7 @@ import {
   playHands,
   rawKeyPattern,
   ready,
+  seriousIssues,
   screenText,
   SCREENS,
   settingSaved,
@@ -396,6 +397,30 @@ test('calculator at the table: a small window that follows the hand and blocks n
   await expect(calc).toContainText('You are not in a hand right now');
   await calc.getByRole('button', { name: 'Close' }).click();
   await expect(calc).toHaveCount(0);
+});
+
+test('Preflop table at the table: opens on the hand in progress and keeps keys from it', async ({
+  page,
+}) => {
+  await startFastGame(page);
+  while ((await waitForHero(page)) === 'done')
+    await page.getByRole('button', { name: 'Next hand' }).click();
+  await page.getByRole('button', { name: 'Open the preflop table' }).click();
+  const popup = page.getByRole('dialog', { name: 'Preflop table' });
+  const ranks = (await heroCards(page)).map((c) => c[0]!);
+  const answer = popup.getByTestId('lookup-answer');
+  for (const r of ranks) await expect(popup.locator('[data-highlight] button')).toContainText(r);
+  expect(await seriousIssues(page)).toEqual([]);
+  // F would fold the hand behind it.
+  await page.keyboard.press('f');
+  await popup.getByRole('button', { name: /^AA:/ }).click();
+  await expect(answer).toContainText('AA:');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Enter');
+  await expect(answer).toContainText('AKs:');
+  await page.keyboard.press('Escape');
+  await expect(popup).toHaveCount(0);
+  await expect(page.getByTestId('action-bar')).toBeVisible();
 });
 
 test('Analyse this hand: a played hand opens in the Spot analyser with the coach ready', async ({

@@ -18,6 +18,7 @@ describe('no calculator or advice during a private room', () => {
       ['/equity', 'Equity calculator'],
       ['/drills/spot', 'Spot analyser'],
       ['/drills/spot?hand=any', null],
+      ['/drills/preflop-table', 'Preflop table'],
     ] as const) {
       const { unmount } = renderWithApp(<App />, path);
       if (title) await screen.findByRole('heading', { level: 1, name: title });

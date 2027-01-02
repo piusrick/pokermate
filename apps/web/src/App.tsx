@@ -11,6 +11,9 @@ const DrillsHub = lazy(() => import('./screens/DrillsHub').then((m) => ({ defaul
 const PreflopDrill = lazy(() =>
   import('./screens/PreflopDrill').then((m) => ({ default: m.PreflopDrill })),
 );
+const PreflopTable = lazy(() =>
+  import('./screens/PreflopTable').then((m) => ({ default: m.PreflopTable })),
+);
 const PostflopDrill = lazy(() =>
   import('./screens/PostflopDrill').then((m) => ({ default: m.PostflopDrill })),
 );
@@ -63,6 +66,14 @@ export function App() {
           <Route path="rooms/:code" element={<Rooms />} />
           <Route path="drills" element={<DrillsHub />} />
           <Route path="drills/preflop" element={<PreflopDrill />} />
+          <Route
+            path="drills/preflop-table"
+            element={
+              <NotInRoom>
+                <PreflopTable />
+              </NotInRoom>
+            }
+          />
           <Route path="drills/postflop" element={<PostflopDrill />} />
           <Route path="drills/odds" element={<OddsDrill />} />
           <Route path="drills/ranges" element={<RangeEditor />} />

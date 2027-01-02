@@ -70,6 +70,19 @@ export function DrillsHub() {
         </div>
         <div
           className="rounded-2xl bg-panel/90 p-5 ring-1 ring-line"
+          data-testid="drill-card-preflop-table"
+        >
+          <h2 className="text-lg font-semibold text-ink">{t('preflopTable.title')}</h2>
+          <p className="mt-1 text-sm text-muted">{t('preflopTable.body')}</p>
+          <Link
+            to="/drills/preflop-table"
+            className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-accent px-5 font-semibold text-white hover:bg-accent-deep"
+          >
+            {t('preflopTable.open')}
+          </Link>
+        </div>
+        <div
+          className="rounded-2xl bg-panel/90 p-5 ring-1 ring-line"
           data-testid="drill-card-postflop"
         >
           <h2 className="text-lg font-semibold text-ink">{t('drills.postflop.title')}</h2>
