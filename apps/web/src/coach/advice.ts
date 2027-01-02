@@ -1,4 +1,4 @@
-import { advise, type Advice } from '@pokermate/coach';
+import { advise, seedFrom, type Advice } from '@pokermate/coach';
 import { playerView, seededRng, type HandState } from '@pokermate/engine';
 import type { Action } from '@pokermate/shared';
 import type { RangePack } from '@pokermate/trainer';
@@ -6,17 +6,6 @@ import { HERO_SEAT } from '../game/setup';
 import { useRangePacks } from '../drills/packs';
 
 export { STARTER_PACK } from '../drills/packs';
-
-/** A 32-hex seed from any text (FNV-1a, four lanes), so the same decision always gets the same advice. */
-function seedFrom(text: string): string {
-  let out = '';
-  for (let lane = 0; lane < 4; lane++) {
-    let h = 0x811c9dc5 ^ lane;
-    for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193) >>> 0;
-    out += h.toString(16).padStart(8, '0');
-  }
-  return out;
-}
 
 /** The coach's suggestion for the hero's current decision, or null when it is not the hero's turn. */
 export function heroAdvice(

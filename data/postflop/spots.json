@@ -1,0 +1,446 @@
+{
+  "schemaVersion": 1,
+  "note": "Set spots for the postflop trainer. Starter examples to edit or replace. Amounts are in big blinds: 'CO raise 2.5' raises to 2.5bb. Before the flop, players who are not listed fold. 'position' is your seat, 'styles' the other players' styles (left out = regular). 'answer' lists the plays that count as right, the best first, and overrides the coach; leave it out to use the coach's rules. 'why' needs at least English (en); amounts written like 9bb are shown in chips or big blinds, as the player chose.",
+  "spots": [
+    {
+      "id": "top-pair-value",
+      "tableSize": 6,
+      "stackBb": 100,
+      "position": "BTN",
+      "cards": "Ah Qd",
+      "board": "Qs 8c 3d",
+      "styles": {
+        "BB": "station"
+      },
+      "actions": ["BTN raise 2.5", "BB call", "BB check"],
+      "answer": ["bet 3.6"],
+      "why": {
+        "en": "Top pair with an ace kicker beats most hands a calling player continues with. They call too often, so bet about two thirds of the pot and let them pay.",
+        "zh-Hans": "顶对配 A 踢脚，领先跟注型对手会继续玩的大部分牌。对手跟注太多，所以下注约三分之二底池，让对手付钱。",
+        "zh-Hant": "頂對配 A 踢腳，領先跟注型對手會繼續玩的大部分牌。對手跟注太多，所以下注約三分之二底池，讓對手付錢。"
+      }
+    },
+    {
+      "id": "overpair-raise",
+      "tableSize": 6,
+      "stackBb": 100,
+      "position": "BTN",
+      "cards": "Ac As",
+      "board": "Js 7d 4h",
+      "styles": {
+        "BB": "maniac"
+      },
+      "actions": ["BTN raise 2.5", "BB call", "BB bet 3"],
+      "answer": ["raise 9"],
+      "why": {
+        "en": "Aces are far ahead of the wide range this aggressive player bets. Raise to about three times the bet while weaker pairs and draws can still pay you.",
+        "zh-Hans": "这位激进玩家下注的范围很宽，一对 A 遥遥领先。加注到对手下注的约三倍，趁较弱的对子和听牌还愿意付钱。",
+        "zh-Hant": "這位激進玩家下注的範圍很寬，一對 A 遙遙領先。加注到對手下注的約三倍，趁較弱的對子和聽牌還願意付錢。"
+      }
+    },
+    {
+      "id": "flush-draw-odds",
+      "tableSize": 6,
+      "stackBb": 100,
+      "position": "BB",
+      "cards": "9h 8h",
+      "board": "Kh 5h 2c",
+      "styles": {
+        "BTN": "tag"
+      },
+      "actions": ["BTN raise 2.5", "BB call", "BB check", "BTN bet 1.8"],
+      "answer": ["call"],
+      "why": {
+        "en": "You pay 1.8bb to win 7.3bb, so you need about 20%. A flush draw with two cards to come gets there about 35% of the time. Call.",
+        "zh-Hans": "你用 1.8bb 去赢 7.3bb，只需要约 20% 的胜率。还有两张牌要发，同花听牌约有 35% 的机会成牌。跟注。",
+        "zh-Hant": "你用 1.8bb 去贏 7.3bb，只需要約 20% 的勝率。還有兩張牌要發，同花聽牌約有 35% 的機會成牌。跟注。"
+      }
+    },
+    {
+      "id": "flush-draw-bet",
+      "tableSize": 6,
+      "stackBb": 100,
+      "position": "BTN",
+      "cards": "Jh Th",
+      "board": "Ah 6h 2c",
+      "styles": {
+        "BB": "tag"
+      },
+      "actions": ["BTN raise 2.5", "BB call", "BB check"],
+      "answer": ["bet 2.75"],
+      "why": {
+        "en": "Your flush draw wins in two ways: they may fold now, and you can still hit if they call. Bet about half the pot.",
+        "zh-Hans": "你的同花听牌有两种赢法：对手可能现在就弃牌，被跟注后你仍可能成牌。下注约半个底池。",
+        "zh-Hant": "你的同花聽牌有兩種贏法：對手可能現在就棄牌，被跟注後你仍可能成牌。下注約半個底池。"
+      }
+    },
+    {
+      "id": "oesd-turn-big",
+      "tableSize": 6,
+      "stackBb": 100,
+      "position": "BB",
+      "cards": "9s 8d",
+      "board": "7c 6h 2s Kd",
+      "styles": {
+        "CO": "nit"
+      },
+      "actions": [
+        "CO raise 2.5",
+        "BB call",
+        "BB check",
+        "CO bet 2",
+        "BB call",
+        "BB check",
+        "CO bet 9"
+      ],
+      "answer": ["fold"],
+      "why": {
+        "en": "You pay 9bb to win 18.5bb, so you need about 33%. Eight straight cards out of 46 is only about 17% with one card to come. The price is too high.",
+        "zh-Hans": "你用 9bb 去赢 18.5bb，需要约 33% 的胜率。只剩一张牌，46 张中有 8 张能成顺子，只有约 17%。价格太高，弃牌。",
+        "zh-Hant": "你用 9bb 去贏 18.5bb，需要約 33% 的勝率。只剩一張牌，46 張中有 8 張能成順子，只有約 17%。價格太高，棄牌。"
+      }
+    },
+    {
+      "id": "gutshot-fold",
+      "tableSize": 6,
+      "stackBb": 100,
+      "position": "BB",
+      "cards": "6d 5c",
+      "board": "9s 8h 2c",
+      "styles": {
+        "CO": "nit"
+      },
+      "actions": ["CO raise 2.5", "BB call", "BB check", "CO bet 5.5"],
+      "answer": ["fold"],
+      "why": {
+        "en": "A full-pot bet means you need about 33%. Only four sevens make your straight, about 17% by the river, and a tight player rarely pays you off. Fold.",
+        "zh-Hans": "面对满池下注，你需要约 33% 的胜率。只有四张 7 能成顺子，到河牌约 17%，而且紧手玩家很少会付钱。弃牌。",
+        "zh-Hant": "面對滿池下注，你需要約 33% 的勝率。只有四張 7 能成順子，到河牌約 17%，而且緊手玩家很少會付錢。棄牌。"
+      }
+    },
+    {
+      "id": "air-fold",
+      "tableSize": 6,
+      "stackBb": 100,
+      "position": "BB",
+      "cards": "7c 5c",
+      "board": "Kh Qd 4s",
+      "styles": {
+        "CO": "tag"
+      },
+      "actions": ["CO raise 2.5", "BB call", "BB check", "CO bet 3.5"],
+      "answer": ["fold"],
+      "why": {
+        "en": "No pair and no real draw on a board that suits the raiser. You have already defended your blind once; there is no reason to pay more.",
+        "zh-Hans": "没有对子，也没有像样的听牌，而且这个牌面有利于加注者。你已经防守过一次大盲，没有理由再付更多。",
+        "zh-Hant": "沒有對子，也沒有像樣的聽牌，而且這個牌面有利於加注者。你已經防守過一次大盲，沒有理由再付更多。"
+      }
+    },
+    {
+      "id": "cbet-dry",
+      "tableSize": 6,
+      "stackBb": 100,
+      "position": "CO",
+      "cards": "Ad Jc",
+      "board": "Ks 7h 2d",
+      "styles": {
+        "BB": "nit"
+      },
+      "actions": ["CO raise 2.5", "BB call", "BB check"],
+      "answer": ["bet 1.8", "bet 2.75"],
+      "why": {
+        "en": "A dry king-high board suits the player who raised. A small bet often wins the pot against a tight player, and it risks little.",
+        "zh-Hans": "干燥的 K 高牌面有利于翻牌前加注的一方。面对紧手玩家，小额下注常常能直接赢下底池，风险也小。",
+        "zh-Hant": "乾燥的 K 高牌面有利於翻牌前加注的一方。面對緊手玩家，小額下注常常能直接贏下底池，風險也小。"
+      }
+    },
+    {
+      "id": "bluff-river",
+      "tableSize": 6,
+      "stackBb": 100,
+      "position": "BTN",
+      "cards": "Jc Tc",
+      "board": "Ac 8c 4d 2h 3s",
+      "styles": {
+        "BB": "nit"
+      },
+      "actions": [
+        "BTN raise 2.5",
+        "BB call",
+        "BB check",
+        "BTN bet 2.5",
+        "BB call",
+        "BB check",
+        "BTN check",
+        "BB check"
+      ],
+      "answer": ["bet 5.25"],
+      "why": {
+        "en": "Jack-high cannot win at showdown. A tight player who checks twice is often ready to give up, and a half-pot bluff only has to work one time in three.",
+        "zh-Hans": "J 高牌摊牌赢不了。紧手玩家连续过牌，往往准备放弃。半池诈唬只要三次成功一次就够了。",
+        "zh-Hant": "J 高牌攤牌贏不了。緊手玩家連續過牌，往往準備放棄。半池詐唬只要三次成功一次就夠了。"
+      }
+    },
+    {
+      "id": "no-bluff-station",
+      "tableSize": 6,
+      "stackBb": 100,
+      "position": "BTN",
+      "cards": "Jc Tc",
+      "board": "Ac 8c 4d 2h 3s",
+      "styles": {
+        "BB": "station"
+      },
+      "actions": [
+        "BTN raise 2.5",
+        "BB call",
+        "BB check",
+        "BTN bet 2.5",
+        "BB call",
+        "BB check",
+        "BTN check",
+        "BB check"
+      ],
+      "answer": ["check"],
+      "why": {
+        "en": "The same cards as a good bluff, but a different opponent. This player calls with almost any pair, so a bluff just loses chips. Check and give up.",
+        "zh-Hans": "牌和适合诈唬时一样，但对手不同。这位玩家几乎任何对子都会跟注，诈唬只会输掉筹码。过牌放弃。",
+        "zh-Hant": "牌和適合詐唬時一樣，但對手不同。這位玩家幾乎任何對子都會跟注，詐唬只會輸掉籌碼。過牌放棄。"
+      }
+    },
+    {
+      "id": "call-down-maniac",
+      "tableSize": 6,
+      "stackBb": 100,
+      "position": "BB",
+      "cards": "Kd 7d",
+      "board": "Ts 7h 3c 2d As",
+      "styles": {
+        "BTN": "maniac"
+      },
+      "actions": [
+        "BTN raise 2.5",
+        "BB call",
+        "BB check",
+        "BTN bet 3.5",
+        "BB call",
+        "BB check",
+        "BTN bet 8",
+        "BB call",
+        "BB check",
+        "BTN bet 14"
+      ],
+      "answer": ["call"],
+      "why": {
+        "en": "You pay 14bb to win 42.5bb, so you need about 25%. Against someone who bets this much with anything, a middle pair wins often enough. Call, but don't raise.",
+        "zh-Hans": "你用 14bb 去赢 42.5bb，需要约 25% 的胜率。对手什么牌都敢这样下注，中对赢的次数已经足够。跟注，但不要加注。",
+        "zh-Hant": "你用 14bb 去贏 42.5bb，需要約 25% 的勝率。對手什麼牌都敢這樣下注，中對贏的次數已經足夠。跟注，但不要加注。"
+      }
+    },
+    {
+      "id": "bluffcatch-nit",
+      "tableSize": 6,
+      "stackBb": 100,
+      "position": "BB",
+      "cards": "Ts 9s",
+      "board": "Td 7h 3c Kd Qs",
+      "styles": {
+        "CO": "nit"
+      },
+      "actions": [
+        "CO raise 2.5",
+        "BB call",
+        "BB check",
+        "CO bet 3.5",
+        "BB call",
+        "BB check",
+        "CO bet 9",
+        "BB call",
+        "BB check",
+        "CO bet 30"
+      ],
+      "answer": ["fold"],
+      "why": {
+        "en": "Three bets in a row from a very tight player mean a strong hand, and your pair of tens now has two higher cards on the board. Fold, even though you have already put chips in.",
+        "zh-Hans": "极紧的玩家连续下注三次，代表牌很强；而牌面上已有两张比你的一对 10 更大的牌。即使已经投入筹码，也要弃牌。",
+        "zh-Hant": "極緊的玩家連續下注三次，代表牌很強；而牌面上已有兩張比你的一對 10 更大的牌。即使已經投入籌碼，也要棄牌。"
+      }
+    },
+    {
+      "id": "two-pair-turn",
+      "tableSize": 6,
+      "stackBb": 100,
+      "position": "SB",
+      "cards": "Kc Jc",
+      "board": "Kh Jd 5s 8h",
+      "styles": {
+        "BB": "lag"
+      },
+      "actions": ["SB raise 3", "BB call", "SB bet 4", "BB call"],
+      "answer": ["bet 9.25"],
+      "why": {
+        "en": "Two pair is well ahead, and heart and straight draws could still catch up. Keep betting about two thirds of the pot so draws pay too much.",
+        "zh-Hans": "两对明显领先，但各种听牌仍可能追上。继续下注约三分之二底池，让听牌付出过高的代价。",
+        "zh-Hant": "兩對明顯領先，但各種聽牌仍可能追上。繼續下注約三分之二底池，讓聽牌付出過高的代價。"
+      }
+    },
+    {
+      "id": "river-thin-value",
+      "tableSize": 6,
+      "stackBb": 100,
+      "position": "BTN",
+      "cards": "Ks Qs",
+      "board": "Kd 9c 4h 2s 7d",
+      "styles": {
+        "BB": "station"
+      },
+      "actions": [
+        "BTN raise 2.5",
+        "BB call",
+        "BB check",
+        "BTN bet 3.5",
+        "BB call",
+        "BB check",
+        "BTN bet 8",
+        "BB call",
+        "BB check"
+      ],
+      "answer": ["bet 18.8"],
+      "why": {
+        "en": "This player has called twice and will call again with a weaker king or a nine. Top pair is good enough for a third bet against them.",
+        "zh-Hans": "这位玩家已经跟注两次，拿着较弱的 K 或一对 9 还会再跟。面对这样的对手，顶对足够再下注一次。",
+        "zh-Hant": "這位玩家已經跟注兩次，拿著較弱的 K 或一對 9 還會再跟。面對這樣的對手，頂對足夠再下注一次。"
+      }
+    },
+    {
+      "id": "middle-pair-control",
+      "tableSize": 6,
+      "stackBb": 100,
+      "position": "CO",
+      "cards": "9d 9c",
+      "board": "Ah Qs 6d 3c",
+      "styles": {
+        "BTN": "tag"
+      },
+      "actions": ["CO raise 2.5", "BTN call", "CO check", "BTN check"],
+      "answer": ["check"],
+      "why": {
+        "en": "Two nines beat nothing that calls on an ace-queen board, and better hands won't fold. Check and try to reach a cheap showdown.",
+        "zh-Hans": "在有 A 和 Q 的牌面上，会跟注的牌几乎都比一对 9 大，而更好的牌不会弃掉。过牌，争取便宜地摊牌。",
+        "zh-Hant": "在有 A 和 Q 的牌面上，會跟注的牌幾乎都比一對 9 大，而更好的牌不會棄掉。過牌，爭取便宜地攤牌。"
+      }
+    },
+    {
+      "id": "multiway-weak",
+      "tableSize": 6,
+      "stackBb": 100,
+      "position": "CO",
+      "cards": "Ac Kd",
+      "board": "Jh 9h 6s",
+      "styles": {
+        "BTN": "regular",
+        "BB": "station"
+      },
+      "actions": ["CO raise 2.5", "BTN call", "BB call", "BB check"],
+      "answer": ["check"],
+      "why": {
+        "en": "You have no pair, against two opponents, on a board full of draws. Someone usually has a piece of it, so a bluff rarely gets through. Check.",
+        "zh-Hans": "你没有对子，面对两名对手，牌面又有很多听牌。通常有人中了牌，诈唬很难成功。过牌。",
+        "zh-Hant": "你沒有對子，面對兩名對手，牌面又有很多聽牌。通常有人中了牌，詐唬很難成功。過牌。"
+      }
+    },
+    {
+      "id": "short-stack",
+      "tableSize": 6,
+      "stackBb": 20,
+      "position": "CO",
+      "cards": "Ah Kc",
+      "board": "Ks 9h 4d",
+      "styles": {
+        "BTN": "lag"
+      },
+      "actions": ["CO raise 2.5", "BTN raise 7", "CO call", "CO check", "BTN bet 7"],
+      "answer": ["allin", "call"],
+      "why": {
+        "en": "Only 13bb is left behind and the pot is already 22.5bb. Top pair with the best kicker is far too strong to fold here. Going all-in is best; a call is fine too.",
+        "zh-Hans": "你只剩 13bb，而底池已有 22.5bb。顶对配最大踢脚，在这里强到不能弃牌。全下最好，跟注也可以。",
+        "zh-Hant": "你只剩 13bb，而底池已有 22.5bb。頂對配最大踢腳，在這裡強到不能棄牌。全下最好，跟注也可以。"
+      }
+    },
+    {
+      "id": "small-bet-price",
+      "tableSize": 6,
+      "stackBb": 100,
+      "position": "BB",
+      "cards": "Ad 7d",
+      "board": "7s 5h 2c Jc Qh",
+      "styles": {
+        "BTN": "lag"
+      },
+      "actions": [
+        "BTN raise 2.5",
+        "BB call",
+        "BB check",
+        "BTN bet 2",
+        "BB call",
+        "BB check",
+        "BTN check",
+        "BB check",
+        "BTN bet 3"
+      ],
+      "answer": ["call"],
+      "why": {
+        "en": "You pay 3bb to win 12.5bb, so you need to win only about one time in five. A loose player who checked the turn bluffs more than that.",
+        "zh-Hans": "你用 3bb 去赢 12.5bb，大约五次赢一次就够了。这位松手玩家转牌过牌，诈唬的次数比这更多。",
+        "zh-Hant": "你用 3bb 去贏 12.5bb，大約五次贏一次就夠了。這位鬆手玩家轉牌過牌，詐唬的次數比這更多。"
+      }
+    },
+    {
+      "id": "nut-straight-river",
+      "tableSize": 6,
+      "stackBb": 100,
+      "position": "BB",
+      "cards": "Jh Ts",
+      "board": "Qd 9s 3c 8h 2d",
+      "styles": {
+        "CO": "tag"
+      },
+      "actions": [
+        "CO raise 2.5",
+        "BB call",
+        "BB check",
+        "CO bet 3.5",
+        "BB call",
+        "BB check",
+        "CO bet 9",
+        "BB call",
+        "BB check",
+        "CO bet 20"
+      ],
+      "answer": ["raise 60", "allin"],
+      "why": {
+        "en": "You have the best possible hand. They have bet three times, so they like their cards. Raise big: calling wins far less.",
+        "zh-Hans": "你拿着最大的牌。对手连续下注三次，说明很喜欢自己的牌。大幅加注：只跟注会少赢很多。",
+        "zh-Hant": "你拿著最大的牌。對手連續下注三次，說明很喜歡自己的牌。大幅加注：只跟注會少贏很多。"
+      }
+    },
+    {
+      "id": "combo-draw-turn",
+      "tableSize": 6,
+      "stackBb": 100,
+      "position": "BTN",
+      "cards": "Qs Js",
+      "board": "Ts 9s 3h 2c",
+      "styles": {
+        "BB": "tag"
+      },
+      "actions": ["BTN raise 2.5", "BB call", "BB check", "BTN bet 3.5", "BB call", "BB check"],
+      "answer": ["bet 6.25"],
+      "why": {
+        "en": "An open-ended straight draw and a flush draw together have 15 cards that complete them. Bet again: they may fold, and you win about a third of the time when called.",
+        "zh-Hans": "两头顺子听牌加同花听牌，共有 15 张牌能成牌。再次下注：对手可能弃牌，被跟注时你也约有三分之一的机会赢。",
+        "zh-Hant": "兩頭順子聽牌加同花聽牌，共有 15 張牌能成牌。再次下注：對手可能棄牌，被跟注時你也約有三分之一的機會贏。"
+      }
+    }
+  ]
+}

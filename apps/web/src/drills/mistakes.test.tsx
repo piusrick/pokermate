@@ -62,7 +62,7 @@ describe('mistakes queue', () => {
     expect(forHome(items, day1.getTime() + 5 * 60_000)).toHaveLength(0);
     expect(forHome(items, day2.getTime())).toHaveLength(1);
     expect(startOfDay(day2.getTime())).toBe(new Date(2026, 11, 11).getTime());
-    expect(await homeMistakes(day2.getTime())).toEqual({ preflop: 0, odds: 1 });
+    expect(await homeMistakes(day2.getTime())).toEqual({ preflop: 0, postflop: 0, odds: 1 });
     // A scheduled review (after a right answer) shows as soon as it is due.
     expect(
       forHome(

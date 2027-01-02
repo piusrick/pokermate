@@ -203,7 +203,8 @@ Friends play each other at a shared table with play-money chips only. A room cod
 ### F12 Postflop spot trainer (Phase 2)
 
 - Curated spots stored as JSON: hero hand, board, both ranges, pot, stacks, action so far, and recommended actions with frequencies and a short explanation.
-- Answers come from the owner or from imported solver output. The app does not compute game-theory-optimal play itself.
+- Answers come from the owner (set spots) or from the coach's rules, labelled “Reference only” (owner’s decision, 01/01/2027). The app does not compute game-theory-optimal play itself.
+- Spots also come from fresh deals against bots and from the player’s own bot-table decisions that differed from the coach.
 - Grading works the same way as the preflop trainer.
 
 ### F13 Tournaments with ICM (Phase 2)

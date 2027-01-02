@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { drillDeps } from '../drills/deps';
 import { formatWhen } from '../history/filters';
 import {
+  drillSummary,
   oddsSummary,
   preflopSummary,
   type DrillSummary,
@@ -14,12 +15,16 @@ import {
 export function DrillsHub() {
   const { t } = useTranslation();
   const [summary, setSummary] = useState<DrillSummary | null>(null);
+  const [postflop, setPostflop] = useState<DrillSummary | null>(null);
   const [odds, setOdds] = useState<OddsSummary | null>(null);
 
   useEffect(() => {
     let live = true;
     preflopSummary(drillDeps.now().getTime())
       .then((s) => live && setSummary(s))
+      .catch(() => undefined);
+    drillSummary('postflop', drillDeps.now().getTime())
+      .then((s) => live && setPostflop(s))
       .catch(() => undefined);
     oddsSummary()
       .then((s) => live && setOdds(s))
@@ -62,6 +67,42 @@ export function DrillsHub() {
           >
             {t('drills.hub.open')}
           </Link>
+        </div>
+        <div
+          className="rounded-2xl bg-panel/90 p-5 ring-1 ring-line"
+          data-testid="drill-card-postflop"
+        >
+          <h2 className="text-lg font-semibold text-ink">{t('drills.postflop.title')}</h2>
+          <p className="mt-1 text-sm text-muted">{t('drills.postflop.body')}</p>
+          <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
+            <dt className="text-muted">{t('drills.stat.accuracy')}</dt>
+            <dd className="font-semibold text-ink" data-testid="hub-postflop-accuracy">
+              {postflop?.accuracy == null ? '–' : `${postflop.accuracy}%`}
+            </dd>
+            <dt className="text-muted">{t('drills.hub.answered')}</dt>
+            <dd className="font-semibold text-ink" data-testid="hub-postflop-answered">
+              {postflop?.attempts ?? 0}
+            </dd>
+            <dt className="text-muted">{t('drills.hub.lastPlayed')}</dt>
+            <dd className="font-semibold text-ink">{date(postflop?.lastPlayed ?? null)}</dd>
+          </dl>
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Link
+              to="/drills/postflop"
+              className="inline-flex min-h-11 items-center rounded-xl bg-accent px-5 font-semibold text-white hover:bg-accent-deep"
+            >
+              {t('drills.hub.openPostflop')}
+            </Link>
+            {(postflop?.due ?? 0) > 0 && (
+              <Link
+                to="/drills/postflop?mode=mistakes"
+                data-testid="hub-postflop-due"
+                className="inline-flex min-h-11 items-center font-medium text-accent-strong underline"
+              >
+                {t('home.postflopMistakes', { count: postflop!.due })}
+              </Link>
+            )}
+          </div>
         </div>
         <div
           className="rounded-2xl bg-panel/90 p-5 ring-1 ring-line"

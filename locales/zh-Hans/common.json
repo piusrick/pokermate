@@ -38,7 +38,9 @@
     "mistakes_one": "有 {{count}} 道错题待复习",
     "mistakes_other": "有 {{count}} 道错题待复习",
     "oddsMistakes_other": "有 {{count}} 道赔率错题待复习",
-    "oddsMistakes_one": "有 {{count}} 道赔率错题待复习"
+    "oddsMistakes_one": "有 {{count}} 道赔率错题待复习",
+    "postflopMistakes_one": "有 {{count}} 道翻后错题待复习",
+    "postflopMistakes_other": "有 {{count}} 道翻后错题待复习"
   },
   "setup": {
     "title": "与机器人对局",
@@ -577,6 +579,48 @@
       "title": "翻前训练",
       "body": "系统按场景给你发一手牌，选择弃牌、跟注或加注，然后查看范围图。"
     },
+    "postflop": {
+      "title": "翻后训练",
+      "body": "系统给你一个翻牌、转牌或河牌的决定。选择你的打法，再看教练会怎么做以及原因。",
+      "note": "答案依据教练的规则和它对每位玩家风格的解读，不是求解器结果。仅供参考。",
+      "source": "题目来源",
+      "sources": {
+        "dealt": "新发的牌",
+        "own": "我自己的牌局",
+        "set": "固定题目"
+      },
+      "sourceHints": {
+        "dealt": "与随机搭配的玩家对战的新牌局。",
+        "own": "你在机器人牌局中与教练选择不同的决定。",
+        "set": "一组固定的典型题目，每题都有文字讲解。"
+      },
+      "badFile": "无法读取固定题目文件：{{error}}",
+      "topic": "主题",
+      "topics": {
+        "all": "全部主题",
+        "facingBet": "面对下注",
+        "value": "领先且无人下注",
+        "draws": "听牌",
+        "bluffs": "弱牌且无人下注",
+        "cbet": "你在翻牌前加注过"
+      },
+      "street": "阶段",
+      "allStreets": "全部阶段",
+      "where": "{{street}}：你在 {{pos}}",
+      "pot": "底池",
+      "toCall": "需跟注",
+      "yourStack": "你的筹码",
+      "against": "仍在牌局中",
+      "opponent": "{{pos}}（{{style}}），剩余 {{stack}}",
+      "inaccurate": "≈ 不够准确：思路对，但大小不合适",
+      "close": "接近的局面：这样打也同样好：{{action}}",
+      "played": "你在牌桌上的选择：{{action}}",
+      "coachDiffers": "教练自己的规则会有不同打法。这里以固定答案为准。",
+      "dealing": "正在发牌…",
+      "failed": "无法发出题目。请更改设置或重试。",
+      "noOwn": "还没有可练习的牌局。先和机器人打几手牌；你与教练选择不同的决定会出现在这里。",
+      "stop": "结束"
+    },
     "pack": "范围包",
     "starterNote": "入门练习范围，不是求解器结果。可在范围编辑器中修改。",
     "spots": "场景",
@@ -684,7 +728,8 @@
       "openEquity": "打开计算器",
       "spot": "牌局分析",
       "spotBody": "输入你的手牌、公共牌和之前的行动，看看教练会怎么做以及原因。",
-      "openSpot": "分析一手牌"
+      "openSpot": "分析一手牌",
+      "openPostflop": "打开翻后训练"
     }
   },
   "odds": {

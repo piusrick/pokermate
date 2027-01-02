@@ -158,11 +158,17 @@ export interface DrillSummary {
 }
 
 /** What the Drills hub shows for the preflop trainer. */
-export async function preflopSummary(now = Date.now()): Promise<DrillSummary> {
+export const preflopSummary = (now = Date.now()) => drillSummary('preflop', now);
+
+/** Accuracy, last played and queue of one trainer (its queue has the same name). */
+export async function drillSummary(
+  drill: 'preflop' | 'postflop',
+  now = Date.now(),
+): Promise<DrillSummary> {
   const d = db();
-  const attempts = await d.drillAttempts.where('drill').equals('preflop').toArray();
+  const attempts = await d.drillAttempts.where('drill').equals(drill).toArray();
   const correct = attempts.filter((a) => a.correct === true).length;
-  const queue = await d.reviewQueue.where('drill').equals('preflop').toArray();
+  const queue = await d.reviewQueue.where('drill').equals(drill).toArray();
   const last = attempts.reduce<string | null>((m, a) => (m === null || a.at > m ? a.at : m), null);
   return {
     attempts: attempts.length,

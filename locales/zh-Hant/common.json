@@ -38,7 +38,9 @@
     "mistakes_one": "有 {{count}} 道錯題待複習",
     "mistakes_other": "有 {{count}} 道錯題待複習",
     "oddsMistakes_other": "有 {{count}} 道賠率錯題待複習",
-    "oddsMistakes_one": "有 {{count}} 道賠率錯題待複習"
+    "oddsMistakes_one": "有 {{count}} 道賠率錯題待複習",
+    "postflopMistakes_one": "有 {{count}} 道翻牌後錯題待複習",
+    "postflopMistakes_other": "有 {{count}} 道翻牌後錯題待複習"
   },
   "setup": {
     "title": "與機器人對局",
@@ -577,6 +579,48 @@
       "title": "翻牌前訓練",
       "body": "系統依情境發給你一手牌，選擇棄牌、跟注或加注，再查看範圍圖。"
     },
+    "postflop": {
+      "title": "翻牌後訓練",
+      "body": "系統給你一個翻牌、轉牌或河牌的決定。選擇你的打法，再看教練會怎麼做以及原因。",
+      "note": "答案依據教練的規則和它對每位玩家風格的解讀，不是求解器結果。僅供參考。",
+      "source": "題目來源",
+      "sources": {
+        "dealt": "新發的牌",
+        "own": "我自己的牌局",
+        "set": "固定題目"
+      },
+      "sourceHints": {
+        "dealt": "與隨機搭配的玩家對戰的新牌局。",
+        "own": "你在機器人牌局中與教練選擇不同的決定。",
+        "set": "一組固定的典型題目，每題都有文字解說。"
+      },
+      "badFile": "無法讀取固定題目的檔案：{{error}}",
+      "topic": "主題",
+      "topics": {
+        "all": "全部主題",
+        "facingBet": "面對下注",
+        "value": "領先且無人下注",
+        "draws": "聽牌",
+        "bluffs": "弱牌且無人下注",
+        "cbet": "你在翻牌前加注過"
+      },
+      "street": "階段",
+      "allStreets": "全部階段",
+      "where": "{{street}}：你在 {{pos}}",
+      "pot": "底池",
+      "toCall": "需跟注",
+      "yourStack": "你的籌碼",
+      "against": "仍在牌局中",
+      "opponent": "{{pos}}（{{style}}），剩餘 {{stack}}",
+      "inaccurate": "≈ 不夠準確：方向對，但大小不合適",
+      "close": "接近的局面：這樣打也一樣好：{{action}}",
+      "played": "你在牌桌上的選擇：{{action}}",
+      "coachDiffers": "教練自己的規則會有不同打法。這裡以固定答案為準。",
+      "dealing": "正在發牌…",
+      "failed": "無法發出題目。請變更設定或再試一次。",
+      "noOwn": "還沒有可練習的牌局。先和機器人打幾手牌；你與教練選擇不同的決定會出現在這裡。",
+      "stop": "結束"
+    },
     "pack": "範圍包",
     "starterNote": "入門練習範圍，不是求解器結果。可在範圍編輯器中修改。",
     "spots": "情境",
@@ -684,7 +728,8 @@
       "openEquity": "開啟計算機",
       "spot": "牌局分析",
       "spotBody": "輸入你的手牌、公牌和之前的行動，看看教練會怎麼做以及原因。",
-      "openSpot": "分析一手牌"
+      "openSpot": "分析一手牌",
+      "openPostflop": "開啟翻牌後訓練"
     }
   },
   "odds": {

@@ -58,11 +58,16 @@ export function outsAndDraws(hole: readonly [Card, Card], board: readonly Card[]
   let outs = 0;
   let flushOuts = 0;
   let straightOuts = 0;
+  const holeRanks = new Set(hole.map((h) => h[0]));
+  const boardRanks = new Set(board.map((b) => b[0]));
   for (const c of createDeck()) {
     if (seen.has(c)) continue;
     const next = categoryOf([...hole, ...board, c]);
     const boardOnly = categoryOf([...board, c]);
-    if (next > now && next > boardOnly) {
+    // A second pair made by pairing the board helps everyone, so it is not an out.
+    const pairsBoardOnly =
+      next === catIndex('twoPair') && boardRanks.has(c[0]) && !holeRanks.has(c[0]);
+    if (next > now && next > boardOnly && !pairsBoardOnly) {
       outs++;
       if (next === catIndex('flush') || next === catIndex('straightFlush')) flushOuts++;
       if (next === catIndex('straight')) straightOuts++;

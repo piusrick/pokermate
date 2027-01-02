@@ -20,11 +20,18 @@ export function forHome(items: readonly ReviewItem[], now: number): ReviewItem[]
   return dueItems(items, now).filter((i) => i.streak > 0 || i.dueAt < today);
 }
 
-export async function homeMistakes(now = Date.now()): Promise<{ preflop: number; odds: number }> {
+export interface HomeMistakes {
+  preflop: number;
+  postflop: number;
+  odds: number;
+}
+
+export async function homeMistakes(now = Date.now()): Promise<HomeMistakes> {
   const all = await db().reviewQueue.toArray();
   const shown = forHome(all, now);
   return {
     preflop: shown.filter((i) => i.drill === 'preflop').length,
+    postflop: shown.filter((i) => i.drill === 'postflop').length,
     odds: shown.filter((i) => i.drill === ODDS_QUEUE).length,
   };
 }

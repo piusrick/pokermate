@@ -173,7 +173,9 @@ export function DrillAccuracy() {
             <Table
               title={t('stats.drills.byDrill')}
               rows={rep.byDrill}
-              label={(k) => t(k === 'preflop' ? 'drills.preflop.title' : `odds.drills.${k}`)}
+              label={(k) =>
+                t(k === 'preflop' || k === 'postflop' ? `drills.${k}.title` : `odds.drills.${k}`)
+              }
             />
             <Table
               title={t('stats.drills.byPosition')}
